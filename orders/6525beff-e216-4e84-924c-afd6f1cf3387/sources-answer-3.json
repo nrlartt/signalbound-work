@@ -1,0 +1,20 @@
+{
+  "fetchedAt": "2026-11-29T08:15:43.386Z",
+  "requested": 1,
+  "ok": 1,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://eips.ethereum.org/EIPS/eip-3529",
+      "finalUrl": "https://eips.ethereum.org/EIPS/eip-3529",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 34878,
+      "sha256": "8b57549fb6ad7aeb1e3d5d8f76665f8986cc33da3566a746bc0efdd75f84d023",
+      "title": "EIP-3529: Reduction in refunds",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
