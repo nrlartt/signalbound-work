@@ -1,0 +1,17 @@
+{
+  "version": 3,
+  "chainId": 11155111,
+  "address": "0x6ae43d3271ff6888e7fc43fd7321a503ff738951",
+  "startBlock": 12235000,
+  "events": [
+    "event Borrow(address indexed reserve, address user, address indexed onBehalfOf, uint256 amount, uint8 interestRateMode, uint256 borrowRate, uint16 indexed referralCode)",
+    "event Repay(address indexed reserve, address indexed user, address indexed repayer, uint256 amount, bool useATokens)"
+  ],
+  "compositeKey": false,
+  "exampleQueries": [
+    {
+      "event": "Borrow",
+      "limit": 10
+    }
+  ]
+}
