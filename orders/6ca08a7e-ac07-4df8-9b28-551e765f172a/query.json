@@ -1,0 +1,3 @@
+{
+  "query": "{ approvals(limit: 20, orderBy: \"blockNumber\", orderDirection: \"desc\") { items { id blockNumber blockTimestamp transactionHash owner spender value } pageInfo { hasNextPage endCursor } } }"
+}
