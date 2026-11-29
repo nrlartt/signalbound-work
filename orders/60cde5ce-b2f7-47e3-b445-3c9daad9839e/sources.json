@@ -1,0 +1,32 @@
+{
+  "fetchedAt": "2026-11-29T12:17:55.452Z",
+  "requested": 2,
+  "ok": 2,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://eips.ethereum.org/EIPS/eip-2718",
+      "finalUrl": "https://eips.ethereum.org/EIPS/eip-2718",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 23945,
+      "sha256": "e5351f0e513609165ea3b0602f79cbf8056770870e1d9c44721c7a3c5fa54687",
+      "title": "EIP-2718: Typed Transaction Envelope",
+      "excerptChars": 4500,
+      "error": null
+    },
+    {
+      "url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-2718.md",
+      "finalUrl": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-2718.md",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 292263,
+      "sha256": "0a12c830674de3fe910e0f284ef388b55933c221313d063be5aad3fd8419c0ee",
+      "title": "EIPs/EIPS/eip-2718.md at master · ethereum/EIPs · GitHub",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
