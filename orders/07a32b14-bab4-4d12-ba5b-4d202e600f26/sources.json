@@ -1,0 +1,32 @@
+{
+  "fetchedAt": "2026-11-29T08:14:28.371Z",
+  "requested": 2,
+  "ok": 2,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://eips.ethereum.org/EIPS/eip-2930",
+      "finalUrl": "https://eips.ethereum.org/EIPS/eip-2930",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 28452,
+      "sha256": "f09871e6ddd399f05f4ffc83d1b0d49cbce28397feeff2e0c6077292fdee277a",
+      "title": "EIP-2930: Optional access lists",
+      "excerptChars": 4500,
+      "error": null
+    },
+    {
+      "url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-2930.md",
+      "finalUrl": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-2930.md",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 312425,
+      "sha256": "af9a53055126bc26aeee1bcf26da52c8ce08b61b9a73606314093370267f6b1d",
+      "title": "EIPs/EIPS/eip-2930.md at master · ethereum/EIPs · GitHub",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
