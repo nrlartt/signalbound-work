@@ -1,0 +1,9 @@
+{
+  "name": "honey-grading-helper",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "start": "node src/cli.mjs"
+  }
+}
