@@ -1,0 +1,15 @@
+# findings-permissions.md
+
+OBSERVATION: The constructor sets beekeeper = msg.sender, making the deployer the sole keeper with authority over setRates and settle. (source: PollinationLease.sol lines 47-52)
+OBSERVATION: setRates is external and requires msg.sender == beekeeper; no other address can change bondPerHive or penaltyPerHive. (source: PollinationLease.sol lines 54-57)
+OBSERVATION: settle requires msg.sender == beekeeper; only the beekeeper can settle a lease. (source: PollinationLease.sol lines 69-70)
+OBSERVATION: growerReclaim requires msg.sender == l.grower && !l.settled; only the grower of that specific lease can reclaim, and only if not already settled. (source: PollinationLease.sol lines 83-84)
+OBSERVATION: open is external and payable with no role restriction; any address can open a lease by depositing the required bond. (source: PollinationLease.sol lines 61-67)
+OBSERVATION: There is no access control on leaseId in settle or growerReclaim beyond the sender checks; any caller may attempt any leaseId subject to those checks. (source: PollinationLease.sol lines 69-70 and 83-84)
+OBSERVATION: There is no admin or emergency role; no function exists to pause, upgrade, or recover funds if a transfer fails. (source: PollinationLease.sol lines 1-93)
+INFERENCE: The beekeeper is a single point of trust: setRates can change rates after a lease is open, and settle can be called for any lease by the beekeeper alone. (source: PollinationLease.sol lines 54-57 and 69-70)
+INFERENCE: The grower controls bloomEnds at open time and is the only party who can reclaim after 30 days post-bloom, but cannot settle or change rates. (source: PollinationLease.sol lines 61-67 and 83-84)
+INFERENCE: Paths that skip access control: open (no role), and the read-only public state variables bondPerHive, penaltyPerHive, beekeeper, and leases (no restriction). (source: PollinationLease.sol lines 41-46 and 61-67)
+UNKNOWN: Whether the beekeeper address can ever be changed after deployment, since no function modifies it. (source: PollinationLease.sol lines 47-52; no setter for beekeeper exists)
+UNKNOWN: Whether an out-of-range leaseId causes a revert before or after the access-control checks in settle and growerReclaim, since array bounds behavior on storage arrays is implicit. (source: PollinationLease.sol lines 68-81 and 82-91; no explicit bounds check visible)
+UNKNOWN: Exploitability outside the referenced bounded scenarios is not established. (source: supplied source and limited proof catalogue; no independent PoC for other scenarios)
