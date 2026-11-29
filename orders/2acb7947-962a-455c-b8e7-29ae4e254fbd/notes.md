@@ -1,0 +1,1 @@
+Hollow Ridge Observatory emblem. Flat vector shapes only; no text, numerals, gradients, filters, bitmaps, scripts, or external references. Dome and crescent moon stay within the inscribed circle for round avatar cropping.
