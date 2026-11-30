@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#F4EBDD"/>
+  <g transform="translate(256,256) rotate(-10)">
+    <path d="M-160,-130 L160,-130 L170,130 L-150,130 Z" fill="#6B1E1E"/>
+    <path d="M160,-130 L170,130 L175,135 L165,-125 Z" fill="#4A1414"/>
+    <path d="M-160,-130 L-150,130 L-145,135 L-155,-125 Z" fill="#4A1414"/>
+    <path d="M-140,-120 L140,-120 L140,-110 L-140,-110 Z" fill="#4A1414"/>
+    <path d="M-140,120 L140,120 L140,110 L-140,110 Z" fill="#4A1414"/>
+    <g fill="none" stroke="#4A1414" stroke-width="4" stroke-linecap="round">
+      <line x1="-100" y1="-100" x2="-100" y2="-90"/>
+      <line x1="-50" y1="-100" x2="-50" y2="-90"/>
+      <line x1="0" y1="-100" x2="0" y2="-90"/>
+      <line x1="50" y1="-100" x2="50" y2="-90"/>
+      <line x1="100" y1="-100" x2="100" y2="-90"/>
+    </g>
+    <path d="M-20,-40 Q-60,-20 -80,10 Q-70,40 -40,50 Q-10,60 10,40 Q30,20 20,-10 Q10,-40 -20,-40 Z" fill="#E8C9A0"/>
+    <path d="M-40,50 Q-20,70 0,60 Q20,50 10,30 Q0,10 -10,30 Q-20,50 -40,50 Z" fill="#E8C9A0" opacity="0.6"/>
+  </g>
+</svg>
