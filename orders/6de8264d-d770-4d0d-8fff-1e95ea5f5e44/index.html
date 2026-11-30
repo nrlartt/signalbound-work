@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="UMA love (UMAluv) NFT collection showcase by OneBlackCat — gallery, jigsaw puzzle, and collection details.">
+  <title>UMA love — UMAluv Collection</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="#hero" class="skip-link">Skip to hero</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#jigsaw">Jigsaw</a></li>
+      </ul>
+    </nav>
+
+    <section id="hero" class="hero-section" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <h1 id="hero-title">UMA love</h1>
+        <p class="tagline">Spread the UMA love!</p>
+        <p class="artist">by OneBlackCat</p>
+        <p class="description">"UMA love" is a collection by OneBlackCat based on UMA (Unidentified Mystery Animal), a CC0 character created by David Horvath & Sun-Min Kim. It was made possible with help of UMA DAO.</p>
+
+        <div class="contract-info">
+          <p class="contract-label">Contract address:</p>
+          <code class="contract-address" id="contract-address" aria-label="Copy contract address 0xdf58889cddb2d9363fc26bfa7da5dd3c9a2f09f4">0xdf58889cddb2d9363fc26bfa7da5dd3c9a2f09f4</code>
+          <button class="copy-button" aria-label="Copy contract address to clipboard" id="copy-address-btn">Copy</button>
+        </div>
+
+        <div class="links" aria-label="Collection links">
+          <ul>
+            <li><a href="https://manifold.xyz/@oneblackcat/p/umaluv" target="_blank" rel="noopener" class="link-button">Manifold</a></li>
+            <li><a href="https://etherscan.io/token/0xdf58889cddb2d9363fc26bfa7da5dd3c9a2f09f4" target="_blank" rel="noopener" class="link-button">Etherscan</a></li>
+            <li><a href="https://discord.gg/WGuGfu3Pmz" target="_blank" rel="noopener" class="link-button">UMA DAO Discord</a></li>
+          </ul>
+        </div>
+
+        <p class="network-label" role="status" aria-live="polite">Network: Ethereum mainnet (snapshot data only — no live RPC)</p>
+      </div>
+    </section>
+
+    <section id="gallery" class="gallery-section" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">Gallery</h2>
+      <p class="gallery-intro">All 12 artworks from the UMA love collection</p>
+      <div class="gallery-grid" id="gallery-grid" role="grid" aria-label="Gallery of 12 UMA love NFT items"></div>
+    </section>
+
+    <section id="jigsaw" class="jigsaw-section" aria-labelledby="jigsaw-title">
+      <h2 id="jigsaw-title">Jigsaw Puzzle</h2>
+      <p class="puzzle-instructions">Pick an artwork to turn into a jigsaw puzzle:</p>
+      <div class="puzzle-controls" aria-label="Puzzle controls">
+        <label for="artwork-select" class="control-label">Choose artwork:</label>
+        <select id="artwork-select" class="control-select" aria-label="Select artwork for jigsaw puzzle">
+          <option value="random">Random</option>
+        </select>
+        <label for="difficulty-select" class="control-label">Difficulty:</label>
+        <select id="difficulty-select" class="control-select" aria-label="Select puzzle difficulty">
+          <option value="3x3">3x3 (9 pieces)</option>
+          <option value="4x4">4x4 (16 pieces)</option>
+          <option value="6x6">6x6 (36 pieces)</option>
+        </select>
+        <button id="start-puzzle-btn" class="control-button" aria-label="Start jigsaw puzzle">Start Puzzle</button>
+      </div>
+      <div class="puzzle-area" aria-label="Puzzle canvas area" id="puzzle-canvas-area">
+        <canvas id="puzzle-canvas" width="400" height="400" aria-label="Puzzle pieces"></canvas>
+        <div id="preview-wrapper" class="preview-wrapper" aria-hidden="true">
+          <img id="preview-image" alt="Preview">
+        </div>
+      </div>
+      <div class="puzzle-stats" aria-label="Puzzle statistics" id="puzzle-stats">
+        <p>Moves: <span id="move-counter">0</span></p>
+        <p>Time: <span id="timer">00:00</span></p>
+      </div>
+      <label for="preview-toggle" class="toggle-label">
+        <input type="checkbox" id="preview-toggle" class="toggle-input">
+        Show preview image
+      </label>
+      <button id="restart-puzzle-btn" class="control-button" aria-label="Restart jigsaw puzzle">Restart</button>
+      <div id="celebration" class="celebration-message" role="alert" hidden>Puzzle solved!</div>
+    </section>
+
+    <section id="detail" class="detail-section" aria-labelledby="detail-title" hidden>
+      <button id="close-detail" class="close-detail" aria-label="Close artwork detail">Close</button>
+      <h2 id="detail-title">Artwork</h2>
+      <div class="detail-content">
+        <img id="detail-image" alt="" class="detail-image">
+        <div class="detail-info">
+          <h3 id="detail-name"></h3>
+          <p id="detail-price" class="detail-price"></p>
+          <a id="detail-manifold" class="link-button" target="_blank" rel="noopener">View on Manifold</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

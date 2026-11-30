@@ -1,0 +1,37 @@
+{
+  "collection": {
+    "name": "UMA love",
+    "symbol": "UMAluv",
+    "artist": "OneBlackCat",
+    "tagline": "Spread the UMA love!",
+    "chain": "Ethereum mainnet",
+    "contract": "0xdf58889cddb2d9363fc26bfa7da5dd3c9a2f09f4",
+    "standard": "ERC-721",
+    "links": {
+      "manifold": "https://manifold.xyz/@oneblackcat/p/umaluv",
+      "etherscan": "https://etherscan.io/token/0xdf58889cddb2d9363fc26bfa7da5dd3c9a2f09f4",
+      "umaDaoDiscord": "https://discord.gg/WGuGfu3Pmz"
+    },
+    "description": "\"UMA love\" is a collection by OneBlackCat based on UMA (Unidentified Mystery Animal), a CC0 character created by David Horvath & Sun-Min Kim. It was made possible with help of UMA DAO.",
+    "snapshotDate": "2026-11-25",
+    "snapshotSource": "Manifold collection page and Etherscan token inventory, read on the snapshot date"
+  },
+  "items": [
+    { "slug": "uma-here", "title": "UMA here", "image": "https://raw.githubusercontent.com/OneBlackC4t/umaluv-snapshot/390a895fa6ec8d55f3554a15ed6e1c4835acd846/images/UMA_here.jpg", "priceEth": "0.001", "manifoldUrl": "https://manifold.xyz/@1167623569/id/1068497136", "sourceImage": "https://assets.manifold.xyz/optimized/55cc97a75543557ca654b03c75ca834da74eec61e2509305ddaad159cc7b5f30/w_1024.jpg" },
+    { "slug": "uma-happy", "title": "UMA happy", "image": "https://raw.githubusercontent.com/OneBlackC4t/umaluv-snapshot/390a895fa6ec8d55f3554a15ed6e1c4835acd846/images/UMA_happy.jpg", "priceEth": "0.008", "manifoldUrl": "https://manifold.xyz/@1167623569/id/1067880688", "sourceImage": "https://assets.manifold.xyz/optimized/fd33a90022fd76caedda58a7805354e98f97858184891629ac3808026d1155e7/w_1024.jpg" },
+    { "slug": "uma-chase", "title": "UMA chase", "image": "https://raw.githubusercontent.com/OneBlackC4t/umaluv-snapshot/390a895fa6ec8d55f3554a15ed6e1c4835acd846/images/UMA_chase.jpg", "priceEth": "0.01", "manifoldUrl": "https://manifold.xyz/@1167623569/id/1071501552", "sourceImage": "https://assets.manifold.xyz/optimized/79560464cd256c7a5d54a6b6e2d59350ae54f6903afc0e49d1b4410d7c977b98/w_1024.jpg" },
+    { "slug": "uma-fun", "title": "UMA fun", "image": "https://raw.githubusercontent.com/OneBlackC4t/umaluv-snapshot/390a895fa6ec8d55f3554a15ed6e1c4835acd846/images/UMA_fun.jpg", "priceEth": "0.01", "manifoldUrl": "https://manifold.xyz/@1167623569/id/1071505648", "sourceImage": "https://assets.manifold.xyz/optimized/f307152dafc541da9ddc36e15cb8afd4ede595386131dfd4431e635ba3d54398/w_1024.jpg" },
+    { "slug": "uma-reflections", "title": "UMA reflections", "image": "https://raw.githubusercontent.com/OneBlackC4t/umaluv-snapshot/390a895fa6ec8d55f3554a15ed6e1c4835acd846/images/UMA_reflections.jpg", "priceEth": "0.08", "manifoldUrl": "https://manifold.xyz/@1167623569/id/1071454448", "sourceImage": "https://assets.manifold.xyz/optimized/9fecb0ab4bc48194c6bd03ed8b41f4de8f1d685c4e04d336e1c83013348752ee/w_1024.jpg" },
+    { "slug": "uma-being-held", "title": "UMA Being Held", "image": "https://raw.githubusercontent.com/OneBlackC4t/umaluv-snapshot/390a895fa6ec8d55f3554a15ed6e1c4835acd846/images/UMA_being_held.jpg", "priceEth": "0.08", "manifoldUrl": "https://manifold.xyz/@1167623569/id/1042266352", "sourceImage": "https://assets.manifold.xyz/optimized/834eb5a76c06d3acc7c89a65bbd2a580edf324ae916dcfecc99da3eec4ab7444/w_1024.jpg" },
+    { "slug": "uma-telly", "title": "UMA telly", "image": "https://raw.githubusercontent.com/OneBlackC4t/umaluv-snapshot/390a895fa6ec8d55f3554a15ed6e1c4835acd846/images/UMA_telly.jpg", "priceEth": "0.01", "manifoldUrl": "https://manifold.xyz/@1167623569/id/1042262256", "sourceImage": "https://assets.manifold.xyz/optimized/642dc676ae6401b1d4d5ffa70ec97b5d498c0979948855de960c93cd25be58d8/w_1024.jpg" },
+    { "slug": "uma-inside", "title": "UMA inside", "image": "https://raw.githubusercontent.com/OneBlackC4t/umaluv-snapshot/390a895fa6ec8d55f3554a15ed6e1c4835acd846/images/UMA_inside.jpg", "priceEth": "0.08", "manifoldUrl": "https://manifold.xyz/@1167623569/id/1042252016", "sourceImage": "https://assets.manifold.xyz/optimized/e784ec2f8bbc8983bb8e7e76ce7452d3f41c1a3f3a5541383ec82733613b148d/w_1024.jpg" },
+    { "slug": "uma-camping", "title": "UMA Camping", "image": "https://raw.githubusercontent.com/OneBlackC4t/umaluv-snapshot/390a895fa6ec8d55f3554a15ed6e1c4835acd846/images/UMA_camping.jpg", "priceEth": "0.01", "manifoldUrl": "https://manifold.xyz/@1167623569/id/1042280688", "sourceImage": "https://assets.manifold.xyz/optimized/8e22dfee09a400fc9a368b5588a2732f63b44a5ee1e8d0300e650d5006a72d94/w_1024.jpg" },
+    { "slug": "uma-wet", "title": "UMA wet", "image": "https://raw.githubusercontent.com/OneBlackC4t/umaluv-snapshot/390a895fa6ec8d55f3554a15ed6e1c4835acd846/images/UMA_wet.jpg", "priceEth": "0.008", "manifoldUrl": "https://manifold.xyz/@1167623569/id/3461738736", "sourceImage": "https://assets.manifold.xyz/optimized/88af6d9bdf506e979271f4b644feb6a8f54863c7c313afd42422e0495563f8d2/w_1024.jpg" },
+    { "slug": "uma-stars", "title": "UMA stars", "image": "https://raw.githubusercontent.com/OneBlackC4t/umaluv-snapshot/390a895fa6ec8d55f3554a15ed6e1c4835acd846/images/UMA_stars.jpg", "priceEth": "0.01", "manifoldUrl": "https://manifold.xyz/@1167623569/id/3871613168", "sourceImage": "https://assets.manifold.xyz/optimized/6a5a470268081e4cade0bb30604708b99e20a899ce3da758c12c2bbbe0a7a526/w_1024.jpg" },
+    { "slug": "uma-family", "title": "UMA family", "image": "https://raw.githubusercontent.com/OneBlackC4t/umaluv-snapshot/390a895fa6ec8d55f3554a15ed6e1c4835acd846/images/UMA_family.jpg", "priceEth": "0.01", "manifoldUrl": "https://manifold.xyz/@1167623569/id/3871615216", "sourceImage": "https://assets.manifold.xyz/optimized/cd47bbf9bea879de0cb5578f967dce00df0a7e201d51aa61f2f8ebddc4b517f8/w_1024.jpg" }
+  ],
+  "onchain": {
+    "mintedTokenIds": [1, 2, 3, 4],
+    "note": "Etherscan shows 4 minted tokens on this contract at snapshot time. Prices are the Manifold listing prices at snapshot time and may change."
+  }
+}
