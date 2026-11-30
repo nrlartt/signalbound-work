@@ -1,0 +1,11 @@
+{
+  "fetchedAt": "2026-11-30T02:09:37.321Z",
+  "requested": 2,
+  "ok": 0,
+  "relevance": null,
+  "unavailable": true,
+  "failures": [
+    "search-provider-challenge"
+  ],
+  "sources": []
+}
