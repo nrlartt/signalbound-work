@@ -1,0 +1,22 @@
+{
+  "contract": "HymnIndex",
+  "network": "sepolia",
+  "chainId": 11155111,
+  "constructorArguments": [],
+  "accounts": [
+    {
+      "role": "deployer",
+      "address": "0x9628BF1D2995D2BEffC856412d671042Ea48704e",
+      "note": "Verified order payer; signs with their own wallet. No private key or credential is included here."
+    }
+  ],
+  "steps": [
+    "Fund the deployer wallet with Sepolia ETH for gas.",
+    "Run: forge create src/HymnIndex.sol:HymnIndex --rpc-url <SEPOLIA_RPC_URL> --account <wallet-reference> --constructor-args ''",
+    "Record the contract address and creation transaction hash from the broadcast receipt.",
+    "Verify on Etherscan Sepolia: forge verify-contract <ADDRESS> src/HymnIndex.sol:HymnIndex --etherscan-api-key <ETHERSCAN_API_KEY> --chain 11155111",
+    "Check: tuneCount() == 0",
+    "Check: numberOf(bytes32(0)) == 0",
+    "Check: tuneOf(1) reverts UnknownTune"
+  ]
+}
