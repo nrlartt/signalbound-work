@@ -1,0 +1,32 @@
+{
+  "fetchedAt": "2026-11-30T09:41:27.519Z",
+  "requested": 2,
+  "ok": 1,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://eips.ethereum.org/EIPS/eip-3860",
+      "finalUrl": "https://eips.ethereum.org/EIPS/eip-3860",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 28255,
+      "sha256": "870fa2f25a17918b517140f18df61285de15e9e47b32f55c245278bf05d3a063",
+      "title": "EIP-3860: Limit and meter initcode",
+      "excerptChars": 4500,
+      "error": null
+    },
+    {
+      "url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-3860.md",
+      "finalUrl": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-3860.md",
+      "status": 503,
+      "ok": false,
+      "contentType": null,
+      "bytes": 0,
+      "sha256": null,
+      "title": null,
+      "excerptChars": 0,
+      "error": "HTTP 503"
+    }
+  ]
+}
