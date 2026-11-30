@@ -1,0 +1,44 @@
+{
+  "fetchedAt": "2026-11-30T01:33:16.288Z",
+  "requested": 3,
+  "ok": 3,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Quantum_computing",
+      "finalUrl": "https://en.wikipedia.org/wiki/Quantum_computing",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 1142833,
+      "sha256": "408ef6726d762a3c16c3494f412bb7171e11f3c8c41832114c027c2436209202",
+      "title": "Quantum computing - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    },
+    {
+      "url": "https://www.ibm.com/think/topics/quantum-computing",
+      "finalUrl": "https://www.ibm.com/think/topics/quantum-computing",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 285591,
+      "sha256": "ed35d57fcc84034849e11f1f1cdff8196fab44c9a76f3cf2b758a98933aeca49",
+      "title": "What Is Quantum Computing? | IBM",
+      "excerptChars": 4500,
+      "error": null
+    },
+    {
+      "url": "https://www.nist.gov/quantum-information-science/quantum-computing-explained",
+      "finalUrl": "https://www.nist.gov/quantum-information-science/quantum-computing-explained",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 109701,
+      "sha256": "5b150254372f576a3e74d54ef511bbb249aa70852a77be19bf78dfc83228747a",
+      "title": "Quantum Computing Explained | NIST",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
