@@ -1,0 +1,20 @@
+{
+  "fetchedAt": "2026-11-30T09:49:49.547Z",
+  "requested": 1,
+  "ok": 1,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://eips.ethereum.org/EIPS/eip-5656",
+      "finalUrl": "https://eips.ethereum.org/EIPS/eip-5656",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 24975,
+      "sha256": "fc705d60adb458eb47e24622a16b77efa7609b0e590c4d2c1286c47aaedca16f",
+      "title": "EIP-5656: MCOPY - Memory copying instruction",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
