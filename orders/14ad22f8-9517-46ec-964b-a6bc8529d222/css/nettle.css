@@ -1,0 +1,321 @@
+/* Nettle Room — tea room brochure styles */
+:root {
+--page: #F4F0E6;
+--panel: #FFFCF6;
+--ink: #2A241C;
+--nettle: #3F5C2A;
+--clay: #8C4A2F;
+--hairline: #D7D0C4;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+margin: 0;
+background: var(--page);
+color: var(--ink);
+font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+line-height: 1.6;
+font-size: 16px;
+}
+
+.site-header {
+background: var(--page);
+border-bottom: 1px solid var(--hairline);
+padding: 1.5rem 1rem;
+}
+
+.header-inner {
+max-width: 720px;
+margin: 0 auto;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 0.75rem;
+text-align: center;
+}
+
+.teapot-mark {
+width: 48px;
+height: 48px;
+fill: var(--nettle);
+}
+
+.site-name {
+margin: 0;
+font-size: 1.75rem;
+font-weight: 700;
+letter-spacing: 0.02em;
+color: var(--ink);
+}
+
+.top-bar {
+display: flex;
+gap: 1.25rem;
+justify-content: center;
+margin-top: 0.25rem;
+}
+
+.top-bar a {
+color: var(--nettle);
+text-decoration: none;
+padding: 0.25rem 0.5rem;
+}
+
+.top-bar a:hover, .top-bar a:focus {
+text-decoration: underline;
+}
+
+.top-bar a[aria-current="page"] {
+font-weight: 700;
+color: var(--clay);
+}
+
+.address {
+margin: 0.5rem 0 0;
+font-size: 0.9rem;
+color: var(--ink);
+}
+
+main {
+max-width: 720px;
+margin: 0 auto;
+padding: 2rem 1rem 3rem;
+}
+
+section {
+margin-bottom: 2.5rem;
+}
+
+section h2 {
+font-size: 1.5rem;
+margin: 0 0 1rem;
+color: var(--ink);
+}
+
+section h3 {
+font-size: 1.15rem;
+margin: 0 0 0.75rem;
+color: var(--nettle);
+}
+
+p {
+margin: 0 0 1rem;
+}
+
+.hero {
+background: var(--panel);
+border: 1px solid var(--hairline);
+border-radius: 8px;
+padding: 2rem 1.5rem;
+text-align: center;
+}
+
+.hero p {
+margin: 0.5rem 0;
+max-width: 480px;
+margin-left: auto;
+margin-right: auto;
+}
+
+.button {
+display: inline-block;
+padding: 0.6rem 1.1rem;
+border: 1px solid var(--hairline);
+border-radius: 6px;
+background: var(--panel);
+color: var(--ink);
+text-decoration: none;
+font-size: 0.95rem;
+cursor: pointer;
+font-family: inherit;
+}
+
+.button.primary {
+background: var(--nettle);
+border-color: var(--nettle);
+color: #ffffff;
+}
+
+.button.primary:hover, .button.primary:focus {
+background: #354d22;
+border-color: #354d22;
+}
+
+.button.secondary {
+background: transparent;
+color: var(--clay);
+border-color: var(--clay);
+margin-left: 0.5rem;
+}
+
+.button.secondary:hover, .button.secondary:focus {
+background: rgba(140, 74, 47, 0.08);
+}
+
+.button:focus-visible {
+outline: 3px solid var(--clay);
+outline-offset: 2px;
+}
+
+.menu-group {
+margin-bottom: 1.5rem;
+}
+
+.menu-list {
+display: grid;
+gap: 0.5rem;
+margin: 0;
+padding: 0;
+list-style: none;
+}
+
+.menu-list dt {
+font-weight: 600;
+margin: 0;
+color: var(--ink);
+}
+
+.menu-list dd {
+margin: 0 0 0.75rem;
+padding-left: 1.25rem;
+border-left: 2px solid var(--hairline);
+color: #554b3c;
+}
+
+.hours table {
+width: 100%;
+border-collapse: collapse;
+margin-top: 0.5rem;
+}
+
+.hours th, .hours td {
+text-align: left;
+padding: 0.5rem 0.75rem;
+border-bottom: 1px solid var(--hairline);
+}
+
+.hours th {
+font-weight: 600;
+color: var(--nettle);
+}
+
+.hours caption {
+caption-side: top;
+text-align: left;
+font-weight: 600;
+margin-bottom: 0.5rem;
+color: var(--ink);
+}
+
+.hours-note {
+font-size: 0.9rem;
+color: #554b3c;
+margin-top: 0.75rem;
+}
+
+.visit {
+background: var(--panel);
+border: 1px solid var(--hairline);
+border-radius: 8px;
+padding: 1.5rem;
+}
+
+.field {
+margin-bottom: 1rem;
+}
+
+.field label {
+display: block;
+margin-bottom: 0.35rem;
+font-weight: 600;
+font-size: 0.95rem;
+}
+
+.field input, .field textarea {
+width: 100%;
+padding: 0.5rem 0.75rem;
+border: 1px solid var(--hairline);
+border-radius: 6px;
+background: #ffffff;
+color: var(--ink);
+font-family: inherit;
+font-size: 1rem;
+}
+
+.field input:focus-visible, .field textarea:focus-visible {
+outline: 3px solid var(--clay);
+outline-offset: 2px;
+}
+
+.field textarea { resize: vertical; min-height: 80px; }
+
+.status {
+margin-top: 1rem;
+padding: 0.75rem 1rem;
+border-radius: 6px;
+font-size: 0.95rem;
+}
+
+.status[aria-busy="true"] {
+background: #eef2e9;
+border: 1px solid var(--nettle);
+color: var(--nettle);
+}
+
+.status[aria-live="polite"][aria-busy="false"] {
+background: #eef2e9;
+border: 1px solid var(--nettle);
+color: var(--nettle);
+}
+
+.status[role="alert"] {
+background: #fbeae3;
+border: 1px solid var(--clay);
+color: var(--clay);
+}
+
+.confirm {
+margin-top: 1rem;
+padding: 0.75rem 1rem;
+border-radius: 6px;
+background: #eef2e9;
+border: 1px solid var(--nettle);
+color: var(--nettle);
+font-size: 0.95rem;
+}
+
+.site-footer {
+border-top: 1px solid var(--hairline);
+padding: 1.5rem 1rem;
+background: var(--page);
+text-align: center;
+font-size: 0.9rem;
+color: #554b3c;
+}
+
+.site-footer a {
+color: var(--nettle);
+text-decoration: none;
+}
+
+.site-footer a:hover, .site-footer a:focus {
+text-decoration: underline;
+}
+
+@media (max-width: 400px) {
+body { font-size: 15px; }
+.main, main { padding: 1rem 0.75rem 2rem; }
+.site-header { padding: 1rem 0.75rem; }
+.top-bar { flex-direction: column; gap: 0.5rem; align-items: stretch; }
+.top-bar a { display: block; text-align: center; padding: 0.4rem 0; }
+.button { width: 100%; text-align: center; margin-left: 0; margin-top: 0.5rem; }
+.button.secondary { margin-top: 0.5rem; }
+.menu-list dd { padding-left: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+html { scroll-behavior: auto; }
+}
