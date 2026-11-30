@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "chainId": 11155111,
+  "address": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+  "startBlock": 12240000,
+  "events": [
+    "event Approval(address indexed src, address indexed guy, uint256 wad)"
+  ],
+  "exampleQuery": {
+    "event": "Approval",
+    "limit": 10
+  }
+}
