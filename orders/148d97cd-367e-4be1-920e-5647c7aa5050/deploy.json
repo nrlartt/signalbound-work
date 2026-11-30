@@ -1,0 +1,39 @@
+{
+  "contract": "ThreadLot",
+  "network": "ethereum-sepolia",
+  "chainId": 11155111,
+  "constructorArguments": [],
+  "requiredAccounts": [
+    {
+      "address": "0x9628BF1D2995D2BEffC856412d671042Ea48704e",
+      "role": "payer / deployer"
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "action": "deploy",
+      "contract": "ThreadLot",
+      "network": "ethereum-sepolia",
+      "chainId": 11155111,
+      "constructorArguments": [],
+      "sender": "0x9628BF1D2995D2BEffC856412d671042Ea48704e"
+    },
+    {
+      "step": 2,
+      "action": "check",
+      "call": "lotCount()",
+      "expected": "0"
+    },
+    {
+      "step": 3,
+      "action": "verify",
+      "description": "Confirm deployed bytecode matches the compiled artifact and record the contract address and creation transaction hash"
+    },
+    {
+      "step": 4,
+      "action": "register",
+      "description": "Begin registering thread lots via register(bytes6 colourHex, uint16 metres, uint8 ply)"
+    }
+  ]
+}
