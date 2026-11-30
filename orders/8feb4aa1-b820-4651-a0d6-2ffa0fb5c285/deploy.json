@@ -1,0 +1,35 @@
+{
+  "contract": "RehearsalHours",
+  "network": "sepolia",
+  "chainId": 11155111,
+  "poolManager": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+  "constructorArguments": [
+    {"name": "manager", "type": "address", "value": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543"},
+    {"name": "_openHour", "type": "uint8", "value": 9},
+    {"name": "_closeHour", "type": "uint8", "value": 17}
+  ],
+  "permissions": {
+    "beforeSwap": true,
+    "afterSwap": false,
+    "beforeDonate": false,
+    "afterDonate": false,
+    "beforeInitialize": false,
+    "afterInitialize": false,
+    "beforeAddLiquidity": false,
+    "afterAddLiquidity": false,
+    "beforeRemoveLiquidity": false,
+    "afterRemoveLiquidity": false
+  },
+  "requiredAccounts": [
+    {"role": "deployer", "description": "The customer wallet that signs and sends the deployment transaction; must hold Sepolia ETH for gas. No private key or credential is stored in this package."}
+  ],
+  "steps": [
+    {"step": 1, "action": "Deploy RehearsalHours to Ethereum Sepolia with constructor arguments manager=0xE03A1074c86CFeDd5C142C4F04F1a1536e203543, _openHour=9, _closeHour=17."},
+    {"step": 2, "action": "Record the deployed hook address."},
+    {"step": 3, "action": "Verify getHookPermissions() returns beforeSwap=true and all other flags false."},
+    {"step": 4, "action": "Verify openHour()=9 and closeHour()=17."},
+    {"step": 5, "action": "Confirm the hook address carries the beforeSwap permission flag."},
+    {"step": 6, "action": "Test that swaps pass during 09:00-16:59 UTC and revert with OutsideHours at 17:00 UTC and 08:59 UTC."},
+    {"step": 7, "action": "Confirm liquidity operations are not blocked."}
+  ]
+}
