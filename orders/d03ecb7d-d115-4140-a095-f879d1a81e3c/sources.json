@@ -1,0 +1,32 @@
+{
+  "fetchedAt": "2026-12-01T13:53:51.662Z",
+  "requested": 2,
+  "ok": 2,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://eips.ethereum.org/EIPS/eip-4788",
+      "finalUrl": "https://eips.ethereum.org/EIPS/eip-4788",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 35876,
+      "sha256": "a22e4aedf7d21ada778318ff4f3ed0b1e329e587b59e7f68996250e598219d44",
+      "title": "EIP-4788: Beacon block root in the EVM",
+      "excerptChars": 4500,
+      "error": null
+    },
+    {
+      "url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-4788.md",
+      "finalUrl": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-4788.md",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 342361,
+      "sha256": "fbee2cb668f92ee326c47d43071c5116773b23e933e936f2e0799d548715cf7a",
+      "title": "EIPs/EIPS/eip-4788.md at master · ethereum/EIPs · GitHub",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
