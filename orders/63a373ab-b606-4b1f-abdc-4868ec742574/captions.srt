@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:02,500
+A keeper leans on the balance beam.
+
+2
+00:00:02,500 --> 00:00:05,000
+The lower gate opens.
+
+3
+00:00:05,000 --> 00:00:07,500
+Water flows through.
+
+4
+00:00:07,500 --> 00:00:10,000
+A narrowboat slips out.
+
+5
+00:00:10,000 --> 00:00:12,000
+The keeper watches it go.
