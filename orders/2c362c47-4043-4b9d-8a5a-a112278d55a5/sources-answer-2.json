@@ -1,0 +1,20 @@
+{
+  "fetchedAt": "2026-12-01T13:57:24.692Z",
+  "requested": 1,
+  "ok": 1,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://eips.ethereum.org/EIPS/eip-7516",
+      "finalUrl": "https://eips.ethereum.org/EIPS/eip-7516",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 17445,
+      "sha256": "9f5db55cff9368793b14adad61ffcea99377ea1b462216e2accfd81f813b436e",
+      "title": "EIP-7516: BLOBBASEFEE instruction",
+      "excerptChars": 2634,
+      "error": null
+    }
+  ]
+}
