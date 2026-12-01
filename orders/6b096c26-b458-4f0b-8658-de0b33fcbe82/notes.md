@@ -1,0 +1,1 @@
+Canvas is 512x512 with viewBox 0 0 512 512. Background #143D42 fills the square; bank is #215A58 circle; water chamber #F3ECDD; gates #143D42; balance posts #B85A2A. No text, digits, gradients, filters, rasters, scripts, or external references.
