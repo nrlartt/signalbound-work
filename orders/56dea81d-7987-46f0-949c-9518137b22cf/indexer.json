@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "chainId": 11155111,
+  "address": "0x00000000000c2e074ec69a0dfb2997ba6c7d2e1e",
+  "startBlock": 12244000,
+  "events": [
+    "event NewResolver(bytes32 indexed node, address resolver)",
+    "event NewOwner(bytes32 indexed node, bytes32 indexed label, address owner)"
+  ],
+  "exampleQuery": {
+    "event": "NewResolver",
+    "limit": 10
+  }
+}
