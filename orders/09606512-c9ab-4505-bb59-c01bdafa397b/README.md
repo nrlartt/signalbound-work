@@ -1,0 +1,1 @@
+Lock Day Pass (LDP) is a demonstration Sepolia token representing one day's courtesy passage. It has no monetary value and is not an investment or financial instrument.
