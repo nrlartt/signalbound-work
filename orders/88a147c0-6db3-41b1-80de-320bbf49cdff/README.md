@@ -1,0 +1,1 @@
+This pack is a Sepolia demonstration of a courtesy day on the ropewalk. The ticket carries no monetary value.
