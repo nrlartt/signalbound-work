@@ -1,0 +1,20 @@
+{
+  "fetchedAt": "2026-12-02T08:45:32.766Z",
+  "requested": 1,
+  "ok": 1,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://eips.ethereum.org/EIPS/eip-165",
+      "finalUrl": "https://eips.ethereum.org/EIPS/eip-165",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 39431,
+      "sha256": "922bebd6e30fe9f115aff6b83ad8558ed64231fbbe67da1959ce9afa6c558898",
+      "title": "ERC-165: Standard Interface Detection",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
