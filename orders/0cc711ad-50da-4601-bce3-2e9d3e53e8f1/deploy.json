@@ -1,0 +1,47 @@
+{
+  "contract": "StuffChest",
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "constructorArguments": [],
+  "accounts": [
+    {
+      "role": "payer / deployer",
+      "address": "0x9628BF1D2995D2BEffC856412d671042Ea48704e",
+      "mustExist": true,
+      "note": "Signs the deployment with their own wallet. No private key or credential is included here."
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "action": "Deploy StuffChest to Ethereum Sepolia with no constructor arguments"
+    },
+    {
+      "step": 2,
+      "action": "Record the verified deployment address and creation transaction hash"
+    },
+    {
+      "step": 3,
+      "action": "Verify the contract on Etherscan Sepolia"
+    },
+    {
+      "step": 4,
+      "action": "Call count() and confirm it returns 0"
+    },
+    {
+      "step": 5,
+      "action": "Call deposit() with valid inputs and confirm id 1 and Deposited event"
+    },
+    {
+      "step": 6,
+      "action": "Call cite(1) and confirm record(1) citations equals 1 and Cited event"
+    },
+    {
+      "step": 7,
+      "action": "Confirm reverts for NoLot, BadFibre, BadWeight, AlreadyStored, and UnknownDeposit"
+    }
+  ],
+  "deployed": false,
+  "address": null,
+  "transactionHash": null
+}
