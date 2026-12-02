@@ -1,0 +1,1 @@
+Tide Pass (TIDE) is a Sepolia demo token representing one visit slot at the saltworks. It has no monetary value and grants access to a single tidal works session.
