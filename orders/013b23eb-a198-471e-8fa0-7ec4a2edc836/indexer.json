@@ -1,0 +1,16 @@
+{
+  "version": 3,
+  "chainId": 11155111,
+  "address": "0x6ae43d3271ff6888e7fc43fd7321a503ff738951",
+  "startBlock": 12256000,
+  "events": [
+    "event Supply(address indexed reserve, address user, address indexed onBehalfOf, uint256 amount, uint16 indexed referralCode)"
+  ],
+  "compositeKey": false,
+  "exampleQueries": [
+    {
+      "event": "Supply",
+      "limit": 10
+    }
+  ]
+}
