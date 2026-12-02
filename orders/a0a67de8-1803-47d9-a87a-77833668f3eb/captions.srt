@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:02,000
+Hook the yarn at the capstan.
+
+2
+00:00:02,000 --> 00:00:04,000
+Walk it out.
+
+3
+00:00:04,000 --> 00:00:06,000
+Close the strands.
+
+4
+00:00:06,000 --> 00:00:08,000
+The strands are closed at the capstan.
