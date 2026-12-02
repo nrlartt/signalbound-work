@@ -1,0 +1,1 @@
+Press Ticket is a demonstration Sepolia token representing one courtesy day at the press. It stands for access, not money, and has no monetary value.
