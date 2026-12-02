@@ -1,0 +1,20 @@
+{
+  "fetchedAt": "2026-12-02T21:46:31.788Z",
+  "requested": 1,
+  "ok": 1,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://eips.ethereum.org/EIPS/eip-1155",
+      "finalUrl": "https://eips.ethereum.org/EIPS/eip-1155",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 116269,
+      "sha256": "50eece6ce1ad417b39ae7183a5626c6f9e3b11fc16a00ba5f630bc6fed01cfd2",
+      "title": "ERC-1155: Multi Token Standard",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
