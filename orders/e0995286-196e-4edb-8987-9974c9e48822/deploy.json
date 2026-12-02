@@ -1,0 +1,30 @@
+{
+  "contract": "CoilLayer",
+  "network": "ethereum-sepolia",
+  "chainId": 11155111,
+  "constructorArguments": [],
+  "accounts": [
+    {
+      "role": "deployer / payer",
+      "address": "0x9628BF1D2995D2BEffC856412d671042Ea48704e",
+      "mustExistBeforeDeployment": true
+    }
+  ],
+  "steps": [
+    {
+      "step": "deploy",
+      "action": "Sign and broadcast the CoilLayer creation transaction on Ethereum Sepolia using the payer wallet."
+    },
+    {
+      "step": "verify",
+      "action": "Confirm the creation transaction on Ethereum Sepolia and record the verified deployment address and transaction hash."
+    },
+    {
+      "step": "check",
+      "action": "Call total() (expect 0) and coilCount() (expect 0) on the deployed contract."
+    }
+  ],
+  "deployed": false,
+  "address": null,
+  "transactionHash": null
+}
