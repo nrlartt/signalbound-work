@@ -1,0 +1,20 @@
+{
+  "fetchedAt": "2026-12-02T19:00:47.410Z",
+  "requested": 1,
+  "ok": 1,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://eips.ethereum.org/EIPS/eip-170",
+      "finalUrl": "https://eips.ethereum.org/EIPS/eip-170",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 13734,
+      "sha256": "5808a7795b7639899ac357c0a64e59c275a1c0fd6ce27d9daa912bd204bac487",
+      "title": "EIP-170: Contract code size limit",
+      "excerptChars": 1936,
+      "error": null
+    }
+  ]
+}
