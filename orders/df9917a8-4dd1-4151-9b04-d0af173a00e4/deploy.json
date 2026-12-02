@@ -1,0 +1,26 @@
+{
+  "network": "sepolia",
+  "contract": "EscapementBank",
+  "chainId": 11155111,
+  "constructorArguments": [],
+  "neededAccounts": [{
+    "name": "payer",
+    "type": "address",
+    "value": "0x9628BF1D2995D2BEffC856412d671042Ea48704e"
+  }],
+  "steps": [{
+    "step": 1,
+    "description": "Deploy EscapementBank to Ethereum Sepolia using the payer address.",
+    "command": "forge create --rpc-url https://rpc.sepolia.eth.ls.dev EscapementBank --sender 0x9628BF1D2995D2BEffC856412d671042Ea48704e"
+  },
+  {
+    "step": 2,
+    "description": "Verify the contract is deployed and functional on Sepolia.",
+    "checks": [
+      "Call bank.count() and assert returns 0.",
+      "Call bank.deposit(TYPE_ANCHOR, 1, 10) and assert returns 1.",
+      "Call bank.cite(1) and verify citation counter increments.",
+      "Verify Deposited and Cited events emit correctly."
+    ]
+  }]
+}
