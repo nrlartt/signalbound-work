@@ -1,0 +1,39 @@
+{
+  "contract": "NoDonations",
+  "network": "sepolia",
+  "chainId": 11155111,
+  "constructorArguments": [
+    {
+      "name": "poolManager",
+      "type": "address",
+      "value": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543"
+    }
+  ],
+  "requiredAccounts": [
+    {
+      "role": "deployer",
+      "address": "0x9628BF1D2995D2BEffC856412d671042Ea48704e"
+    }
+  ],
+  "poolManager": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+  "permissions": {
+    "beforeDonate": true,
+    "beforeSwap": false,
+    "afterSwap": false,
+    "beforeInitialize": false,
+    "afterInitialize": false,
+    "beforeAddLiquidity": false,
+    "afterAddLiquidity": false,
+    "beforeRemoveLiquidity": false,
+    "afterRemoveLiquidity": false,
+    "afterDonate": false
+  },
+  "steps": [
+    "Set SEPOLIA_RPC_URL to your Sepolia endpoint.",
+    "Run: forge create src/NoDonations.sol:NoDonations --rpc-url $SEPOLIA_RPC_URL --constructor-args 0xE03A1074c86CFeDd5C142C4F04F1a1536e203543 --account <YOUR_ACCOUNT>",
+    "Sign the transaction with your own wallet.",
+    "Record the deployed hook address and deployment transaction hash.",
+    "Call getHookPermissions() and confirm only beforeDonate is true.",
+    "Confirm a donate call through the PoolManager reverts with DonationsDisabled(sender)."
+  ]
+}
