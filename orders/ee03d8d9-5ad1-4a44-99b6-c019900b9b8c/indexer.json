@@ -1,0 +1,16 @@
+{
+  "version": 3,
+  "chainId": 11155111,
+  "address": "0x0227628f3f023bb0b980b67d528571c95c6dac1c",
+  "startBlock": 12250000,
+  "events": [
+    "event PoolCreated(address indexed token0, address indexed token1, uint24 indexed fee, int24 tickSpacing, address pool)"
+  ],
+  "compositeKey": false,
+  "exampleQueries": [
+    {
+      "event": "PoolCreated",
+      "limit": 10
+    }
+  ]
+}
