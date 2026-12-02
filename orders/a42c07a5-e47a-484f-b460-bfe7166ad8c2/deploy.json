@@ -1,0 +1,64 @@
+{
+  "contract": "RangeFloor",
+  "network": "sepolia",
+  "chainId": 11155111,
+  "poolManager": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+  "constructorArguments": [
+    {
+      "name": "manager",
+      "type": "address",
+      "internalType": "contract IPoolManager",
+      "value": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543"
+    },
+    {
+      "name": "_minTickWidth",
+      "type": "int24",
+      "internalType": "int24",
+      "value": "10"
+    }
+  ],
+  "permissions": {
+    "beforeAddLiquidity": true,
+    "afterAddLiquidity": false,
+    "beforeRemoveLiquidity": false,
+    "afterRemoveLiquidity": false,
+    "beforeSwap": false,
+    "afterSwap": false,
+    "beforeDonate": false,
+    "afterDonate": false,
+    "beforeInitialize": false,
+    "afterInitialize": false
+  },
+  "requiredAccountsOrRoles": [
+    {
+      "role": "deployer",
+      "description": "Wallet that signs and sends the deployment transaction on Sepolia; must hold Sepolia ETH for gas"
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "action": "Mine a CREATE2 salt so the deployed hook address has permission bits equal to beforeAddLiquidity alone"
+    },
+    {
+      "step": 2,
+      "action": "Deploy RangeFloor to Sepolia with constructor arguments manager=0xE03A1074c86CFeDd5C142C4F04F1a1536e203543 and _minTickWidth=10"
+    },
+    {
+      "step": 3,
+      "action": "Record the deployment transaction hash and the resulting hook address"
+    },
+    {
+      "step": 4,
+      "action": "Verify getHookPermissions() returns beforeAddLiquidity only and minTickWidth() returns 10"
+    },
+    {
+      "step": 5,
+      "action": "Verify narrow positions revert with RangeTooNarrow(width, 10) while widths of 10 ticks and wider are accepted"
+    },
+    {
+      "step": 6,
+      "action": "Verify swaps and liquidity removals remain unaffected"
+    }
+  ]
+}
