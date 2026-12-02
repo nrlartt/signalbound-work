@@ -1,0 +1,1 @@
+Rate Pass (RATE) is a demonstration token on Sepolia representing a single courtesy day at the timing bench. It carries no monetary value and exists solely as a proof-of-concept for timed access.
