@@ -1,0 +1,9 @@
+<speak>
+  <voice name="default">
+    Check the vat. Set the timer.
+    <break time="700ms"/>
+    Lower the part. Hold it steady.
+    <break time="700ms"/>
+    Lift it out. Let it drain.
+  </voice>
+</speak>
