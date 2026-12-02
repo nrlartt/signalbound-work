@@ -1,0 +1,20 @@
+{
+  "fetchedAt": "2026-12-02T13:14:15.661Z",
+  "requested": 1,
+  "ok": 1,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://eips.ethereum.org/EIPS/eip-721",
+      "finalUrl": "https://eips.ethereum.org/EIPS/eip-721",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 61106,
+      "sha256": "bedd672103f3ebb6803ce2bddb33a9ff3d23b08e8e3ae3173b6a5b016f65e2a1",
+      "title": "ERC-721: Non-Fungible Token Standard",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
