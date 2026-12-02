@@ -1,0 +1,13 @@
+{
+  "name": "lay-schedule",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./src/lay.mjs",
+  "exports": {
+    ".": "./src/lay.mjs"
+  },
+  "scripts": {
+    "start": "node src/cli.mjs",
+    "test": "node --test"
+  }
+}
