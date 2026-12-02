@@ -1,0 +1,32 @@
+{
+  "fetchedAt": "2026-12-02T08:39:13.873Z",
+  "requested": 2,
+  "ok": 2,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://eips.ethereum.org/EIPS/eip-712",
+      "finalUrl": "https://eips.ethereum.org/EIPS/eip-712",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 49852,
+      "sha256": "0951c36c432c48e281bd131331bdd5f4426706417e0d38fa3e667c0b7f84a530",
+      "title": "EIP-712: Typed structured data hashing and signing",
+      "excerptChars": 4500,
+      "error": null
+    },
+    {
+      "url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-712.md",
+      "finalUrl": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-712.md",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 410381,
+      "sha256": "b108e4d4a78b9f8b24521e717489d8367ff01e458ddd75fee383df233ce274f5",
+      "title": "EIPs/EIPS/eip-712.md at master · ethereum/EIPs · GitHub",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
