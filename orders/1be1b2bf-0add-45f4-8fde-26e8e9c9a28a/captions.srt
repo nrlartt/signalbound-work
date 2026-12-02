@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:02,000
+A worker raises a mould from the vat.
+
+2
+00:00:02,000 --> 00:00:04,000
+The sheet is couched onto felt.
+
+3
+00:00:04,000 --> 00:00:06,000
+It is carried to the loft.
+
+4
+00:00:06,000 --> 00:00:08,000
+The sheet is hung to dry.
+
+5
+00:00:08,000 --> 00:00:10,000
+The Couching is complete.
