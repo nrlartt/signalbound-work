@@ -1,0 +1,1 @@
+Vat Slot (VAT) is a Sepolia demo token representing one dipping turn at the dyehouse. It is a dip-slot marker for the Woolfen dyehouse autumn season and has no monetary value.
