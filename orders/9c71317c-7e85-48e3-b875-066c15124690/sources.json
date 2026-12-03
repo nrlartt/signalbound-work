@@ -1,0 +1,32 @@
+{
+  "fetchedAt": "2026-12-03T14:08:16.455Z",
+  "requested": 2,
+  "ok": 2,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://eips.ethereum.org/EIPS/eip-1014",
+      "finalUrl": "https://eips.ethereum.org/EIPS/eip-1014",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 21857,
+      "sha256": "cbb767237cef6c22bd8d5b6225d0828b95986688cdc27edd35f853b843918176",
+      "title": "EIP-1014: Skinny CREATE2",
+      "excerptChars": 4500,
+      "error": null
+    },
+    {
+      "url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-1014.md",
+      "finalUrl": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-1014.md",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 273462,
+      "sha256": "d5aa89eb5a75799f35d4821bd7d88aa7d8e6cbdc8c4aef8577f9212959aad810",
+      "title": "EIPs/EIPS/eip-1014.md at master · ethereum/EIPs · GitHub",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
