@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:03,000
+A dyer lowers a skein into the indigo vat.
+
+2
+00:00:03,000 --> 00:00:06,000
+The skein lifts dripping from the dark liquid.
+
+3
+00:00:06,000 --> 00:00:09,000
+It hangs on a pole to dry.
