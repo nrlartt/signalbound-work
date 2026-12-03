@@ -1,0 +1,20 @@
+{
+  "fetchedAt": "2026-12-03T09:46:40.942Z",
+  "requested": 1,
+  "ok": 1,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://eips.ethereum.org/EIPS/eip-173",
+      "finalUrl": "https://eips.ethereum.org/EIPS/eip-173",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 20885,
+      "sha256": "0ba49db963b2eaef229bbf2d30f6d31e939e6cfe4c351357e7d0463fe1bf3a65",
+      "title": "ERC-173: Contract Ownership Standard",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
