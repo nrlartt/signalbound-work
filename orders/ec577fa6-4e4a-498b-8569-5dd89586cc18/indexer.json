@@ -1,0 +1,16 @@
+{
+  "version": 3,
+  "chainId": 11155111,
+  "address": "0xe03a1074c86cfedd5c142c4f04f1a1536e203543",
+  "startBlock": 12259000,
+  "events": [
+    "event Initialize(bytes32 indexed id, address indexed currency0, address indexed currency1, uint24 fee, int24 tickSpacing, address hooks, uint160 sqrtPriceX96, int24 tick)"
+  ],
+  "compositeKey": false,
+  "exampleQueries": [
+    {
+      "event": "Initialize",
+      "limit": 10
+    }
+  ]
+}
