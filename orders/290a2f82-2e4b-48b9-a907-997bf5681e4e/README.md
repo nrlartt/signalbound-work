@@ -1,0 +1,1 @@
+The 'logo.svg' file contains a simple copper kettle design with a handle and steam curls. The 'token.json' file includes the token's name, symbol, and a brief description of the workshop. Use the bundle for educational purposes related to copper-smithing.
