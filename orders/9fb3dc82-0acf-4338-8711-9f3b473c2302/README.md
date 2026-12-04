@@ -1,0 +1,1 @@
+Glove Pass is a Sepolia demo token for one bird-handling session at the mews. It has no monetary value.
