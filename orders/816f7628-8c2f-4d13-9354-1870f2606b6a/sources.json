@@ -1,0 +1,32 @@
+{
+  "fetchedAt": "2026-12-04T23:48:16.005Z",
+  "requested": 2,
+  "ok": 2,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://eips.ethereum.org/EIPS/eip-6780",
+      "finalUrl": "https://eips.ethereum.org/EIPS/eip-6780",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 21400,
+      "sha256": "8b5ceea8c7422c26c3158cf307a269fdb83d81c82e1b9e6b016da145a460d8a1",
+      "title": "EIP-6780: SELFDESTRUCT only in same transaction",
+      "excerptChars": 4500,
+      "error": null
+    },
+    {
+      "url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-6780.md",
+      "finalUrl": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-6780.md",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 277034,
+      "sha256": "0d8226b6aa54df3a8dc63eb95a5fb48f8860c77ec7d59e35f30b02b22331bf81",
+      "title": "EIPs/EIPS/eip-6780.md at master · ethereum/EIPs · GitHub",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
