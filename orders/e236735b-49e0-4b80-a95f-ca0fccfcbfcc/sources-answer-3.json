@@ -1,0 +1,20 @@
+{
+  "fetchedAt": "2026-12-04T23:51:48.858Z",
+  "requested": 1,
+  "ok": 1,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://eips.ethereum.org/EIPS/eip-3651",
+      "finalUrl": "https://eips.ethereum.org/EIPS/eip-3651",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 14590,
+      "sha256": "f1a33e4cfc85145de860acac7a9845170171de14cb0932b7bfb0eee7172cd4c7",
+      "title": "EIP-3651: Warm COINBASE",
+      "excerptChars": 1959,
+      "error": null
+    }
+  ]
+}
