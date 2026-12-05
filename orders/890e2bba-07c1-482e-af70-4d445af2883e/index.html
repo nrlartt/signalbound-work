@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ember Roast coffee subscription service offering weekly sourced beans, roasted to order, delivered in 48 hours. Discover our Taster and Regular pricing plans.">
+  <title>Ember Roast - Premium Coffee Subscription</title>
+  <style>
+    /* Base styles */
+    :root {
+      --cream: #f5f0e6;
+      --dark-brown: #4a3728;
+      --medium-brown: #7d5e4b;
+      --light-brown: #c19a7d;
+      --white: #ffffff;
+      --spacing-xs: 0.5rem;
+      --spacing-sm: 1rem;
+      --spacing-md: 2rem;
+      --spacing-lg: 3rem;
+      --spacing-xl: 4rem;
+      --font-primary: 'Georgia', serif;
+      --font-secondary: 'Helvetica Neue', Arial, sans-serif;
+      --border-radius: 8px;
+      --box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-secondary);
+      background-color: var(--cream);
+      color: var(--dark-brown);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-primary);
+      font-weight: normal;
+      margin-bottom: var(--spacing-sm);
+    }
+
+    h1 {
+      font-size: 3rem;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: var(--spacing-lg);
+    }
+
+    p {
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--spacing-md);
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--medium-brown);
+      color: var(--white);
+      padding: var(--spacing-sm) var(--spacing-md);
+      border: none;
+      border-radius: var(--border-radius);
+      font-family: var(--font-secondary);
+      font-size: 1rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .btn:hover {
+      background-color: var(--dark-brown);
+      transform: translateY(-2px);
+      box-shadow: var(--box-shadow);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--light-brown);
+      outline-offset: 2px;
+    }
+
+    /* Header and navigation */
+    header {
+      padding: var(--spacing-md) 0;
+      position: sticky;
+      top: 0;
+      background-color: var(--cream);
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: var(--font-primary);
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--dark-brown);
+      text-decoration: none;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+
+    nav li {
+      margin-left: var(--spacing-md);
+    }
+
+    nav a {
+      color: var(--dark-brown);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--medium-brown);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.5rem;
+      color: var(--dark-brown);
+    }
+
+    /* Hero section */
+    .hero {
+      padding: var(--spacing-xl) 0;
+      text-align: center;
+    }
+
+    .hero h1 {
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto var(--spacing-lg);
+    }
+
+    /* Features grid */
+    .features {
+      padding: var(--spacing-xl) 0;
+      background-color: var(--white);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--spacing-lg);
+      margin-top: var(--spacing-md);
+    }
+
+    .feature-card {
+      background-color: var(--cream);
+      padding: var(--spacing-lg);
+      border-radius: var(--border-radius);
+      text-align: center;
+      box-shadow: var(--box-shadow);
+      transition: transform 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .feature-icon {
+      font-size: 3rem;
+      margin-bottom: var(--spacing-md);
+      color: var(--medium-brown);
+    }
+
+    /* Pricing section */
+    .pricing {
+      padding: var(--spacing-xl) 0;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--spacing-lg);
+      margin-top: var(--spacing-md);
+    }
+
+    .pricing-card {
+      background-color: var(--white);
+      border-radius: var(--border-radius);
+      padding: var(--spacing-lg);
+      text-align: center;
+      box-shadow: var(--box-shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pricing-card.popular {
+      border: 2px solid var(--light-brown);
+      transform: scale(1.05);
+    }
+
+    .popular-tag {
+      position: absolute;
+      top: -12px;
+      right: -30px;
+      background-color: var(--light-brown);
+      color: var(--white);
+      padding: 5px 30px;
+      transform: rotate(45deg);
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+
+    .pricing-card h3 {
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .price {
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin-bottom: var(--spacing-md);
+      color: var(--dark-brown);
+    }
+
+    .price span {
+      font-size: 1rem;
+      font-weight: normal;
+    }
+
+    .pricing-features {
+      list-style: none;
+      margin: var(--spacing-lg) 0;
+    }
+
+    .pricing-features li {
+      padding: var(--spacing-xs) 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .pricing-features li:last-child {
+      border-bottom: none;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--dark-brown);
+      color: var(--white);
+      padding: var(--spacing-xl) 0;
+      margin-top: var(--spacing-xl);
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--spacing-lg);
+    }
+
+    .footer-section h3 {
+      margin-bottom: var(--spacing-md);
+      color: var(--light-brown);
+    }
+
+    .email-form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-sm);
+    }
+
+    .email-form input {
+      padding: var(--spacing-sm);
+      border: none;
+      border-radius: var(--border-radius);
+      font-family: var(--font-secondary);
+      font-size: 1rem;
+    }
+
+    .email-form button {
+      align-self: flex-start;
+      margin-top: var(--spacing-sm);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: var(--spacing-lg);
+      margin-top: var(--spacing-lg);
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* Responsive styles */
+    @media (max-width: 768px) {
+      .nav-container {
+        flex-direction: column;
+      }
+
+      nav ul {
+        margin-top: var(--spacing-md);
+      }
+
+      nav li {
+        margin: 0 var(--spacing-sm);
+      }
+
+      .mobile-menu-btn {
+        display: block;
+        position: absolute;
+        right: var(--spacing-md);
+        top: var(--spacing-md);
+      }
+
+      .nav-menu {
+        display: none;
+        width: 100%;
+        text-align: center;
+        margin-top: var(--spacing-md);
+      }
+
+      .nav-menu.active {
+        display: block;
+      }
+
+      h1 {
+        font-size: 2.2rem;
+      }
+
+      h2 {
+        font-size: 1.5rem;
+      }
+
+      .pricing-card.popular {
+        transform: scale(1);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        width: 95%;
+      }
+
+      h1 {
+        font-size: 1.8rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .pricing-grid, .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-container">
+      <a href="#" class="logo">Ember Roast</a>
+      <button class="mobile-menu-btn" aria-label="Toggle menu">☰</button>
+      <nav class="nav-menu">
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#footer">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Artisan Coffee, Delivered to Your Door</h1>
+        <p>Experience the perfect cup with our premium coffee subscription service. Weekly sourced beans, roasted to order, delivered in 48 hours.</p>
+        <a href="#pricing" class="btn">View Plans</a>
+      </div>
+    </section>
+
+    <section id="features" class="features">
+      <div class="container">
+        <h2>Why Choose Ember Roast?</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🌱</div>
+            <h3>Weekly Sourced Beans</h3>
+            <p>We source premium coffee beans from ethical farms every week to ensure the freshest taste.</p>
+          </div>
+          
+          <div class="feature-card">
+            <div class="feature-icon">🔥</div>
+            <h3>Roasted to Order</h3>
+            <p>Each batch is roasted fresh just before delivery for maximum flavor and aroma.</p>
+          </div>
+          
+          <div class="feature-card">
+            <div class="feature-icon">🚚</div>
+            <h3>Delivered in 48 Hours</h3>
+            <p>Fast, reliable delivery ensures your coffee arrives fresh and ready to enjoy.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="pricing">
+      <div class="container">
+        <h2>Subscription Plans</h2>
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <h3>Taster</h3>
+            <div class="price">$12<span>/month</span></div>
+            <ul class="pricing-features">
+              <li>1 bag of coffee per month</li>
+              <li>Single origin selection</li>
+              <li>Free shipping</li>
+              <li>Flexible cancel anytime</li>
+            </ul>
+            <a href="#" class="btn">Get Started</a>
+          </div>
+
+          <div class="pricing-card popular">
+            <div class="popular-tag">MOST POPULAR</div>
+            <h3>Regular</h3>
+            <div class="price">$22<span>/month</span></div>
+            <ul class="pricing-features">
+              <li>2 bags of coffee per month</li>
+              <li>Two different origins</li>
+              <li>Free shipping</li>
+              <li>Priority delivery</li>
+              <li>Monthly tasting notes</li>
+            </ul>
+            <a href="#" class="btn">Get Started</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Ember Roast</h3>
+          <p>Premium coffee subscription service delivering the finest beans roasted to order.</p>
+        </div>
+        
+        <div class="footer-section">
+          <h3>Stay Connected</h3>
+          <form class="email-form" id="emailForm">
+            <input type="email" placeholder="Your email address" required>
+            <button type="submit" class="btn">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2023 Ember Roast. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+    const navMenu = document.querySelector('.nav-menu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          window.scrollTo({
+            top: target.offsetTop - 80,
+            behavior: 'smooth'
+          });
+          
+          // Close mobile menu if open
+          navMenu.classList.remove('active');
+        }
+      });
+    });
+
+    // Form validation and submission
+    const emailForm = document.getElementById('emailForm');
+    
+    if (emailForm) {
+      emailForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const emailInput = this.querySelector('input[type="email"]');
+        const email = emailInput.value.trim();
+        
+        // Simple email validation
+        if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+          alert('Please enter a valid email address.');
+          emailInput.focus();
+          return;
+        }
+        
+        // In a real app, you would submit the form here
+        // For this demo, we'll just show a success message
+        alert(`Thank you for subscribing with ${email}!`);
+        emailInput.value = '';
+      });
+    }
+
+    // Focus styles for accessibility
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Tab') {
+        document.body.classList.add('user-is-tabbing');
+      }
+    });
+
+    document.addEventListener('mousedown', function() {
+      document.body.classList.remove('user-is-tabbing');
+    });
+  </script>
+</body>
+</html>
