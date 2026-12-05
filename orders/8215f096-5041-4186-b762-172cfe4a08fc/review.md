@@ -1,0 +1,23 @@
+VERDICT: PASS
+
+# Independent review
+
+
+summary: I read the delivered WindGuard Foundry project cold — foundry.toml, src/WindGuard.sol, test/WindGuardTest.t.sol, README.md and findings.md — and compared every behaviour the paid brief requires against the source, confirming the previously rejected exact-maxAge staleness defect is fixed (>= comparison) and all eleven named tests plus README unit/window/threshold requirements are present. This step did not execute forge build or forge test itself, and did not inspect lib/ contents, so those recorded facts remain unverified by execution.
+
+OBSERVATION: src/WindGuard.sol:45 uses `block.timestamp - updatedAt >= maxAge` for the Stale check (source: src/WindGuard.sol:45).
+INFERENCE: A reading exactly maxAge seconds old reverts Stale, matching the brief requirement that a reading older than maxAge seconds is stale; the previously rejected HIGH finding about `>` vs `>=` is corrected (source: src/WindGuard.sol:45; paid brief flyable() clause).
+OBSERVATION: src/WindGuard.sol:22–24 restricts report to the constructor anemometer and reverts NotAnemometer otherwise (source: src/WindGuard.sol:22–24).
+OBSERVATION: src/WindGuard.sol:26–28 reverts OutOfRange when knots > 80, accepting 0 to 80 inclusive (source: src/WindGuard.sol:26–28).
+OBSERVATION: src/WindGuard.sol:31–33 stores readings in a circular buffer of three and increments readingsCount (source: src/WindGuard.sol:31–33).
+OBSERVATION: src/WindGuard.sol:40–44 computes gustMax as the largest of up to three held readings and sets ok = maxKnots < 25 (source: src/WindGuard.sol:40–44).
+OBSERVATION: src/WindGuard.sol:38–39 reverts NoReading when readingsCount == 0 in flyable() (source: src/WindGuard.sol:38–39).
+OBSERVATION: src/WindGuard.sol:50–52 reverts NoReading in lastKnots() when readingsCount == 0 and otherwise returns readings[(readingsCount - 1) % 3] (source: src/WindGuard.sol:50–52).
+OBSERVATION: src/WindGuard.sol:54–56 returns readingsCount capped at 3 from readingsHeld() (source: src/WindGuard.sol:54–56).
+OBSERVATION: test/WindGuardTest.t.sol defines all eleven required tests plus test_stale_exactly_max_age (source: test/WindGuardTest.t.sol).
+OBSERVATION: README.md states unit knots, three most recent readings, gustMax largest, no-fly at 25 knots or more, and stale once maxAge seconds old or older (source: README.md Readings section).
+OBSERVATION: foundry.toml sets solc_version = "0.8.24" and src/test/lib layout (source: foundry.toml).
+UNKNOWN: I could not execute forge build or forge test to confirm the recorded step-1 results (12 tests passed, compiling with Solc 0.8.24); this review relies on the recorded facts supplied with the delivery (source: recorded checks from completed steps; no local forge execution was performed).
+UNKNOWN: I could not confirm whether lib/ contains forge-std and openzeppelin-contracts as required by the brief, because no lib/ files were delivered for inspection (source: carried input manifest lists only foundry.toml, src/WindGuard.sol, test/WindGuardTest.t.sol, README.md, findings.md).
+UNKNOWN: I could not confirm the exact on-chain revert behaviour of Stale(updatedAt) at the block boundary, because a source-only reading cannot execute vm.warp or observe block.timestamp (source: test/WindGuardTest.t.sol test_stale_exactly_max_age; no execution performed).
+outside the brief — non-blocking: test/WindGuardTest.t.sol includes an extra test_stale_exactly_max_age beyond the eleven tests the brief names; the brief never forbids extra tests, so this is not a finding (source: test/WindGuardTest.t.sol).
