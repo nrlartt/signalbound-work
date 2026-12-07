@@ -1,0 +1,20 @@
+{
+  "fetchedAt": "2026-12-07T08:09:11.050Z",
+  "requested": 1,
+  "ok": 1,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://eips.ethereum.org/EIPS/eip-3541",
+      "finalUrl": "https://eips.ethereum.org/EIPS/eip-3541",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 21294,
+      "sha256": "e81baa585cfedc15886cc2f7c7b18e1fd51dac7e702ebe785b79d7c53502d8a6",
+      "title": "EIP-3541: Reject new contract code starting with the 0xEF byte",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
