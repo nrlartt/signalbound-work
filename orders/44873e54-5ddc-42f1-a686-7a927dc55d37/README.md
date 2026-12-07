@@ -1,0 +1,1 @@
+Gallery Pass (GALY) is a Sepolia demo token for one guided climb to the lantern gallery at Skerrow Point. It has no monetary value.
