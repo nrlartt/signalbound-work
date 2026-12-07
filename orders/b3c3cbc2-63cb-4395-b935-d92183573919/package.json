@@ -1,0 +1,18 @@
+{
+  "name": "sepolia-tx-type-monitor",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Read-only watcher of Ethereum Sepolia transaction-type mix in the newest block",
+  "scripts": {
+    "start": "node src/monitor.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "src/monitor.mjs",
+    "config.example.json",
+    "README.md"
+  ]
+}

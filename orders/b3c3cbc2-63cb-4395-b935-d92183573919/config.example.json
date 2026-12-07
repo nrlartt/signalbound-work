@@ -1,0 +1,8 @@
+{
+  "endpointEnv": "SEPOLIA_RPC",
+  "endpoint": "https://sepolia.infura.io/v3/YOUR_INFURA_PROJECT_ID",
+  "intervalMs": 12000,
+  "timeoutMs": 4000,
+  "legacyShare": 0.5,
+  "dynamicShare": 0.6
+}
