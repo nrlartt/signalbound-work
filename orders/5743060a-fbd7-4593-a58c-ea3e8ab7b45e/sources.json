@@ -1,0 +1,32 @@
+{
+  "fetchedAt": "2026-12-07T08:06:51.678Z",
+  "requested": 2,
+  "ok": 2,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://eips.ethereum.org/EIPS/eip-4399",
+      "finalUrl": "https://eips.ethereum.org/EIPS/eip-4399",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 33342,
+      "sha256": "2578731132799b3eb490676537d337630c3336d9b704486856dbd13d6fada787",
+      "title": "EIP-4399: Supplant DIFFICULTY opcode with PREVRANDAO",
+      "excerptChars": 4500,
+      "error": null
+    },
+    {
+      "url": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-4399.md",
+      "finalUrl": "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-4399.md",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 329474,
+      "sha256": "3c93022158c58425548f6b477380ffde744b8ade63fb928edd098b08fcc6eb6c",
+      "title": "EIPs/EIPS/eip-4399.md at master · ethereum/EIPs · GitHub",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
