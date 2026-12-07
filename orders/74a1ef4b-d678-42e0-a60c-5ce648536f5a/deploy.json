@@ -1,0 +1,33 @@
+{
+  "contract": "RemovalHours",
+  "network": "sepolia",
+  "chainId": 11155111,
+  "poolManager": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+  "constructorArguments": [
+    {"name": "manager", "type": "address", "value": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543"},
+    {"name": "openHour", "type": "uint8", "value": 6},
+    {"name": "closeHour", "type": "uint8", "value": 18}
+  ],
+  "permissions": {
+    "beforeRemoveLiquidity": true,
+    "beforeSwap": false,
+    "afterSwap": false,
+    "beforeDonate": false,
+    "afterDonate": false,
+    "beforeInitialize": false,
+    "afterInitialize": false,
+    "beforeAddLiquidity": false,
+    "afterAddLiquidity": false,
+    "afterRemoveLiquidity": false
+  },
+  "requiredAccounts": [
+    {"role": "deployer", "description": "The customer wallet that signs and sends the deployment transaction"}
+  ],
+  "steps": [
+    {"step": 1, "action": "Mine a CREATE2 salt so the hook address low flag bits equal BEFORE_REMOVE_LIQUIDITY_FLAG (1 << 9) exactly"},
+    {"step": 2, "action": "Deploy RemovalHours with constructor arguments manager=0xE03A1074c86CFeDd5C142C4F04F1a1536e203543, openHour=6, closeHour=18"},
+    {"step": 3, "action": "Verify getHookPermissions() enables only beforeRemoveLiquidity"},
+    {"step": 4, "action": "Verify openHour=6, closeHour=18, manager=0xE03A1074c86CFeDd5C142C4F04F1a1536e203543"},
+    {"step": 5, "action": "Record the hook address and deployment transaction hash in README.md"}
+  ]
+}
