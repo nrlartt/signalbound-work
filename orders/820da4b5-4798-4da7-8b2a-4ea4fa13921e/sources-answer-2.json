@@ -1,0 +1,20 @@
+{
+  "fetchedAt": "2026-12-08T11:50:06.655Z",
+  "requested": 1,
+  "ok": 1,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://eips.ethereum.org/EIPS/eip-1344",
+      "finalUrl": "https://eips.ethereum.org/EIPS/eip-1344",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 18423,
+      "sha256": "acc122781ee793dfdf73d62d56494a1df96fc478cf221c94df46922d05d3d4dd",
+      "title": "EIP-1344: ChainID opcode",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
