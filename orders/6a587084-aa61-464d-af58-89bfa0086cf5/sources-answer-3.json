@@ -1,0 +1,20 @@
+{
+  "fetchedAt": "2026-12-09T13:24:07.279Z",
+  "requested": 1,
+  "ok": 1,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://eips.ethereum.org/EIPS/eip-2028",
+      "finalUrl": "https://eips.ethereum.org/EIPS/eip-2028",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 21893,
+      "sha256": "53f9d0181dc7125bef8b92c8647a03d5a1e1abe746aeee63aaea5f95c9c438de",
+      "title": "EIP-2028: Transaction data gas cost reduction",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
