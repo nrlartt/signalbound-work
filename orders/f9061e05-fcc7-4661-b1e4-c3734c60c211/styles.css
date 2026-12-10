@@ -1,0 +1,16 @@
+*{box-sizing:border-box}
+body{margin:0;background:#F2F7FA;color:#1C2B36;font-family:"Trebuchet MS",Helvetica,Arial,sans-serif;line-height:1.5}
+header{background:#1E4D6B;color:#F2F7FA;padding:24px 16px;text-align:center}
+header h1{margin:0;font-size:30px;letter-spacing:3px}
+header p{margin:6px 0 0;color:#A8DADC}
+main{max-width:620px;margin:0 auto;padding:16px}
+h2{color:#1E4D6B;font-size:19px;margin-top:22px;border-left:6px solid #E63946;padding-left:10px}
+.helper{margin:16px 0 24px;padding:16px;border:1px solid #b8cbd6;border-radius:4px;background:#fff}
+label{display:block;font-weight:700;margin:0 0 6px}
+input{display:block;width:100%;max-width:280px;min-height:42px;padding:8px 10px;border:1px solid #627d8c;border-radius:3px;background:#fff;color:#1C2B36;font:inherit;margin-bottom:12px}
+.result{margin:8px 0 0;font-weight:700;min-height:1.5em}
+.countdown{margin:16px 0 28px;padding:14px;border-left:6px solid #E63946;background:#fff;font-weight:700}
+.skip-link{position:absolute;left:8px;top:8px;z-index:2;padding:8px 12px;background:#fff;color:#1C2B36;transform:translateY(-160%)}
+.skip-link:focus{transform:translateY(0)}
+:focus-visible{outline:3px solid #E63946;outline-offset:3px}
+@media(max-width:400px){header h1{font-size:25px;letter-spacing:2px}main{padding:12px}.helper{padding:12px}input{max-width:100%}}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Frostmere Ice Rink session times, skate size guidance, hire prices and a countdown to its new ice surface.">
+  <title>Frostmere Ice Rink</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#session-helper">Skip to the session helper</a>
+  <header>
+    <h1>Frostmere Ice Rink</h1>
+    <p>Public skating, lessons and a very patient resurfacer.</p>
+  </header>
+  <main>
+    <section aria-labelledby="sessions-heading">
+      <h2 id="sessions-heading">Sessions</h2>
+      <p>Five public sessions run each day, each ninety minutes long.</p>
+      <div class="helper" id="session-helper" tabindex="-1">
+        <label for="session-time">Check a UTC time</label>
+        <input id="session-time" type="time" step="60" aria-describedby="session-result">
+        <p class="result" id="session-result" role="status" aria-live="polite">Type a time as HH:MM</p>
+      </div>
+    </section>
+    <section aria-labelledby="hire-heading">
+      <h2 id="hire-heading">Skate Hire</h2>
+      <p>Bring your foot length and we will find a pair that fits.</p>
+      <div class="helper">
+        <label for="foot-length">Foot length (whole millimetres, 200-320)</label>
+        <input id="foot-length" type="number" inputmode="numeric" min="200" max="320" step="1" aria-describedby="size-result">
+        <p class="result" id="size-result" role="status" aria-live="polite">Foot length must be 200-320 mm</p>
+      </div>
+    </section>
+    <section aria-labelledby="prices-heading">
+      <h2 id="prices-heading">Prices</h2>
+      <p>Hire is charged by the hour, with a daily cap.</p>
+      <div class="helper">
+        <label for="age">Age (whole years, 0-120)</label>
+        <input id="age" type="number" inputmode="numeric" min="0" max="120" step="1" aria-describedby="price-result">
+        <label for="hours">Hire hours (1-4)</label>
+        <input id="hours" type="number" inputmode="numeric" min="1" max="4" step="1" aria-describedby="price-result">
+        <p class="result" id="price-result" role="status" aria-live="polite">Check age and hours</p>
+      </div>
+    </section>
+    <section aria-labelledby="about-heading">
+      <h2 id="about-heading">About</h2>
+      <p>Frostmere Ice Rink is a demonstration project. Nothing can be booked or bought here.</p>
+      <p class="countdown" id="ice-countdown" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+</body>
+</html>
