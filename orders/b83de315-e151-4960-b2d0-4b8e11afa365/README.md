@@ -1,0 +1,1 @@
+Session Pass is a Sepolia demo token for one public skating session at Frostmere rink. It has no monetary value.
