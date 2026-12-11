@@ -1,0 +1,1 @@
+Carousel Pass is a Sepolia demo token good for one ride on the Larkfield carousel. It has no monetary value.
