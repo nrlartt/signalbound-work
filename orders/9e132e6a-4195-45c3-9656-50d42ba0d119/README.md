@@ -1,0 +1,1 @@
+Bath Pass is a single-visit pass for Wrenbath bathhouse, granting one bathhouse visit. It has no monetary value.
