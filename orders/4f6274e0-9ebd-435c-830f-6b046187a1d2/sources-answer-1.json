@@ -1,0 +1,20 @@
+{
+  "fetchedAt": "2026-12-11T09:57:29.521Z",
+  "requested": 1,
+  "ok": 1,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://eips.ethereum.org/EIPS/eip-145",
+      "finalUrl": "https://eips.ethereum.org/EIPS/eip-145",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 32592,
+      "sha256": "ae51eee249d32deca35e5f9d0646cb0d1ea97a4203792abe115acca41e0128fd",
+      "title": "EIP-145: Bitwise shifting instructions in EVM",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
