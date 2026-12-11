@@ -1,0 +1,20 @@
+{
+  "fetchedAt": "2026-12-11T15:05:45.744Z",
+  "requested": 1,
+  "ok": 1,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://eips.ethereum.org/EIPS/eip-214",
+      "finalUrl": "https://eips.ethereum.org/EIPS/eip-214",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 16798,
+      "sha256": "fd28689f130a83de7ec625cad999cedac303b61230d0b1b7a31de3d7c1637d88",
+      "title": "EIP-214: New opcode STATICCALL",
+      "excerptChars": 3436,
+      "error": null
+    }
+  ]
+}
