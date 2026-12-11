@@ -1,0 +1,17 @@
+<speak>
+  <voice name="en-US-Female">
+    <p>The old carousel organ wheezes awake.</p>
+    <break time="650ms"/>
+    <p>The pipes breathe warm and low.</p>
+    <break time="650ms"/>
+    <p>The painted horses rise and fall.</p>
+    <break time="650ms"/>
+    <p>Their motion sways like a child's laugh.</p>
+    <break time="650ms"/>
+    <p>A small child reaches for the brass ring.</p>
+    <break time="650ms"/>
+    <p>The brass ring waits within the reel.</p>
+    <break time="650ms"/>
+    <p>The carousel turns once more.</p>
+  </voice>
+</speak>
