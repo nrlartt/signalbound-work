@@ -1,0 +1,1 @@
+Tasting Pass (TAST) is a Sepolia demo token good for one cider tasting at Hazelcombe. It grants entry to a single tasting and has no monetary value.
