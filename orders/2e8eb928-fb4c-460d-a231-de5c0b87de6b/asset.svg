@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#EAF6F8"/>
+  <rect x="64" y="128" width="384" height="256" fill="#2E86AB"/>
+  <rect x="56" y="112" width="400" height="16" fill="#12303A"/>
+  <rect x="96" y="384" width="320" height="56" fill="#12303A"/>
+  <rect x="64" y="352" width="384" height="32" fill="#F2C57C"/>
+  <g fill="#3FA34D">
+    <rect x="112" y="256" width="12" height="96"/>
+    <rect x="392" y="240" width="12" height="112"/>
+  </g>
+  <g fill="#F2A65A">
+    <ellipse cx="176" cy="216" rx="36" ry="18"/>
+    <polygon points="212,216 236,200 236,232"/>
+    <ellipse cx="336" cy="280" rx="36" ry="18"/>
+    <polygon points="300,280 276,264 276,296"/>
+  </g>
+  <g fill="#EAF6F8">
+    <circle cx="408" cy="200" r="6"/>
+    <circle cx="400" cy="176" r="6"/>
+    <circle cx="410" cy="152" r="6"/>
+  </g>
+</svg>
