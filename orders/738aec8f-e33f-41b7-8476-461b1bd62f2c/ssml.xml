@@ -1,0 +1,11 @@
+<speak>
+  <voice name="en-US-Neural2-F">
+    <prosody rate="slow">
+      <p>Apples rumble down into the mill. The apple skins glisten in the dawn light.</p>
+      <break time="600ms"/>
+      <p>The oak screw groans as the plate sinks onto the pomace. Timber creaks under the weight.</p>
+      <break time="600ms"/>
+      <p>The first gold juice trickles into a pail. Golden drops fall slow.</p>
+    </prosody>
+  </voice>
+</speak>
