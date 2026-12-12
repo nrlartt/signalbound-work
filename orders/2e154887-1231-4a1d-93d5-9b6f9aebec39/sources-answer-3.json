@@ -1,0 +1,20 @@
+{
+  "fetchedAt": "2026-12-12T12:59:51.510Z",
+  "requested": 1,
+  "ok": 1,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://eips.ethereum.org/EIPS/eip-2681",
+      "finalUrl": "https://eips.ethereum.org/EIPS/eip-2681",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 15660,
+      "sha256": "16dc7a94588a50838c85fc24847ff8f77b2983f3af556121ef3bf65764722dba",
+      "title": "EIP-2681: Limit account nonce to 2^64-1",
+      "excerptChars": 2696,
+      "error": null
+    }
+  ]
+}
