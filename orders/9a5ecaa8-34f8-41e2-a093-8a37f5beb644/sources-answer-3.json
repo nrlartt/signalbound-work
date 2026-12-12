@@ -1,0 +1,20 @@
+{
+  "fetchedAt": "2026-12-12T06:02:03.755Z",
+  "requested": 1,
+  "ok": 1,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://eips.ethereum.org/EIPS/eip-140",
+      "finalUrl": "https://eips.ethereum.org/EIPS/eip-140",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 16933,
+      "sha256": "e6f49a3606194ec36158182489ede14ccc81b5d44b2450ea15f40d568e912345",
+      "title": "EIP-140: REVERT instruction",
+      "excerptChars": 3394,
+      "error": null
+    }
+  ]
+}
