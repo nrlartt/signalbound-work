@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:04,000
+Lantern moves along the casks.
+
+2
+00:00:04,000 --> 00:00:08,000
+Hand chalks a date.
+
+3
+00:00:08,000 --> 00:00:11,000
+Door closes on dark.
