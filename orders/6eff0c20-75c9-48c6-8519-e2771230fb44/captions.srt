@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:04,000
+The new bell is hoisted into the frame.
+
+2
+00:00:04,000 --> 00:00:08,000
+A ringer pulls the rope for the first time.
+
+3
+00:00:08,000 --> 00:00:12,000
+Dust shakes from the beams as the note rolls out.
