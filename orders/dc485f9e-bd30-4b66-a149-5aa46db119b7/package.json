@@ -1,0 +1,11 @@
+{
+  "name": "aquarium-rules",
+  "version": "1.0.0",
+  "description": "Feeding, tank volume, ticket price, feeding schedule and tank code rules built from a behaviour specification",
+  "type": "module",
+  "exports": "./src/index.mjs",
+  "scripts": {
+    "start": "node src/demo.mjs",
+    "test": "node --test"
+  }
+}
