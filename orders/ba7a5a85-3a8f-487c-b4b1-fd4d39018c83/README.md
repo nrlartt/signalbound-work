@@ -1,0 +1,1 @@
+This pass admits one person to a guided tour of the reef tank at Mossgrove, covering four zones. It is worth nothing in money.
