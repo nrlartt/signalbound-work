@@ -1,0 +1,57 @@
+# Bramblecote Weather Station observer findings
+
+## Observations
+OBSERVATION: beaufort(0) returned 0 (source: helper source, beaufort function, BEAUFORT_FROM filter with kmh 0)
+OBSERVATION: beaufort(1) returned 1 (source: helper source, beaufort function, BEAUFORT_FROM filter with kmh 1)
+OBSERVATION: beaufort(5) returned 1 (source: helper source, beaufort function, BEAUFORT_FROM filter with kmh 5)
+OBSERVATION: beaufort(6) returned 2 (source: helper source, beaufort function, BEAUFORT_FROM filter with kmh 6)
+OBSERVATION: beaufort(61) returned 7 (source: helper source, beaufort function, BEAUFORT_FROM filter with kmh 61)
+OBSERVATION: beaufort(62) returned 8 (source: helper source, beaufort function, BEAUFORT_FROM filter with kmh 62)
+OBSERVATION: beaufort(117) returned 11 (source: helper source, beaufort function, BEAUFORT_FROM filter with kmh 117)
+OBSERVATION: beaufort(118) returned 12 (source: helper source, beaufort function, BEAUFORT_FROM filter with kmh 118)
+OBSERVATION: beaufort(200) returned 12 (source: helper source, beaufort function, BEAUFORT_FROM filter with kmh 200)
+OBSERVATION: beaufort(201) threw Error: kmh? (source: helper source, beaufort function, int validation range 0 to 200)
+OBSERVATION: beaufort(12.5) threw Error: kmh? (source: helper source, beaufort function, int validation requires integer)
+OBSERVATION: rainLitres(10,1) returned 1 (source: helper source, rainLitres function, Math.round(10 * 1) / 10)
+OBSERVATION: rainLitres(25,3) returned 7.5 (source: helper source, rainLitres function, Math.round(25 * 3) / 10)
+OBSERVATION: rainLitres(3,7) returned 2.1 (source: helper source, rainLitres function, Math.round(3 * 7) / 10)
+OBSERVATION: rainLitres(0,50) returned 0 (source: helper source, rainLitres function, Math.round(0 * 50) / 10)
+OBSERVATION: rainLitres(5000,10000) returned 500000 (source: helper source, rainLitres function, Math.round(5000 * 10000) / 10)
+OBSERVATION: rainLitres(5001,1) threw Error: rain? (source: helper source, rainLitres function, tenthsMm validation range 0 to 5000)
+OBSERVATION: rainLitres(10,0) threw Error: area? (source: helper source, rainLitres function, areaM2 validation range 1 to 10000)
+OBSERVATION: rainLitres("10",1) threw Error: rain? (source: helper source, rainLitres function, tenthsMm validation requires integer)
+OBSERVATION: pressureTrend(1013,1013) returned "steady" (source: helper source, pressureTrend function, difference 0, abs 0 <= 1)
+OBSERVATION: pressureTrend(1014,1013) returned "steady" (source: helper source, pressureTrend function, difference 1, abs 1 <= 1)
+OBSERVATION: pressureTrend(1015,1013) returned "rising" (source: helper source, pressureTrend function, difference 2, abs 2 < 4)
+OBSERVATION: pressureTrend(1010,1013) returned "falling" (source: helper source, pressureTrend function, difference -3, abs 3 < 4)
+OBSERVATION: pressureTrend(1017,1013) returned "rising fast" (source: helper source, pressureTrend function, difference 4, abs 4 >= 4)
+OBSERVATION: pressureTrend(1009,1013) returned "falling fast" (source: helper source, pressureTrend function, difference -4, abs 4 >= 4)
+OBSERVATION: pressureTrend(899,1000) threw Error: hpa? (source: helper source, pressureTrend function, now validation range 900 to 1100)
+OBSERVATION: pressureTrend(1000,1101) threw Error: hpa? (source: helper source, pressureTrend function, before validation range 900 to 1100)
+OBSERVATION: dewPoint(20,100) returned 20 (source: helper source, dewPoint function, Math.round((20 - (100 - 100) / 5) * 10) / 10)
+OBSERVATION: dewPoint(20,50) returned 10 (source: helper source, dewPoint function, Math.round((20 - (100 - 50) / 5) * 10) / 10)
+OBSERVATION: dewPoint(-5,80) returned -9 (source: helper source, dewPoint function, Math.round((-5 - (100 - 80) / 5) * 10) / 10)
+OBSERVATION: dewPoint(13,67) returned 6.6 (source: helper source, dewPoint function, Math.round((13 - (100 - 67) / 5) * 10) / 10)
+OBSERVATION: dewPoint(51,50) threw Error: temp? (source: helper source, dewPoint function, tempC validation range -30 to 50)
+OBSERVATION: dewPoint(20,0) threw Error: rh? (source: helper source, dewPoint function, rh validation range 1 to 100)
+OBSERVATION: dewPoint(20,"50") threw Error: rh? (source: helper source, dewPoint function, rh validation requires integer)
+OBSERVATION: stationId("north",7) returned "WX-N007" (source: helper source, stationId function, REGIONS.north is "N", padStart 3)
+OBSERVATION: stationId("coast",999) returned "WX-C999" (source: helper source, stationId function, REGIONS.coast is "C", padStart 3)
+OBSERVATION: stationId("hill",42) returned "WX-H042" (source: helper source, stationId function, REGIONS.hill is "H", padStart 3)
+OBSERVATION: stationId("North",7) threw Error: region? (source: helper source, stationId function, Object.hasOwn REGIONS is case-sensitive)
+OBSERVATION: stationId("toString",7) threw Error: region? (source: helper source, stationId function, Object.hasOwn REGIONS checks own property only)
+OBSERVATION: stationId("south",0) threw Error: n? (source: helper source, stationId function, n validation range 1 to 999)
+OBSERVATION: stationId("south",1000) threw Error: n? (source: helper source, stationId function, n validation range 1 to 999)
+
+## Explanations
+INFERENCE: rainLitres(3,7) is 2.1 because the helper computes Math.round(3 * 7) / 10, which is Math.round(21) / 10, giving 2.1 (source: helper source, rainLitres function)
+INFERENCE: pressureTrend(1014,1013) is "steady" because the difference is 1, its absolute value is 1, and the helper returns steady when abs difference is less than or equal to 1 (source: helper source, pressureTrend function)
+INFERENCE: stationId("toString",7) throws because Object.hasOwn(REGIONS, region) only matches own properties of REGIONS and "toString" is inherited from Object.prototype, not an own key of REGIONS (source: helper source, stationId function and REGIONS definition)
+
+## Unknowns
+UNKNOWN: whether the helper was executed in a live Node 22 environment with networking off, because only the supplied source text was available and no runtime output was observed (source: paid brief requirement and available material)
+UNKNOWN: the exact printed output of a short script printing each call beside its result, because no script output was provided or observed (source: paid brief requirement and available material)
+UNKNOWN: whether any surrounding module system or runtime wraps the helper and changes error messages or return values, because only the helper source text was available (source: helper source text)
+
+## Source material
+The paid brief supplied the observer's helper source text as untrusted data; no separate file, repository, binary or runtime output was available for inspection (source: paid brief and carried material).
