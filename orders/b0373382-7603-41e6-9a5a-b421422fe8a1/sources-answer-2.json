@@ -1,0 +1,20 @@
+{
+  "fetchedAt": "2026-12-13T22:16:29.014Z",
+  "requested": 1,
+  "ok": 1,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://eips.ethereum.org/EIPS/eip-1108",
+      "finalUrl": "https://eips.ethereum.org/EIPS/eip-1108",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 28007,
+      "sha256": "c608c523590e3e85eed6b1dc77d1b8a6b984f4f9b26a4329ee80adc47e0fe452",
+      "title": "EIP-1108: Reduce alt_bn128 precompile gas costs",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
