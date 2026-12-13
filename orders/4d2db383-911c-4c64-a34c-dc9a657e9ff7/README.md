@@ -1,0 +1,1 @@
+Wire Pass is a Sepolia demo token representing one visit to the instrument room at the Pennyfold office. It has no monetary value and is not intended for trading or investment.
