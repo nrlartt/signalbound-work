@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect x="0" y="0" width="512" height="512" fill="#EEF3F6"/>
+  <rect x="48" y="424" width="416" height="24" fill="#4E9A6B"/>
+  <rect x="152" y="296" width="16" height="128" fill="#FFFFFF" stroke="#24405E" stroke-width="3"/>
+  <rect x="216" y="296" width="16" height="128" fill="#FFFFFF" stroke="#24405E" stroke-width="3"/>
+  <rect x="280" y="296" width="16" height="128" fill="#FFFFFF" stroke="#24405E" stroke-width="3"/>
+  <rect x="344" y="296" width="16" height="128" fill="#FFFFFF" stroke="#24405E" stroke-width="3"/>
+  <rect x="136" y="168" width="240" height="128" fill="#FFFFFF" stroke="#24405E" stroke-width="3"/>
+  <polygon points="120,168 256,104 392,168" fill="#24405E"/>
+  <line x1="152" y1="192" x2="360" y2="192" stroke="#24405E" stroke-width="4"/>
+  <line x1="152" y1="212" x2="360" y2="212" stroke="#24405E" stroke-width="4"/>
+  <line x1="152" y1="232" x2="360" y2="232" stroke="#24405E" stroke-width="4"/>
+  <line x1="152" y1="252" x2="360" y2="252" stroke="#24405E" stroke-width="4"/>
+  <line x1="152" y1="272" x2="360" y2="272" stroke="#24405E" stroke-width="4"/>
+  <circle cx="256" cy="232" r="10" fill="#9FD3E8"/>
+</svg>
