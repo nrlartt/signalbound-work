@@ -1,0 +1,20 @@
+{
+  "contract": "SondeLog",
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "constructorArguments": [],
+  "requiredAccounts": [
+    {
+      "role": "deployer / duty forecaster",
+      "address": "0x9628BF1D2995D2BEffC856412d671042Ea48704e",
+      "source": "verified order payer, supplied through SONDELOG_SIGNER"
+    }
+  ],
+  "steps": [
+    "Run script/DeploySondeLog.s.sol:DeploySondeLog against Ethereum Sepolia (chain ID 11155111).",
+    "The script rejects any other chain, reads the signer from SONDELOG_SIGNER, starts broadcast, creates SondeLog with no constructor arguments, then stops broadcast.",
+    "Wait for the creation transaction to be mined on Ethereum Sepolia.",
+    "Verify the creation receipt succeeded, the deployed address contains contract bytecode, forecaster() matches the payer, and flightCount(), airborneCount() and highestFlight() all return zero.",
+    "Record the contract address, creation transaction hash and block number in README.md."
+  ]
+}
