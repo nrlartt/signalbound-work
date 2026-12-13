@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:03,000
+The operator taps out a final message.
+
+2
+00:00:03,000 --> 00:00:06,000
+The office clock strikes.
+
+3
+00:00:06,000 --> 00:00:09,000
+The lamp is turned down over the silent key.
