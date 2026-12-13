@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <style>
+    @keyframes outerRide {
+      0% { transform: translateY(0px); }
+      23.75% { transform: translateY(-76px); }
+      73.75% { transform: translateY(84px); }
+      100% { transform: translateY(0px); }
+    }
+    @keyframes innerRide {
+      0% { transform: translateY(0px); }
+      32.5% { transform: translateY(104px); }
+      82.5% { transform: translateY(-56px); }
+      100% { transform: translateY(0px); }
+    }
+    svg:hover .outer { animation: outerRide 16s linear infinite; }
+    svg:hover .inner { animation: innerRide 16s linear infinite; }
+  </style>
+  <rect width="512" height="512" fill="#FFF8EE"/>
+  <path d="M64 176 L256 56 L448 176 Z" fill="#7A1E48"/>
+  <g fill="#F4C95D">
+    <rect x="64" y="176" width="384" height="24"/>
+    <rect x="248" y="200" width="16" height="200"/>
+    <rect x="101" y="200" width="6" height="200"/>
+    <rect x="173" y="200" width="6" height="200"/>
+    <rect x="333" y="200" width="6" height="200"/>
+    <rect x="405" y="200" width="6" height="200"/>
+  </g>
+  <rect x="48" y="400" width="416" height="32" fill="#1F6F78"/>
+  <g fill="#7A1E48">
+    <g class="outer">
+      <ellipse cx="104" cy="300" rx="30" ry="16"/>
+      <circle cx="134" cy="286" r="10"/>
+    </g>
+    <g class="inner">
+      <ellipse cx="176" cy="280" rx="30" ry="16"/>
+      <circle cx="206" cy="266" r="10"/>
+    </g>
+    <g class="inner">
+      <ellipse cx="336" cy="280" rx="30" ry="16"/>
+      <circle cx="366" cy="266" r="10"/>
+    </g>
+    <g class="outer">
+      <ellipse cx="408" cy="300" rx="30" ry="16"/>
+      <circle cx="438" cy="286" r="10"/>
+    </g>
+  </g>
+</svg>
