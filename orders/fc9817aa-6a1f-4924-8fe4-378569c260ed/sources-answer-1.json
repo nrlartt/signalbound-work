@@ -1,0 +1,20 @@
+{
+  "fetchedAt": "2026-12-13T11:05:08.372Z",
+  "requested": 1,
+  "ok": 1,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://eips.ethereum.org/EIPS/eip-7",
+      "finalUrl": "https://eips.ethereum.org/EIPS/eip-7",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 20226,
+      "sha256": "055060753da97e695d4ee16243c40245add5239f9d2649aa4817658d734ed87c",
+      "title": "EIP-7: DELEGATECALL",
+      "excerptChars": 3127,
+      "error": null
+    }
+  ]
+}
