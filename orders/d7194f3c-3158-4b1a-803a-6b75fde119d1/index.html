@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Wedding guest page for Priya & Sam with RSVP, travel planning, and gifts information.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Priya & Sam Wedding</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header role="banner">
+      <h1 style="color:#FFFFFF;">Priya & Sam</h1>
+      <p style="color:#FBF7F0;">29 August 2035, Larchmere Village Hall</p>
+    </header>
+
+    <section id="our-day" aria-live="polite" role="region" style="margin:2rem 0;">
+      <h2 style="color:#7A5C61;">Our day</h2>
+      <div id="countdown" style="font-size:1.2rem; margin-top:0.5rem;"></div>
+    </section>
+
+    <section id="rsvp" aria-live="polite" role="region" style="margin:2rem 0;">
+      <h2 style="color:#7A5C61;">RSVP</h2>
+      <form id="rsvpForm" style="max-width:360px;">
+        <div style="margin-bottom:0.8rem;"><label style="display:block; color:#333333; margin-bottom:0.3rem;">Name (1-40 chars)</label><input type="text" id="rsvpName" style="width:100%; padding:0.5rem; font-family:Georgia,serif;" maxlength="40" required></div>
+        <div style="margin-bottom:0.8rem;"><label style="display:block; color:#333333; margin-bottom:0.3rem;">Adults (1-4)</label><input type="number" id="rsvpAdults" min="1" max="4" style="width:100%; padding:0.5rem; font-family:Georgia,serif;" required></div>
+        <div style="margin-bottom:0.8rem;"><label style="display:block; color:#333333; margin-bottom:0.3rem;">Children (0-4)</label><input type="number" id="rsvpChildren" min="0" max="4" style="width:100%; padding:0.5rem; font-family:Georgia,serif;" required></div>
+        <div style="margin-bottom:1rem;"><label style="display:block; color:#333333; margin-bottom:0.3rem;">Meal choice (adults)</label>
+          <select id="rsvpMeal" style="width:100%; padding:0.5rem; font-family:Georgia,serif;" required>
+            <option value="" disabled selected>Choose Chicken, Fish or Veggie</option>
+            <option value="chicken">Chicken</option>
+            <option value="fish">Fish</option>
+            <option value="veggie">Veggie</option>
+          </select>
+        </div>
+        <button type="submit" style="padding:0.7rem 1.2rem; background:#C98B8B; color:#FFFFFF; border:none; font-family:Georgia,serif; cursor:pointer; width:100%;">Send RSVP</button>
+      </form>
+      <div id="rsvpResult" style="margin-top:1rem; font-size:1rem;"></div>
+      <div style="margin-top:1rem; font-size:0.9rem;">
+        Chicken: <span id="tallyChicken">0</span>, Fish: <span id="tallyFish">0</span>, Veggie: <span id="tallyVeggie">0</span>
+      </div>
+    </section>
+
+    <section id="getting-there" aria-live="polite" role="region" style="margin:2rem 0;">
+      <h2 style="color:#7A5C61;">Getting there</h2>
+      <form id="travelForm" style="max-width:360px;">
+        <div style="margin-bottom:0.8rem;"><label style="display:block; color:#333333; margin-bottom:0.3rem;">Distance (1-300 miles)</label><input type="number" id="travelDistance" min="1" max="300" style="width:100%; padding:0.5rem; font-family:Georgia,serif;" required></div>
+        <div style="margin-bottom:1rem;"><label style="display:block; color:#333333; margin-bottom:0.3rem;">Average speed</label>
+          <select id="travelSpeed" style="width:100%; padding:0.5rem; font-family:Georgia,serif;" required>
+            <option value="" disabled selected>Choose 30, 45 or 60 mph</option>
+            <option value="30">30 mph</option>
+            <option value="45">45 mph</option>
+            <option value="60">60 mph</option>
+          </select>
+        </div>
+        <button type="submit" style="padding:0.7rem 1.2rem; background:#C98B8B; color:#FFFFFF; border:none; font-family:Georgia,serif; cursor:pointer; width:100%;">Calculate</button>
+      </form>
+      <div id="travelResult" style="margin-top:1rem; font-size:1rem;"></div>
+    </section>
+
+    <section id="gifts" aria-live="polite" role="region" style="margin:2rem 0;">
+      <h2 style="color:#7A5C61;">Gifts</h2>
+      <p style="font-family:Georgia,serif; line-height:1.6;">We'd rather have your company than presents. Your presence means the world to us!</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+/* Wedding guest page for Priya & Sam */
+html { box-sizing: border-box; font-family: Georgia, "Times New Roman", serif; background: #FBF7F0; color: #333333; }
+*, *::before, *::after { box-sizing: inherit; }
+body { margin: 0; min-height: 100vh; line-height: 1.5; }
+main { max-width: 360px; margin: 0 auto; padding: 1.5rem; }
+header { text-align: center; margin-bottom: 2rem; }
+h1 { color: #FFFFFF; font-size: 2rem; margin: 0.5em 0; }
+p { color: #FBF7F0; font-size: 1rem; margin: 0; }
+section { margin-bottom: 2rem; }
+h2 { color: #7A5C61; font-size: 1.25rem; border-bottom: 1px solid #E0D8D8; padding-bottom: 0.4rem; margin-bottom: 1rem; }
+
+/* Form styles */
+form { background: #FFFFFF; padding: 1.2rem; border-radius: 4px; margin-top: 0.5rem; }
+label { display: block; color: #333333; margin-bottom: 0.3rem; font-weight: normal; }
+input, select { width: 100%; padding: 0.5rem; font-family: inherit; font-size: 1rem; border: 1px solid #CCCCCC; border-radius: 3px; margin-bottom: 0.8rem; }
+input:focus, select:focus { outline: none; border-color: #C98B8B; }
+
+/* Button styles */
+button { width: 100%; padding: 0.7rem 1.2rem; background: #C98B8B; color: #FFFFFF; border: none; font-family: Georgia, serif; font-size: 1rem; cursor: pointer; border-radius: 3px; margin-top: 0.5rem; }
+button:focus-visible { outline: 2px solid #7A5C61; outline-offset: 2px; }
+
+/* Result messages */
+#rsvpResult, #travelResult { padding: 0.5rem; margin-top: 0.8rem; border-radius: 3px; font-size: 1rem; }
+#rsvpResult { background: #E8F0F8; color: #333333; margin-top: 1rem; }
+#travelResult { background: #E8F0F8; color: #333333; margin-top: 1rem; }
+
+/* Meal tally */
+#tallyChicken, #tallyFish, #tallyVeggie { color: #7A5C61; font-weight: bold; }
+
+/* Mobile responsive */
+@media (max-width: 400px) { main { padding: 1rem; } button { font-size: 0.95rem; } }
