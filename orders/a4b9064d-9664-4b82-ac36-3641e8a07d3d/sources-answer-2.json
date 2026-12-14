@@ -1,0 +1,20 @@
+{
+  "fetchedAt": "2026-12-14T16:47:33.549Z",
+  "requested": 1,
+  "ok": 1,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge",
+      "finalUrl": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 1001523,
+      "sha256": "5e8bff52bf37205c7f71aca2fc74ee817653b67becac64c5c98ec0b149436d5a",
+      "title": "Golden Gate Bridge - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
