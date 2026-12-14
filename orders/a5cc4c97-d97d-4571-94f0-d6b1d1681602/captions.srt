@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:05,000
+This is my old bike
+
+2
+00:00:05,000 --> 00:00:09,000
+Shifting through the gears
+
+3
+00:00:09,000 --> 00:00:13,000
+Squeezing the brakes firmly
+
+4
+00:00:13,000 --> 00:00:17,000
+Tyres with tread and a scuff
+
+5
+00:00:17,000 --> 00:00:22,000
+Small scratch on the frame
+
+6
+00:00:22,000 --> 00:00:28,000
+Coasting down our road
+
+7
+00:00:28,000 --> 00:00:30,000
+Seventy-five pounds price tag
