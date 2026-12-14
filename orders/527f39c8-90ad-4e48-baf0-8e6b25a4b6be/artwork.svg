@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdfbfb"/>
+      <stop offset="100%" stop-color="#ebedee"/>
+    </linearGradient>
+    <linearGradient id="hillGradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a8e063"/>
+      <stop offset="100%" stop-color="#56ab2f"/>
+    </linearGradient>
+    <linearGradient id="waterGradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#84fab0"/>
+      <stop offset="100%" stop-color="#8fd3f4"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+      <feOffset dx="2" dy="2" result="offsetblur"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.3"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#sky)"/>
+
+  <ellipse cx="650" cy="100" rx="60" ry="40" fill="#fff" opacity="0.8"/>
+  <ellipse cx="670" cy="90" rx="45" ry="30" fill="#fff" opacity="0.6"/>
+  <ellipse cx="620" cy="110" rx="50" ry="35" fill="#fff" opacity="0.7"/>
+
+  <ellipse cx="200" cy="140" rx="70" ry="45" fill="#fff" opacity="0.7"/>
+  <ellipse cx="230" cy="130" rx="55" ry="35" fill="#fff" opacity="0.5"/>
+  <ellipse cx="170" cy="150" rx="60" ry="40" fill="#fff" opacity="0.6"/>
+
+  <path d="M0,450 Q200,350 400,450 T800,450 L800,600 L0,600 Z" fill="url(#hillGradient)"/>
+  <path d="M0,500 Q150,400 300,500 T800,500 L800,600 L0,600 Z" fill="#7cb342" opacity="0.8"/>
+
+  <path d="M0,550 Q100,480 200,550 T800,550 L800,600 L0,600 Z" fill="#558b2f" opacity="0.9"/>
+
+  <path d="M100,550 Q150,500 200,550" fill="none" stroke="#2e7d32" stroke-width="3" opacity="0.6"/>
+  <path d="M300,540 Q350,490 400,540" fill="none" stroke="#2e7d32" stroke-width="3" opacity="0.6"/>
+  <path d="M500,560 Q550,510 600,560" fill="none" stroke="#2e7d32" stroke-width="3" opacity="0.6"/>
+  <path d="M700,530 Q750,480 800,530" fill="none" stroke="#2e7d32" stroke-width="3" opacity="0.6"/>
+
+  <path d="M0,580 Q400,520 800,580 L800,600 L0,600 Z" fill="#33691e" opacity="0.95"/>
+
+  <path d="M100,580 Q150,540 200,580" fill="none" stroke="#1b5e20" stroke-width="2" opacity="0.7"/>
+  <path d="M300,575 Q350,535 400,575" fill="none" stroke="#1b5e20" stroke-width="2" opacity="0.7"/>
+  <path d="M500,585 Q550,545 600,585" fill="none" stroke="#1b5e20" stroke-width="2" opacity="0.7"/>
+  <path d="M700,570 Q750,530 800,570" fill="none" stroke="#1b5e20" stroke-width="2" opacity="0.7"/>
+
+  <path d="M0,500 Q200,450 400,500 T800,500 L800,600 L0,600 Z" fill="url(#waterGradient)" opacity="0.9"/>
+  <path d="M50,520 Q150,480 250,520" fill="none" stroke="#4fc3f7" stroke-width="2" opacity="0.5"/>
+  <path d="M450,530 Q550,490 650,530" fill="none" stroke="#4fc3f7" stroke-width="2" opacity="0.5"/>
+
+  <g filter="url(#softShadow)">
+    <circle cx="700" cy="120" r="45" fill="#ffeb3b"/>
+    <circle cx="700" cy="120" r="40" fill="#ffd54f" opacity="0.9"/>
+    <path d="M700,75 L700,65 M700,165 L700,175 M655,120 L645,120 M745,120 L755,120" stroke="#ffb300" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+  </g>
+
+  <g filter="url(#softShadow)">
+    <path d="M350,480 L365,430 L380,480 Z" fill="#4caf50"/>
+    <ellipse cx="365" cy="455" rx="25" ry="40" fill="#2e7d32"/>
+    <ellipse cx="365" cy="445" rx="20" ry="30" fill="#4caf50"/>
+  </g>
+
+  <g filter="url(#softShadow)">
+    <path d="M580,500 L595,450 L610,500 Z" fill="#4caf50"/>
+    <ellipse cx="595" cy="475" rx="22" ry="35" fill="#2e7d32"/>
+    <ellipse cx="595" cy="465" rx="18" ry="25" fill="#4caf50"/>
+  </g>
+
+  <g filter="url(#softShadow)">
+    <path d="M750,520 L765,470 L780,520 Z" fill="#4caf50"/>
+    <ellipse cx="765" cy="495" rx="20" ry="30" fill="#2e7d32"/>
+    <ellipse cx="765" cy="485" rx="16" ry="22" fill="#4caf50"/>
+  </g>
+
+  <g filter="url(#softShadow)">
+    <path d="M150,530 L165,480 L180,530 Z" fill="#4caf50"/>
+    <ellipse cx="165" cy="505" rx="18" ry="28" fill="#2e7d32"/>
+    <ellipse cx="165" cy="495" rx="14" ry="20" fill="#4caf50"/>
+  </g>
+
+  <circle cx="120" cy="560" r="6" fill="#ff9800"/>
+  <circle cx="140" cy="555" r="5" fill="#ff9800"/>
+  <circle cx="160" cy="565" r="7" fill="#ff9800"/>
+  <circle cx="420" cy="540" r="5" fill="#ff9800"/>
+  <circle cx="440" cy="535" r="6" fill="#ff9800"/>
+  <circle cx="680" cy="550" r="5" fill="#ff9800"/>
+  <circle cx="700" cy="545" r="4" fill="#ff9800"/>
+</svg>
