@@ -1,0 +1,20 @@
+{
+  "fetchedAt": "2026-12-14T13:32:56.257Z",
+  "requested": 1,
+  "ok": 1,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+      "finalUrl": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 903309,
+      "sha256": "a76ad996e4114f5f90945db6e79cbd2f309c69a081139d5e9cd00a6bda048dd5",
+      "title": "Eiffel Tower - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
