@@ -1,0 +1,34 @@
+{
+  "contract": "LostProperty",
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "constructorArguments": [],
+  "accounts": [
+    {
+      "role": "deployer / office",
+      "address": "0x9628BF1D2995D2BEffC856412d671042Ea48704e",
+      "mustExist": true,
+      "notes": "The deployer wallet signs the creation transaction and becomes the contract office. No private key or credential is included here."
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "action": "Deploy LostProperty on Ethereum Sepolia with no constructor arguments."
+    },
+    {
+      "step": 2,
+      "action": "Record the mined contract address, creation transaction hash, and block number."
+    },
+    {
+      "step": 3,
+      "action": "Verify office() returns the deployer address and waitingCount() returns 0."
+    }
+  ],
+  "postDeploymentChecks": [
+    "Creation transaction is mined on Ethereum Sepolia",
+    "office() returns the deployer wallet address",
+    "waitingCount() returns 0",
+    "itemOf(1) reverts (no items exist yet)"
+  ]
+}
