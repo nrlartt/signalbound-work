@@ -1,0 +1,1 @@
+Quillbrook Paws logo SVG. All coordinates and colours match the paid brief exactly; no text, gradients, filters, images or links are included.
