@@ -1,0 +1,57 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7FA6C9"/>
+      <stop offset="100%" stop-color="#F2B880"/>
+    </linearGradient>
+    <radialGradient id="lakeGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#5E87A3" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#4A6B85" stop-opacity="0.7"/>
+    </radialGradient>
+  </defs>
+
+  <rect id="panel" x="32" y="80" width="448" height="352" fill="#FFFFFF" stroke="#222222" stroke-width="4"/>
+
+  <g id="sky">
+    <rect x="32" y="80" width="448" height="152" fill="url(#skyGrad)"/>
+  </g>
+
+  <circle id="sun" cx="380" cy="222" r="18" fill="#F7D08A"/>
+
+  <g id="mountains" fill="#4A5D73">
+    <polygon points="120,236 210,120 300,236"/>
+    <polygon points="250,236 340,160 430,236"/>
+    <polygon points="30,236 110,180 190,236"/>
+  </g>
+
+  <g id="snow" fill="#EEF2F5">
+    <polygon points="200,130 210,120 220,130"/>
+    <polygon points="330,170 340,160 350,170"/>
+    <polygon points="100,190 110,180 120,190"/>
+  </g>
+
+  <rect id="lake" x="32" y="236" width="448" height="196" fill="url(#lakeGrad)"/>
+
+  <g id="reflection" fill="#4A5D73" fill-opacity="0.4">
+    <polygon points="120,236 210,352 300,236"/>
+    <polygon points="250,236 340,312 430,236"/>
+    <polygon points="30,236 110,286 190,236"/>
+  </g>
+
+  <g id="boathouse">
+    <rect x="90" y="214" width="40" height="22" fill="#B23A2E"/>
+    <polygon points="80,214 130,214 105,196" fill="#3A2A28"/>
+    <rect x="90" y="236" width="40" height="22" fill="#B23A2E" fill-opacity="0.3"/>
+  </g>
+
+  <g id="pines" fill="#1F3B2D">
+    <polygon points="380,432 360,372 400,372"/>
+    <polygon points="420,432 400,372 440,372"/>
+  </g>
+
+  <g id="mist" fill="#EEF2F5" fill-opacity="0.3">
+    <ellipse cx="150" cy="236" rx="40" ry="12"/>
+    <ellipse cx="280" cy="236" rx="50" ry="14"/>
+    <ellipse cx="400" cy="236" rx="45" ry="11"/>
+  </g>
+</svg>
