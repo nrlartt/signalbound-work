@@ -1,0 +1,32 @@
+{
+  "fetchedAt": "2026-12-14T10:25:09.805Z",
+  "requested": 2,
+  "ok": 2,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Snowdon",
+      "finalUrl": "https://en.wikipedia.org/wiki/Snowdon",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 608618,
+      "sha256": "b6ec7aa35ccbbe9c42bc9c92215016f7e764622b476c1095c389ed2621bc1c09",
+      "title": "Snowdon - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Snowdon_Mountain_Railway",
+      "finalUrl": "https://en.wikipedia.org/wiki/Snowdon_Mountain_Railway",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 461317,
+      "sha256": "25de78a96a6f03e3c126a11380b4bd92e4369f677f77ee5840b7d014e864067f",
+      "title": "Snowdon Mountain Railway - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
