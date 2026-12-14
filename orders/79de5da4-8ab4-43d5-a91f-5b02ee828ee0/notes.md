@@ -1,0 +1,1 @@
+The SVG uses exact ids, colors, and coordinates from the brief. All shapes stay within x 24-488 and y 24-488. No text, numbers, gradients, filters, scripts, or external references are included.

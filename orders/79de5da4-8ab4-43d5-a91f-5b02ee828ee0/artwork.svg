@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <circle id="sky" cx="256" cy="256" r="228" fill="#DCEEFB"/>
+  <circle id="cloud" cx="120" cy="340" r="28" fill="#FFFFFF"/>
+  <circle cx="160" cy="330" r="36" fill="#FFFFFF"/>
+  <circle cx="200" cy="340" r="28" fill="#FFFFFF"/>
+  <ellipse id="balloon" cx="256" cy="200" rx="110" ry="130" fill="#E4572E"/>
+  <ellipse id="stripes" cx="256" cy="200" rx="70" ry="130" fill="#F3A712"/>
+  <ellipse cx="256" cy="200" rx="30" ry="130" fill="#F3A712"/>
+  <line id="ropes" x1="186" y1="300" x2="226" y2="372" stroke="#5C4033" stroke-width="4"/>
+  <line x1="326" y1="300" x2="286" y2="372" stroke="#5C4033" stroke-width="4"/>
+  <rect id="basket" x="222" y="372" width="68" height="56" rx="6" ry="6" fill="#8B5A2B"/>
+</svg>
