@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="512" height="512" role="img" aria-labelledby="t d">
+  <title id="t">Garden Signal fox mascot</title>
+  <desc id="d">A small geometric orange fox sitting front-facing with a cream muzzle and belly, holding a glowing blue lantern in its right paw. Transparent background.</desc>
+  <!-- tail -->
+  <polygon points="96,222 36,212 20,152 58,172 92,196" fill="#F28C28"/>
+  <polygon points="20,152 27,178 50,170 58,172 40,160" fill="#FFF4E0"/>
+  <!-- body -->
+  <polygon points="100,148 156,148 178,228 78,228" fill="#F28C28"/>
+  <polygon points="128,158 152,228 104,228" fill="#FFF4E0"/>
+  <!-- feet -->
+  <polygon points="84,228 112,228 108,220 88,220" fill="#1E2A3A"/>
+  <polygon points="144,228 172,228 168,220 148,220" fill="#1E2A3A"/>
+  <!-- ears -->
+  <polygon points="74,80 80,28 116,70" fill="#F28C28"/>
+  <polygon points="182,80 176,28 140,70" fill="#F28C28"/>
+  <polygon points="85,48 104,68 84,74" fill="#1E2A3A"/>
+  <polygon points="171,48 152,68 172,74" fill="#1E2A3A"/>
+  <!-- head -->
+  <polygon points="74,80 90,68 166,68 182,80 128,152" fill="#F28C28"/>
+  <polygon points="76,100 128,110 180,100 128,152" fill="#FFF4E0"/>
+  <!-- face -->
+  <circle cx="106" cy="92" r="5.5" fill="#1E2A3A"/>
+  <circle cx="150" cy="92" r="5.5" fill="#1E2A3A"/>
+  <circle cx="108" cy="90" r="1.8" fill="#FFF4E0"/>
+  <circle cx="152" cy="90" r="1.8" fill="#FFF4E0"/>
+  <polygon points="120,136 136,136 128,147" fill="#1E2A3A"/>
+  <!-- lantern glow -->
+  <circle cx="198" cy="200" r="34" fill="#2F6BFF" opacity="0.25"/>
+  <!-- lantern handle -->
+  <path d="M190 180 Q198 158 206 180" fill="none" stroke="#1E2A3A" stroke-width="4" stroke-linecap="round"/>
+  <!-- lantern body -->
+  <polygon points="186,184 210,184 204,177 192,177" fill="#1E2A3A"/>
+  <polygon points="188,186 208,186 212,216 184,216" fill="#2F6BFF"/>
+  <polygon points="188,186 194,186 192,216 184,216" fill="#9CC3FF" opacity="0.6"/>
+  <polygon points="198,192 204,202 198,210 192,202" fill="#FFF4E0"/>
+  <rect x="182" y="216" width="32" height="6" fill="#1E2A3A"/>
+  <!-- arm and paw -->
+  <polygon points="142,160 160,150 198,168 190,182" fill="#F28C28"/>
+  <circle cx="198" cy="172" r="8" fill="#1E2A3A"/>
+  <circle cx="198" cy="171" r="6" fill="#F28C28"/>
+</svg>
