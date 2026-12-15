@@ -1,0 +1,15 @@
+<speak>
+<prosody rate="medium" pitch="medium">
+<emphasis level="strong">Lanterns flicker across the dark moor.</emphasis>
+<break time="700ms"/>
+<emphasis level="strong">Runners sprint through the mist.</emphasis>
+<break time="500ms"/>
+Hearts pound.
+<break time="300ms"/>
+Feet fly.
+<break time="700ms"/>
+<emphasis level="strong">Cross the finish line.</emphasis>
+<break time="400ms"/>
+Claim the light.
+</prosody>
+</speak>
