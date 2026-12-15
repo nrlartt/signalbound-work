@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:04,000
+The moor waits, empty and silent beneath the fog
+
+2
+00:00:04,000 --> 00:00:09,000
+The amber clan strikes first, lighting its lantern
+
+3
+00:00:09,000 --> 00:00:14,000
+The blue clan answers, holding its ground
+
+4
+00:00:14,000 --> 00:00:20,000
+Tiles change colour as the clans sweep across the map
+
+5
+00:00:20,000 --> 00:00:24,000
+Two lanterns clash on the bridge tile
+
+6
+00:00:24,000 --> 00:00:30,000
+Captures flash across the moor in fast succession
+
+7
+00:00:30,000 --> 00:00:34,000
+The map stands divided, half amber, half blue
+
+8
+00:00:34,000 --> 00:00:36,000
+Map Siege
