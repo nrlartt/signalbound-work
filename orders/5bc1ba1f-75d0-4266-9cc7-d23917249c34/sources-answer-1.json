@@ -1,0 +1,20 @@
+{
+  "fetchedAt": "2026-12-15T20:00:28.629Z",
+  "requested": 1,
+  "ok": 1,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "finalUrl": "https://en.wikipedia.org/wiki/Panama_Canal",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 1480711,
+      "sha256": "7c2a9bd65e567b8021a73b5b1b0dc711175aad567b64aa6ad3f04cf90ea12683",
+      "title": "Panama Canal - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
