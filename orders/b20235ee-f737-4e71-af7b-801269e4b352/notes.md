@@ -1,0 +1,1 @@
+SVG composed at 512x512 viewBox; service renders to 1024x1024 PNG. All elements stay within x 24-488 and y 24-488. No scripts, filters, images, or external references.
