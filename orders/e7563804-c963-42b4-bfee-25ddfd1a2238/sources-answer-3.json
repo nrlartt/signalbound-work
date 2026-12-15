@@ -1,0 +1,20 @@
+{
+  "fetchedAt": "2026-12-15T11:29:38.237Z",
+  "requested": 1,
+  "ok": 1,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Bitcoin",
+      "finalUrl": "https://en.wikipedia.org/wiki/Bitcoin",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 915240,
+      "sha256": "2261e5ac201af9ed55d6348da7d0aa6b994e71effa6a065543027156c45437e2",
+      "title": "Bitcoin - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
