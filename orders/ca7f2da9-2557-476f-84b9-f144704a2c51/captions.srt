@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:03,000
+Rain-slicked Tokyo. Midnight. The circuit is waiting.
+
+2
+00:00:03,000 --> 00:00:08,000
+Neon Drift Circuit.
+
+3
+00:00:08,000 --> 00:00:13,000
+Race cybernetic hydrofoils through glowing canal tracks.
+
+4
+00:00:13,000 --> 00:00:18,000
+Chain drift combos and multiply your score.
+
+5
+00:00:18,000 --> 00:00:24,000
+Hit the boost and own the night.
+
+6
+00:00:24,000 --> 00:00:29,000
+Climb the leaderboard and dominate the rivalry.
+
+7
+00:00:29,000 --> 00:00:36,000
+Customize your ride with unique liveries.
+
+8
+00:00:36,000 --> 00:00:42,000
+Cross the finish and unlock onchain-verified seasonal trophies.
+
+9
+00:00:42,000 --> 00:00:45,000
+Neon Drift Circuit. Available now in your browser.
