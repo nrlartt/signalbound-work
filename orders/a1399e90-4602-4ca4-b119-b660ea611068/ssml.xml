@@ -1,0 +1,7 @@
+<speak>
+  <p><prosody rate="medium"><emphasis level="strong">Helios Relay launches on Ethereum Sepolia.</emphasis></prosody></p>
+  <p><break time="400ms"/><prosody rate="medium">An open community RPC latency and block-health telemetry network.</prosody></p>
+  <p><break time="400ms"/><prosody rate="medium">It measures node response times and block health across the testnet.</prosody></p>
+  <p><break time="400ms"/><prosody rate="medium"><emphasis level="strong">Sepolia test pools carry no real-money value.</emphasis></prosody></p>
+  <p><break time="400ms"/><prosody rate="medium"><say-as interpret-as="characters">Join</say-as> the network. Start measuring. Build with confidence.</prosody></p>
+</speak>
