@@ -1,0 +1,16 @@
+{
+  "product": "signalbound-managed-media",
+  "kind": "video",
+  "file": "video.mp4",
+  "mediaType": "video/mp4",
+  "sha256": "bcde9b842682140d156925a5a8df29ff59bb7c5dfbc62997c8bd7814bd57adf2",
+  "bytes": 716421,
+  "model": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+  "modelRevision": "0fad780a534b6463e45facd96134c9f345acfa5b",
+  "renderRevision": 1,
+  "renderer": "local-media-worker",
+  "releasePath": "/api/jobs/9d0bc7c0-c5af-4ba3-8062-97129cdedf4f/media/file",
+  "durationSeconds": 5.0625,
+  "width": 832,
+  "height": 480
+}
