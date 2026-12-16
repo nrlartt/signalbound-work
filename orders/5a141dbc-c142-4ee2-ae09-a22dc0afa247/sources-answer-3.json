@@ -1,0 +1,32 @@
+{
+  "fetchedAt": "2026-12-16T08:14:49.992Z",
+  "requested": 2,
+  "ok": 2,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://ethereum.org/en/developers/docs/networks/",
+      "finalUrl": "https://ethereum.org/developers/docs/networks/",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 453419,
+      "sha256": "0825d182ef4377981c1f1b20a47797d52eeee113826277abacbf8e9a5853c498",
+      "title": "Networks | ethereum.org",
+      "excerptChars": 4500,
+      "error": null
+    },
+    {
+      "url": "https://eips.ethereum.org/EIPS/eip-1559",
+      "finalUrl": "https://eips.ethereum.org/EIPS/eip-1559",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 65732,
+      "sha256": "453b293845f8faac282a468be0c01594f0a785dde3af34947ee676c085e011b7",
+      "title": "EIP-1559: Fee market change for ETH 1.0 chain",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
