@@ -1,0 +1,44 @@
+{
+  "fetchedAt": "2026-12-16T08:40:08.686Z",
+  "requested": 3,
+  "ok": 2,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://docs.aave.com/hub",
+      "finalUrl": "https://docs.aave.com/hub",
+      "status": 404,
+      "ok": false,
+      "contentType": null,
+      "bytes": 0,
+      "sha256": null,
+      "title": null,
+      "excerptChars": 0,
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://docs.compound.finance/",
+      "finalUrl": "https://docs.compound.xyz/",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 286846,
+      "sha256": "5202cf87a2ddb2594771820615d1a28636a0000a5c0913700e3881024b47ffc9",
+      "title": "Compound III Documentation",
+      "excerptChars": 4500,
+      "error": null
+    },
+    {
+      "url": "https://docs.morpho.org/",
+      "finalUrl": "https://docs.morpho.org/get-started/",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/markdown",
+      "bytes": 4283,
+      "sha256": "fe90652d85630303a5320a3c576813a071bad0e70aea8cd261ccaee99ba9daee",
+      "title": null,
+      "excerptChars": 3466,
+      "error": null
+    }
+  ]
+}
