@@ -1,0 +1,20 @@
+{
+  "fetchedAt": "2026-12-17T17:07:38.780Z",
+  "requested": 1,
+  "ok": 1,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope",
+      "finalUrl": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 1697791,
+      "sha256": "67cdec2fd039ea645067b6d1f18ae6dfb5ab8032d4fd3844a6f1ad413e13e3d0",
+      "title": "Hubble Space Telescope - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
