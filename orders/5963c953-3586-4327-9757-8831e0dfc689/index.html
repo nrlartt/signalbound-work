@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SignalBook guestbook for the Cindervale Print Cooperative, reading live entries from the deployed Sepolia contract.">
+<title>SignalBook — Cindervale Print Cooperative Guestbook</title>
+<style>
+:root {
+  --bg: #0f172a;
+  --panel: #1e293b;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #22d3ee;
+  --danger: #ef4444;
+  --ok: #22c55e;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.5; min-height: 100vh; }
+body { padding: 1rem; }
+header { max-width: 720px; margin: 0 auto 1.5rem; }
+h1 { font-size: 1.5rem; margin: 0 0 0.25rem; letter-spacing: -0.01em; }
+p.subtitle { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.status { role: status; aria-live: polite; margin: 0 0 1rem; padding: 0.75rem 1rem; border-radius: 0.5rem; background: var(--panel); color: var(--muted); font-size: 0.9rem; }
+.status.loading { color: var(--accent); }
+.status.error { color: var(--danger); }
+.status.ok { color: var(--ok); }
+.grid { display: grid; grid-template-columns: 1fr; gap: 1rem; max-width: 720px; margin: 0 auto; }
+@media (min-width: 600px) { .grid { grid-template-columns: 1fr 1fr; } }
+.card { background: var(--panel); border: 1px solid #334155; border-radius: 0.75rem; padding: 1.25rem; }
+.card h2 { margin: 0 0 1rem; font-size: 1.1rem; color: var(--accent); }
+.row { display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap; }
+label { font-size: 0.85rem; color: var(--muted); white-space: nowrap; }
+.value { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9rem; color: var(--text); word-break: break-all; }
+button { appearance: none; border: none; border-radius: 0.5rem; padding: 0.6rem 1rem; font-size: 0.95rem; font-weight: 600; cursor: pointer; background: var(--accent); color: #000; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.secondary { background: #334155; color: var(--text); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.entries { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
+.entry { border: 1px solid #334155; border-radius: 0.5rem; padding: 0.75rem; background: #0f172a; }
+.entry .id { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.25rem; }
+.entry .author { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.85rem; color: var(--accent); word-break: break-all; }
+.entry .message { margin-top: 0.4rem; font-size: 0.95rem; white-space: pre-wrap; }
+.empty { color: var(--muted); font-size: 0.95rem; text-align: center; padding: 1rem; }
+.network { font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; }
+</style>
+</head>
+<body>
+<header>
+<h1>SignalBook</h1>
+<p class="subtitle">Public guestbook for the Cindervale Print Cooperative</p>
+</header>
+<div class="status" id="status" role="status" aria-live="polite">Loading contract state…</div>
+<main class="grid">
+<section class="card">
+<h2>Contract</h2>
+<div class="row"><label>Address</label><div class="value" id="contractAddress">0x68BcEe3AC908BA80F8a249a551f5c8750D95632A</div></div>
+<div class="row"><label>Paused</label><span class="value" id="paused">…</span></div>
+<div class="row"><label>Entry count</label><span class="value" id="entryCount">…</span></div>
+<div class="row"><label>Owner</label><div class="value" id="owner">…</div></div>
+<div class="network">Ethereum Sepolia • chain ID 11155111</div>
+</section>
+<section class="card">
+<h2>Connect wallet</h2>
+<div class="row"><button id="connect">Connect Wallet</button><span id="account" class="value" style="flex:1; min-width: 0;">Not connected</span></div>
+</section>
+<section class="card">
+<h2>Entries</h2>
+<ul id="entries" class="entries"></ul>
+<p id="entriesEmpty" class="empty" hidden>No entries yet.</p>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

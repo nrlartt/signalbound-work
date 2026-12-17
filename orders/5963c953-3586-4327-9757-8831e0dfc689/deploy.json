@@ -1,0 +1,18 @@
+{
+  "contract": "SignalBook",
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "constructorArguments": [],
+  "requiredAccounts": [
+    {
+      "role": "owner",
+      "description": "The wallet that deploys the contract; becomes the immutable owner and can remove entries and set paused."
+    }
+  ],
+  "steps": [
+    "Deploy SignalBook to Ethereum Sepolia with no constructor arguments.",
+    "Record the deployed contract address.",
+    "Verify owner, paused and entryCount on-chain.",
+    "Publish the guestbook website bound to the deployed address."
+  ]
+}
