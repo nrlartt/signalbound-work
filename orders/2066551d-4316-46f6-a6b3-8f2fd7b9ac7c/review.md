@@ -1,0 +1,26 @@
+VERDICT: PASS
+
+# Independent review
+
+
+OBSERVATION: src/FlintCounterHook.sol line 10 declares `contract FlintCounterHook is BaseHook` and line 13 calls `BaseHook(manager)` in the constructor, binding the hook to the configured PoolManager (source: src/FlintCounterHook.sol:10,13).
+OBSERVATION: src/FlintCounterHook.sol line 16 declares `getHookPermissions()` as a public pure override returning `Hooks.Permissions` with only `p.afterSwap = true` set, so only afterSwap is enabled (source: src/FlintCounterHook.sol:16-18).
+OBSERVATION: src/FlintCounterHook.sol lines 21-26 declare `_beforeSwap` as an internal override returning `IHooks.beforeSwap.selector`, `BeforeSwapDeltaLibrary.ZERO_DELTA`, and `0`, so beforeSwap never increments swapCount (source: src/FlintCounterHook.sol:21-26).
+OBSERVATION: src/FlintCounterHook.sol lines 28-33 declare `_afterSwap` as an internal override that reads `swapCount` into `previousCount`, assigns `swapCount = previousCount + 1`, and returns `(IHooks.afterSwap.selector, 0)` (source: src/FlintCounterHook.sol:28-33).
+OBSERVATION: src/FlintCounterHook.sol lines 35-40 declare `reset()` as external, reverting `NotOwner()` when `msg.sender != owner`, otherwise storing `previousCount = swapCount`, setting `swapCount = 0`, and emitting `Reset(owner, previousCount)` (source: src/FlintCounterHook.sol:35-40).
+OBSERVATION: test/FlintCounterHookTest.t.sol lines 44-52 call `hook.afterSwap` twice under `vm.prank(address(poolManager))` and assert `swapCount == 2` (source: test/FlintCounterHookTest.t.sol:44-52).
+OBSERVATION: test/FlintCounterHookTest.t.sol lines 54-58 call `hook.beforeSwap` once under `vm.prank(address(poolManager))` and assert `swapCount == 0` (source: test/FlintCounterHookTest.t.sol:54-58).
+OBSERVATION: test/FlintCounterHookTest.t.sol lines 60-65 call `hook.afterSwap` under `vm.prank(makeAddr("notPoolManager"))` and expect revert with `ImmutableState.NotPoolManager.selector` (source: test/FlintCounterHookTest.t.sol:60-65).
+OBSERVATION: test/FlintCounterHookTest.t.sol lines 67-75 call `hook.reset()` under `vm.prank(makeAddr("notOwner"))` after one increment, expect revert with `FlintCounterHook.NotOwner.selector`, and assert `swapCount == 1` (source: test/FlintCounterHookTest.t.sol:67-75).
+OBSERVATION: test/FlintCounterHookTest.t.sol lines 77-86 call `hook.reset()` under `vm.prank(owner)` after one increment, expect `Reset(owner, 1)`, and assert `swapCount == 0` (source: test/FlintCounterHookTest.t.sol:77-86).
+OBSERVATION: test/FlintCounterHookTest.t.sol lines 88-92 declare `FlintCounterHookTestHarness` extending `FlintCounterHook`, passing `(manager, _owner)` to `FlintCounterHook(manager, _owner)`, and overriding `validateHookAddress` (source: test/FlintCounterHookTest.t.sol:88-92).
+INFERENCE: BaseHook's external `beforeSwap`/`afterSwap` wrappers enforce `onlyPoolManager`, so non-PoolManager callers revert through inherited behaviour before reaching `_afterSwap` (source: src/FlintCounterHook.sol:10; findings.md summary).
+INFERENCE: The constructor takes `IPoolManager manager` and `address _owner`, matching the brief's constructor signature (source: src/FlintCounterHook.sol:13).
+INFERENCE: No finding blocks delivery: swapCount increments only in afterSwap, beforeSwap leaves it unchanged, reset is owner-only and emits Reset with previousCount, callbacks return zero deltas, and non-PoolManager callers revert (source: src/FlintCounterHook.sol:16-40; test/FlintCounterHookTest.t.sol:44-86).
+UNKNOWN: Whether `forge build` and `forge test` pass for this exact packet, because the build and test outputs were recorded for step 1 but the sources were not re-executed in this review (source: findings.md states step 1 passed; this review did not run forge).
+UNKNOWN: Whether the deployed hook address, FLNT token, Uniswap v4 pool, and launch transaction exist on Ethereum Sepolia, because onchain delivery belongs to later steps and is not part of this review packet (source: findings.md scope note; README.md:4-7).
+outside the brief — non-blocking: src/FlintCounterHook.sol:35-40 uses an inline `if (msg.sender != owner) revert NotOwner();` instead of an `onlyOwner` modifier; the brief requires owner-only reset but does not mandate a modifier pattern (source: src/FlintCounterHook.sol:35-40).
+outside the brief — non-blocking: test/FlintCounterHookTest.t.sol:60-65 expects `ImmutableState.NotPoolManager.selector`; the brief requires non-PoolManager callers to revert but does not mandate which revert selector is used (source: test/FlintCounterHookTest.t.sol:60-65).
+outside the brief — non-blocking: README.md:4-7 references step scope and onchain deployment that belong to later steps; this review does not verify deployment, token, pool, or launch transaction (source: README.md:4-7).
+
+Summary: I reviewed the delivered FlintCounterHook source, Foundry tests, foundry.toml, README and findings.md against the paid brief, confirming afterSwap-only swapCount increment, PoolManager binding via BaseHook, owner-only reset emitting Reset, zero deltas, no swap blocking, and non-PoolManager revert, with tests covering each required behaviour. This step did not perform onchain deployment, token launch, pool creation, or launch transaction delivery, which belong to later steps.

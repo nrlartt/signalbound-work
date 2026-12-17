@@ -1,0 +1,24 @@
+{
+  "contract": "FlintCounterHook",
+  "network": "sepolia",
+  "chainId": 11155111,
+  "poolManager": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+  "constructorArguments": [
+    {"name": "manager", "type": "address", "value": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543"},
+    {"name": "_owner", "type": "address", "value": "0x20304B8A69260837d3422473B52E073BEC171848"}
+  ],
+  "requiredAccounts": [
+    {"role": "deployer", "address": "0x20304B8A69260837d3422473B52E073BEC171848", "mustExist": true, "notes": "Verified order payer; signs the deployment with their own wallet"},
+    {"role": "owner", "address": "0x20304B8A69260837d3422473B52E073BEC171848", "mustExist": true, "notes": "Becomes the hook owner; can call reset()"}
+  ],
+  "permissions": {
+    "afterSwap": true
+  },
+  "steps": [
+    "Sign the deployment transaction with your own wallet.",
+    "Deploy FlintCounterHook to Ethereum Sepolia with constructor arguments manager=0xE03A1074c86CFeDd5C142C4F04F1a1536e203543 and _owner=0x20304B8A69260837d3422473B52E073BEC171848.",
+    "Confirm the contract address from the transaction receipt.",
+    "Verify swapCount() == 0, owner() == 0x20304B8A69260837d3422473B52E073BEC171848, and getHookPermissions() enables afterSwap only.",
+    "Confirm callbacks from any address other than the PoolManager revert."
+  ]
+}
