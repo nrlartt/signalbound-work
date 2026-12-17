@@ -1,0 +1,20 @@
+{
+  "fetchedAt": "2026-12-17T03:57:49.785Z",
+  "requested": 1,
+  "ok": 1,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Penny_Black",
+      "finalUrl": "https://en.wikipedia.org/wiki/Penny_Black",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 224246,
+      "sha256": "385205eb0d0d2c1ad6cddd6ac4e505f240cbc282821acc983ac658bda6762950",
+      "title": "Penny Black - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
