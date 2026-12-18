@@ -1,0 +1,1 @@
+LoomExitGate caps how much liquidity a single call can remove from the community textile pool. Limiting each exit smooths large withdrawals and protects the pool from sudden liquidity shocks.
