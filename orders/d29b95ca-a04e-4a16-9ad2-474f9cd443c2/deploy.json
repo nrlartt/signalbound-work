@@ -1,0 +1,53 @@
+{
+  "contract": "GuildPoolGate",
+  "network": "sepolia",
+  "chainId": 11155111,
+  "poolManager": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+  "constructorArguments": [
+    {
+      "name": "manager",
+      "type": "address",
+      "internalType": "contract IPoolManager",
+      "value": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543"
+    }
+  ],
+  "permissions": {
+    "beforeInitialize": true,
+    "beforeSwap": false,
+    "afterSwap": false,
+    "beforeAddLiquidity": false,
+    "afterAddLiquidity": false,
+    "beforeRemoveLiquidity": false,
+    "afterRemoveLiquidity": false,
+    "beforeDonate": false,
+    "afterDonate": false
+  },
+  "requiredAccountsOrRoles": [
+    {
+      "name": "deployer",
+      "description": "The wallet that signs and sends the deployment transaction; must hold Sepolia ETH for gas"
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "action": "Deploy GuildPoolGate to Sepolia via CREATE2 with a mined salt so the low 14 bits of the hook address equal 8192"
+    },
+    {
+      "step": 2,
+      "action": "Verify the deployed hook address low 14 bits equal exactly 8192"
+    },
+    {
+      "step": 3,
+      "action": "Call getHookPermissions() and confirm only beforeInitialize is true"
+    },
+    {
+      "step": 4,
+      "action": "Confirm the hook is bound to PoolManager 0xE03A1074c86CFeDd5C142C4F04F1a1536e203543"
+    },
+    {
+      "step": 5,
+      "action": "Record the deployment transaction hash, CREATE2 salt, and hook address"
+    }
+  ]
+}
