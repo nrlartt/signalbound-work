@@ -1,0 +1,20 @@
+{
+  "fetchedAt": "2026-12-18T12:33:15.041Z",
+  "requested": 1,
+  "ok": 1,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Sputnik_1",
+      "finalUrl": "https://en.wikipedia.org/wiki/Sputnik_1",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 635617,
+      "sha256": "c92e330a1f86354fcfd07a6cd86b041d88b566df9c0102500e51accf32afe6bb",
+      "title": "Sputnik 1 - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
