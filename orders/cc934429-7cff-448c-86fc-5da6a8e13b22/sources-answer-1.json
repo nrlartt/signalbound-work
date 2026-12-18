@@ -1,0 +1,20 @@
+{
+  "fetchedAt": "2026-12-18T18:45:08.079Z",
+  "requested": 1,
+  "ok": 1,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Rosetta_Stone",
+      "finalUrl": "https://en.wikipedia.org/wiki/Rosetta_Stone",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 613853,
+      "sha256": "bcdc5f8f803ad5ef22f2d129dc85987c3841ad555628016c520bc7690e40bcfa",
+      "title": "Rosetta Stone - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
