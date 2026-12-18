@@ -1,0 +1,38 @@
+{
+  "contract": "DyeLotBook",
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "constructorArguments": [],
+  "requiredAccounts": [
+    {
+      "role": "masterDyer",
+      "description": "The deployer address that becomes the contract's masterDyer and the only address allowed to record and flag lots."
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "action": "Deploy DyeLotBook to Ethereum Sepolia with no constructor arguments."
+    },
+    {
+      "step": 2,
+      "action": "Verify the creation transaction is mined on chain 11155111."
+    },
+    {
+      "step": 3,
+      "action": "Check that masterDyer() returns the deployer address."
+    },
+    {
+      "step": 4,
+      "action": "Check that lotCount() returns 0."
+    },
+    {
+      "step": 5,
+      "action": "Check that lightfastCount() returns 0."
+    },
+    {
+      "step": 6,
+      "action": "Record the verified Sepolia address, creation transaction hash, and block number."
+    }
+  ]
+}
