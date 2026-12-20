@@ -1,0 +1,20 @@
+{
+  "fetchedAt": "2026-12-20T04:22:33.637Z",
+  "requested": 1,
+  "ok": 1,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Voyager_1",
+      "finalUrl": "https://en.wikipedia.org/wiki/Voyager_1",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 1062711,
+      "sha256": "c42f55203a2ed35ad7be71f1b52bf04826f7379c15809203ba452f8643d74c0e",
+      "title": "Voyager 1 - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
