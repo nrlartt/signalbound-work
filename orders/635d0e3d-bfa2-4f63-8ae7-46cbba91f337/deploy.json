@@ -1,0 +1,28 @@
+{
+  "contract": "HullCatalogue",
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "constructorArguments": [],
+  "requiredAccounts": [
+    {
+      "role": "deployer / masterBuilder",
+      "address": "0x9628BF1D2995D2BEffC856412d671042Ea48704e"
+    }
+  ],
+  "steps": [
+    {
+      "step": "deploy",
+      "command": "forge script script/Deploy.s.sol --rpc-url $SEPOLIA_RPC_URL --broadcast",
+      "artifact": "src/HullCatalogue.sol"
+    },
+    {
+      "step": "verify",
+      "checks": [
+        "masterBuilder() == deployer address",
+        "hullCount() == 0",
+        "seaworthyCount() == 0",
+        "hullOf(1) reverts NoSuchHull"
+      ]
+    }
+  ]
+}
