@@ -1,0 +1,32 @@
+{
+  "fetchedAt": "2026-12-21T12:16:50.088Z",
+  "requested": 2,
+  "ok": 2,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://mathdb.com/p/315901/lehmer-s-conjecture",
+      "finalUrl": "https://mathdb.com/p/t9008ea992b3/lehmer-s-problem-on-the-mahler-measure",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 101540,
+      "sha256": "9f71d158122a5255ba259e0ad05d5daaf5b26a0ff0b4898bde7e3b975adb309e",
+      "title": "Lehmer's problem on the Mahler measure | MathDB",
+      "excerptChars": 4500,
+      "error": null
+    },
+    {
+      "url": "https://github.com/TheJustinSunPrize/awards/blob/main/problems/catalog-0001-0100.md#JSP-000025",
+      "finalUrl": "https://github.com/TheJustinSunPrize/awards/blob/main/problems/catalog-0001-0100.md#JSP-000025",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 1105142,
+      "sha256": "63f5d01507c24b11b91d941976959b48e2c571a13de1e592b4ea04866eab6eb0",
+      "title": "awards/problems/catalog-0001-0100.md at main · TheJustinSunPrize/awards · GitHub",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
