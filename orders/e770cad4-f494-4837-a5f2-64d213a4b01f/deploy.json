@@ -1,0 +1,28 @@
+{
+  "contract": "WaxDipCapHook",
+  "network": "sepolia",
+  "chainId": 11155111,
+  "constructorArguments": [
+    {
+      "name": "_manager",
+      "type": "address",
+      "value": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543"
+    },
+    {
+      "name": "_maxSwapWei",
+      "type": "uint256",
+      "value": "1000000000000000000"
+    }
+  ],
+  "permissions": {
+    "beforeSwap": true
+  },
+  "poolManager": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+  "followupSteps": [
+    "Verify hook.maxSwapWei() returns 1000000000000000000",
+    "Confirm cappedChecks starts at 0",
+    "Observe below-cap swaps increment cappedChecks and emit CapCleared",
+    "Observe at-cap swap passes and emits CapCleared",
+    "Confirm above-cap swap reverts SwapExceedsCap"
+  ]
+}
