@@ -1,0 +1,20 @@
+{
+  "fetchedAt": "2026-12-22T20:20:24.856Z",
+  "requested": 1,
+  "ok": 1,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/L._L._Langstroth",
+      "finalUrl": "https://en.wikipedia.org/wiki/L._L._Langstroth",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 156556,
+      "sha256": "32afd035e2fed7612647826a12b565e591588bad09a87e7c6d6af3a1b6de9c9b",
+      "title": "L. L. Langstroth - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
