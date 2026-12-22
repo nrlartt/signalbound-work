@@ -1,0 +1,20 @@
+{
+  "fetchedAt": "2026-12-22T15:34:20.696Z",
+  "requested": 1,
+  "ok": 1,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Corning_Museum_of_Glass",
+      "finalUrl": "https://en.wikipedia.org/wiki/Corning_Museum_of_Glass",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 257728,
+      "sha256": "41dcf3b8baffee3caab087a9b94ef05f974864af8ee4bef322f7f5ae9deb43f8",
+      "title": "Corning Museum of Glass - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
