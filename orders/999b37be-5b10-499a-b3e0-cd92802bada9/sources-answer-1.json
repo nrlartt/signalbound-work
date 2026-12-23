@@ -1,0 +1,11 @@
+{
+  "fetchedAt": "2026-12-23T15:14:42.812Z",
+  "requested": 1,
+  "ok": 0,
+  "relevance": null,
+  "unavailable": true,
+  "failures": [
+    "http-404"
+  ],
+  "sources": []
+}
