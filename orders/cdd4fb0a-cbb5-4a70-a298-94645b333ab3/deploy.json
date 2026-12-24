@@ -1,0 +1,35 @@
+{
+  "contract": "ThermalSlippageGate",
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "poolManager": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+  "constructorArguments": [
+    {"name": "_manager", "type": "address", "value": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543"},
+    {"name": "_minSqrtPriceX96", "type": "uint160", "value": "4295128740"},
+    {"name": "_maxSqrtPriceX96", "type": "uint160", "value": "1461446703485210103287273052203988822378723970340"}
+  ],
+  "permissions": {
+    "beforeSwap": true,
+    "afterSwap": false,
+    "beforeInitialize": false,
+    "afterInitialize": false,
+    "beforeAddLiquidity": false,
+    "afterAddLiquidity": false,
+    "beforeRemoveLiquidity": false,
+    "afterRemoveLiquidity": false,
+    "beforeDonate": false,
+    "afterDonate": false
+  },
+  "preDeploymentAccounts": [
+    {"role": "deployer", "description": "The customer wallet that signs and sends the deployment transaction; no private key or credential is stored here"}
+  ],
+  "steps": [
+    {"step": 1, "action": "Confirm Ethereum Sepolia (chain ID 11155111) is the target network"},
+    {"step": 2, "action": "Confirm PoolManager 0xE03A1074c86CFeDd5C142C4F04F1a1536e203543 is live"},
+    {"step": 3, "action": "Deploy ThermalSlippageGate with the constructor arguments above using the mined CREATE2 salt whose low 14 bits are 0x0080"},
+    {"step": 4, "action": "Record the hook address, transaction hash and block confirmation"},
+    {"step": 5, "action": "Verify getHookPermissions() enables only beforeSwap"},
+    {"step": 6, "action": "Verify minSqrtPriceX96() and maxSqrtPriceX96() match the constructor arguments"},
+    {"step": 7, "action": "Verify out-of-band swaps revert with PriceLimitOutOfBand and in-band swaps increment guardedSwaps and emit BandAccepted"}
+  ]
+}
