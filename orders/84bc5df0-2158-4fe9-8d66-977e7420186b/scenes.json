@@ -1,0 +1,42 @@
+{
+  "project": "Four Kelvin Sky: 20 Seconds at Chajnantor",
+  "total_runtime_seconds": 20,
+  "scenes": [
+    {
+      "scene": 1,
+      "time_range_seconds": "0-5",
+      "camera_movement": "Slow push-in toward the dish array.",
+      "visual_composition": "Wide shot of the Atacama plateau at twilight; dish silhouettes against a fading sky; distant mountain ridgeline.",
+      "lighting_and_color_palette": "Ochre desert basalt and deep Andean night indigo; fading violet twilight above the horizon.",
+      "subtle_motion_beats": "Dish surfaces begin to awaken; faint mechanical hum implied by slow head tilts; stars first appear overhead.",
+      "on_screen_caption": "Chajnantor dishes awaken at twilight."
+    },
+    {
+      "scene": 2,
+      "time_range_seconds": "5-10",
+      "camera_movement": "Tracking pan following the dishes as they slew.",
+      "visual_composition": "Multiple parabolic dishes moving in unison; Milky Way arching across the sky behind them.",
+      "lighting_and_color_palette": "Deep Andean night indigo; soft starlight on dish edges; Milky Way dust lanes in pale silver.",
+      "subtle_motion_beats": "Synchronized parabolic slew across the sky; dishes lock into new pointing positions.",
+      "on_screen_caption": "Dishes slew across the Milky Way."
+    },
+    {
+      "scene": 3,
+      "time_range_seconds": "10-15",
+      "camera_movement": "Macro push-in into the receiver horn aperture.",
+      "visual_composition": "Extreme close-up of the 4 K cryogenic receiver horn interior; submillimeter wavefronts entering the throat.",
+      "lighting_and_color_palette": "Cool cryogenic blues and whites; faint glow within the horn; deep shadow at the aperture rim.",
+      "subtle_motion_beats": "Wavefronts ripple into the horn; receiver locks onto submillimeter waves.",
+      "on_screen_caption": "Four-kelvin horn locks on waves."
+    },
+    {
+      "scene": 4,
+      "time_range_seconds": "15-20",
+      "camera_movement": "Slow zoom out from the resolving image.",
+      "visual_composition": "Glowing golden-cyan interferometric fringe pattern sharpening into a spiral galaxy.",
+      "lighting_and_color_palette": "Glowing cyan interferometry arcs with golden highlights; dark space background.",
+      "subtle_motion_beats": "Fringes converge and resolve; spiral arms emerge from interference pattern.",
+      "on_screen_caption": "Golden-cyan fringes resolve a galaxy."
+    }
+  ]
+}
