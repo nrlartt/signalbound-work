@@ -1,0 +1,44 @@
+{
+  "fetchedAt": "2026-12-24T19:45:53.393Z",
+  "requested": 3,
+  "ok": 2,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Trieste_(bathyscaphe",
+      "finalUrl": "https://en.wikipedia.org/wiki/Trieste_(bathyscaphe",
+      "status": 404,
+      "ok": false,
+      "contentType": null,
+      "bytes": 0,
+      "sha256": null,
+      "title": null,
+      "excerptChars": 0,
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/DSV_Alvin",
+      "finalUrl": "https://en.wikipedia.org/wiki/DSV_Alvin",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 593530,
+      "sha256": "97fc143b0d15f46b31344c6ed1d5025ca97bbcf59901383d4192e970c847077b",
+      "title": "DSV Alvin - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Deepsea_Challenger",
+      "finalUrl": "https://en.wikipedia.org/wiki/Deepsea_Challenger",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 600927,
+      "sha256": "2a983a625e96d5fcba226cc41ed0787c3462eb0610ac4a2e309c8dc3f50f6824",
+      "title": "Deepsea Challenger - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
