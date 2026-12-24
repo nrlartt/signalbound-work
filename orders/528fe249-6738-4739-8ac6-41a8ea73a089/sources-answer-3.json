@@ -1,0 +1,20 @@
+{
+  "fetchedAt": "2026-12-24T19:46:47.077Z",
+  "requested": 1,
+  "ok": 1,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Mariana_Trench",
+      "finalUrl": "https://en.wikipedia.org/wiki/Mariana_Trench",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 457796,
+      "sha256": "be602a3482b7686bf0c11eb6cc4f1a6316e9c31dc10fa5193878c9817242188d",
+      "title": "Mariana Trench - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
