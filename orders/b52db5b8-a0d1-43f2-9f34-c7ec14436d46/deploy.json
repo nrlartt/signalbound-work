@@ -1,0 +1,31 @@
+{
+  "contract": "SolarDispatchCapHook",
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "constructorArguments": [
+    {
+      "name": "_manager",
+      "type": "address",
+      "value": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543"
+    },
+    {
+      "name": "_maxSingleSwap",
+      "type": "uint256",
+      "value": "1000000000000000000"
+    }
+  ],
+  "poolManager": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+  "permissions": {
+    "beforeSwap": true
+  },
+  "requiredAccountsOrRoles": [
+    "Customer deployer wallet with Sepolia ETH for gas",
+    "Existing Sepolia PoolManager at 0xE03A1074c86CFeDd5C142C4F04F1a1536e203543"
+  ],
+  "stepsAfterDeployment": [
+    "Verify the deployed address has low 14 bits 0x0080.",
+    "Verify getHookPermissions() enables only beforeSwap.",
+    "Verify maxSingleSwap is 1000000000000000000.",
+    "Record the Sepolia hook address, CREATE2 salt, and deployment transaction hash in README.md."
+  ]
+}
