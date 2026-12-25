@@ -1,0 +1,12 @@
+{
+  "name": "krafla-v4-pool-archiver",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "viem": "2.57.16"
+  }
+}
