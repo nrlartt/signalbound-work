@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ChainBeasts Arena is an original crypto creature battle game on Ethereum Sepolia with wallet-connected beast collection and leaderboard reads.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>ChainBeasts Arena</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="play.html">Play</a>
+      <a href="collection.html">Collection</a>
+      <a href="leaderboard.html">Leaderboard</a>
+    </nav>
+  </header>
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">ChainBeasts Arena</h1>
+      <p>Summon crypto beasts, battle other players, and climb the public leaderboard on Ethereum Sepolia.</p>
+      <div class="wallet-panel" aria-labelledby="wallet-title">
+        <h2 id="wallet-title">Wallet</h2>
+        <button id="connect-wallet" type="button">Connect Wallet</button>
+        <button id="disconnect-wallet" type="button">Disconnect Wallet</button>
+        <p id="wallet-account" class="wallet-account">Not connected</p>
+        <p id="wallet-network" class="wallet-network">Network: unknown</p>
+      </div>
+    </section>
+    <section class="contract-panel" aria-labelledby="contract-title">
+      <h2 id="contract-title">Contract State</h2>
+      <p id="contract-address" class="contract-address">0x89Cd68d432B3B84B438a5c0303aAba980Cd0365B</p>
+      <dl class="contract-stats">
+        <div><dt>Beasts</dt><dd id="beast-count">-</dd></div>
+        <div><dt>Battles</dt><dd id="battle-count">-</dd></div>
+        <div><dt>Players</dt><dd id="player-count">-</dd></div>
+      </dl>
+      <button id="retry-read" type="button">Retry</button>
+      <p id="live-status" role="status" aria-live="polite">Loading contract state...</p>
+    </section>
+    <section class="leaderboard-preview" aria-labelledby="leaderboard-title">
+      <h2 id="leaderboard-title">Leaderboard</h2>
+      <div id="leaderboard-empty" class="empty-state" hidden>No beasts yet.</div>
+      <ol id="leaderboard-list" class="leaderboard-list"></ol>
+    </section>
+    <section class="beasts-panel" aria-labelledby="beasts-title">
+      <h2 id="beasts-title">Summoned Beasts</h2>
+      <div id="beasts-empty" class="empty-state" hidden>No beasts yet.</div>
+      <ul id="beasts-list" class="leaderboard-list"></ul>
+    </section>
+  </main>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

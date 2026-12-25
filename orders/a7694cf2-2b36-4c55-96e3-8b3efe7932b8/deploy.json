@@ -1,0 +1,129 @@
+{
+  "contract": "ChainBeasts",
+  "contractName": "ChainBeasts",
+  "contractPath": "src/ChainBeasts.sol",
+  "contractType": "ERC721 game contract",
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "deploymentStatus": "not_deployed",
+  "deployedAddress": null,
+  "deployer": null,
+  "transactionHash": null,
+  "blockNumber": null,
+  "compiler": {
+    "solcVersion": "0.8.24",
+    "optimizer": true,
+    "optimizerRuns": 200
+  },
+  "constructorSignature": "ChainBeasts()",
+  "constructorArguments": [],
+  "compiledContracts": [
+    {
+      "contract": "BattleRules",
+      "path": "src/BattleRules.sol",
+      "constructorInputs": [],
+      "notes": "Internal Solidity library compiled into the project; not deployed as a separate contract."
+    },
+    {
+      "contract": "ChainBeasts",
+      "path": "src/ChainBeasts.sol",
+      "constructorInputs": [],
+      "notes": "The only contract that goes live. Constructor has no inputs."
+    }
+  ],
+  "accountsRequiredBeforeDeployment": [
+    {
+      "role": "deployer",
+      "address": null,
+      "description": "The customer's Ethereum Sepolia account that signs and pays for the deployment. It must exist and hold Sepolia ETH for gas. No deployer address is recorded here because the customer signs the deployment with their own wallet and it has not been performed by this package."
+    },
+    {
+      "role": "verified-order-payer-reference",
+      "address": "0x9ec5647F6F553cFC734c3E8D54B6c0C36585E3e6",
+      "description": "Verified order payer address supplied with this order. It is recorded as a reference only; this package does not claim this account signed the deployment or must be the deployer, and no private key or credential is included."
+    }
+  ],
+  "accounts": [
+    {
+      "role": "deployer",
+      "address": null,
+      "description": "The customer's Ethereum Sepolia account that signs and pays for the deployment; must hold Sepolia ETH for gas."
+    },
+    {
+      "role": "verified-order-payer-reference",
+      "address": "0x9ec5647F6F553cFC734c3E8D54B6c0C36585E3e6",
+      "description": "Reference only; not claimed as the deployer."
+    }
+  ],
+  "deploymentCommand": "forge script script/Deploy.s.sol:DeployChainBeasts --rpc-url \"$RPC_URL\" --broadcast",
+  "environmentVariables": [
+    {
+      "name": "RPC_URL",
+      "description": "Ethereum Sepolia RPC endpoint supplied by the customer."
+    },
+    {
+      "name": "PRIVATE_KEY",
+      "description": "The customer's own deployer private key, read by script/Deploy.s.sol via vm.envUint. Never commit or share it."
+    }
+  ],
+  "postDeploymentChecks": [
+    {
+      "check": "Contract code exists",
+      "command": "cast code <DEPLOYED_ADDRESS> --rpc-url \"$RPC_URL\"",
+      "expected": "Non-empty bytecode, not 0x"
+    },
+    {
+      "check": "ERC-721 name",
+      "command": "cast call <DEPLOYED_ADDRESS> \"name()(string)\" --rpc-url \"$RPC_URL\"",
+      "expected": "ChainBeasts"
+    },
+    {
+      "check": "ERC-721 symbol",
+      "command": "cast call <DEPLOYED_ADDRESS> \"symbol()(string)\" --rpc-url \"$RPC_URL\"",
+      "expected": "CBST"
+    },
+    {
+      "check": "Fresh beast counter",
+      "command": "cast call <DEPLOYED_ADDRESS> \"beastCount()(uint256)\" --rpc-url \"$RPC_URL\"",
+      "expected": "0"
+    },
+    {
+      "check": "Fresh battle counter",
+      "command": "cast call <DEPLOYED_ADDRESS> \"battleCount()(uint256)\" --rpc-url \"$RPC_URL\"",
+      "expected": "0"
+    },
+    {
+      "check": "Fresh player counter",
+      "command": "cast call <DEPLOYED_ADDRESS> \"playerCount()(uint256)\" --rpc-url \"$RPC_URL\"",
+      "expected": "0"
+    },
+    {
+      "check": "Rarity boundary example",
+      "command": "cast call <DEPLOYED_ADDRESS> \"rarityForPower(uint256)(uint8)\" 42 --rpc-url \"$RPC_URL\"",
+      "expected": "1 (Rare)"
+    },
+    {
+      "check": "Element advantage example",
+      "command": "cast call <DEPLOYED_ADDRESS> \"beats(uint8,uint8)(bool)\" 0 3 --rpc-url \"$RPC_URL\"",
+      "expected": "true (Ember beats Gale)"
+    },
+    {
+      "check": "Deployment transaction receipt",
+      "command": "cast receipt <TRANSACTION_HASH> --rpc-url \"$RPC_URL\"",
+      "expected": "status 1 and contract address matching <DEPLOYED_ADDRESS>"
+    }
+  ],
+  "postDeploymentSteps": [
+    "Confirm the deployment transaction receipt has status 1.",
+    "Run the checks in postDeploymentChecks against the deployed address.",
+    "Record the deployed address, deployer address, transaction hash and block number in your release records.",
+    "Do not commit private keys, mnemonics or RPC credentials."
+  ],
+  "steps": [
+    "Confirm the deployment transaction receipt has status 1.",
+    "Run the checks in postDeploymentChecks against the deployed address.",
+    "Record the deployed address, deployer address, transaction hash and block number in your release records.",
+    "Do not commit private keys, mnemonics or RPC credentials."
+  ],
+  "purpose": "ChainBeasts is the ERC-721 ownership, summoning, deterministic battle, score and leaderboard contract for ChainBeasts Arena."
+}
