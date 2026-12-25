@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive dashboard for the Ouarzazate Heliostat Solar Tower, showing telemetry, heliostat sectors, molten-salt storage, and dispatch planning.">
+  <title>Ouarzazate Heliostat Solar Tower Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <p class="eyebrow">Concentrated solar-thermal plant</p>
+      <h1>Ouarzazate Heliostat Solar Tower</h1>
+      <p class="lede">Desert concentrated solar-thermal molten-salt power plant in the Moroccan High Atlas foothills with 7,400 tracking mirrors and a 243-meter receiver tower.</p>
+    </div>
+    <nav aria-label="Primary navigation">
+      <a href="#telemetry">Telemetry</a>
+      <a href="#sectors">Sectors</a>
+      <a href="#simulator">Simulator</a>
+      <a href="#protocol">Protocol</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="telemetry" class="panel" aria-labelledby="telemetry-title">
+      <h2 id="telemetry-title">Plant Telemetry Header</h2>
+      <div class="telemetry-grid">
+        <article class="metric"><span>Tower height</span><strong>243 m</strong></article>
+        <article class="metric"><span>Hot molten-salt tank</span><strong>565 C</strong></article>
+        <article class="metric"><span>Cold tank</span><strong>290 C</strong></article>
+        <article class="metric"><span>Evening dispatch reserve</span><strong>7.5 h</strong></article>
+        <article class="metric"><span>Direct normal irradiance</span><strong>915 W/m2</strong></article>
+        <article class="metric"><span>Tracking mirrors</span><strong>7,400</strong></article>
+      </div>
+      <figure class="diagram" aria-label="Concentric heliostat field and tower diagram">
+        <svg viewBox="0 0 320 220" role="img" aria-labelledby="diagram-title">
+          <title id="diagram-title">Concentric heliostat field and tower diagram</title>
+          <circle cx="160" cy="110" r="95" fill="none" stroke="#C85A32" stroke-width="2" stroke-dasharray="6 6"></circle>
+          <circle cx="160" cy="110" r="62" fill="none" stroke="#E09F24" stroke-width="2"></circle>
+          <circle cx="160" cy="110" r="30" fill="none" stroke="#263147" stroke-width="2"></circle>
+          <rect x="152" y="35" width="16" height="150" fill="#17223B"></rect>
+          <rect x="145" y="28" width="30" height="12" fill="#E09F24"></rect>
+          <circle cx="160" cy="110" r="4" fill="#C85A32"></circle>
+        </svg>
+        <figcaption>Concentric heliostat rings focus sunlight onto the 243 m receiver tower.</figcaption>
+      </figure>
+    </section>
+
+    <section id="sectors" class="panel" aria-labelledby="sectors-title">
+      <h2 id="sectors-title">Filterable Heliostat Sector Grid</h2>
+      <div class="controls">
+        <label for="sector-filter">Sector filter</label>
+        <select id="sector-filter" aria-label="Filter heliostat sectors">
+          <option value="all">All sectors</option>
+          <option value="Inner Ring">Inner Ring</option>
+          <option value="Mid Arc">Mid Arc</option>
+          <option value="East Wing">East Wing</option>
+          <option value="Outer Perimeter">Outer Perimeter</option>
+        </select>
+        <label for="status-filter">Status filter</label>
+        <select id="status-filter" aria-label="Filter sector status">
+          <option value="all">All statuses</option>
+          <option value="tracking">Tracking</option>
+          <option value="stowed">Stowed</option>
+          <option value="maintenance">Maintenance</option>
+        </select>
+      </div>
+      <div id="sector-grid" class="sector-grid" aria-live="polite"></div>
+      <p id="sector-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="simulator" class="panel" aria-labelledby="simulator-title">
+      <h2 id="simulator-title">Molten-Salt Storage and Dispatch Simulator</h2>
+      <form id="simulator-form">
+        <label for="hot-mass">Hot-salt mass (tonnes)
+          <input id="hot-mass" type="range" min="2000" max="25000" step="100" value="12000">
+          <output id="hot-mass-value" for="hot-mass">12000</output>
+        </label>
+        <label for="hot-temp">Hot tank temperature (C)
+          <input id="hot-temp" type="range" min="480" max="565" step="1" value="565">
+          <output id="hot-temp-value" for="hot-temp">565</output>
+        </label>
+        <label for="turbine-output">Turbine output (MW)
+          <input id="turbine-output" type="range" min="50" max="160" step="1" value="110">
+          <output id="turbine-output-value" for="turbine-output">110</output>
+        </label>
+        <button type="button" id="calculate-dispatch">Calculate dispatch</button>
+      </form>
+      <div id="simulator-results" class="results" aria-live="polite">
+        <p>Stored thermal energy: <strong id="thermal-mwh">0</strong> MWh</p>
+        <p>Electrical dispatch: <strong id="dispatch-hours">0.00</strong> hours</p>
+      </div>
+      <p id="simulator-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="protocol" class="panel" aria-labelledby="protocol-title">
+      <h2 id="protocol-title">High-Wind Stow Protocol and Night-Shift Dispatch Notes</h2>
+      <article class="note">
+        <h3>High-wind stow protocol</h3>
+        <ul>
+          <li>Stow all heliostats when sustained wind exceeds the site threshold or gusts create mirror flutter risk.</li>
+          <li>Prioritize Outer Perimeter and East Wing sectors because their longer focal paths increase wind loading.</li>
+          <li>Confirm stow status badges before resuming tracking; never resume a sector marked maintenance.</li>
+        </ul>
+      </article>
+      <article class="note">
+        <h3>Night-shift dispatch notes</h3>
+        <ul>
+          <li>Dispatch from hot molten salt at 565 C through the 41% conversion path while monitoring cold-tank return at 290 C.</li>
+          <li>Reserve 7.5 hours of evening dispatch capacity before committing turbine output above 110 MW.</li>
+          <li>Log sector filters, stow events, and simulator results for the next morning shift.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
