@@ -1,0 +1,11 @@
+{
+  "endpoint": "https://YOUR_SEPOLIA_RPC_ENDPOINT",
+  "window": 15,
+  "baseFeeCapGwei": 35,
+  "blockTimeDelaySeconds": 26,
+  "utilizationThreshold": 0.9,
+  "utilizationStreak": 3,
+  "pollIntervalMs": 30000,
+  "consecutiveBadReadsToAlarm": 3,
+  "alarmCooldownMs": 300000
+}

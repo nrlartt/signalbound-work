@@ -1,0 +1,12 @@
+{
+  "name": "sepolia-solar-watchdog",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node src/monitor.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
