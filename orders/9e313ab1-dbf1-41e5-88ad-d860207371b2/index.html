@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Coinrail Nimble Lab overview: Nimble coin-sliding rail game, Sepolia Uniswap V3 price-bracket swap matrix, and GIWA Sepolia portal bridge.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Coinrail Nimble Lab</title>
+<style>
+:root{--bg:#1B1714;--brass:#C89B3C;--copper:#D97736;--parch:#FAF6EE;--jade:#2A7B62;--ink:#1C1917}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--parch);font-family:Georgia,serif}
+.topbar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.75rem 1rem;border-bottom:1px solid var(--brass);background:#14100d}
+.topbar a,.topbar button{color:var(--parch);text-decoration:none;padding:.4rem .7rem;border:1px solid var(--brass);border-radius:6px;background:transparent;cursor:pointer}
+.topbar a:focus-visible,.topbar button:focus-visible{outline:3px solid var(--copper);outline-offset:2px}
+.wallet-strip{margin-left:auto;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+main{padding:1rem;max-width:1100px;margin:0 auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1rem}
+.card{background:#241f1a;border:1px solid var(--brass);border-radius:10px;padding:1rem}
+.card h2{color:var(--brass);margin-top:0}
+.status{min-height:1.2em;padding:.5rem;border-radius:6px;background:#14100d;border:1px solid #3a332c}
+button{cursor:pointer}
+@media (max-width:400px){.topbar{flex-direction:column;align-items:stretch}.wallet-strip{margin-left:0}}
+</style>
+</head>
+<body>
+<header class="topbar" role="banner">
+<a href="index.html">Overview</a>
+<a href="play.html">Play</a>
+<a href="swap.html">Swap</a>
+<a href="bridge.html">Bridge</a>
+<a href="handbook.html">Handbook</a>
+<div class="wallet-strip">
+<button id="connect-btn" data-testid="connect-btn" type="button">Connect wallet</button>
+<span id="account" data-testid="account"></span>
+<span id="network"></span>
+<span id="balance"></span>
+<button id="switch-btn" type="button" hidden>Switch to Sepolia</button>
+<button id="disconnect-btn" type="button" hidden>Disconnect</button>
+</div>
+</header>
+<main>
+<h1>Coinrail Nimble Lab</h1>
+<p class="status" role="status" aria-live="polite" id="live-status">Loading Sepolia data…</p>
+<section class="cards">
+<div class="card"><h2>Nimble stats</h2><p id="nimble-stats">No runs recorded yet.</p></div>
+<div class="card"><h2>Latest bracket floor</h2><p id="bracket-floor">No swap matrix built yet.</p></div>
+<div class="card"><h2>Nav</h2><p><a href="play.html">Play Nimble</a> · <a href="swap.html">Swap matrix</a> · <a href="bridge.html">Bridge</a> · <a href="handbook.html">Handbook</a></p></div>
+</section>
+</main>
+<script>
+(function(){
+  var RPC='https://ethereum-sepolia-rpc.publicnode.com';
+  var CHAIN='0xaa36a7';
+  var account=null, chainId=null;
+  var connectBtn=document.getElementById('connect-btn');
+  var accountEl=document.getElementById('account');
+  var networkEl=document.getElementById('network');
+  var balanceEl=document.getElementById('balance');
+  var switchBtn=document.getElementById('switch-btn');
+  var disconnectBtn=document.getElementById('disconnect-btn');
+  var statusEl=document.getElementById('live-status');
+  function trunc(a){return a?a.slice(0,6)+'…'+a.slice(-4):'';}
+  function rpc(method,params){
+    var ctrl=new AbortController();
+    var t=setTimeout(function(){ctrl.abort();},8000);
+    return fetch(RPC,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:method,params:params}),signal:ctrl.signal})
+      .then(function(r){clearTimeout(t);return r.json();})
+      .catch(function(e){clearTimeout(t);throw e;});
+  }
+  function setNetwork(){
+    if(chainId===CHAIN){networkEl.textContent='Sepolia';switchBtn.hidden=true;}
+    else{networkEl.textContent='Chain '+chainId;switchBtn.hidden=false;}
+  }
+  function refreshBalance(){
+    if(!account){balanceEl.textContent='';return;}
+    var target=chainId===CHAIN?window.ethereum:undefined;
+    var p=target?target.request({method:'eth_getBalance',params:[account,'latest']}):rpc('eth_getBalance',[account,'latest']);
+    p.then(function(r){
+      var hex=r.result||r;
+      var wei=BigInt(hex);
+      balanceEl.textContent=(Number(wei)/1e18).toFixed(4)+' ETH';
+      statusEl.textContent='Sepolia data loaded.';
+    }).catch(function(){
+      statusEl.textContent='Could not reach the Sepolia RPC.';
+      var rb=document.createElement('button');rb.textContent='Retry';rb.addEventListener('click',refreshBalance);statusEl.appendChild(rb);
+    });
+  }
+  function connect(){
+    var providers=[];
+    if(window.ethereum&&window.ethereum.providers)providers=window.ethereum.providers;
+    else if(window.ethereum)providers=[window.ethereum];
+    if(!providers.length){statusEl.textContent='No wallet found. Install a browser wallet to continue.';return;}
+    var p=providers[0];
+    p.request({method:'eth_requestAccounts'}).then(function(accs){
+      account=accs[0];accountEl.textContent=trunc(account);disconnectBtn.hidden=false;connectBtn.hidden=true;
+      return p.request({method:'eth_chainId'});
+    }).then(function(cid){chainId=cid;setNetwork();refreshBalance();})
+    .catch(function(e){statusEl.textContent=e&&e.message?e.message:'Connection failed.';});
+    if(p.on){
+      p.on('accountsChanged',function(accs){account=accs&&accs[0]?accs[0]:null;accountEl.textContent=account?trunc(account):'';if(account)refreshBalance();});
+      p.on('chainChanged',function(cid){chainId=cid;setNetwork();refreshBalance();});
+    }
+  }
+  connectBtn.addEventListener('click',connect);
+  switchBtn.addEventListener('click',function(){
+    var p=window.ethereum;if(!p)return;
+    p.request({method:'wallet_switchEthereumChain',params:[{chainId:CHAIN}]}).catch(function(err){
+      if(err&&err.code===4902){
+        p.request({method:'wallet_addEthereumChain',params:[{chainId:CHAIN,chainName:'Sepolia',rpcUrls:[RPC],nativeCurrency:{name:'Sepolia ETH',symbol:'ETH',decimals:18}}]});
+      }
+    });
+  });
+  disconnectBtn.addEventListener('click',function(){account=null;chainId=null;accountEl.textContent='';balanceEl.textContent='';networkEl.textContent='';connectBtn.hidden=false;disconnectBtn.hidden=true;switchBtn.hidden=true;});
+  // stats
+  try{
+    var raw=localStorage.getItem('coinrail.nimble');
+    if(raw){var d=JSON.parse(raw);document.getElementById('nimble-stats').textContent='Runs: '+(d.runs||0)+', wins: '+(d.wins||0);}
+  }catch(e){}
+  try{
+    var raw2=localStorage.getItem('coinrail.swaps');
+    if(raw2){var s=JSON.parse(raw2);if(s.length)document.getElementById('bracket-floor').textContent='Last minOut: '+s[s.length-1].minOut;}
+  }catch(e){}
+  window.CoinKit={rpc:rpc,truncate:trunc};
+  window.uiTestHooks={connect:connect};
+})();
+</script>
+</body>
+</html>
