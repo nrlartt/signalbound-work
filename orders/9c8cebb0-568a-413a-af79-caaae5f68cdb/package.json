@@ -1,0 +1,12 @@
+{
+  "name": "krafla-sepolia-monitor",
+  "version": "1.0.0",
+  "description": "Read-only Sepolia block-liveness and fee-pressure watcher for the Krafla Geothermal District Grid dispatch center",
+  "type": "module",
+  "scripts": {
+    "start": "node src/monitor.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
