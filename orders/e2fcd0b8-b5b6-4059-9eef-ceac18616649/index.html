@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Static dashboard for the Krafla Geothermal District Grid showing telemetry, borehole directory, heating output calculator, and winter dispatch checklist.">
+<title>Krafla Geothermal District Grid</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <svg class="caldera-svg" viewBox="0 0 900 160" role="img" aria-label="Caldera borehole and pipeline cross section">
+    <rect width="900" height="160" fill="#F4F7F6"/>
+    <path d="M0 120 Q225 60 450 110 T900 100" stroke="#1B8A7A" stroke-width="4" fill="none"/>
+    <circle cx="180" cy="95" r="8" fill="#C86D3B"/>
+    <circle cx="450" cy="108" r="8" fill="#C86D3B"/>
+    <circle cx="720" cy="98" r="8" fill="#C86D3B"/>
+    <text x="20" y="30" font-size="16" fill="#1D262B">Krafla Caldera Cross-Section</text>
+  </svg>
+  <h1>Krafla Geothermal District Grid</h1>
+  <p class="subtitle">Icelandic volcanic-caldera steam and hot-water utility</p>
+</header>
+<main>
+  <section id="telemetry" aria-labelledby="telemetry-title">
+    <h2 id="telemetry-title">Station Telemetry Strip</h2>
+    <div class="telemetry-grid">
+      <div class="tel-card"><span class="tel-label">Caldera wellheads</span><span class="tel-value">18</span></div>
+      <div class="tel-card"><span class="tel-label">Avg steam enthalpy</span><span class="tel-value">1,940 kJ/kg</span></div>
+      <div class="tel-card"><span class="tel-label">Binary turbine output</span><span class="tel-value">60.4 MW</span></div>
+      <div class="tel-card"><span class="tel-label">Municipal supply loop</span><span class="tel-value">82 C</span></div>
+    </div>
+  </section>
+
+  <section id="directory" aria-labelledby="directory-title">
+    <h2 id="directory-title">Filterable Borehole Directory</h2>
+    <div class="filter-buttons" role="group" aria-label="Sector filter">
+      <button type="button" data-sector="all" class="filter-btn active">All</button>
+      <button type="button" data-sector="North Rim" class="filter-btn">North Rim</button>
+      <button type="button" data-sector="Caldera Floor" class="filter-btn">Caldera Floor</button>
+      <button type="button" data-sector="Reinjection Field" class="filter-btn">Reinjection Field</button>
+    </div>
+    <ul id="borehole-list" class="borehole-list"></ul>
+    <p id="directory-empty" class="empty-state" hidden>No wells match this sector.</p>
+  </section>
+
+  <section id="calculator" aria-labelledby="calc-title">
+    <h2 id="calc-title">District Heating Output Calculator</h2>
+    <form id="calc-form">
+      <label>Supply water flow (L/s): <input type="range" id="flow" min="10" max="180" value="90"><span id="flow-val">90</span></label>
+      <label>Supply temperature (C): <input type="range" id="tsupply" min="65" max="95" value="82"><span id="tsupply-val">82</span></label>
+      <label>Return temperature (C): <input type="range" id="treturn" min="30" max="55" value="40"><span id="treturn-val">40</span></label>
+      <div class="calc-result">
+        <p>Thermal power: <strong id="power">0</strong> MW</p>
+        <p>Estimated heated homes: <strong id="homes">0</strong></p>
+      </div>
+    </form>
+  </section>
+
+  <section id="dispatch" aria-labelledby="dispatch-title">
+    <h2 id="dispatch-title">Winter Peak Dispatch Checklist</h2>
+    <ul class="checklist">
+      <li><label><input type="checkbox" class="chk" data-id="1"> Verify wellhead pressure within rated limits</label></li>
+      <li><label><input type="checkbox" class="chk" data-id="2"> Confirm binary turbine inlet temperature</label></li>
+      <li><label><input type="checkbox" class="chk" data-id="3"> Check municipal loop supply at 82 C</label></li>
+      <li><label><input type="checkbox" class="chk" data-id="4"> Validate reinjection well capacity</label></li>
+      <li><label><input type="checkbox" class="chk" data-id="5"> Review alarm thresholds and SCADA comms</label></li>
+    </ul>
+    <p id="dispatch-status" role="status" aria-live="polite">0 of 5 complete</p>
+    <button type="button" id="reset-checklist">Reset checklist</button>
+
+    <h3>Reinjection Safety Notes</h3>
+    <ul class="safety-notes">
+      <li>Maintain reinjection pressure below formation fracture gradient.</li>
+      <li>Monitor induced seismicity and shut in if thresholds exceeded.</li>
+      <li>Keep backup pumps and emergency isolation valves tested.</li>
+      <li>Log all reinjection volumes and temperatures daily.</li>
+    </ul>
+  </section>
+</main>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
