@@ -1,0 +1,30 @@
+:root{--emerald:#0F5132;--white:#F7FBF9;--cyan:#0891B2;--amber:#D97706;--crimson:#DC2626;--charcoal:#1E293B;--border:#d9e7e2;--muted:#475569}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--white);color:var(--charcoal);line-height:1.5}
+main{max-width:1100px;margin:0 auto;padding:1rem}
+nav{display:flex;gap:.75rem;flex-wrap:wrap;padding:1rem;background:var(--emerald);color:#fff}
+nav a{color:#fff;text-decoration:none;padding:.35rem .6rem;border-radius:.35rem}
+nav a:hover{background:rgba(255,255,255,.12)}
+nav a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.hero{padding:1.25rem 0}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.card{background:#fff;border:1px solid var(--border);border-radius:.75rem;padding:1rem;margin:1rem 0}
+.metric{font-size:2rem;font-weight:700;color:var(--emerald)}
+.status{display:inline-block;padding:.2rem .5rem;border-radius:.35rem;font-size:.85rem}
+.optimal{background:#dcfce7;color:#166534}.humid{background:#dbeafe;color:#1e40af}.dry{background:#fee2e2;color:#991b1b}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{display:inline-block;padding:.25rem .6rem;border-radius:999px;font-size:.85rem;font-weight:600}
+.chip.active{background:#dcfce7;color:#166534}.chip.low{background:#fee2e2;color:#991b1b}.chip.flushing{background:#fef3c7;color:#92400e}
+label{display:block;margin:.5rem 0 .25rem;font-weight:600}
+input,select,button{font:inherit;padding:.5rem;border:1px solid #cbd5e1;border-radius:.4rem}
+button{background:var(--emerald);color:#fff;border:none;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.result{font-size:1.5rem;font-weight:700;color:var(--emerald)}
+ul{padding-left:1.25rem}
+li{margin:.35rem 0}
+.error{color:var(--crimson);font-weight:600}
+svg{width:100%;height:auto;background:#f0fdfa;border-radius:.75rem}
+[role="status"]{margin:.5rem 0;color:var(--muted)}
+@media(max-width:400px){main{padding:.75rem}.grid{grid-template-columns:1fr}nav{flex-direction:column}.card{padding:.75rem}input,select,button{width:100%}}

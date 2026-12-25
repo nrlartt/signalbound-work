@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Climate overview for the Hydroponic Greenhouse VPD Scheduler, showing grow-zone VPD status, nutrient tank alerts, and active misting cycles.">
+<title>Hydroponic Greenhouse VPD Scheduler</title>
+<style>
+:root{--emerald:#0F5132;--white:#F7FBF9;--cyan:#0891B2;--amber:#D97706;--crimson:#DC2626;--charcoal:#1E293B}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--white);color:var(--charcoal);line-height:1.5}
+main{max-width:1100px;margin:0 auto;padding:1rem}
+nav{display:flex;gap:.75rem;flex-wrap:wrap;padding:1rem;background:var(--emerald);color:#fff}
+nav a{color:#fff;text-decoration:none;padding:.35rem .6rem;border-radius:.35rem}
+nav a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.hero{padding:1.25rem 0}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+card,.card{background:#fff;border:1px solid #d9e7e2;border-radius:.75rem;padding:1rem}
+.metric{font-size:2rem;font-weight:700;color:var(--emerald)}
+.status{display:inline-block;padding:.2rem .5rem;border-radius:.35rem;font-size:.85rem}
+.optimal{background:#dcfce7;color:#166534}.humid{background:#dbeafe;color:#1e40af}.dry{background:#fee2e2;color:#991b1b}
+svg{width:100%;height:auto;background:#f0fdfa;border-radius:.75rem}
+@media(max-width:400px){.grid{grid-template-columns:1fr}nav{flex-direction:column}}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+</style>
+</head>
+<body data-page="overview">
+<nav aria-label="Primary navigation">
+<a href="index.html">Climate overview</a>
+<a href="zones.html">VPD calculator & zones</a>
+<a href="nutrients.html">Nutrient dosing</a>
+<a href="misting.html">Misting schedule</a>
+</nav>
+<main>
+<header class="hero">
+<h1>Hydroponic Greenhouse VPD Scheduler</h1>
+<p>Climate overview for six automated grow zones, eight nutrient stock tanks, and ten misting cycles.</p>
+</header>
+<section class="grid" aria-label="Facility summary">
+<article class="card"><h2>Zones in optimal VPD band</h2><p class="metric" id="optimal-count">0</p></article>
+<article class="card"><h2>Low nutrient tanks</h2><p class="metric" id="low-tanks">0</p></article>
+<article class="card"><h2>Active misting cycles</h2><p class="metric" id="active-cycles">0</p></article>
+</section>
+<section class="card" aria-labelledby="chart-title">
+<h2 id="chart-title">VPD comfort-zone chart</h2>
+<div role="status" aria-live="polite" id="chart-status">Loading chart…</div>
+<svg id="vpd-chart" viewBox="0 0 640 320" role="img" aria-label="VPD comfort zone chart plotting each zone"></svg>
+</section>
+<section class="card">
+<h2>Grow zones</h2>
+<ul id="zone-list"></ul>
+</section>
+</main>
+<script>
+(function(){
+'use strict';
+var zones=[{id:'Z1',name:'Leafy Bay A',cropStage:'Propagation',tempC:22,rhPct:78,targetVpdKpa:0.6},{id:'Z2',name:'Leafy Bay B',cropStage:'Vegetative',tempC:24,rhPct:68,targetVpdKpa:0.9},{id:'Z3',name:'Herb Rack C',cropStage:'Vegetative',tempC:23,rhPct:62,targetVpdKpa:1.0},{id:'Z4',name:'Bloom Tower D',cropStage:'Flowering',tempC:25,rhPct:58,targetVpdKpa:1.2},{id:'Z5',name:'Bloom Tower E',cropStage:'Flowering',tempC:26,rhPct:54,targetVpdKpa:1.3},{id:'Z6',name:'Clone Wall F',cropStage:'Propagation',tempC:21,rhPct:82,targetVpdKpa:0.5}];
+var tanks=[{id:'T1',formula:'CalMag Plus',ecTargetMs:1.8,phTarget:6.0,levelPct:74,status:'Active'},{id:'T2',formula:'Grow A',ecTargetMs:2.1,phTarget:5.9,levelPct:61,status:'Active'},{id:'T3',formula:'Grow B',ecTargetMs:2.1,phTarget:5.9,levelPct:58,status:'Active'},{id:'T4',formula:'Bloom Boost',ecTargetMs:2.4,phTarget:6.2,levelPct:18,status:'Low'},{id:'T5',formula:'Micro Mix',ecTargetMs:1.6,phTarget:5.8,levelPct:43,status:'Active'},{id:'T6',formula:'pH Down',ecTargetMs:0.4,phTarget:5.5,levelPct:37,status:'Active'},{id:'T7',formula:'Flush Solution',ecTargetMs:0.8,phTarget:6.4,levelPct:92,status:'Flushing'},{id:'T8',formula:'Root Tonic',ecTargetMs:1.2,phTarget:6.1,levelPct:22,status:'Low'}];
+var schedules=[{id:'M1',zoneId:'Z1',startTime:'06:00',durationSec:45,pumpId:'P1',enabled:true},{id:'M2',zoneId:'Z2',startTime:'06:15',durationSec:60,pumpId:'P2',enabled:true},{id:'M3',zoneId:'Z3',startTime:'06:30',durationSec:30,pumpId:'P3',enabled:true},{id:'M4',zoneId:'Z4',startTime:'07:00',durationSec:90,pumpId:'P4',enabled:true},{id:'M5',zoneId:'Z5',startTime:'07:15',durationSec:75,pumpId:'P5',enabled:false},{id:'M6',zoneId:'Z6',startTime:'07:30',durationSec:40,pumpId:'P6',enabled:true},{id:'M7',zoneId:'Z1',startTime:'12:00',durationSec:30,pumpId:'P1',enabled:true},{id:'M8',zoneId:'Z2',startTime:'12:15',durationSec:45,pumpId:'P2',enabled:false},{id:'M9',zoneId:'Z4',startTime:'18:00',durationSec:60,pumpId:'P4',enabled:true},{id:'M10',zoneId:'Z5',startTime:'18:30',durationSec:90,pumpId:'P5',enabled:true}];
+window.HydroData={zones:zones,tanks:tanks,schedules:schedules};
+function svp(t){return 0.61078*Math.exp((17.27*t)/(t+237.3));}
+function avp(t,rh){return svp(t)*(rh/100);}
+function vpd(t,off,rh){return svp(t+off)-avp(t,rh);}
+function status(k){if(k<0.4)return'Too humid';if(k>1.2)return'Too dry';return'Optimal';}
+window.HydroApp={init:function(page){return page||document.body.getAttribute('data-page')||'';},vpd:{saturationVaporPressure:svp,actualVaporPressure:avp,vpdKpa:vpd,status:status}};
+function render(){
+var data=window.HydroData||{zones:[],tanks:[],schedules:[]};
+var optimal=data.zones.filter(function(z){return status(vpd(z.tempC,0,z.rhPct))==='Optimal';}).length;
+document.getElementById('optimal-count').textContent=optimal;
+document.getElementById('low-tanks').textContent=data.tanks.filter(function(t){return t.status==='Low';}).length;
+document.getElementById('active-cycles').textContent=data.schedules.filter(function(s){return s.enabled;}).length;
+var svg=document.getElementById('vpd-chart');
+var ns='http://www.w3.org/2000/svg';
+svg.innerHTML='';
+var title=document.createElementNS(ns,'text');title.setAttribute('x','12');title.setAttribute('y','22');title.textContent='Zone VPD (kPa)';svg.appendChild(title);
+var i;for(i=0;i<data.zones.length;i++){
+var z=data.zones[i];var k=vpd(z.tempC,0,z.rhPct);var y=280-k*120;var x=40+i*95;
+var rect=document.createElementNS(ns,'rect');rect.setAttribute('x',x);rect.setAttribute('y',y);rect.setAttribute('width','52');rect.setAttribute('height',280-y);rect.setAttribute('fill','#0891B2');svg.appendChild(rect);
+var label=document.createElementNS(ns,'text');label.setAttribute('x',x);label.setAttribute('y','305');label.textContent=z.id;svg.appendChild(label);
+var val=document.createElementNS(ns,'text');val.setAttribute('x',x);val.setAttribute('y',y-6);val.textContent=k.toFixed(2);svg.appendChild(val);
+}
+var list=document.getElementById('zone-list');list.innerHTML='';
+for(i=0;i<data.zones.length;i++){
+var z=data.zones[i];var k=vpd(z.tempC,0,z.rhPct);var li=document.createElement('li');li.textContent=z.name+' ('+z.cropStage+') — '+k.toFixed(2)+' kPa, '+status(k);list.appendChild(li);
+}
+document.getElementById('chart-status').textContent='Chart ready';
+}
+document.addEventListener('DOMContentLoaded',render);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="VPD calculator and grow-zone readings for the Hydroponic Greenhouse VPD Scheduler, with saved operator logs.">
+<title>VPD Calculator & Zones — Hydroponic Greenhouse VPD Scheduler</title>
+<style>
+:root{--emerald:#0F5132;--white:#F7FBF9;--cyan:#0891B2;--amber:#D97706;--crimson:#DC2626;--charcoal:#1E293B}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--white);color:var(--charcoal);line-height:1.5}
+main{max-width:900px;margin:0 auto;padding:1rem}
+nav{display:flex;gap:.75rem;flex-wrap:wrap;padding:1rem;background:var(--emerald);color:#fff}
+nav a{color:#fff;text-decoration:none;padding:.35rem .6rem;border-radius:.35rem}
+nav a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.card{background:#fff;border:1px solid #d9e7e2;border-radius:.75rem;padding:1rem;margin:1rem 0}
+label{display:block;margin:.5rem 0 .25rem;font-weight:600}
+input,button{font:inherit;padding:.5rem;border:1px solid #cbd5e1;border-radius:.4rem}
+button{background:var(--emerald);color:#fff;border:none;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.result{font-size:1.5rem;font-weight:700;color:var(--emerald)}
+.status{display:inline-block;padding:.2rem .5rem;border-radius:.35rem;font-size:.85rem}
+.optimal{background:#dcfce7;color:#166534}.humid{background:#dbeafe;color:#1e40af}.dry{background:#fee2e2;color:#991b1b}
+ul{padding-left:1.25rem}
+li{margin:.35rem 0}
+@media(max-width:400px){nav{flex-direction:column}.card{padding:.75rem}}
+</style>
+</head>
+<body data-page="zones">
+<nav aria-label="Primary navigation">
+<a href="index.html">Climate overview</a>
+<a href="zones.html">VPD calculator & zones</a>
+<a href="nutrients.html">Nutrient dosing</a>
+<a href="misting.html">Misting schedule</a>
+</nav>
+<main>
+<section class="card">
+<h1>VPD calculator</h1>
+<label for="air-temp">Air temperature (°C)</label>
+<input id="air-temp" type="number" min="15" max="35" step="0.1" value="24">
+<label for="leaf-offset">Leaf offset (°C)</label>
+<input id="leaf-offset" type="number" min="-3" max="0" step="0.1" value="-1">
+<label for="rh">Relative humidity (%)</label>
+<input id="rh" type="number" min="30" max="95" step="1" value="60">
+<p>VPD: <span class="result" id="vpd-result">0.00</span> kPa <span class="status" id="vpd-status">Optimal</span></p>
+<button id="log-reading" type="button">Log reading</button>
+<div role="status" aria-live="polite" id="reading-status"></div>
+</section>
+<section class="card">
+<h2>Saved readings</h2>
+<ul id="readings-list"></ul>
+</section>
+</main>
+<script>
+(function(){
+'use strict';
+function svp(t){return 0.61078*Math.exp((17.27*t)/(t+237.3));}
+function avp(t,rh){return svp(t)*(rh/100);}
+function vpd(t,off,rh){return svp(t+off)-avp(t,rh);}
+function status(k){if(k<0.4)return'Too humid';if(k>1.2)return'Too dry';return'Optimal';}
+function getReadings(){try{return JSON.parse(localStorage.getItem('hydro.readings')||'[]');}catch(e){return[];}}
+function setReadings(v){try{localStorage.setItem('hydro.readings',JSON.stringify(v));return true;}catch(e){return false;}}
+function render(){
+var t=parseFloat(document.getElementById('air-temp').value);
+var o=parseFloat(document.getElementById('leaf-offset').value);
+var r=parseFloat(document.getElementById('rh').value);
+var k=vpd(t,o,r);
+document.getElementById('vpd-result').textContent=k.toFixed(2);
+var s=status(k);
+var el=document.getElementById('vpd-status');
+el.textContent=s;el.className='status '+(s==='Optimal'?'optimal':s==='Too humid'?'humid':'dry');
+var list=document.getElementById('readings-list');list.innerHTML='';
+var items=getReadings();
+if(!items.length){var li=document.createElement('li');li.textContent='No saved readings.';list.appendChild(li);return;}
+items.forEach(function(item,idx){
+var li=document.createElement('li');
+li.textContent=item.airTempC+'°C, offset '+item.leafOffsetC+'°C, '+item.rhPct+'% RH = '+item.vpdKpa.toFixed(2)+' kPa ('+item.status+')';
+var btn=document.createElement('button');btn.type='button';btn.textContent='Delete';btn.className='delete-reading';btn.dataset.index=String(idx);
+li.appendChild(btn);list.appendChild(li);
+});
+}
+function log(){
+var t=parseFloat(document.getElementById('air-temp').value);
+var o=parseFloat(document.getElementById('leaf-offset').value);
+var r=parseFloat(document.getElementById('rh').value);
+var k=vpd(t,o,r);
+var items=getReadings();
+items.push({airTempC:t,leafOffsetC:o,rhPct:r,vpdKpa:k,status:status(k),savedAt:new Date().toISOString()});
+if(setReadings(items)){document.getElementById('reading-status').textContent='Reading saved.';}else{document.getElementById('reading-status').textContent='Could not save reading.';}
+render();
+}
+document.addEventListener('DOMContentLoaded',function(){
+['air-temp','leaf-offset','rh'].forEach(function(id){document.getElementById(id).addEventListener('input',render);});
+document.getElementById('log-reading').addEventListener('click',log);
+document.getElementById('readings-list').addEventListener('click',function(e){
+var btn=e.target.closest('.delete-reading');if(!btn)return;
+var idx=parseInt(btn.dataset.index,10);
+var items=getReadings();items.splice(idx,1);setReadings(items);render();
+});
+render();
+});
+})();
+</script>
+</body>
+</html>
