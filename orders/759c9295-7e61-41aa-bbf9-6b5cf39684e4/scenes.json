@@ -1,0 +1,38 @@
+[
+  {
+    "scene": 1,
+    "time": "0-5s",
+    "camera_move": "Slow aerial glide forward and slightly downward",
+    "framing_composition": "Wide establishing shot; ridges frame steaming wellheads in the lower third",
+    "lighting_palette": ["glacier dawn white", "dark volcanic basalt", "geothermal teal steam"],
+    "motion_cues": ["Steam drifts upward", "Camera glides steadily", "Subtle parallax across ridge lines"],
+    "caption": "Steam rises from Krafla's caldera."
+  },
+  {
+    "scene": 2,
+    "time": "5-10s",
+    "camera_move": "Low tracking shot following the pipeline toward the hall entrance",
+    "framing_composition": "Leading lines of pipes guide the eye into the hall",
+    "lighting_palette": ["dark volcanic basalt", "silver pipelines", "geothermal teal steam", "warm copper piping"],
+    "motion_cues": ["Steam pulses through joints", "Camera tracks at walking pace"],
+    "caption": "Steam travels to the turbine hall."
+  },
+  {
+    "scene": 3,
+    "time": "10-15s",
+    "camera_move": "Static cutaway with slow push-in",
+    "framing_composition": "Central turbine blades with heat exchanger coils layered behind",
+    "lighting_palette": ["warm copper piping", "geothermal teal steam", "dark volcanic basalt shadows"],
+    "motion_cues": ["Blades spin", "Steam curls through coils", "Light flickers on copper surfaces"],
+    "caption": "Heat becomes spinning power."
+  },
+  {
+    "scene": 4,
+    "time": "15-20s",
+    "camera_move": "Slow horizontal pan across town rooftops and windows",
+    "framing_composition": "Town windows form a warm band against snow and twilight sky",
+    "lighting_palette": ["glacier dawn white fading to twilight", "warm copper piping tones in window light"],
+    "motion_cues": ["Window lights glow steadily", "Snow remains still", "Pan ends on a cluster of homes"],
+    "caption": "Warmth reaches Icelandic homes."
+  }
+]
