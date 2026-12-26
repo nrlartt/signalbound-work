@@ -1,0 +1,42 @@
+[
+  {
+    "beat": 1,
+    "time": "0-5s",
+    "durationSeconds": 5,
+    "cameraMotion": "Slow downward tilt from misty midnight cobblestones into a glowing subterranean cutaway vault",
+    "composition": "Wide establishing shot with Prague street above and vault below",
+    "lightingPalette": ["warm brass", "deep brick-vault amber", "midnight cobblestone blue"],
+    "motionBeats": ["mist drifts", "camera tilts down", "vault glows"],
+    "caption": "Midnight Prague opens below."
+  },
+  {
+    "beat": 2,
+    "time": "5-10s",
+    "durationSeconds": 5,
+    "cameraMotion": "Macro push-in on clerk locking crimson-banded brass canister into glass airlock",
+    "composition": "Extreme close-up of hands, canister, and airlock seal",
+    "lightingPalette": ["warm brass", "vermilion felt seals", "deep brick-vault amber"],
+    "motionBeats": ["canister inserted", "latch locks", "airlock seals"],
+    "caption": "A canister is sealed."
+  },
+  {
+    "beat": 3,
+    "time": "10-15s",
+    "durationSeconds": 5,
+    "cameraMotion": "High-speed tracking shot alongside canister through curving brass pneumatic tubes and switching junctions",
+    "composition": "Dynamic side tracking with tubes curving through frame",
+    "lightingPalette": ["warm brass", "deep brick-vault amber", "midnight cobblestone blue"],
+    "motionBeats": ["canister launches", "tubes curve", "junction switches"],
+    "caption": "It races through brass tubes."
+  },
+  {
+    "beat": 4,
+    "time": "15-20s",
+    "durationSeconds": 5,
+    "cameraMotion": "Final arrival shot as canister pops into distant Castle Hill receiving cradle",
+    "composition": "Receiving cradle centered with arrival chime moment",
+    "lightingPalette": ["warm brass", "vermilion felt seals", "deep brick-vault amber"],
+    "motionBeats": ["chime sounds", "canister pops", "cradle receives"],
+    "caption": "Delivered to Castle Hill."
+  }
+]
