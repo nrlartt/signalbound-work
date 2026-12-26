@@ -1,0 +1,164 @@
+:root {
+  --tin-silver: #C9CED6;
+  --photo-red: #B91C1C;
+  --darkroom-black: #18181B;
+  --paper-cream: #FBF7EF;
+  --safelight-amber: #F59E0B;
+  --focus: #F59E0B;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  color: var(--darkroom-black);
+  background: var(--paper-cream);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(245, 158, 11, 0.12), transparent 34%),
+    linear-gradient(180deg, #f7f1e6 0%, var(--paper-cream) 100%);
+}
+
+main {
+  width: min(760px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+}
+
+header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 3px solid var(--darkroom-black);
+}
+
+h1 {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  letter-spacing: -0.03em;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: 1.35rem;
+}
+
+section {
+  margin-bottom: 1.5rem;
+  padding: 1.25rem;
+  background: rgba(251, 247, 239, 0.86);
+  border: 1px solid rgba(24, 24, 27, 0.18);
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 30px rgba(24, 24, 27, 0.08);
+}
+
+form,
+label {
+  display: grid;
+  gap: 0.75rem;
+}
+
+label {
+  font-weight: 600;
+}
+
+input,
+select,
+button {
+  font: inherit;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--tin-silver);
+  border-radius: 0.5rem;
+  background: #fff;
+  color: var(--darkroom-black);
+}
+
+input:focus,
+select:focus,
+button:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+button {
+  cursor: pointer;
+  border-color: var(--darkroom-black);
+  background: var(--darkroom-black);
+  color: var(--paper-cream);
+  font-weight: 700;
+}
+
+button:hover {
+  background: var(--photo-red);
+  border-color: var(--photo-red);
+}
+
+#results {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--darkroom-black);
+  color: var(--paper-cream);
+  border-radius: 0.5rem;
+}
+
+#results strong {
+  color: var(--safelight-amber);
+}
+
+#cameraDiagram {
+  width: 100%;
+  height: auto;
+  margin-top: 1rem;
+  color: var(--darkroom-black);
+}
+
+#shotList {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+#shotList li {
+  padding: 0.85rem;
+  border: 1px solid var(--tin-silver);
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+#status {
+  margin-top: 0.75rem;
+  min-height: 1.25rem;
+  color: var(--photo-red);
+  font-weight: 600;
+}
+
+@media (max-width: 399px) {
+  main {
+    width: calc(100% - 1rem);
+    padding-top: 1rem;
+  }
+
+  section {
+    padding: 1rem;
+  }
+
+  form,
+  label {
+    grid-template-columns: 1fr;
+  }
+
+  input,
+  select,
+  button {
+    width: 100%;
+  }
+}
+
+:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
