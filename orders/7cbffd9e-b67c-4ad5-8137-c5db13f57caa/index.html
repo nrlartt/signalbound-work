@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An offline workshop for calculating cam and lever geometry, drawing cam profiles, and keeping a log of restored mechanical automata.">
+  <title>Camwheel Automaton & Cam-Profile Workshop</title>
+  <link rel="stylesheet" href="css/camwheel.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Camwheel Automaton &amp; Cam-Profile Workshop</h1>
+    <p>Offline cam and lever geometry for restored clockwork figures.</p>
+  </header>
+  <main>
+    <section class="calculator" aria-labelledby="calculator-title">
+      <h2 id="calculator-title">Cam and lever calculator</h2>
+      <form id="cam-form">
+        <div class="field">
+          <label for="base-radius">Cam base radius (mm)</label>
+          <input id="base-radius" name="baseRadius" type="number" min="5" max="60" value="18" step="1">
+        </div>
+        <div class="field">
+          <label for="cam-lift">Cam lift (mm)</label>
+          <input id="cam-lift" name="camLift" type="number" min="1" max="30" value="6" step="1">
+        </div>
+        <div class="field">
+          <label for="cam-type">Cam type</label>
+          <select id="cam-type" name="camType">
+            <option value="eccentric">Eccentric circle</option>
+            <option value="snail">Snail drop</option>
+            <option value="heart">Heart-shaped</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cam-side-arm">Lever arm on cam side (mm)</label>
+          <input id="cam-side-arm" name="camSideArm" type="number" min="5" max="200" value="25" step="1">
+        </div>
+        <div class="field">
+          <label for="figure-side-arm">Lever arm on figure side (mm)</label>
+          <input id="figure-side-arm" name="figureSideArm" type="number" min="5" max="200" value="60" step="1">
+        </div>
+        <div class="field">
+          <label for="spring-turns">Mainspring turns available</label>
+          <input id="spring-turns" name="springTurns" type="number" min="1" max="30" value="8" step="1">
+        </div>
+        <div class="field">
+          <label for="rotations-per-turn">Cam rotations per spring turn</label>
+          <input id="rotations-per-turn" name="rotationsPerTurn" type="number" min="0.1" max="5" value="0.5" step="0.1">
+        </div>
+      </form>
+      <div class="results" aria-live="polite" role="status" id="results-status">
+        <p>Figure-side travel: <output id="figure-travel">0</output> mm</p>
+        <p>Cam rise angle: <output id="rise-angle">0</output> degrees</p>
+        <p>Full cam cycles from spring: <output id="spring-cycles">0</output></p>
+      </div>
+      <div class="drawings">
+        <svg id="cam-profile" viewBox="0 0 240 240" role="img" aria-label="Cam profile"></svg>
+        <svg id="lever-diagram" viewBox="0 0 240 160" role="img" aria-label="Pivoted lever"></svg>
+      </div>
+    </section>
+    <section class="figure-log" aria-labelledby="log-title">
+      <h2 id="log-title">Figure log</h2>
+      <div class="log-controls">
+        <label for="filter-type">Filter by cam type</label>
+        <select id="filter-type">
+          <option value="all">All</option>
+          <option value="eccentric">Eccentric circle</option>
+          <option value="snail">Snail drop</option>
+          <option value="heart">Heart-shaped</option>
+        </select>
+        <button type="button" id="save-figure">Save figure</button>
+      </div>
+      <ul id="figure-list" aria-live="polite"></ul>
+      <p id="log-empty" class="empty-state">No saved figures yet.</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
