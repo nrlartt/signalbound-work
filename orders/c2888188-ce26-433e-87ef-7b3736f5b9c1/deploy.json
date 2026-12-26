@@ -1,0 +1,37 @@
+{
+  "contract": "PolarWindowHook",
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "constructorArguments": [
+    {
+      "name": "_manager",
+      "type": "address",
+      "value": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543"
+    },
+    {
+      "name": "_governor",
+      "type": "address",
+      "value": "0x9628BF1D2995D2BEffC856412d671042Ea48704e"
+    },
+    {
+      "name": "_zeroForOneOnly",
+      "type": "bool",
+      "value": true
+    }
+  ],
+  "accounts": [
+    {
+      "role": "governor",
+      "address": "0x9628BF1D2995D2BEffC856412d671042Ea48704e"
+    }
+  ],
+  "poolManager": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+  "permissions": {
+    "beforeSwap": true
+  },
+  "steps": [
+    "Deploy PolarWindowHook to Ethereum Sepolia using a mined CREATE2 salt whose resulting address has low 14 bits 0x0080.",
+    "Verify the deployed address, governor, zeroForOneOnly value, and beforeSwap-only permissions.",
+    "Configure the hook on the intended Uniswap v4 pool using the Sepolia PoolManager."
+  ]
+}
