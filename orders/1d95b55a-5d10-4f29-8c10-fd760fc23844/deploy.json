@@ -1,0 +1,24 @@
+{
+  "contract": "OasisCisternGate",
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "constructorArguments": [
+    {
+      "name": "initialMinimumBufferLiters",
+      "type": "uint256",
+      "value": "1000"
+    }
+  ],
+  "accounts": [
+    {
+      "name": "deployer",
+      "role": "owner",
+      "address": "0x9628BF1D2995D2BEffC856412d671042Ea48704e"
+    }
+  ],
+  "steps": [
+    "Run forge script script/DeployOasisCisternGate.s.sol against Ethereum Sepolia using the customer's own wallet and RPC endpoint.",
+    "Confirm the deployment transaction and record the deployed contract address and transaction hash separately.",
+    "Verify owner(), minimumBufferLiters(), reserveLiters(), epoch(), and droughtLocked() after deployment."
+  ]
+}
