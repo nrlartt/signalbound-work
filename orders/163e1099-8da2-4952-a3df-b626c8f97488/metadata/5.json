@@ -1,0 +1,12 @@
+{
+  "name": "Paposo",
+  "description": "Coastal fog-harvesting ridge station in northern Chile.",
+  "image": "assets/5.svg",
+  "external_url": "",
+  "attributes": [
+    {"trait_type": "Elevation_m", "value": 750},
+    {"trait_type": "Mesh_Type", "value": "Raschel mesh"},
+    {"trait_type": "Mean_Yield_L_m2_day", "value": 1.5},
+    {"trait_type": "Coastal_Aspect", "value": "West"}
+  ]
+}

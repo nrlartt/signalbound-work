@@ -1,0 +1,21 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'>
+  <defs>
+    <linearGradient id='sky4' x1='0' y1='0' x2='0' y2='1'>
+      <stop offset='0%' stop-color='#3a3a5a'/>
+      <stop offset='100%' stop-color='#8a8ab0'/>
+    </linearGradient>
+  </defs>
+  <rect width='128' height='128' fill='url(#sky4)'/>
+  <circle cx='24' cy='34' r='7' fill='#f8f2cf'/>
+  <path d='M0 100 L24 70 L52 86 L80 44 L128 90 L128 100 Z' fill='#6f8a6a'/>
+  <path d='M52 86 L80 44 L96 66 L70 100 Z' fill='#5a7258'/>
+  <g stroke='#ececf6' stroke-width='1.5' fill='none'>
+    <path d='M20 76 Q46 68 72 76 T114 76'/>
+    <path d='M16 84 Q44 76 72 84 T116 84'/>
+  </g>
+  <rect x='84' y='62' width='2' height='26' fill='#f0f0f0'/>
+  <rect x='94' y='62' width='2' height='26' fill='#f0f0f0'/>
+  <path d='M82 64 L98 64 L96 86 L84 86 Z' fill='none' stroke='#ddddef' stroke-width='1'/>
+  <path d='M78 90 L102 90 L100 94 L80 94 Z' fill='none' stroke='#ddddef' stroke-width='1'/>
+  <text x='64' y='116' font-family='Georgia,serif' font-size='9' fill='#f4f4fb' text-anchor='middle'>FALDA VERDE</text>
+</svg>

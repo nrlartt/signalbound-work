@@ -1,0 +1,21 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'>
+  <defs>
+    <linearGradient id='sky6' x1='0' y1='0' x2='0' y2='1'>
+      <stop offset='0%' stop-color='#2f4a5a'/>
+      <stop offset='100%' stop-color='#8fb3c2'/>
+    </linearGradient>
+  </defs>
+  <rect width='128' height='128' fill='url(#sky6)'/>
+  <circle cx='34' cy='30' r='9' fill='#fbf3d2'/>
+  <path d='M0 98 L22 74 L46 88 L72 46 L98 70 L128 58 L128 98 Z' fill='#9a9a8a'/>
+  <path d='M72 46 L98 70 L82 98 L58 98 Z' fill='#7f7f72'/>
+  <g stroke='#eef7fa' stroke-width='1.5' fill='none'>
+    <path d='M14 72 Q40 64 66 72 T114 72'/>
+    <path d='M10 80 Q38 72 66 80 T118 80'/>
+  </g>
+  <rect x='38' y='58' width='2' height='30' fill='#f2f2f2'/>
+  <rect x='50' y='58' width='2' height='30' fill='#f2f2f2'/>
+  <path d='M36 60 L54 60 L52 86 L38 86 Z' fill='none' stroke='#dceef2' stroke-width='1'/>
+  <rect x='42' y='90' width='8' height='4' fill='none' stroke='#dceef2' stroke-width='1'/>
+  <text x='64' y='116' font-family='Georgia,serif' font-size='8.5' fill='#f4fbfd' text-anchor='middle'>MAJADA BLANCA</text>
+</svg>

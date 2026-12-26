@@ -1,0 +1,21 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'>
+  <defs>
+    <linearGradient id='sky2' x1='0' y1='0' x2='0' y2='1'>
+      <stop offset='0%' stop-color='#1b2a4a'/>
+      <stop offset='100%' stop-color='#4a6a8a'/>
+    </linearGradient>
+  </defs>
+  <rect width='128' height='128' fill='url(#sky2)'/>
+  <circle cx='30' cy='26' r='8' fill='#f7f3d0'/>
+  <path d='M0 100 L20 60 L48 82 L76 34 L104 72 L128 56 L128 100 Z' fill='#7a6a5a'/>
+  <path d='M0 100 L20 60 L36 76 L20 100 Z' fill='#5f5246'/>
+  <g stroke='#d7e8f2' stroke-width='1.5' fill='none'>
+    <path d='M16 74 Q42 66 68 74 T112 74'/>
+    <path d='M12 82 Q40 74 68 82 T114 82'/>
+  </g>
+  <rect x='74' y='54' width='2' height='34' fill='#e6e6e6'/>
+  <rect x='86' y='54' width='2' height='34' fill='#e6e6e6'/>
+  <path d='M72 56 L90 56 L88 86 L74 86 Z' fill='none' stroke='#c9deea' stroke-width='1'/>
+  <path d='M60 92 L92 92' stroke='#c9deea' stroke-width='1'/>
+  <text x='64' y='116' font-family='Georgia,serif' font-size='9' fill='#eef6fa' text-anchor='middle'>CERRO MORENO</text>
+</svg>

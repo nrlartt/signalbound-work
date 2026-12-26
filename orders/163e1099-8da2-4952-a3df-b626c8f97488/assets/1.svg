@@ -1,0 +1,21 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'>
+  <defs>
+    <linearGradient id='sky1' x1='0' y1='0' x2='0' y2='1'>
+      <stop offset='0%' stop-color='#0b3d4c'/>
+      <stop offset='100%' stop-color='#1a6b7a'/>
+    </linearGradient>
+  </defs>
+  <rect width='128' height='128' fill='url(#sky1)'/>
+  <circle cx='96' cy='28' r='10' fill='#f4f1d6'/>
+  <path d='M0 96 L28 52 L56 78 L84 40 L128 96 Z' fill='#6b7c6a'/>
+  <path d='M0 96 L28 52 L44 68 L28 96 Z' fill='#556657'/>
+  <g stroke='#d9eef2' stroke-width='1.5' fill='none'>
+    <path d='M18 70 Q40 62 62 70 T106 70'/>
+    <path d='M14 78 Q40 70 66 78 T110 78'/>
+    <path d='M20 86 Q44 78 68 86 T104 86'/>
+  </g>
+  <rect x='58' y='58' width='2' height='30' fill='#e6e6e6'/>
+  <rect x='68' y='58' width='2' height='30' fill='#e6e6e6'/>
+  <path d='M56 60 L72 60 L70 84 L58 84 Z' fill='none' stroke='#bfe7ee' stroke-width='1'/>
+  <text x='64' y='116' font-family='Georgia,serif' font-size='10' fill='#eaf7f8' text-anchor='middle'>ALTO PATACHE</text>
+</svg>

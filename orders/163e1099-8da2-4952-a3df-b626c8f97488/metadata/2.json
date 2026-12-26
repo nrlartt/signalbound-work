@@ -1,0 +1,12 @@
+{
+  "name": "Cerro Moreno",
+  "description": "Coastal fog-harvesting ridge station in northern Chile.",
+  "image": "assets/2.svg",
+  "external_url": "",
+  "attributes": [
+    {"trait_type": "Elevation_m", "value": 1150},
+    {"trait_type": "Mesh_Type", "value": "Raschel mesh"},
+    {"trait_type": "Mean_Yield_L_m2_day", "value": 1.8},
+    {"trait_type": "Coastal_Aspect", "value": "West"}
+  ]
+}
