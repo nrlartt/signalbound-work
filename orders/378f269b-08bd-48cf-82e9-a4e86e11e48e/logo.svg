@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <clipPath id="sealClip">
+      <circle cx="256" cy="256" r="201"/>
+    </clipPath>
+  </defs>
+  <!-- Circular seal background -->
+  <circle cx="256" cy="256" r="206" fill="#1C1F22" stroke="#C4913B" stroke-width="10"/>
+  <circle cx="256" cy="256" r="188" fill="none" stroke="#C4913B" stroke-width="1.5" opacity="0.35"/>
+  <circle cx="256" cy="256" r="176" fill="none" stroke="#C4913B" stroke-width="0.8" opacity="0.2"/>
+
+  <g clip-path="url(#sealClip)">
+    <!-- Twin curved pneumatic tube arcs -->
+    <path d="M 60 424 C 140 368, 205 318, 256 276 C 307 234, 372 184, 452 148"
+          fill="none" stroke="#C4913B" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 60 356 C 140 312, 205 278, 256 236 C 307 194, 372 144, 452 88"
+          fill="none" stroke="#C4913B" stroke-width="7" stroke-linecap="round"/>
+    <!-- Inner tube glow/shadow -->
+    <path d="M 60 424 C 140 368, 205 318, 256 276 C 307 234, 372 184, 452 148"
+          fill="none" stroke="#8A6428" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+    <path d="M 60 356 C 140 312, 205 278, 256 236 C 307 194, 372 144, 452 88"
+          fill="none" stroke="#F0D89A" stroke-width="1.2" stroke-linecap="round" opacity="0.25"/>
+
+    <!-- Tube joint details -->
+    <circle cx="118" cy="370" r="5.5" fill="#1C1F22" stroke="#C4913B" stroke-width="1.5"/>
+    <circle cx="118" cy="370" r="2" fill="#C4913B" opacity="0.8"/>
+    <circle cx="394" cy="142" r="5.5" fill="#1C1F22" stroke="#C4913B" stroke-width="1.5"/>
+    <circle cx="394" cy="142" r="2" fill="#C4913B" opacity="0.8"/>
+
+    <!-- Motion traces behind capsule -->
+    <line x1="108" y1="346" x2="150" y2="318" stroke="#C4913B" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+    <line x1="96" y1="366" x2="144" y2="332" stroke="#C4913B" stroke-width="1.8" stroke-linecap="round" opacity="0.35"/>
+    <line x1="122" y1="382" x2="158" y2="356" stroke="#C4913B" stroke-width="1.8" stroke-linecap="round" opacity="0.35"/>
+
+    <!-- Dispatch capsule (diagonal) -->
+    <g transform="translate(256 256) rotate(-38) translate(-256 -256)">
+      <!-- Capsule shadow -->
+      <rect x="162" y="228" width="188" height="64" rx="32" ry="32" fill="#000000" opacity="0.18" transform="translate(3 5)"/>
+      <!-- Capsule body -->
+      <rect x="162" y="224" width="188" height="64" rx="32" ry="32" fill="#F5EFE3"/>
+      <!-- Capsule body upper sheen -->
+      <path d="M 194 226 L 318 226 C 334.569 226 348 239.431 348 256 L 348 256 L 162 256 C 162 239.431 175.431 226 192 226 Z" fill="#FFF9F0" opacity="0.55"/>
+      <!-- Capsule nose section -->
+      <path d="M 318 224 L 330 224 C 347.673 224 362 238.327 362 256 C 362 273.673 347.673 288 330 288 L 318 288 Z" fill="#EDE3D2"/>
+      <!-- Center seam line -->
+      <line x1="164" y1="256" x2="348" y2="256" stroke="#D8CABB" stroke-width="1.2"/>
+      <!-- Crimson seal bands -->
+      <rect x="208" y="224" width="14" height="64" rx="1" fill="#C73E2C"/>
+      <rect x="234" y="224" width="7" height="64" rx="1" fill="#C73E2C" opacity="0.8"/>
+      <rect x="292" y="224" width="14" height="64" rx="1" fill="#C73E2C"/>
+      <!-- Band highlights -->
+      <rect x="210" y="226" width="2.5" height="60" rx="1" fill="#E06A5A" opacity="0.45"/>
+      <rect x="294" y="226" width="2.5" height="60" rx="1" fill="#E06A5A" opacity="0.45"/>
+      <!-- Nose cap ring -->
+      <ellipse cx="334" cy="256" rx="7" ry="19" fill="none" stroke="#C73E2C" stroke-width="2"/>
+      <ellipse cx="334" cy="256" rx="3" ry="12" fill="none" stroke="#C4913B" stroke-width="1" opacity="0.7"/>
+      <!-- Tail cap -->
+      <path d="M 178 236 C 169 243, 164 249, 164 256 C 164 263, 169 269, 178 276" fill="none" stroke="#C4913B" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M 186 240 C 179 245, 175 250, 175 256 C 175 262, 179 267, 186 272" fill="none" stroke="#C4913B" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
+      <!-- Brass rivets -->
+      <circle cx="198" cy="240" r="2.6" fill="#C4913B"/>
+      <circle cx="198" cy="272" r="2.6" fill="#C4913B"/>
+      <circle cx="272" cy="240" r="2.6" fill="#C4913B"/>
+      <circle cx="272" cy="272" r="2.6" fill="#C4913B"/>
+      <circle cx="198" cy="240" r="1" fill="#F0D89A" opacity="0.7"/>
+      <circle cx="198" cy="272" r="1" fill="#F0D89A" opacity="0.7"/>
+      <circle cx="272" cy="240" r="1" fill="#F0D89A" opacity="0.7"/>
+      <circle cx="272" cy="272" r="1" fill="#F0D89A" opacity="0.7"/>
+    </g>
+  </g>
+
+  <!-- Outer brass border -->
+  <circle cx="256" cy="256" r="206" fill="none" stroke="#C4913B" stroke-width="10"/>
+  <circle cx="256" cy="256" r="200" fill="none" stroke="#8A6428" stroke-width="1" opacity="0.55"/>
+  <circle cx="256" cy="256" r="211" fill="none" stroke="#8A6428" stroke-width="0.8" opacity="0.35"/>
+</svg>
