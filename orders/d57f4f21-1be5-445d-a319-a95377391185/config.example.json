@@ -1,0 +1,9 @@
+{
+  "endpoint": "https://example.invalid/rpc",
+  "blocks": 12,
+  "feeLimitGwei": 28,
+  "lowGasRatio": 0.08,
+  "lowGasConsecutive": 3,
+  "gapSeconds": 25,
+  "pollIntervalSeconds": 30
+}
