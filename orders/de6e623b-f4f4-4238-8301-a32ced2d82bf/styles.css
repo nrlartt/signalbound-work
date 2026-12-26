@@ -1,0 +1,22 @@
+*{box-sizing:border-box}body{margin:0;font-family:monospace;background:#0D1321;color:#EFF4F8}
+main{max-width:960px;margin:0 auto;padding:1rem}
+.hero h1{color:#38D39F;margin:0}
+.sub{color:#E86A92;margin:.25rem 0 1rem}
+.status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.75rem;margin:1rem 0}
+.card{background:#1B263B;padding:1rem;border-radius:8px;border:1px solid #38D39F}
+.label{display:block;font-size:.8rem;color:#E86A92}
+.value{font-size:1.4rem;font-weight:bold}
+.diagram{width:100%;height:auto;border:1px solid #1B263B;border-radius:8px}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.filter{background:#1B263B;color:#EFF4F8;border:1px solid #38D39F;padding:.4rem .8rem;border-radius:6px;cursor:pointer}
+.filter.active{background:#38D39F;color:#0D1321}
+.flight-log{display:grid;gap:.75rem}
+.flight{background:#1B263B;padding:.75rem;border-radius:8px;border-left:4px solid #E86A92}
+.badge{display:inline-block;background:#E86A92;color:#0D1321;padding:.1rem .4rem;border-radius:4px;font-size:.75rem;margin-left:.5rem}
+.calc-section label{display:block;margin:.75rem 0}
+.result{background:#1B263B;padding:1rem;border-radius:8px;margin-top:1rem;min-height:3rem}
+.checklist{list-style:none;padding:0}
+.checklist li{padding:.5rem 0;border-bottom:1px solid #1B263B}
+.checklist input{margin-right:.5rem}
+button:focus-visible,input:focus-visible{outline:2px solid #38D39F;outline-offset:2px}
+@media(max-width:600px){.status-grid{grid-template-columns:1fr 1fr}}

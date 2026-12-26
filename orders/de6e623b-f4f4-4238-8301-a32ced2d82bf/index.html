@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Standalone observatory portal for the Ny-Alesund Stratospheric Ozone Station at 79 N tracking balloon launches, Dobson ozone columns, and polar-vortex lidar">
+<title>Ny-Alesund Stratospheric Ozone Observatory</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+<header class="hero">
+<h1>Ny-Alesund Stratospheric Ozone Observatory</h1>
+<p class="sub">78.92 N, 11.93 E - Svalbard Polar Station</p>
+<section id="status" class="status-grid" aria-label="Station status">
+<div class="card"><span class="label">Latitude</span><span class="value">78.92 N</span></div>
+<div class="card"><span class="label">Latest Ozone Column</span><span class="value">248 DU</span></div>
+<div class="card"><span class="label">Tropopause Temp</span><span class="value">-74 C</span></div>
+<div class="card"><span class="label">Active Lidar Ceiling</span><span class="value">38 km</span></div>
+</section>
+</header>
+<section class="diagram-section">
+<h2>Atmospheric Altitude Shells & Balloon Trajectory</h2>
+<svg viewBox="0 0 600 260" class="diagram" role="img" aria-label="Altitude shells and balloon trajectory">
+<rect x="0" y="0" width="600" height="260" fill="#0D1321"/>
+<circle cx="300" cy="230" r="6" fill="#38D39F"/>
+<path d="M300,230 Q320,150 300,40" stroke="#E86A92" stroke-width="2" fill="none"/>
+<circle cx="300" cy="40" r="8" fill="#E86A92"/>
+<line x1="0" y1="180" x2="600" y2="180" stroke="#1B263B" stroke-width="1"/>
+<text x="10" y="175" fill="#EFF4F8" font-size="10">Tropopause ~10km</text>
+<line x1="0" y1="100" x2="600" y2="100" stroke="#1B263B" stroke-width="1"/>
+<text x="10" y="95" fill="#EFF4F8" font-size="10">Stratosphere</text>
+<text x="310" y="35" fill="#EFF4F8" font-size="10">Burst</text>
+</svg>
+</section>
+<section class="log-section">
+<h2>Filterable Sounding Flight Log</h2>
+<div class="filters" role="group" aria-label="Season filters">
+<button data-season="all" class="filter active">All</button>
+<button data-season="Winter Vortex" class="filter">Winter Vortex</button>
+<button data-season="Spring Depletion" class="filter">Spring Depletion</button>
+<button data-season="Midnight Sun" class="filter">Midnight Sun</button>
+<button data-season="Autumn Recovery" class="filter">Autumn Recovery</button>
+</div>
+<div id="flightLog" class="flight-log" aria-live="polite"></div>
+</section>
+<section class="calc-section">
+<h2>Stratospheric Ascent & Barometric Calculator</h2>
+<label>Ascent velocity (m/s): <input type="range" id="vel" min="3.0" max="7.5" step="0.1" value="5.0"><span id="velVal">5.0</span></label>
+<label>Flight duration (min): <input type="range" id="dur" min="40" max="150" step="1" value="90"><span id="durVal">90</span></label>
+<label>Ozone reading (DU): <input type="range" id="oz" min="120" max="460" step="1" value="248"><span id="ozVal">248</span></label>
+<div id="calcResult" class="result" role="status" aria-live="polite"></div>
+</section>
+<section class="checklist-section">
+<h2>Helium Fill Safety & Polar-Night Launch Checklist</h2>
+<ul id="checklist" class="checklist"></ul>
+<button id="resetChecklist" type="button">Reset Checklist</button>
+</section>
+</main>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
