@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Offline field portal for the Firnline Glacier Mass-Balance Stake and Snow-Pit Lab measuring glacier gain and loss.">
+<title>Firnline Glacier Mass-Balance Stake &amp; Snow-Pit Lab</title>
+<style>
+:root{--blue:#1E5F8C;--ice:#F4F9FC;--grey:#5B6470;--orange:#EA580C;--lav:#A5B4FC;--rock:#1F2937;--ink:#0F172A}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--ice);color:var(--ink);line-height:1.5}
+header{background:var(--blue);color:#fff;padding:1rem}
+header h1{margin:0;font-size:1.35rem}
+header p{margin:.25rem 0 .5rem;color:#E6F2FA}
+nav{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
+nav a{color:#fff;text-decoration:none;padding:.35rem .6rem;border-radius:.25rem;border:1px solid transparent}
+nav a[aria-current="page"]{background:var(--orange);color:#fff}
+nav a:hover{background:rgba(255,255,255,.15)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{max-width:980px;margin:0 auto;padding:1rem}
+section{margin:1.5rem 0;padding:1rem;background:#fff;border:1px solid #D7E3EC;border-radius:.5rem}
+h2{color:var(--blue);margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.75rem}
+.stat{background:#F0F6FA;border-left:4px solid var(--blue);padding:.75rem;border-radius:.25rem}
+.stat strong{display:block;font-size:1.25rem;color:var(--rock)}
+label{display:block;margin:.5rem 0 .25rem;font-weight:600}
+input,select{width:100%;max-width:320px;padding:.45rem;border:1px solid var(--grey);border-radius:.25rem;background:#fff;color:var(--ink)}
+button{background:var(--blue);color:#fff;border:none;padding:.55rem 1rem;border-radius:.25rem;cursor:pointer;font-size:1rem;margin-top:.5rem}
+button:hover{background:#184D72}
+.row{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start}
+.status{min-height:1.25rem;margin-top:.5rem;color:var(--orange);font-weight:600}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:.75rem}
+th,td{border:1px solid #CBD5E1;padding:.5rem;text-align:left;vertical-align:top}
+th{background:#EFF6FB;color:var(--rock)}
+.card{border:1px solid #CBD5E1;border-radius:.4rem;padding:.75rem;background:#FAFCFE;margin:.5rem 0}
+.card h3{margin:0 0 .25rem;color:var(--rock);font-size:1rem}
+.muted{color:var(--grey)}
+svg{max-width:100%;height:auto;border:1px solid #D7E3EC;border-radius:.25rem;background:#FBFDFF}
+details{border:1px solid #CBD5E1;border-radius:.35rem;padding:.5rem .75rem;margin:.5rem 0;background:#FAFCFE}
+summary{cursor:pointer;font-weight:600;color:var(--rock)}
+body.glare{background:#000;color:#fff}
+body.glare header{background:#111;border-bottom:2px solid #fff}
+body.glare section,body.glare .card,body.glare details,body.glare .stat{background:#111;color:#fff;border-color:#fff}
+body.glare h2,body.glare summary,body.glare .stat strong,body.glare .card h3{color:#fff}
+body.glare nav a{color:#fff}
+body.glare nav a[aria-current="page"]{background:#FFB454;color:#000}
+body.glare button{background:#FFB454;color:#000}
+body.glare input,body.glare select{background:#000;color:#fff;border-color:#fff}
+body.glare th{background:#222;color:#fff}
+body.glare td{color:#fff}
+body.glare .status{color:#FFB454}
+body.glare .muted,body.glare header p{color:#E5E7EB}
+body.glare svg{background:#000;border-color:#fff}
+@media (max-width:400px){main{padding:.5rem}nav{flex-direction:column}section{padding:.75rem}button{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Firnline Glacier Mass-Balance Stake &amp; Snow-Pit Lab</h1>
+  <p>Survey season 2024 &mdash; offline field office</p>
+  <nav aria-label="Primary">
+    <a href="#dashboard" aria-current="page">Dashboard</a>
+    <a href="#stakes">Stake readings</a>
+    <a href="#pits">Snow pits</a>
+    <a href="#density">Density samples</a>
+    <a href="#camps">Survey camps</a>
+    <a href="#crews">Field crews</a>
+    <a href="#export">Data export</a>
+    <a href="#glossary">Glossary</a>
+  </nav>
+  <button id="glareToggle" type="button" aria-pressed="false">Snow glare</button>
+</header>
+<main>
+  <section id="dashboard" aria-labelledby="dashboard-heading">
+    <h2 id="dashboard-heading">Dashboard</h2>
+    <p class="muted">Overview of the 2024 survey season. Data is stored locally in this browser.</p>
+    <div class="grid" id="dashStats" aria-live="polite"></div>
+    <h3>Glacier profile</h3>
+    <p class="muted">Schematic flow line from accumulation to ablation zone with stake positions.</p>
+    <svg id="profile" viewBox="0 0 420 160" width="420" height="160" role="img" aria-label="Glacier profile showing accumulation, equilibrium, and ablation zones with stakes along the flow line">
+      <defs>
+        <linearGradient id="iceGrad" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="#DCEFFB"/>
+          <stop offset="100%" stop-color="#8FB9D8"/>
+        </linearGradient>
+      </defs>
+      <rect x="0" y="0" width="420" height="160" fill="#F4F9FC"/>
+      <path d="M10 40 L90 35 L170 55 L250 85 L340 120 L410 135 L410 150 L10 150 Z" fill="url(#iceGrad)" stroke="#1E5F8C" stroke-width="2"/>
+      <path d="M10 120 L120 110 L220 115 L320 130 L410 140" fill="none" stroke="#5B6470" stroke-width="3"/>
+      <line x1="170" y1="30" x2="170" y2="145" stroke="#A5B4FC" stroke-width="2" stroke-dasharray="4 3"/>
+      <text x="20" y="28" font-size="11" fill="#1E5F8C">Accumulation</text>
+      <text x="175" y="28" font-size="11" fill="#5B6470">Equilibrium line</text>
+      <text x="300" y="28" font-size="11" fill="#EA580C">Ablation</text>
+      <g id="profileStakes"></g>
+    </svg>
+  </section>
+
+  <section id="stakes" aria-labelledby="stakes-heading">
+    <h2 id="stakes-heading">Stake readings</h2>
+    <p class="muted">Record exposed stake height (cm). Change is computed against the previous reading for the selected stake.</p>
+    <div class="row">
+      <div>
+        <label for="stakeSel">Stake</label>
+        <select id="stakeSel"></select>
+        <label for="stakeH">Exposed height cm</label>
+        <input id="stakeH" type="number" min="0" max="800" inputmode="numeric" placeholder="0 to 800">
+        <label for="stakeDate">Date</label>
+        <input id="stakeDate" type="date">
+        <button id="stakeSave" type="button">Save reading</button>
+        <p class="status" id="stakeStatus" role="status" aria-live="polite"></p>
+      </div>
+      <div>
+        <p><strong>Stake height over time</strong></p>
+        <svg id="stakeChart" viewBox="0 0 420 160" width="420" height="160" role="img" aria-label="Chart of stake height readings over time">
+          <rect x="0" y="0" width="420" height="160" fill="#FBFDFF"/>
+          <line x1="40" y1="10" x2="40" y2="130" stroke="#5B6470"/>
+          <line x1="40" y1="130" x2="410" y2="130" stroke="#5B6470"/>
+          <text x="5" y="20" font-size="10" fill="#5B6470">cm</text>
+          <g id="stakeChartBars"></g>
+        </svg>
+        <p class="muted" id="stakeChange"></p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table aria-label="Saved stake readings">
+        <thead><tr><th>Stake</th><th>Date</th><th>Height (cm)</th><th>Change (cm)</th></tr></thead>
+        <tbody id="stakeTableBody"><tr><td colspan="4" class="muted">No readings saved yet.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="pits" aria-labelledby="pits-heading">
+    <h2 id="pits-heading">Snow pits</h2>
+    <p class="muted">Record a snow pit observation and see a simple layer sketch.</p>
+    <div class="row">
+      <div>
+        <label for="pitCamp">Camp</label>
+        <select id="pitCamp"></select>
+        <label for="pitDepth">Total depth cm</label>
+        <input id="pitDepth" type="number" min="0" inputmode="numeric" placeholder="e.g. 180">
+        <label for="pitLayers">Number of layers</label>
+        <input id="pitLayers" type="number" min="1" inputmode="numeric" placeholder="e.g. 5">
+        <label for="pitTemp">Snow temperature at 10 cm depth (&deg;C)</label>
+        <input id="pitTemp" type="number" step="0.1" inputmode="decimal" placeholder="e.g. -6">
+        <button id="pitSave" type="button">Save pit</button>
+        <p class="status" id="pitStatus" role="status" aria-live="polite"></p>
+      </div>
+      <div>
+        <p><strong>Layer sketch</strong></p>
+        <svg id="pitSketch" viewBox="0 0 220 180" width="220" height="180" role="img" aria-label="Snow pit layer sketch">
+          <rect x="20" y="10" width="120" height="150" fill="#F4F9FC" stroke="#5B6470"/>
+          <g id="pitLayersSvg"></g>
+          <text x="150" y="20" font-size="10" fill="#5B6470">0 cm</text>
+          <text x="150" y="160" font-size="10" fill="#5B6470" id="pitDepthLabel">depth</text>
+        </svg>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table aria-label="Saved snow pit records">
+        <thead><tr><th>Camp</th><th>Depth (cm)</th><th>Layers</th><th>Temp 10 cm (&deg;C)</th></tr></thead>
+        <tbody id="pitTableBody"><tr><td colspan="4" class="muted">No pit records saved yet.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="density" aria-labelledby="density-heading">
+    <h2 id="density-heading">Density samples</h2>
+    <p class="muted">Compute snow/firn density from sample mass and volume. Valid range: 50 to 917 kg/m&sup3;.</p>
+    <label for="denPit">Pit / camp</label>
+    <select id="denPit"></select>
+    <label for="denRange">Depth range</label>
+    <input id="denRange" type="text" placeholder="e.g. 20-30 cm">
+    <label for="denMass">Sample mass g</label>
+    <input id="denMass" type="number" min="0" step="any" inputmode="decimal">
+    <label for="denVol">Volume cm3</label>
+    <input id="denVol" type="number" min="0" step="any" inputmode="decimal">
+    <button id="denSave" type="button">Save sample</button>
+    <p class="status" id="denStatus" role="status" aria-live="polite"></p>
+    <div class="table-wrap">
+      <table aria-label="Saved density samples">
+        <thead><tr><th>Pit/Camp</th><th>Depth range</th><th>Density (kg/m&sup3;)</th></tr></thead>
+        <tbody id="denTableBody"><tr><td colspan="3" class="muted">No density samples saved yet.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="camps" aria-labelledby="camps-heading">
+    <h2 id="camps-heading">Survey camps</h2>
+    <p class="muted">Filter camps by access and log field visits.</p>
+    <label for="campFilter">Filter by access</label>
+    <select id="campFilter">
+      <option value="">All</option>
+      <option value="Ski">Ski</option>
+      <option value="Helicopter">Helicopter</option>
+      <option value="Foot">Foot</option>
+    </select>
+    <div id="campCards" aria-live="polite"></div>
+    <h3>Log visit</h3>
+    <label for="visitName">Visitor name</label>
+    <input id="visitName" type="text" placeholder="Name">
+    <label for="visitDate">Date</label>
+    <input id="visitDate" type="date">
+    <button id="visitSave" type="button">Log visit</button>
+    <p class="status" id="visitStatus" role="status" aria-live="polite"></p>
+    <div class="table-wrap">
+      <table aria-label="Saved camp visits">
+        <thead><tr><th>Visitor</th><th>Date</th></tr></thead>
+        <tbody id="visitTableBody"><tr><td colspan="2" class="muted">No visits logged yet.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="crews" aria-labelledby="crews-heading">
+    <h2 id="crews-heading">Field crews</h2>
+    <p class="muted">Assign crew members to camps. Assignment is refused when a camp is at tent capacity.</p>
+    <div id="crewList" aria-live="polite"></div>
+    <h3>Assign crew</h3>
+    <label for="crewSel">Member</label>
+    <select id="crewSel"></select>
+    <label for="crewCamp">Camp</label>
+    <select id="crewCamp"></select>
+    <button id="crewAssign" type="button">Assign crew</button>
+    <p class="status" id="crewStatus" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="export" aria-labelledby="export-heading">
+    <h2 id="export-heading">Data export</h2>
+    <p class="muted">Combine stake, pit, and density records into one table and export as CSV.</p>
+    <label for="expType">Type filter</label>
+    <select id="expType">
+      <option value="all">All</option>
+      <option value="stake">Stake</option>
+      <option value="pit">Pit</option>
+      <option value="density">Density</option>
+    </select>
+    <button id="expCsv" type="button">Export CSV</button>
+    <p class="status" id="expStatus" role="status" aria-live="polite"></p>
+    <div class="table-wrap">
+      <table id="expTable" aria-label="Combined export records">
+        <thead><tr><th>Type</th><th>Data</th></tr></thead>
+        <tbody id="expTableBody"><tr><td colspan="2" class="muted">No records to export yet.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="glossary" aria-labelledby="glossary-heading">
+    <h2 id="glossary-heading">Glossary</h2>
+    <details><summary>Accumulation</summary><p>The zone of a glacier where snow and ice are gained over a year, usually at higher elevations.</p></details>
+    <details><summary>Ablation</summary><p>The zone where ice and snow are lost through melting, sublimation, or calving.</p></details>
+    <details><summary>Firn</summary><p>Compacted, granular snow that is older than one season and is transforming into glacier ice.</p></details>
+    <details><summary>Equilibrium line</summary><p>The boundary where annual accumulation equals annual ablation; its altitude reflects glacier health.</p></details>
+    <details><summary>Mass balance</summary><p>The net gain minus loss of snow and ice over a defined period, indicating whether a glacier is growing or shrinking.</p></details>
+  </section>
+</main>
+<script>
+(function () {
+  'use strict';
+
+  var defaultData = {
+    stakes: [
+      { id: 's1', label: 'S-04', elevationM: 2800, zone: 'Accumulation', installedDate: '2024-01-01', lastReadingCm: 120 },
+      { id: 's2', label: 'S-05', elevationM: 2650, zone: 'Equilibrium', installedDate: '2024-01-02', lastReadingCm: 160 },
+      { id: 's3', label: 'S-06', elevationM: 2480, zone: 'Ablation', installedDate: '2024-01-03', lastReadingCm: 210 }
+    ],
+    pits: [
+      { id: 'p1', campId: 'c1', depthCm: 180, layers: 5, date: '2024-01-10' }
+    ],
+    camps: [
+      { id: 'c1', name: 'Base', elevationM: 2500, tents: 4, access: 'Ski' },
+      { id: 'c2', name: 'High Col', elevationM: 3100, tents: 2, access: 'Helicopter' }
+    ],
+    crews: [
+      { id: 'r1', name: 'Ana', role: 'Lead', campId: 'c1' },
+      { id: 'r2', name: 'Ben', role: 'Surveyor', campId: 'c1' }
+    ]
+  };
+
+  var data = window.GlacierData || defaultData;
+  var stakes = Array.isArray(data.stakes) && data.stakes.length ? data.stakes : defaultData.stakes;
+  var camps = Array.isArray(data.camps) && data.camps.length ? data.camps : defaultData.camps;
+  var crews = Array.isArray(data.crews) && data.crews.length ? data.crews.slice() : defaultData.crews.slice();
+
+  function byId(id) { return document.getElementById(id); }
+
+  function load(key) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) return [];
+      var parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function save(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (e) {
+      // Storage may be blocked; the UI still shows status feedback.
+    }
+  }
+
+  function setStatus(id, message) {
+    var el = byId(id);
+    if (el) el.textContent = message;
+  }
+
+  function fillSelect(id, items, getValue, getLabel) {
+    var sel = byId(id);
+    if (!sel) return;
+    sel.innerHTML = '';
+    (items || []).forEach(function (item) {
+      var opt = document.createElement('option');
+      opt.value = getValue(item);
+      opt.textContent = getLabel(item);
+      sel.appendChild(opt);
+    });
+  }
+
+  function escapeText(value) {
+    return String(value == null ? '' : value);
+  }
+
+  function renderDashboard() {
+    var stakeReadings = load('firnline.stakes');
+    var pitRecords = load('firnline.pits');
+    var densityRecords = load('firnline.density');
+    var avgBalance = 0;
+    if (stakeReadings.length) {
+      var total = 0;
+      stakeReadings.forEach(function (r) { total += Number(r.height) || 0; });
+      avgBalance = Math.round((total / stakeReadings.length) * 10) / 10;
+    }
+    var stats = byId('dashStats');
+    if (stats) {
+      stats.innerHTML = '';
+      var items = [
+        { label: 'Stakes read this season', value: String(stakeReadings.length) },
+        { label: 'Average exposed height', value: stakeReadings.length ? avgBalance + ' cm' : 'No readings yet' },
+        { label: 'Camps open', value: String(camps.length) },
+        { label: 'Saved records', value: String(stakeReadings.length + pitRecords.length + densityRecords.length) }
+      ];
+      items.forEach(function (item) {
+        var div = document.createElement('div');
+        div.className = 'stat';
+        var strong = document.createElement('strong');
+        strong.textContent = item.value;
+        var span = document.createElement('span');
+        span.textContent = item.label;
+        div.appendChild(strong);
+        div.appendChild(span);
+        stats.appendChild(div);
+      });
+    }
+
+    var g = byId('profileStakes');
+    if (g) {
+      g.innerHTML = '';
+      var baseY = { Accumulation: 55, Equilibrium: 80, Ablation: 110 };
+      stakes.forEach(function (s, i) {
+        var x = 60 + i * Math.max(20, Math.floor(280 / Math.max(stakes.length, 1)));
+        var y = baseY[s.zone] || 90;
+        var line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', String(x));
+        line.setAttribute('y1', String(y - 18));
+        line.setAttribute('x2', String(x));
+        line.setAttribute('y2', String(y + 18));
+        line.setAttribute('stroke', '#EA580C');
+        line.setAttribute('stroke-width', '3');
+        g.appendChild(line);
+        var dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        dot.setAttribute('cx', String(x));
+        dot.setAttribute('cy', String(y));
+        dot.setAttribute('r', '3');
+        dot.setAttribute('fill', '#1F2937');
+        g.appendChild(dot);
+        var text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        text.setAttribute('x', String(x - 10));
+        text.setAttribute('y', String(y + 32));
+        text.setAttribute('font-size', '10');
+        text.setAttribute('fill', '#1F2937');
+        text.textContent = s.label;
+        g.appendChild(text);
+      });
+    }
+  }
+
+  function renderStakeTable() {
+    var tbody = byId('stakeTableBody');
+    if (!tbody) return;
+    var readings = load('firnline.stakes');
+    tbody.innerHTML = '';
+    if (!readings.length) {
+      var tr0 = document.createElement('tr');
+      var td0 = document.createElement('td');
+      td0.colSpan = 4;
+      td0.className = 'muted';
+      td0.textContent = 'No readings saved yet.';
+      tr0.appendChild(td0);
+      tbody.appendChild(tr0);
+      return;
+    }
+    var lastByStake = {};
+    readings.forEach(function (r) {
+      var prev = lastByStake[r.stake];
+      var change = prev == null ? '—' : String((Number(r.height) || 0) - (Number(prev) || 0));
+      lastByStake[r.stake] = Number(r.height) || 0;
+      var tr = document.createElement('tr');
+      [r.stake, r.date || '', String(r.height), change].forEach(function (val) {
+        var td = document.createElement('td');
+        td.textContent = escapeText(val);
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+  }
+
+  function renderStakeChart() {
+    var chart = byId('stakeChartBars');
+    if (!chart) return;
+    chart.innerHTML = '';
+    var sel = byId('stakeSel');
+    var stakeId = sel ? sel.value : '';
+    var readings = load('firnline.stakes').filter(function (r) { return r.stake === stakeId; });
+    var changeEl = byId('stakeChange');
+    if (!readings.length) {
+      if (changeEl) changeEl.textContent = 'No readings for the selected stake yet.';
+      return;
+    }
+    var maxH = 800;
+    readings.forEach(function (r, i) {
+      var h = Math.max(0, Math.min(800, Number(r.height) || 0));
+      var barH = (h / maxH) * 100;
+      var x = 55 + i * 45;
+      var y = 130 - barH;
+      var rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      rect.setAttribute('x', String(x));
+      rect.setAttribute('y', String(y));
+      rect.setAttribute('width', '28');
+      rect.setAttribute('height', String(barH));
+      rect.setAttribute('fill', '#1E5F8C');
+      chart.appendChild(rect);
+      var label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      label.setAttribute('x', String(x));
+      label.setAttribute('y', '145');
+      label.setAttribute('font-size', '9');
+      label.setAttribute('fill', '#5B6470');
+      label.textContent = (r.date || '').slice(5) || String(i + 1);
+      chart.appendChild(label);
+    });
+    if (changeEl) {
+      if (readings.length < 2) {
+        changeEl.textContent = 'Latest reading: ' + readings[readings.length - 1].height + ' cm. Add another reading to see change.';
+      } else {
+        var prev = Number(readings[readings.length - 2].height) || 0;
+        var curr = Number(readings[readings.length - 1].height) || 0;
+        var diff = curr - prev;
+        var sign = diff > 0 ? '+' : '';
+        changeEl.textContent = 'Change since previous reading: ' + sign + diff + ' cm (latest ' + curr + ' cm).';
+      }
+    }
+  }
+
+  function renderPitTable() {
+    var tbody = byId('pitTableBody');
+    if (!tbody) return;
+    var pits = load('firnline.pits');
+    tbody.innerHTML = '';
+    if (!pits.length) {
+      var tr = document.createElement('tr');
+      var td = document.createElement('td');
+      td.colSpan = 4;
+      td.className = 'muted';
+      td.textContent = 'No pit records saved yet.';
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+      return;
+    }
+    pits.forEach(function (p) {
+      var trp = document.createElement('tr');
+      [p.camp, p.depth, p.layers, p.temp].forEach(function (val) {
+        var td = document.createElement('td');
+        td.textContent = escapeText(val);
+        trp.appendChild(td);
+      });
+      tbody.appendChild(trp);
+    });
+  }
+
+  function renderPitSketch(layersCount, depthCm) {
+    var g = byId('pitLayersSvg');
+    if (!g) return;
+    g.innerHTML = '';
+    var n = Math.max(1, Math.min(12, Number(layersCount) || 1));
+    var totalH = 150;
+    var band = totalH / n;
+    for (var i = 0; i < n; i++) {
+      var rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      rect.setAttribute('x', '20');
+      rect.setAttribute('y', String(10 + i * band));
+      rect.setAttribute('width', '120');
+      rect.setAttribute('height', String(Math.max(1, band - 1)));
+      rect.setAttribute('fill', i % 2 === 0 ? '#DCEFFB' : '#B9D7EE');
+      rect.setAttribute('stroke', '#8FB9D8');
+      g.appendChild(rect);
+    }
+    var depthLabel = byId('pitDepthLabel');
+    if (depthLabel) depthLabel.textContent = (depthCm ? depthCm + ' cm' : 'depth');
+  }
+
+  function renderDensityTable() {
+    var tbody = byId('denTableBody');
+    if (!tbody) return;
+    var samples = load('firnline.density');
+    tbody.innerHTML = '';
+    if (!samples.length) {
+      var tr = document.createElement('tr');
+      var td = document.createElement('td');
+      td.colSpan = 3;
+      td.className = 'muted';
+      td.textContent = 'No density samples saved yet.';
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+      return;
+    }
+    samples.forEach(function (s) {
+      var trd = document.createElement('tr');
+      [s.pit, s.range, Math.round((Number(s.density) || 0) * 10) / 10].forEach(function (val) {
+        var td = document.createElement('td');
+        td.textContent = escapeText(val);
+        trd.appendChild(td);
+      });
+      tbody.appendChild(trd);
+    });
+  }
+
+  function renderCamps() {
+    var container = byId('campCards');
+    if (!container) return;
+    var filter = byId('campFilter');
+    var access = filter ? filter.value : '';
+    var list = access ? camps.filter(function (c) { return c.access === access; }) : camps;
+    container.innerHTML = '';
+    if (!list.length) {
+      var empty = document.createElement('p');
+      empty.className = 'muted';
+      empty.textContent = 'No camps match this access filter.';
+      container.appendChild(empty);
+      return;
+    }
+    list.forEach(function (c) {
+      var card = document.createElement('div');
+      card.className = 'card';
+      var h3 = document.createElement('h3');
+      h3.textContent = c.name;
+      var p1 = document.createElement('p');
+      p1.textContent = 'Elevation: ' + c.elevationM + ' m | Access: ' + c.access;
+      var p2 = document.createElement('p');
+      p2.textContent = 'Tent capacity: ' + c.tents;
+      card.appendChild(h3);
+      card.appendChild(p1);
+      card.appendChild(p2);
+      container.appendChild(card);
+    });
+  }
+
+  function renderVisits() {
+    var tbody = byId('visitTableBody');
+    if (!tbody) return;
+    var visits = load('firnline.visits');
+    tbody.innerHTML = '';
+    if (!visits.length) {
+      var tr = document.createElement('tr');
+      var td = document.createElement('td');
+      td.colSpan = 2;
+      td.className = 'muted';
+      td.textContent = 'No visits logged yet.';
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+      return;
+    }
+    visits.forEach(function (v) {
+      var trv = document.createElement('tr');
+      [v.name, v.date].forEach(function (val) {
+        var td = document.createElement('td');
+        td.textContent = escapeText(val);
+        trv.appendChild(td);
+      });
+      tbody.appendChild(trv);
+    });
+  }
+
+  function renderCrews() {
+    var container = byId('crewList');
+    if (!container) return;
+    container.innerHTML = '';
+    camps.forEach(function (camp) {
+      var card = document.createElement('div');
+      card.className = 'card';
+      var h3 = document.createElement('h3');
+      h3.textContent = camp.name + ' (' + camp.access + ', ' + camp.tents + ' tents)';
+      var members = crews.filter(function (m) { return m.campId === camp.id; });
+      var p = document.createElement('p');
+      p.textContent = members.length ? members.map(function (m) { return m.name + ' (' + m.role + ')'; }).join(', ') : 'No crew assigned.';
+      var cap = document.createElement('p');
+      cap.className = 'muted';
+      cap.textContent = 'Assigned: ' + members.length + ' / ' + camp.tents;
+      card.appendChild(h3);
+      card.appendChild(p);
+      card.appendChild(cap);
+      container.appendChild(card);
+    });
+  }
+
+  function getExportRows(type) {
+    var rows = [];
+    if (type === 'all' || type === 'stake') {
+      load('firnline.stakes').forEach(function (r) { rows.push({ type: 'stake', data: JSON.stringify(r) }); });
+    }
+    if (type === 'all' || type === 'pit') {
+      load('firnline.pits').forEach(function (r) { rows.push({ type: 'pit', data: JSON.stringify(r) }); });
+    }
+    if (type === 'all' || type === 'density') {
+      load('firnline.density').forEach(function (r) { rows.push({ type: 'density', data: JSON.stringify(r) }); });
+    }
+    return rows;
+  }
+
+  function renderExportTable() {
+    var tbody = byId('expTableBody');
+    if (!tbody) return;
+    var type = byId('expType') ? byId('expType').value : 'all';
+    var rows = getExportRows(type);
+    tbody.innerHTML = '';
+    if (!rows.length) {
+      var tr = document.createElement('tr');
+      var td = document.createElement('td');
+      td.colSpan = 2;
+      td.className = 'muted';
+      td.textContent = 'No records to export yet.';
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+      return;
+    }
+    rows.forEach(function (r) {
+      var trr = document.createElement('tr');
+      var tdType = document.createElement('td');
+      tdType.textContent = r.type;
+      var tdData = document.createElement('td');
+      tdData.textContent = r.data;
+      trr.appendChild(tdType);
+      trr.appendChild(tdData);
+      tbody.appendChild(trr);
+    });
+  }
+
+  function populateSelectors() {
+    fillSelect('stakeSel', stakes, function (s) { return s.id; }, function (s) { return s.label + ' (' + s.zone + ')'; });
+    fillSelect('pitCamp', camps, function (c) { return c.id; }, function (c) { return c.name; });
+    fillSelect('denPit', camps, function (c) { return c.id; }, function (c) { return c.name; });
+    fillSelect('crewSel', crews, function (m) { return m.id; }, function (m) { return m.name; });
+    fillSelect('crewCamp', camps, function (c) { return c.id; }, function (c) { return c.name; });
+  }
+
+  function bindEvents() {
+    var glareBtn = byId('glareToggle');
+    if (glareBtn) {
+      glareBtn.addEventListener('click', function () {
+        var on = document.body.classList.toggle('glare');
+        glareBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        try { localStorage.setItem('firnline.glare', on ? 'true' : 'false'); } catch (e) {}
+      });
+    }
+
+    var campFilter = byId('campFilter');
+    if (campFilter) {
+      campFilter.addEventListener('change', function () {
+        renderCamps();
+      });
+    }
+
+    var stakeSel = byId('stakeSel');
+    if (stakeSel) {
+      stakeSel.addEventListener('change', function () {
+        renderStakeChart();
+      });
+    }
+
+    var stakeSave = byId('stakeSave');
+    if (stakeSave) {
+      stakeSave.addEventListener('click', function () {
+        var stakeId = byId('stakeSel') ? byId('stakeSel').value : '';
+        var heightRaw = byId('stakeH') ? byId('stakeH').value : '';
+        var date = byId('stakeDate') ? byId('stakeDate').value : '';
+        var height = Number(heightRaw);
+        if (heightRaw === '' || isNaN(height) || height < 0 || height > 800) {
+          setStatus('stakeStatus', 'Enter 0 to 800 cm.');
+          return;
+        }
+        var readings = load('firnline.stakes');
+        readings.push({ stake: stakeId, height: height, date: date });
+        save('firnline.stakes', readings);
+        setStatus('stakeStatus', 'Saved');
+        renderStakeTable();
+        renderStakeChart();
+        renderDashboard();
+        renderExportTable();
+      });
+    }
+
+    var pitSave = byId('pitSave');
+    if (pitSave) {
+      pitSave.addEventListener('click', function () {
+        var camp = byId('pitCamp') ? byId('pitCamp').value : '';
+        var depth = Number(byId('pitDepth') ? byId('pitDepth').value : 0);
+        var layers = Number(byId('pitLayers') ? byId('pitLayers').value : 0);
+        var temp = Number(byId('pitTemp') ? byId('pitTemp').value : 0);
+        var pits = load('firnline.pits');
+        pits.push({ camp: camp, depth: depth, layers: layers, temp: temp });
+        save('firnline.pits', pits);
+        setStatus('pitStatus', 'Saved');
+        renderPitTable();
+        renderPitSketch(layers, depth);
+        renderDashboard();
+        renderExportTable();
+      });
+    }
+
+    var denSave = byId('denSave');
+    if (denSave) {
+      denSave.addEventListener('click', function () {
+        var pit = byId('denPit') ? byId('denPit').value : '';
+        var range = byId('denRange') ? byId('denRange').value : '';
+        var mass = Number(byId('denMass') ? byId('denMass').value : NaN);
+        var vol = Number(byId('denVol') ? byId('denVol').value : NaN);
+        var density = (vol > 0) ? (mass / vol * 1000) : NaN;
+        if (!isFinite(density) || density < 50 || density > 917) {
+          setStatus('denStatus', 'Density outside 50 to 917 kg/m3.');
+          return;
+        }
+        var samples = load('firnline.density');
+        samples.push({ pit: pit, range: range, density: density });
+        save('firnline.density', samples);
+        setStatus('denStatus', 'Saved');
+        renderDensityTable();
+        renderDashboard();
+        renderExportTable();
+      });
+    }
+
+    var visitSave = byId('visitSave');
+    if (visitSave) {
+      visitSave.addEventListener('click', function () {
+        var name = byId('visitName') ? byId('visitName').value : '';
+        var date = byId('visitDate') ? byId('visitDate').value : '';
+        var visits = load('firnline.visits');
+        visits.push({ name: name, date: date });
+        save('firnline.visits', visits);
+        setStatus('visitStatus', 'Saved');
+        renderVisits();
+      });
+    }
+
+    var crewAssign = byId('crewAssign');
+    if (crewAssign) {
+      crewAssign.addEventListener('click', function () {
+        var memberId = byId('crewSel') ? byId('crewSel').value : '';
+        var campId = byId('crewCamp') ? byId('crewCamp').value : '';
+        var camp = null;
+        for (var i = 0; i < camps.length; i++) {
+          if (camps[i].id === campId) { camp = camps[i]; break; }
+        }
+        if (!camp) {
+          setStatus('crewStatus', 'Camp not found.');
+          return;
+        }
+        var count = 0;
+        for (var j = 0; j < crews.length; j++) {
+          if (crews[j].campId === campId) count++;
+        }
+        var member = null;
+        for (var k = 0; k < crews.length; k++) {
+          if (crews[k].id === memberId) { member = crews[k]; break; }
+        }
+        if (!member) {
+          setStatus('crewStatus', 'Member not found.');
+          return;
+        }
+        if (member.campId !== campId && count >= camp.tents) {
+          setStatus('crewStatus', 'Camp is full.');
+          return;
+        }
+        member.campId = campId;
+        save('firnline.crews', crews);
+        setStatus('crewStatus', 'Assigned');
+        renderCrews();
+      });
+    }
+
+    var expCsv = byId('expCsv');
+    if (expCsv) {
+      expCsv.addEventListener('click', function () {
+        var type = byId('expType') ? byId('expType').value : 'all';
+        var rows = [['type', 'data']];
+        getExportRows(type).forEach(function (r) {
+          rows.push([r.type, r.data]);
+        });
+        var csv = rows.map(function (r) {
+          return r.map(function (cell) {
+            var s = String(cell == null ? '' : cell);
+            if (s.indexOf(',') !== -1 || s.indexOf('"') !== -1 || s.indexOf('\n') !== -1) {
+              return '"' + s.replace(/"/g, '""') + '"';
+            }
+            return s;
+          }).join(',');
+        }).join('\n');
+
+        var href = '';
+        var blob = null;
+        if (typeof Blob !== 'undefined') {
+          blob = new Blob([csv], { type: 'text/csv' });
+        }
+        if (blob && typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+          href = URL.createObjectURL(blob);
+        } else {
+          href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+        }
+
+        var a = document.createElement('a');
+        a.href = href;
+        a.download = 'firnline-survey.csv';
+        a.setAttribute('rel', 'noopener');
+        document.body.appendChild(a);
+        if (typeof a.click === 'function') {
+          a.click();
+        }
+        if (a.parentNode) {
+          a.parentNode.removeChild(a);
+        }
+        if (blob && typeof URL !== 'undefined' && typeof URL.revokeObjectURL === 'function' && href.indexOf('blob:') === 0) {
+          try { URL.revokeObjectURL(href); } catch (e) {}
+        }
+        setStatus('expStatus', 'CSV export ready.');
+        renderExportTable();
+      });
+    }
+
+    var expType = byId('expType');
+    if (expType) {
+      expType.addEventListener('change', function () {
+        renderExportTable();
+      });
+    }
+  }
+
+  function applyGlare() {
+    var on = false;
+    try { on = localStorage.getItem('firnline.glare') === 'true'; } catch (e) { on = false; }
+    if (on) document.body.classList.add('glare');
+    var btn = byId('glareToggle');
+    if (btn) btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+
+  function init() {
+    populateSelectors();
+    applyGlare();
+    renderDashboard();
+    renderStakeTable();
+    renderStakeChart();
+    renderPitTable();
+    renderPitSketch(3, 0);
+    renderDensityTable();
+    renderCamps();
+    renderVisits();
+    renderCrews();
+    renderExportTable();
+    bindEvents();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
