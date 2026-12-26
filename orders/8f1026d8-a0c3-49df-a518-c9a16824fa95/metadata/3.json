@@ -1,0 +1,13 @@
+{
+  "name": "Prague Pneumatic Trunk Pass #3 - Vinohrady Exchange",
+  "description": "Historic underground brass-tube trunk line pass for the Vinohrady Exchange route of the Prague Subterranean Pneumatic Post.",
+  "image": "./assets/3.svg",
+  "external_url": "https://example.org/prague-post/trunk/3",
+  "attributes": [
+    { "trait_type": "Trunk Line", "value": "Vinohrady Exchange" },
+    { "trait_type": "Route Length Meters", "value": 2100 },
+    { "trait_type": "Inner Bore Mm", "value": 65 },
+    { "trait_type": "Operating Pressure Bar", "value": 2.8 },
+    { "trait_type": "Vault Depth Meters", "value": 15 }
+  ]
+}

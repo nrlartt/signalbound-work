@@ -1,0 +1,13 @@
+{
+  "name": "Prague Pneumatic Trunk Pass #2 - Hradcany Spur",
+  "description": "Historic underground brass-tube trunk line pass for the Hradcany Spur of the Prague Subterranean Pneumatic Post.",
+  "image": "./assets/2.svg",
+  "external_url": "https://example.org/prague-post/trunk/2",
+  "attributes": [
+    { "trait_type": "Trunk Line", "value": "Hradcany Spur" },
+    { "trait_type": "Route Length Meters", "value": 860 },
+    { "trait_type": "Inner Bore Mm", "value": 55 },
+    { "trait_type": "Operating Pressure Bar", "value": 2.1 },
+    { "trait_type": "Vault Depth Meters", "value": 24 }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Prague Pneumatic Trunk Pass #1 - Old Town to Mala Strana",
+  "description": "Historic underground brass-tube trunk line pass for the Old Town to Mala Strana route of the Prague Subterranean Pneumatic Post.",
+  "image": "./assets/1.svg",
+  "external_url": "https://example.org/prague-post/trunk/1",
+  "attributes": [
+    { "trait_type": "Trunk Line", "value": "Old Town to Mala Strana" },
+    { "trait_type": "Route Length Meters", "value": 1240 },
+    { "trait_type": "Inner Bore Mm", "value": 65 },
+    { "trait_type": "Operating Pressure Bar", "value": 2.4 },
+    { "trait_type": "Vault Depth Meters", "value": 18 }
+  ]
+}

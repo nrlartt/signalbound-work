@@ -1,0 +1,13 @@
+{
+  "name": "Prague Pneumatic Trunk Pass #5 - Smichov River Crossing",
+  "description": "Historic underground brass-tube trunk line pass for the Smichov River Crossing route of the Prague Subterranean Pneumatic Post.",
+  "image": "./assets/5.svg",
+  "external_url": "https://example.org/prague-post/trunk/5",
+  "attributes": [
+    { "trait_type": "Trunk Line", "value": "Smichov River Crossing" },
+    { "trait_type": "Route Length Meters", "value": 980 },
+    { "trait_type": "Inner Bore Mm", "value": 55 },
+    { "trait_type": "Operating Pressure Bar", "value": 2.2 },
+    { "trait_type": "Vault Depth Meters", "value": 21 }
+  ]
+}

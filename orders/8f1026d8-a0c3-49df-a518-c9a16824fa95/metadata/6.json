@@ -1,0 +1,13 @@
+{
+  "name": "Prague Pneumatic Trunk Pass #6 - Zizkov Relay Line",
+  "description": "Historic underground brass-tube trunk line pass for the Zizkov Relay Line of the Prague Subterranean Pneumatic Post.",
+  "image": "./assets/6.svg",
+  "external_url": "https://example.org/prague-post/trunk/6",
+  "attributes": [
+    { "trait_type": "Trunk Line", "value": "Zizkov Relay Line" },
+    { "trait_type": "Route Length Meters", "value": 1430 },
+    { "trait_type": "Inner Bore Mm", "value": 65 },
+    { "trait_type": "Operating Pressure Bar", "value": 2.6 },
+    { "trait_type": "Vault Depth Meters", "value": 16 }
+  ]
+}

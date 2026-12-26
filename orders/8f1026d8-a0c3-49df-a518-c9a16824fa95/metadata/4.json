@@ -1,0 +1,13 @@
+{
+  "name": "Prague Pneumatic Trunk Pass #4 - Karlin Industrial Trunk",
+  "description": "Historic underground brass-tube trunk line pass for the Karlin Industrial Trunk of the Prague Subterranean Pneumatic Post.",
+  "image": "./assets/4.svg",
+  "external_url": "https://example.org/prague-post/trunk/4",
+  "attributes": [
+    { "trait_type": "Trunk Line", "value": "Karlin Industrial Trunk" },
+    { "trait_type": "Route Length Meters", "value": 1750 },
+    { "trait_type": "Inner Bore Mm", "value": 80 },
+    { "trait_type": "Operating Pressure Bar", "value": 3.0 },
+    { "trait_type": "Vault Depth Meters", "value": 12 }
+  ]
+}
