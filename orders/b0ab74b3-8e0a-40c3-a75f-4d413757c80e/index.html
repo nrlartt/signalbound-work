@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Log shortwave numbers-station receptions, check due schedule slots, and decode five-digit groups offline.">
+  <title>Cipherwave Numbers-Station Schedule Log</title>
+  <style>
+    :root {
+      --cw-black: #0E1116;
+      --cw-black-2: #171B22;
+      --cw-panel: #1A1F27;
+      --cw-green: #86EFAC;
+      --cw-amber: #FBBF24;
+      --cw-brown: #3F2E23;
+      --cw-grey: #9CA3AF;
+      --cw-paper: #F3F4F6;
+      --cw-danger: #FCA5A5;
+      --cw-focus: #FDE68A;
+      --cw-radius: 10px;
+      --cw-max: 980px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Segoe UI", Tahoma, sans-serif;
+      line-height: 1.5;
+      color: var(--cw-paper);
+      background:
+        radial-gradient(circle at top, rgba(134, 239, 172, 0.08), transparent 35%),
+        linear-gradient(180deg, #12161d 0%, var(--cw-black) 100%);
+      min-height: 100vh;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: var(--cw-amber);
+    }
+
+    code {
+      font-family: "Courier New", Courier, monospace;
+      color: var(--cw-green);
+      background: rgba(134, 239, 172, 0.08);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .cw-skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--cw-amber);
+      color: #1A120B;
+      padding: 0.75rem 1rem;
+      z-index: 1000;
+      border-radius: 0 0 6px 0;
+      font-weight: 700;
+    }
+
+    .cw-skip-link:focus,
+    .cw-skip-link:focus-visible {
+      left: 0;
+      outline: 3px solid var(--cw-focus);
+      outline-offset: 2px;
+    }
+
+    .cw-wrap {
+      width: min(100% - 2rem, var(--cw-max));
+      margin: 0 auto;
+    }
+
+    .cw-site-header {
+      border-bottom: 1px solid #4A3A2D;
+      background: linear-gradient(180deg, #2A211A 0%, #1A1613 100%);
+      padding: 1.25rem 0 1rem;
+    }
+
+    .cw-brand {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .cw-eyebrow {
+      margin: 0 0 0.35rem;
+      color: var(--cw-amber);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .cw-title {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      line-height: 1.15;
+      color: var(--cw-paper);
+      max-width: 18ch;
+    }
+
+    .cw-lede {
+      margin: 0.75rem 0 0;
+      max-width: 62ch;
+      color: #D7DBE2;
+      font-size: 1rem;
+    }
+
+    .cw-header-note {
+      margin: 0;
+      padding: 0.75rem 1rem;
+      border: 1px solid #5A4634;
+      border-radius: 8px;
+      background: rgba(14, 17, 22, 0.45);
+      color: #E7E2D9;
+      max-width: 28rem;
+      font-size: 0.95rem;
+    }
+
+    .cw-nav {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    .cw-nav a {
+      display: inline-block;
+      padding: 0.45rem 0.2rem;
+      color: var(--cw-green);
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .cw-nav a:hover {
+      color: #CFFADF;
+      border-bottom-color: var(--cw-amber);
+    }
+
+    .cw-main {
+      padding: 1.5rem 0 2.5rem;
+    }
+
+    .cw-section {
+      background: var(--cw-panel);
+      border: 1px solid #3A3F48;
+      border-radius: var(--cw-radius);
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .cw-section-header {
+      margin-bottom: 1rem;
+    }
+
+    .cw-section-kicker {
+      margin: 0 0 0.25rem;
+      color: var(--cw-amber);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .cw-section-title {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.6rem;
+      line-height: 1.2;
+      color: var(--cw-paper);
+    }
+
+    .cw-section-desc {
+      margin: 0.6rem 0 0;
+      color: #D3D8E1;
+      max-width: 68ch;
+    }
+
+    .cw-dial-wrap {
+      margin: 1rem 0 1.25rem;
+      padding: 0.9rem;
+      background: #120F0D;
+      border: 1px solid var(--cw-brown);
+      border-radius: 8px;
+    }
+
+    .cw-dial-label {
+      margin: 0 0 0.6rem;
+      color: #D8DDD5;
+      font-size: 0.9rem;
+    }
+
+    .cw-dial {
+      width: 100%;
+      height: auto;
+      min-height: 96px;
+    }
+
+    .cw-schedule-board {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .cw-slot {
+      background: #14181F;
+      border: 1px solid #4A4F59;
+      border-left: 4px solid #6B7280;
+      border-radius: 8px;
+      padding: 0.9rem;
+      min-width: 0;
+    }
+
+    .cw-slot-due {
+      border-left-color: var(--cw-green);
+      background: #15201A;
+      box-shadow: inset 0 0 0 1px rgba(134, 239, 172, 0.18);
+    }
+
+    .cw-slot-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .cw-slot-name {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--cw-paper);
+      line-height: 1.3;
+    }
+
+    .cw-due {
+      display: inline-block;
+      flex: 0 0 auto;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: #1F5A35;
+      color: #ECFDF3;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      border: 1px solid #4ADE80;
+      white-space: nowrap;
+    }
+
+    .cw-slot-meta {
+      margin: 0;
+      color: #D6DBE3;
+      font-size: 0.92rem;
+      word-wrap: break-word;
+    }
+
+    .cw-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .cw-panel {
+      background: #14181F;
+      border: 1px solid #454B56;
+      border-radius: 8px;
+      padding: 1rem;
+      min-width: 0;
+    }
+
+    .cw-panel-title {
+      margin: 0 0 0.85rem;
+      font-size: 1.1rem;
+      color: var(--cw-paper);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .cw-form {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .cw-field {
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .cw-label {
+      font-weight: 700;
+      color: #F0F2F5;
+      font-size: 0.94rem;
+    }
+
+    .cw-help {
+      margin: 0;
+      color: #C5CAD3;
+      font-size: 0.82rem;
+    }
+
+    .cw-input,
+    .cw-select,
+    .cw-textarea {
+      width: 100%;
+      min-width: 0;
+      padding: 0.7rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid #7B808A;
+      background: #0F1318;
+      color: var(--cw-paper);
+      font: inherit;
+      line-height: 1.4;
+    }
+
+    .cw-input::placeholder,
+    .cw-textarea::placeholder {
+      color: #9AA1AC;
+    }
+
+    .cw-textarea {
+      resize: vertical;
+      min-height: 5.5rem;
+    }
+
+    .cw-input:hover,
+    .cw-select:hover,
+    .cw-textarea:hover {
+      border-color: #B9BFC9;
+    }
+
+    .cw-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-top: 0.25rem;
+    }
+
+    .cw-btn {
+      appearance: none;
+      border: 2px solid var(--cw-amber);
+      background: var(--cw-amber);
+      color: #1A120B;
+      padding: 0.7rem 1rem;
+      border-radius: 6px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+
+    .cw-btn:hover {
+      background: #FCD34D;
+      border-color: #FCD34D;
+    }
+
+    .cw-btn-secondary {
+      background: transparent;
+      color: var(--cw-amber);
+    }
+
+    .cw-btn-secondary:hover {
+      background: rgba(251, 191, 36, 0.12);
+      color: #FDE68A;
+    }
+
+    .cw-btn-small {
+      padding: 0.45rem 0.75rem;
+      font-size: 0.88rem;
+    }
+
+    .cw-error {
+      margin: 0;
+      padding: 0.7rem 0.8rem;
+      border-radius: 6px;
+      background: #3A1414;
+      border: 1px solid #F87171;
+      color: #FEE2E2;
+      font-size: 0.92rem;
+    }
+
+    .cw-log-tools {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.75rem;
+      align-items: end;
+      margin-bottom: 0.9rem;
+    }
+
+    .cw-total {
+      margin: 0 0 0.75rem;
+      color: #D7DCE4;
+      font-size: 0.92rem;
+      min-height: 1.4em;
+    }
+
+    .cw-reception-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .cw-reception {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 0.85rem;
+      background: #0F1318;
+      border: 1px solid #4A505A;
+      border-radius: 8px;
+    }
+
+    .cw-reception-main {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .cw-reception-title {
+      font-weight: 700;
+      color: var(--cw-paper);
+      margin-bottom: 0.25rem;
+      word-wrap: break-word;
+    }
+
+    .cw-reception-meta {
+      color: #D1D6DF;
+      font-size: 0.88rem;
+      word-wrap: break-word;
+    }
+
+    .cw-delete {
+      appearance: none;
+      border: 1px solid #C9A17A;
+      background: transparent;
+      color: #F5DCC7;
+      padding: 0.45rem 0.7rem;
+      border-radius: 6px;
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .cw-delete:hover {
+      background: #3F2E23;
+      color: #FFF7ED;
+    }
+
+    .cw-empty {
+      padding: 1rem;
+      border: 1px dashed #6B7280;
+      border-radius: 8px;
+      color: #D5DAE2;
+      background: #11161D;
+    }
+
+    .cw-decoder-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 140px;
+      gap: 0.85rem;
+      align-items: end;
+      margin-bottom: 0.85rem;
+    }
+
+    .cw-output-label {
+      display: block;
+      margin: 0 0 0.35rem;
+      font-weight: 700;
+      color: #F0F2F5;
+      font-size: 0.94rem;
+    }
+
+    .cw-output {
+      min-height: 3.25rem;
+      padding: 0.85rem;
+      border-radius: 6px;
+      border: 1px solid #5F8F72;
+      background: #0B1410;
+      color: var(--cw-green);
+      font-family: "Courier New", Courier, monospace;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .cw-output:empty::before {
+      content: "Decoded text will appear here.";
+      color: #9FB7A8;
+    }
+
+    .cw-note {
+      margin: 0.85rem 0 0;
+      color: #D3D8E1;
+      font-size: 0.9rem;
+    }
+
+    .cw-footer {
+      padding: 0 0 2rem;
+      color: #C9CED7;
+      font-size: 0.9rem;
+    }
+
+    .cw-footer-card {
+      border-top: 1px solid #4A3A2D;
+      padding-top: 1rem;
+    }
+
+    .cw-footer p {
+      margin: 0.35rem 0;
+    }
+
+    .cw-btn:focus-visible,
+    .cw-input:focus-visible,
+    .cw-select:focus-visible,
+    .cw-textarea:focus-visible,
+    .cw-delete:focus-visible,
+    .cw-nav a:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--cw-focus);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 860px) {
+      .cw-schedule-board {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .cw-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .cw-schedule-board {
+        grid-template-columns: 1fr;
+      }
+      .cw-decoder-grid {
+        grid-template-columns: 1fr;
+      }
+      .cw-log-tools {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .cw-wrap {
+        width: min(100% - 1.25rem, var(--cw-max));
+      }
+      .cw-section {
+        padding: 1rem;
+      }
+      .cw-panel {
+        padding: 0.85rem;
+      }
+      .cw-reception {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .cw-delete {
+        align-self: flex-start;
+      }
+      .cw-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .cw-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="cw-skip-link" href="#main-content">Skip to main content</a>
+  <header class="cw-site-header">
+    <div class="cw-wrap cw-brand">
+      <div>
+        <p class="cw-eyebrow">Offline shortwave log</p>
+        <h1 class="cw-title">Cipherwave Numbers-Station Schedule Log</h1>
+        <p class="cw-lede">Record reception notes, check which practice schedule slots are due today, and decode five-digit groups with a keyed Caesar shift.</p>
+      </div>
+      <p class="cw-header-note">No crypto, wallets, games, or network access. Everything runs locally in this page.</p>
+    </div>
+    <nav class="cw-wrap" aria-label="Page sections">
+      <ul class="cw-nav">
+        <li><a href="#schedule">Schedule board</a></li>
+        <li><a href="#log">Reception log</a></li>
+        <li><a href="#decoder">Practice decoder</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content" class="cw-main" tabindex="-1">
+    <div class="cw-wrap">
+      <section id="schedule" class="cw-section" aria-labelledby="schedule-title">
+        <div class="cw-section-header">
+          <p class="cw-section-kicker">Schedule board</p>
+          <h2 id="schedule-title" class="cw-section-title">Fixed practice slots</h2>
+          <p class="cw-section-desc">Six reference slots. A slot shows a Due today badge when its UTC weekday matches the current day.</p>
+        </div>
+        <div class="cw-dial-wrap">
+          <p class="cw-dial-label">Frequencies from 3000 to 15000 kHz</p>
+          <svg id="dial-strip" class="cw-dial" aria-hidden="false"></svg>
+        </div>
+        <div id="schedule-board" class="cw-schedule-board" aria-live="polite"></div>
+      </section>
+
+      <section id="log" class="cw-section" aria-labelledby="log-title">
+        <div class="cw-section-header">
+          <p class="cw-section-kicker">Reception log</p>
+          <h2 id="log-title" class="cw-section-title">Log reception</h2>
+          <p class="cw-section-desc">Store station label, frequency, signal strength, group count, and notes in localStorage under cipherwave.receptions.</p>
+        </div>
+        <div class="cw-layout">
+          <div class="cw-panel">
+            <h3 class="cw-panel-title">New reception</h3>
+            <form id="reception-form" class="cw-form" novalidate>
+              <div class="cw-field">
+                <label class="cw-label" for="station-input">Station label</label>
+                <input id="station-input" class="cw-input" type="text" minlength="2" maxlength="30" required placeholder="Station K-12">
+                <p class="cw-help">2 to 30 characters.</p>
+              </div>
+              <div class="cw-field">
+                <label class="cw-label" for="frequency-input">Frequency (kHz)</label>
+                <input id="frequency-input" class="cw-input" type="number" min="3000" max="30000" required placeholder="4625">
+                <p class="cw-help">3000 to 30000 kHz.</p>
+              </div>
+              <div class="cw-field">
+                <label class="cw-label" for="strength-input">Signal strength</label>
+                <select id="strength-input" class="cw-select" required>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3" selected>3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                </select>
+                <p class="cw-help">1 to 5.</p>
+              </div>
+              <div class="cw-field">
+                <label class="cw-label" for="groups-input">Five-digit groups heard</label>
+                <input id="groups-input" class="cw-input" type="number" min="1" max="200" required placeholder="12">
+                <p class="cw-help">1 to 200.</p>
+              </div>
+              <div class="cw-field">
+                <label class="cw-label" for="notes-input">Notes</label>
+                <textarea id="notes-input" class="cw-textarea" maxlength="200" placeholder="Clear signal, steady voice"></textarea>
+              </div>
+              <p id="form-error" class="cw-error" hidden role="status" aria-live="polite"></p>
+              <div class="cw-actions">
+                <button id="log-reception" class="cw-btn" type="submit">Log reception</button>
+              </div>
+            </form>
+          </div>
+          <div class="cw-panel">
+            <h3 class="cw-panel-title">Saved receptions</h3>
+            <div class="cw-log-tools">
+              <div class="cw-field">
+                <label class="cw-label" for="station-filter">Filter by station</label>
+                <input id="station-filter" class="cw-input" type="text" placeholder="Station name">
+              </div>
+            </div>
+            <p id="total-count" class="cw-total" role="status" aria-live="polite">0 receptions logged</p>
+            <ul id="reception-list" class="cw-reception-list" aria-live="polite"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="decoder" class="cw-section" aria-labelledby="decoder-title">
+        <div class="cw-section-header">
+          <p class="cw-section-kicker">Practice decoder</p>
+          <h2 id="decoder-title" class="cw-section-title">Decode five-digit groups</h2>
+          <p class="cw-section-desc">Type five-digit groups and a shift key from 0 to 9. Each digit is shifted backward by the key, wrapping 0 to 9. Pairs map 01 to A through 26 to Z, and 00 to a space.</p>
+        </div>
+        <div class="cw-decoder-grid">
+          <div class="cw-field">
+            <label class="cw-label" for="decoder-input">Five-digit groups</label>
+            <input id="decoder-input" class="cw-input" type="text" placeholder="12345 67890" autocomplete="off">
+          </div>
+          <div class="cw-field">
+            <label class="cw-label" for="decoder-key">Shift key</label>
+            <input id="decoder-key" class="cw-input" type="number" min="0" max="9" value="0">
+          </div>
+        </div>
+        <div class="cw-actions">
+          <button id="decoder-run" class="cw-btn cw-btn-small" type="button">Decode</button>
+          <button id="decoder-clear" class="cw-btn cw-btn-secondary cw-btn-small" type="button">Clear</button>
+        </div>
+        <p id="decoder-error" class="cw-error" hidden role="status" aria-live="polite"></p>
+        <div class="cw-field" style="margin-top:0.85rem;">
+          <span class="cw-output-label">Decoded output</span>
+          <div id="decoder-output" class="cw-output" role="status" aria-live="polite"></div>
+        </div>
+        <p class="cw-note">Invalid input shows Use digits and spaces only.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="cw-footer">
+    <div class="cw-wrap cw-footer-card">
+      <p>Storage key: <code>cipherwave.receptions</code></p>
+      <p>Fixed practice schedule only. No live broadcast data, crypto, wallets, games, or network access.</p>
+    </div>
+  </footer>
+  <script>
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'cipherwave.receptions';
+
+  var SCHEDULES = [
+    { label: 'Station K-12', frequencyKHz: 4625, weekdayUTC: 0, timeUTC: '02:00', mode: 'voice' },
+    { label: 'Echo V-7', frequencyKHz: 5898, weekdayUTC: 1, timeUTC: '21:30', mode: 'morse' },
+    { label: 'Pipline-9', frequencyKHz: 7039, weekdayUTC: 2, timeUTC: '00:15', mode: 'morse' },
+    { label: 'Amber Gate', frequencyKHz: 8992, weekdayUTC: 3, timeUTC: '18:00', mode: 'voice' },
+    { label: 'North Relay', frequencyKHz: 11175, weekdayUTC: 4, timeUTC: '03:45', mode: 'voice' },
+    { label: 'Static M-4', frequencyKHz: 13370, weekdayUTC: 5, timeUTC: '22:10', mode: 'morse' }
+  ];
+
+  var _doc = null;
+
+  function getDoc(rootDocument) {
+    if (rootDocument && rootDocument.getElementById) return rootDocument;
+    if (_doc && _doc.getElementById) return _doc;
+    if (typeof document !== 'undefined' && document.getElementById) return document;
+    return null;
+  }
+
+  function getStorage() {
+    try {
+      if (typeof window !== 'undefined' && window.localStorage) return window.localStorage;
+    } catch (e) {}
+    try {
+      if (typeof localStorage !== 'undefined') return localStorage;
+    } catch (e2) {}
+    return null;
+  }
+
+  function storageAvailable() {
+    var store = getStorage();
+    if (!store) return false;
+    try {
+      var t = '__cw_test__';
+      store.setItem(t, '1');
+      store.removeItem(t);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function loadReceptions() {
+    try {
+      if (!storageAvailable()) return [];
+      var store = getStorage();
+      var raw = store.getItem(STORAGE_KEY);
+      if (!raw) return [];
+      var parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      return parsed.filter(function (r) {
+        return r && typeof r === 'object' && !Array.isArray(r);
+      }).map(function (r) {
+        return {
+          id: String(r.id || ''),
+          station: String(r.station || ''),
+          frequency: Number(r.frequency),
+          strength: Number(r.strength),
+          groups: Number(r.groups),
+          notes: String(r.notes || ''),
+          createdAt: String(r.createdAt || '')
+        };
+      });
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveReceptions(list) {
+    try {
+      if (!storageAvailable()) return;
+      var store = getStorage();
+      store.setItem(STORAGE_KEY, JSON.stringify(Array.isArray(list) ? list : []));
+    } catch (e) {
+      // no-op when storage is unavailable
+    }
+  }
+
+  function isDueToday(weekdayUTC, now) {
+    var d = now instanceof Date ? now : new Date();
+    return d.getUTCDay() === Number(weekdayUTC);
+  }
+
+  function validateReception(input) {
+    var src = input && typeof input === 'object' ? input : {};
+    var station = String(src.station == null ? '' : src.station).trim();
+    if (station.length < 2 || station.length > 30) {
+      return { ok: false, error: 'Enter a station label.' };
+    }
+
+    var freqRaw = src.frequency;
+    var freqStr = String(freqRaw == null ? '' : freqRaw).trim();
+    if (freqStr === '') {
+      return { ok: false, error: 'Enter 3000 to 30000 kHz.' };
+    }
+    var freq = Number(freqStr);
+    if (!Number.isFinite(freq) || freq < 3000 || freq > 30000) {
+      return { ok: false, error: 'Enter 3000 to 30000 kHz.' };
+    }
+
+    var strengthRaw = String(src.strength == null ? '' : src.strength).trim();
+    var strength = Number(strengthRaw);
+    if (strengthRaw === '' || !Number.isInteger(strength) || strength < 1 || strength > 5) {
+      return { ok: false, error: 'Enter signal strength from 1 to 5.' };
+    }
+
+    var groupsRaw = String(src.groups == null ? '' : src.groups).trim();
+    var groups = Number(groupsRaw);
+    if (groupsRaw === '' || !Number.isInteger(groups) || groups < 1 || groups > 200) {
+      return { ok: false, error: 'Enter 1 to 200 groups.' };
+    }
+
+    var notes = String(src.notes == null ? '' : src.notes).trim();
+    if (notes.length > 200) notes = notes.slice(0, 200);
+
+    return {
+      ok: true,
+      value: {
+        id: String(src.id || ('r_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8))),
+        station: station,
+        frequency: freq,
+        strength: strength,
+        groups: groups,
+        notes: notes,
+        createdAt: String(src.createdAt || new Date().toISOString())
+      }
+    };
+  }
+
+  function shiftDigit(digitChar, key) {
+    var ch = String(digitChar);
+    var code = ch.charCodeAt(0);
+    if (code < 48 || code > 57) return ch;
+    var d = code - 48;
+    var k = Number(key);
+    if (!Number.isFinite(k)) k = 0;
+    k = ((Math.trunc(k) % 10) + 10) % 10;
+    return String((d - k + 10) % 10);
+  }
+
+  function digitPairToChar(pair) {
+    var p = String(pair);
+    if (p === '00') return ' ';
+    if (!/^[0-9]{2}$/.test(p)) return '?';
+    var n = Number(p);
+    if (n >= 1 && n <= 26) {
+      return String.fromCharCode(64 + n);
+    }
+    return '?';
+  }
+
+  function decodeGroups(input, key) {
+    var raw = String(input == null ? '' : input);
+    if (!/^[0-9 ]*$/.test(raw)) {
+      return { ok: false, error: 'Use digits and spaces only.' };
+    }
+    var keyStr = String(key == null ? '' : key).trim();
+    if (keyStr === '' || !/^-?[0-9]+$/.test(keyStr)) {
+      return { ok: false, error: 'Use digits and spaces only.' };
+    }
+    var k = Number(keyStr);
+    if (!Number.isInteger(k) || k < 0 || k > 9) {
+      return { ok: false, error: 'Use digits and spaces only.' };
+    }
+
+    var digits = raw.replace(/ /g, '');
+    if (digits.length === 0) {
+      return { ok: true, output: '' };
+    }
+
+    var shifted = '';
+    for (var i = 0; i < digits.length; i++) {
+      shifted += shiftDigit(digits.charAt(i), k);
+    }
+
+    var out = '';
+    for (var j = 0; j < shifted.length; j += 2) {
+      if (j + 1 < shifted.length) {
+        out += digitPairToChar(shifted.slice(j, j + 2));
+      } else {
+        out += '?';
+      }
+    }
+
+    return { ok: true, output: out };
+  }
+
+  function escapeText(value) {
+    return String(value == null ? '' : value);
+  }
+
+  function renderDial(dial, doc) {
+    var min = 3000;
+    var max = 15000;
+    var w = 600;
+    var h = 96;
+    var padL = 34;
+    var padR = 34;
+    var inner = w - padL - padR;
+    var ns = 'http://www.w3.org/2000/svg';
+
+    function xFor(khz) {
+      return padL + ((khz - min) / (max - min)) * inner;
+    }
+
+    while (dial.firstChild) {
+      dial.removeChild(dial.firstChild);
+    }
+
+    dial.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+    dial.setAttribute('xmlns', ns);
+    dial.setAttribute('role', 'img');
+    dial.setAttribute('aria-label', 'Frequency dial showing schedule slots from 3000 to 15000 kilohertz');
+
+    var bg = doc.createElementNS(ns, 'rect');
+    bg.setAttribute('x', '0');
+    bg.setAttribute('y', '0');
+    bg.setAttribute('width', String(w));
+    bg.setAttribute('height', String(h));
+    bg.setAttribute('rx', '8');
+    bg.setAttribute('fill', '#171310');
+    dial.appendChild(bg);
+
+    var frame = doc.createElementNS(ns, 'rect');
+    frame.setAttribute('x', '6');
+    frame.setAttribute('y', '6');
+    frame.setAttribute('width', String(w - 12));
+    frame.setAttribute('height', String(h - 12));
+    frame.setAttribute('rx', '6');
+    frame.setAttribute('fill', 'none');
+    frame.setAttribute('stroke', '#3F2E23');
+    frame.setAttribute('stroke-width', '2');
+    dial.appendChild(frame);
+
+    var base = doc.createElementNS(ns, 'line');
+    base.setAttribute('x1', String(padL));
+    base.setAttribute('x2', String(w - padR));
+    base.setAttribute('y1', '58');
+    base.setAttribute('y2', '58');
+    base.setAttribute('stroke', '#86EFAC');
+    base.setAttribute('stroke-width', '2');
+    dial.appendChild(base);
+
+    for (var t = min; t <= max; t += 1000) {
+      var tx = xFor(t);
+      var major = (t % 3000 === 0);
+      var tick = doc.createElementNS(ns, 'line');
+      tick.setAttribute('x1', String(tx));
+      tick.setAttribute('x2', String(tx));
+      tick.setAttribute('y1', major ? '42' : '48');
+      tick.setAttribute('y2', '68');
+      tick.setAttribute('stroke', major ? '#F3F4F6' : '#9CA3AF');
+      tick.setAttribute('stroke-width', major ? '2' : '1');
+      dial.appendChild(tick);
+
+      if (major) {
+        var label = doc.createElementNS(ns, 'text');
+        label.setAttribute('x', String(tx));
+        label.setAttribute('y', '84');
+        label.setAttribute('text-anchor', 'middle');
+        label.setAttribute('fill', '#F3F4F6');
+        label.setAttribute('font-size', '10');
+        label.setAttribute('font-family', 'monospace');
+        label.textContent = String(t);
+        dial.appendChild(label);
+      }
+    }
+
+    SCHEDULES.forEach(function (slot) {
+      var freq = Number(slot.frequencyKHz);
+      if (!Number.isFinite(freq) || freq < min || freq > max) return;
+      var mx = xFor(freq);
+      var stem = doc.createElementNS(ns, 'line');
+      stem.setAttribute('x1', String(mx));
+      stem.setAttribute('x2', String(mx));
+      stem.setAttribute('y1', '28');
+      stem.setAttribute('y2', '52');
+      stem.setAttribute('stroke', '#FBBF24');
+      stem.setAttribute('stroke-width', '1.5');
+      dial.appendChild(stem);
+
+      var marker = doc.createElementNS(ns, 'circle');
+      marker.setAttribute('cx', String(mx));
+      marker.setAttribute('cy', '58');
+      marker.setAttribute('r', '4.5');
+      marker.setAttribute('fill', '#FBBF24');
+      marker.setAttribute('stroke', '#0E1116');
+      marker.setAttribute('stroke-width', '1');
+      dial.appendChild(marker);
+
+      var ml = doc.createElementNS(ns, 'text');
+      ml.setAttribute('x', String(mx));
+      ml.setAttribute('y', '22');
+      ml.setAttribute('text-anchor', 'middle');
+      ml.setAttribute('fill', '#FBBF24');
+      ml.setAttribute('font-size', '9');
+      ml.setAttribute('font-family', 'monospace');
+      ml.textContent = String(slot.label);
+      dial.appendChild(ml);
+    });
+  }
+
+  function renderScheduleBoard(now) {
+    var doc = getDoc();
+    if (!doc) return;
+    var board = doc.getElementById('schedule-board');
+    var dial = doc.getElementById('dial-strip');
+    var d = now instanceof Date ? now : new Date();
+    var days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+    if (board) {
+      board.innerHTML = '';
+      SCHEDULES.forEach(function (slot) {
+        var due = isDueToday(slot.weekdayUTC, d);
+        var card = doc.createElement('article');
+        card.className = 'cw-slot' + (due ? ' cw-slot-due' : '');
+
+        var top = doc.createElement('div');
+        top.className = 'cw-slot-top';
+
+        var name = doc.createElement('h3');
+        name.className = 'cw-slot-name';
+        name.textContent = escapeText(slot.label);
+        top.appendChild(name);
+
+        if (due) {
+          var badge = doc.createElement('span');
+          badge.className = 'cw-due';
+          badge.textContent = 'Due today';
+          top.appendChild(badge);
+        }
+
+        card.appendChild(top);
+
+        var meta = doc.createElement('p');
+        meta.className = 'cw-slot-meta';
+        var modeLabel = slot.mode === 'morse' ? 'Morse' : 'Voice';
+        var dayLabel = days[Number(slot.weekdayUTC)] || 'UTC';
+        meta.textContent = String(slot.frequencyKHz) + ' kHz · ' + dayLabel + ' ' + String(slot.timeUTC) + ' UTC · ' + modeLabel;
+        card.appendChild(meta);
+
+        board.appendChild(card);
+      });
+    }
+
+    if (dial && typeof dial.setAttribute === 'function') {
+      try {
+        renderDial(dial, doc);
+      } catch (e) {
+        // Keep the page usable if SVG APIs are unavailable.
+      }
+    }
+  }
+
+  function renderReceptions(filter) {
+    var doc = getDoc();
+    if (!doc) return;
+    var listEl = doc.getElementById('reception-list');
+    var countEl = doc.getElementById('total-count');
+    if (!listEl) return;
+
+    var items = loadReceptions();
+    var q = String(filter == null ? '' : filter).trim().toLowerCase();
+    var shown = q ? items.filter(function (r) {
+      return String(r.station || '').toLowerCase().indexOf(q) !== -1;
+    }) : items;
+
+    listEl.innerHTML = '';
+
+    if (shown.length === 0) {
+      var empty = doc.createElement('li');
+      empty.className = 'cw-empty';
+      empty.textContent = q ? 'No receptions match this station filter.' : 'No receptions logged yet. Record a reception to start your log.';
+      listEl.appendChild(empty);
+    } else {
+      shown.forEach(function (r) {
+        var li = doc.createElement('li');
+        li.className = 'cw-reception';
+
+        var main = doc.createElement('div');
+        main.className = 'cw-reception-main';
+
+        var title = doc.createElement('div');
+        title.className = 'cw-reception-title';
+        title.textContent = String(r.station || 'Unknown station') + ' — ' + String(r.frequency || '') + ' kHz';
+
+        var meta = doc.createElement('div');
+        meta.className = 'cw-reception-meta';
+        var parts = [];
+        parts.push('Strength ' + String(r.strength || '') + '/5');
+        parts.push(String(r.groups || '') + ' groups');
+        if (r.notes) parts.push(String(r.notes));
+        meta.textContent = parts.join(' · ');
+
+        main.appendChild(title);
+        main.appendChild(meta);
+
+        var del = doc.createElement('button');
+        del.type = 'button';
+        del.className = 'cw-delete';
+        del.setAttribute('data-action', 'delete-reception');
+        del.setAttribute('data-id', String(r.id || ''));
+        del.setAttribute('aria-label', 'Delete reception ' + String(r.station || 'entry'));
+        del.textContent = 'Delete';
+
+        li.appendChild(main);
+        li.appendChild(del);
+        listEl.appendChild(li);
+      });
+    }
+
+    if (countEl) {
+      var total = items.length;
+      countEl.textContent = total + (total === 1 ? ' reception logged' : ' receptions logged');
+    }
+  }
+
+  function init(rootDocument) {
+    var doc = getDoc(rootDocument);
+    if (!doc) return;
+    if (doc.__cipherwaveInit) return;
+    doc.__cipherwaveInit = true;
+    _doc = doc;
+
+    var form = doc.getElementById('reception-form');
+    var filterInput = doc.getElementById('station-filter');
+    var listEl = doc.getElementById('reception-list');
+    var decInput = doc.getElementById('decoder-input');
+    var decKey = doc.getElementById('decoder-key');
+    var decOutput = doc.getElementById('decoder-output');
+    var decError = doc.getElementById('decoder-error');
+    var formError = doc.getElementById('form-error');
+    var decBtn = doc.getElementById('decoder-run');
+    var clearDecoderBtn = doc.getElementById('decoder-clear');
+
+    function showFormError(msg) {
+      if (!formError) return;
+      formError.textContent = msg || '';
+      if (typeof formError.hidden === 'boolean') {
+        formError.hidden = !msg;
+      }
+    }
+
+    function showDecError(msg) {
+      if (!decError) return;
+      decError.textContent = msg || '';
+      if (typeof decError.hidden === 'boolean') {
+        decError.hidden = !msg;
+      }
+    }
+
+    if (form && typeof form.addEventListener === 'function') {
+      form.addEventListener('submit', function (e) {
+        if (e && typeof e.preventDefault === 'function') e.preventDefault();
+        showFormError('');
+
+        var stationEl = doc.getElementById('station-input');
+        var freqEl = doc.getElementById('frequency-input');
+        var strengthEl = doc.getElementById('strength-input');
+        var groupsEl = doc.getElementById('groups-input');
+        var notesEl = doc.getElementById('notes-input');
+
+        var result = validateReception({
+          station: stationEl ? stationEl.value : '',
+          frequency: freqEl ? freqEl.value : '',
+          strength: strengthEl ? strengthEl.value : '',
+          groups: groupsEl ? groupsEl.value : '',
+          notes: notesEl ? notesEl.value : ''
+        });
+
+        if (!result.ok) {
+          showFormError(result.error);
+          return;
+        }
+
+        var items = loadReceptions();
+        items.unshift(result.value);
+        saveReceptions(items);
+
+        if (typeof form.reset === 'function') {
+          form.reset();
+        }
+        var currentFilter = filterInput ? filterInput.value : '';
+        renderReceptions(currentFilter);
+        if (stationEl && typeof stationEl.focus === 'function') {
+          stationEl.focus();
+        }
+      });
+    }
+
+    if (listEl && typeof listEl.addEventListener === 'function') {
+      listEl.addEventListener('click', function (e) {
+        var target = e ? e.target : null;
+        if (!target) return;
+        var btn = null;
+        if (target.closest) {
+          btn = target.closest('[data-action="delete-reception"]');
+        } else if (target.getAttribute && target.getAttribute('data-action') === 'delete-reception') {
+          btn = target;
+        }
+        if (!btn) return;
+        var id = btn.getAttribute ? btn.getAttribute('data-id') : '';
+        if (!id) return;
+        var items = loadReceptions();
+        var next = items.filter(function (r) { return String(r.id) !== String(id); });
+        if (next.length !== items.length) {
+          saveReceptions(next);
+          renderReceptions(filterInput ? filterInput.value : '');
+        }
+      });
+    }
+
+    if (filterInput && typeof filterInput.addEventListener === 'function') {
+      filterInput.addEventListener('input', function () {
+        renderReceptions(filterInput.value);
+      });
+    }
+
+    function runDecode() {
+      if (!decOutput) return;
+      showDecError('');
+      var raw = decInput ? decInput.value : '';
+      var key = decKey ? decKey.value : '0';
+      var res = decodeGroups(raw, key);
+      if (!res.ok) {
+        showDecError(res.error);
+        decOutput.textContent = '';
+        return;
+      }
+      decOutput.textContent = res.output;
+    }
+
+    if (decInput && typeof decInput.addEventListener === 'function') {
+      decInput.addEventListener('input', runDecode);
+    }
+    if (decKey && typeof decKey.addEventListener === 'function') {
+      decKey.addEventListener('input', runDecode);
+      decKey.addEventListener('change', runDecode);
+    }
+    if (decBtn && typeof decBtn.addEventListener === 'function') {
+      decBtn.addEventListener('click', function (e) {
+        if (e && typeof e.preventDefault === 'function') e.preventDefault();
+        runDecode();
+      });
+    }
+    if (clearDecoderBtn && typeof clearDecoderBtn.addEventListener === 'function') {
+      clearDecoderBtn.addEventListener('click', function (e) {
+        if (e && typeof e.preventDefault === 'function') e.preventDefault();
+        if (decInput) decInput.value = '';
+        if (decKey) decKey.value = '0';
+        if (decOutput) decOutput.textContent = '';
+        showDecError('');
+        if (decInput && typeof decInput.focus === 'function') {
+          decInput.focus();
+        }
+      });
+    }
+
+    renderScheduleBoard(new Date());
+    renderReceptions(filterInput ? filterInput.value : '');
+    runDecode();
+  }
+
+  if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () {
+        init(document);
+      });
+    } else {
+      init(document);
+    }
+  }
+})();
+  </script>
+</body>
+</html>
