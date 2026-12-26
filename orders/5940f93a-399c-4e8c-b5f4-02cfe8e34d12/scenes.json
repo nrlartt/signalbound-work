@@ -1,0 +1,47 @@
+{
+  "title": "Into the Polar Vortex: 20 Seconds at Ny-Alesund",
+  "runtimeSeconds": 20,
+  "aspectRatio": "widescreen",
+  "shots": [
+    {
+      "id": 1,
+      "timeRange": "0-5s",
+      "durationSeconds": 5,
+      "cameraTrajectory": "Static wide shot as hangar doors part, then slight upward tilt following the balloon.",
+      "visualFraming": "Snow-banked Svalbard hangar doors around a glowing helium balloon at polar twilight.",
+      "lightingAndPalette": ["polar violet-indigo", "warm hangar tungsten", "crisp snow white"],
+      "motionTiming": "Doors part over 2s; balloon lifts over 3s.",
+      "titleCard": "Ny-Alesund Stratospheric Ozone Station"
+    },
+    {
+      "id": 2,
+      "timeRange": "5-10s",
+      "durationSeconds": 5,
+      "cameraTrajectory": "Vertical tracking shot following the balloon upward.",
+      "visualFraming": "Balloon rising past a slender green lidar laser into starry darkness.",
+      "lightingAndPalette": ["polar violet-indigo", "emerald lidar beam", "crisp snow white"],
+      "motionTiming": "Balloon ascends steadily for 5s; lidar beam remains fixed.",
+      "titleCard": "Rising Through Polar Twilight"
+    },
+    {
+      "id": 3,
+      "timeRange": "10-15s",
+      "durationSeconds": 5,
+      "cameraTrajectory": "Slow push-in toward the balloon against Earth's curved limb.",
+      "visualFraming": "Thin upper-stratosphere vista with the balloon swelling against Earth's blue limb.",
+      "lightingAndPalette": ["polar violet-indigo", "crisp snow white", "Earth's blue limb"],
+      "motionTiming": "Balloon swells gradually over 5s.",
+      "titleCard": "Balloon at the Blue Limb"
+    },
+    {
+      "id": 4,
+      "timeRange": "15-20s",
+      "durationSeconds": 5,
+      "cameraTrajectory": "Static close shot of the observatory screen.",
+      "visualFraming": "Glowing green ozone-profile telemetry locking onto a dark observatory screen.",
+      "lightingAndPalette": ["dark observatory screen", "emerald lidar beam", "warm hangar tungsten"],
+      "motionTiming": "Telemetry animates for 3s, then locks for 2s.",
+      "titleCard": "Ozone Profile Locks On"
+    }
+  ]
+}
