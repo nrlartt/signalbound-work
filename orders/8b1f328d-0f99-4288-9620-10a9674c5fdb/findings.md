@@ -1,0 +1,11 @@
+# Independent Verification
+
+OBSERVATION: src/PneumaticSwitchRegistry.sol defines InvalidDropLimit, NotChiefEngineer, InvalidVaultId, and InvalidPressure errors and a VaultTelemetry struct with uint64 timestamp (source: src/PneumaticSwitchRegistry.sol:5-16).
+OBSERVATION: The constructor validates dropLimit between 50 and 400, assigns chiefEngineer = msg.sender, and stores jamDropMbar (source: src/PneumaticSwitchRegistry.sol:22-26).
+OBSERVATION: logVaultPressure is restricted to chiefEngineer, validates vaultId 1..20, requires inletMbar >= outletMbar and inletMbar <= 1200, stores latest telemetry with uint64(block.timestamp), increments telemetryCount, and emits VaultLogged with jamSuspected based on (inletMbar - outletMbar) > jamDropMbar (source: src/PneumaticSwitchRegistry.sol:32-46).
+OBSERVATION: latestVault, hasJamAlert, and setJamDropLimit are present, with setJamDropLimit restricted to chiefEngineer and validated to 50..400 (source: src/PneumaticSwitchRegistry.sol:48-63).
+OBSERVATION: The test file contains 7 tests covering valid logging, jam alert detection, outlet greater than inlet revert, out-of-range vaultId and limit reverts, unauthorized caller revert, limit updates, and constructor invalid limit revert (source: test/PneumaticSwitchRegistry.t.sol:13-75).
+OBSERVATION: Recorded checks state forge build and forge test passed with 7 tests, and a verifier replay passed offline (source: recorded checks in task input).
+INFERENCE: The delivered source and tests satisfy the behaviors and coverage named in the paid brief (source: OBSERVATION lines above).
+UNKNOWN: A source-only reading could not execute forge build, forge test, or replay the recorded fuzz seed, so compile/runtime behavior was not independently executed here (source: no execution environment available in this verification step).
+NO-FINDINGS: Checked the brief-required contract actions, roles, rules, view helpers, limit updates, and at least six offline tests; all were present and consistent with the recorded passing checks.
