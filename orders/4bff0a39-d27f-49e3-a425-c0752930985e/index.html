@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Dispatch console for the Prague Subterranean Pneumatic Post, a historic underground brass-tube compressed-air capsule network.">
+<title>Prague Subterranean Pneumatic Post — Dispatch Console</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+<header class="hero">
+<svg viewBox="0 0 900 220" class="schematic" role="img" aria-label="Underground tube junction schematic"><rect width="900" height="220" fill="#1C1F22"/><g stroke="#C4913B" stroke-width="3" fill="none"><path d="M40 110 H860"/><path d="M120 110 V60 H300 V110"/><path d="M420 110 V160 H600 V110"/><path d="M700 110 V50 H820 V110"/></g><g fill="#C73E2C"><circle cx="120" cy="110" r="6"/><circle cx="300" cy="110" r="6"/><circle cx="420" cy="110" r="6"/><circle cx="600" cy="110" r="6"/><circle cx="700" cy="110" r="6"/></g><text x="450" y="30" fill="#F5EFE3" font-size="18" text-anchor="middle" font-family="serif">PRAGUE SUBTERRANEAN PNEUMATIC POST</text></svg>
+<h1>Dispatch Console</h1>
+</header>
+<section id="blower-status" aria-labelledby="blower-title"><h2 id="blower-title">Central Blower Room Status</h2><div class="status-grid"><div>Active trunk lines: <strong>5</strong></div><div>Nominal line pressure: <strong>0.62 bar</strong></div><div>Capsule cruise speed: <strong>10.5 m/s</strong></div><div>Daily sealed dispatches: <strong>1,480</strong></div></div></section>
+<section id="relay-vault" aria-labelledby="relay-title"><h2 id="relay-title">Relay Vault Directory</h2><div class="filters"><button data-line="all" class="filter-btn active">All</button><button data-line="Staromestska" class="filter-btn">Staromestska</button><button data-line="Hradcany" class="filter-btn">Hradcany</button><button data-line="Jindrisska" class="filter-btn">Jindrisska</button><button data-line="Vinohrady" class="filter-btn">Vinohrady</button></div><ul id="station-list" class="station-list"></ul><p id="empty-state" class="empty" hidden>No stations match this filter.</p></section>
+<section id="calculator" aria-labelledby="calc-title"><h2 id="calc-title">Capsule Transit &amp; Pressure Calculator</h2><label>Tube distance (m): <input type="range" id="dist" min="200" max="6000" value="1200"><span id="dist-val">1200</span></label><label>Blower pressure (bar): <input type="range" id="pressure" min="0.30" max="0.85" step="0.01" value="0.62"><span id="pressure-val">0.62</span></label><label>Intermediate junction switches: <input type="range" id="switches" min="0" max="5" value="1"><span id="switches-val">1</span></label><div class="results"><div>Estimated arrival time: <strong id="arrival">--</strong> s</div><div>Darcy pressure drop: <strong id="drop">--</strong> bar</div></div></section>
+<section id="inspection" aria-labelledby="insp-title"><h2 id="insp-title">Leather-Seal Inspection &amp; Jam-Clearing Protocol</h2><ol><li>Depressurize trunk line and verify zero gauge.</li><li>Inspect leather seal for cracking or glazing.</li><li>Clear jam with brass ramrod; never use steel.</li><li>Re-pressurize slowly and log in dispatch book.</li></ol><button id="reset-inspection" type="button">Reset Checklist</button><p id="insp-status" role="status" aria-live="polite"></p></section>
+</main>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
