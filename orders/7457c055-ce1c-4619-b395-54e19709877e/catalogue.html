@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Foldline model catalogue with difficulty chips, paper filtering, search, fold logs, and a folds-per-difficulty chart.">
+  <title>Model Catalogue | Foldline Origami Crease-Pattern Bench</title>
+  <link rel="stylesheet" href="css/foldline.css">
+</head>
+<body data-page="catalogue">
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html">Bench</a>
+      <a href="editor.html">Crease Editor</a>
+      <a href="checker.html">Flat-Fold Checker</a>
+      <a href="catalogue.html">Model Catalogue</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Model Catalogue</h1>
+    <p>Browse finished models by paper type and search by name, then log your own folds.</p>
+    <section class="panel" aria-labelledby="filter-heading">
+      <h2 id="filter-heading">Filter models</h2>
+      <label for="paper-filter">Paper sheet</label>
+      <select id="paper-filter">
+        <option value="">All papers</option>
+      </select>
+      <label for="model-search">Search by name</label>
+      <input id="model-search" type="search" placeholder="Search models">
+      <div id="model-grid" class="grid" aria-live="polite"></div>
+    </section>
+    <section class="panel" aria-labelledby="fold-heading">
+      <h2 id="fold-heading">Log a fold</h2>
+      <form id="fold-form">
+        <label for="folder-name">Folder name</label>
+        <input id="folder-name" type="text" maxlength="40" placeholder="Folder name (2 to 40 characters)">
+        <label for="fold-minutes">Minutes taken</label>
+        <input id="fold-minutes" type="number" min="1" step="1" placeholder="Minutes taken">
+        <label for="fold-neatness">Neatness rating (1 to 5)</label>
+        <input id="fold-neatness" type="number" min="1" max="5" step="1" placeholder="1 to 5">
+        <button type="submit">Log fold</button>
+      </form>
+      <p id="catalogue-status" class="status" role="status" aria-live="polite"></p>
+      <h3>Fold log</h3>
+      <div id="fold-list"></div>
+      <h3>Folds per difficulty</h3>
+      <svg id="fold-chart" class="crease-pattern" viewBox="0 0 260 160" role="img" aria-label="Bar chart of logged folds by difficulty"></svg>
+    </section>
+  </main>
+  <script src="js/fold-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

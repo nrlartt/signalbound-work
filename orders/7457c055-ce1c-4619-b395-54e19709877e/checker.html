@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Foldline flat-fold checker for testing Maekawa and Kawasaki conditions at one inner vertex.">
+  <title>Flat-Fold Checker | Foldline Origami Crease-Pattern Bench</title>
+  <link rel="stylesheet" href="css/foldline.css">
+</head>
+<body data-page="checker">
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html">Bench</a>
+      <a href="editor.html">Crease Editor</a>
+      <a href="checker.html">Flat-Fold Checker</a>
+      <a href="catalogue.html">Model Catalogue</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Flat-Fold Checker</h1>
+    <p>Test whether one inner vertex can fold flat using Maekawa's and Kawasaki's theorems.</p>
+    <section class="panel">
+      <form id="checker-form">
+        <label for="mountain-input">Mountain creases at vertex</label>
+        <input id="mountain-input" type="number" min="0" max="12" step="1" value="0">
+        <label for="valley-input">Valley creases at vertex</label>
+        <input id="valley-input" type="number" min="0" max="12" step="1" value="0">
+        <label for="angles-input">Angles between neighbouring creases (degrees, comma separated)</label>
+        <input id="angles-input" type="text" placeholder="90, 90, 90, 90">
+        <button type="submit">Check vertex</button>
+      </form>
+      <p id="maekawa-result" class="status" role="status" aria-live="polite"></p>
+      <p id="kawasaki-result" class="status" role="status" aria-live="polite"></p>
+      <p>Maekawa passes when mountain and valley counts differ by exactly two. Kawasaki passes when alternate angles sum to 180 degrees within one degree.</p>
+    </section>
+  </main>
+  <script src="js/fold-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

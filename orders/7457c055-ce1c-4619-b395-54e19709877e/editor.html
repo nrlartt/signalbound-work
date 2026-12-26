@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Foldline crease-pattern editor for drawing, deleting, saving and reopening mountain and valley creases on an 8 by 8 grid.">
+  <title>Crease Editor | Foldline Origami Crease-Pattern Bench</title>
+  <link rel="stylesheet" href="css/foldline.css">
+</head>
+<body data-page="editor">
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html">Bench</a>
+      <a href="editor.html">Crease Editor</a>
+      <a href="checker.html">Flat-Fold Checker</a>
+      <a href="catalogue.html">Model Catalogue</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Crease-Pattern Editor</h1>
+    <p>Choose a crease type, click two grid points to draw, and click a crease to delete it.</p>
+    <section class="panel">
+      <label for="crease-mode">Crease type</label>
+      <select id="crease-mode">
+        <option value="mountain">Mountain</option>
+        <option value="valley">Valley</option>
+      </select>
+      <p>Mountain creases: <span id="mountain-count">0</span></p>
+      <p>Valley creases: <span id="valley-count">0</span></p>
+      <svg id="crease-sheet" class="crease-pattern" viewBox="0 0 320 320" role="img" aria-label="8 by 8 crease-pattern editing sheet"></svg>
+      <div>
+        <button type="button" id="clear-sheet" class="secondary">Clear sheet</button>
+      </div>
+      <label for="pattern-name">Pattern name</label>
+      <input id="pattern-name" type="text" maxlength="40" placeholder="Pattern name (2 to 40 characters)">
+      <button type="button" id="save-pattern">Save pattern</button>
+      <p id="editor-status" class="status" role="status" aria-live="polite"></p>
+    </section>
+    <section class="panel">
+      <h2>Saved patterns</h2>
+      <div id="saved-patterns"></div>
+    </section>
+  </main>
+  <script src="js/fold-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
