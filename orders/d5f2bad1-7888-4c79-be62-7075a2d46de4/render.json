@@ -1,0 +1,17 @@
+{
+  "product": "signalbound-managed-media",
+  "kind": "image",
+  "file": "image.png",
+  "mediaType": "image/png",
+  "sha256": "d6c2e57a2811e504cc79f034aad756050b7cbbef3d58bb5732c4c2e687f5740f",
+  "bytes": 1461176,
+  "model": "stabilityai/stable-diffusion-xl-base-1.0",
+  "modelRevision": "462165984030d82259a11f4367a4eed129e94a7b",
+  "renderRevision": 1,
+  "seed": 1585559713,
+  "negativePromptHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "renderer": "local-media-worker",
+  "releasePath": "/api/jobs/d5f2bad1-7888-4c79-be62-7075a2d46de4/media/file",
+  "width": 1024,
+  "height": 1024
+}
