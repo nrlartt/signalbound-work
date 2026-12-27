@@ -1,0 +1,12 @@
+{
+  "name": "gran-sasso-sepolia-monitor",
+  "version": "1.0.0",
+  "description": "Read-only Sepolia chain-health watcher for the Gran Sasso cavern operations desk",
+  "type": "module",
+  "scripts": {
+    "start": "node src/monitor.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpointEnv": "LNGS_SEPOLIA_RPC",
+  "endpoint": "<set LNGS_SEPOLIA_RPC environment variable to your Sepolia JSON-RPC endpoint>",
+  "pollMs": 15000,
+  "gasCap": 0.9,
+  "gapLimitSec": 30,
+  "timeoutMs": 10000,
+  "badReadsToAlarm": 1,
+  "checkOnce": false,
+  "fixtureHeaders": "<optional path to a local JSON fixture file for offline verification>"
+}
