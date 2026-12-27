@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hoopstitch Embroidery Hoop & Thread Studio reviews hoops, thread stock, stitching records, and a Sepolia wallet bench.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Hoopstitch Embroidery Hoop & Thread Studio</title>
+  <link rel="stylesheet" href="css/hoopstitch.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <h1 class="site-title">Hoopstitch Embroidery Hoop & Thread Studio</h1>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="hoops.html">Hoops</a>
+      <a href="threads.html">Threads</a>
+      <a href="wallet.html">Wallet bench</a>
+      <a href="stitches.html">Stitches</a>
+    </nav>
+    <div class="wallet-bar" aria-label="Wallet bar">
+      <button type="button" id="connect-btn" data-testid="connect-btn">Connect wallet</button>
+      <span class="wallet-bar__account" data-testid="account"></span>
+      <span class="wallet-bar__status" data-testid="wallet-status" role="status" aria-live="polite">Not connected</span>
+      <span data-testid="balance"></span>
+      <button type="button" id="switch-btn" data-testid="switch-btn" hidden>Switch to Sepolia</button>
+      <button type="button" id="disconnect-btn" data-testid="disconnect-btn" hidden>Disconnect</button>
+      <button type="button" id="retry-btn" data-testid="retry-btn" hidden>Retry</button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section aria-labelledby="attention-heading">
+      <h2 id="attention-heading">Hoops needing attention</h2>
+      <p>Hoops marked Needs repair are listed here after their status is saved.</p>
+      <div id="attention-hoops" class="card-grid" role="status" aria-live="polite">Loading hoop status.</div>
+    </section>
+    <section aria-labelledby="records-heading">
+      <h2 id="records-heading">Stitching records this week</h2>
+      <p>Recent stitching records are saved in your browser and shown on the Threads page.</p>
+      <div id="week-records" class="status" role="status" aria-live="polite">No stitching records loaded on this page.</div>
+      <p><a href="threads.html">Open thread stock and stitching records</a></p>
+    </section>
+    <section aria-labelledby="links-heading">
+      <h2 id="links-heading">Studio pages</h2>
+      <ul>
+        <li><a href="hoops.html">Review and log hoops</a></li>
+        <li><a href="threads.html">Review thread stock</a></li>
+        <li><a href="wallet.html">Sign a pledge or wrap test ETH</a></li>
+        <li><a href="stitches.html">View stitch notes and WETH details</a></li>
+      </ul>
+    </section>
+  </main>
+  <script src="js/thread-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

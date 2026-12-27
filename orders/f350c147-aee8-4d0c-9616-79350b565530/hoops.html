@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review Hoopstitch embroidery hoops by cloth and status, log hoop sessions, and remove saved hoop records.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Hoops | Hoopstitch Embroidery Hoop & Thread Studio</title>
+  <link rel="stylesheet" href="css/hoopstitch.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <h1 class="site-title">Hoopstitch Embroidery Hoop & Thread Studio</h1>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="hoops.html" aria-current="page">Hoops</a>
+      <a href="threads.html">Threads</a>
+      <a href="wallet.html">Wallet bench</a>
+      <a href="stitches.html">Stitches</a>
+    </nav>
+    <div class="wallet-bar" aria-label="Wallet bar">
+      <button type="button" id="connect-btn" data-testid="connect-btn">Connect wallet</button>
+      <span class="wallet-bar__account" data-testid="account"></span>
+      <span class="wallet-bar__status" data-testid="wallet-status" role="status" aria-live="polite">Not connected</span>
+      <span data-testid="balance"></span>
+      <button type="button" id="switch-btn" data-testid="switch-btn" hidden>Switch to Sepolia</button>
+      <button type="button" id="disconnect-btn" data-testid="disconnect-btn" hidden>Disconnect</button>
+      <button type="button" id="retry-btn" data-testid="retry-btn" hidden>Retry</button>
+    </div>
+  </header>
+  <main id="main">
+    <section aria-labelledby="hoops-heading">
+      <h2 id="hoops-heading">Embroidery hoops</h2>
+      <p>Filter the studio hoops by cloth and status. Hoops marked Needs repair show an attention badge.</p>
+      <div class="filters" role="group" aria-label="Hoop filters">
+        <label for="cloth-filter">Cloth
+          <select id="cloth-filter" name="cloth">
+            <option value="all">All cloth</option>
+            <option value="Linen">Linen</option>
+            <option value="Cotton">Cotton</option>
+            <option value="Silk">Silk</option>
+          </select>
+        </label>
+        <label for="status-filter">Status
+          <select id="status-filter" name="status">
+            <option value="all">All status</option>
+            <option value="Free">Free</option>
+            <option value="In use">In use</option>
+            <option value="Needs repair">Needs repair</option>
+          </select>
+        </label>
+      </div>
+      <div id="hoop-list" class="card-grid" role="list" aria-live="polite">Loading hoops.</div>
+    </section>
+    <section aria-labelledby="log-heading">
+      <h2 id="log-heading">Log a hoop</h2>
+      <form id="hoop-log-form" class="details-panel">
+        <label for="log-hoop">Hoop
+          <select id="log-hoop" name="hoop" required></select>
+        </label>
+        <label for="log-date">Date
+          <input id="log-date" name="date" type="date" required>
+        </label>
+        <label for="log-note">Note
+          <textarea id="log-note" name="note" rows="3" required></textarea>
+        </label>
+        <button type="submit">Log hoop</button>
+      </form>
+      <div id="hoop-status" class="status" role="status" aria-live="polite">No hoop logged yet.</div>
+    </section>
+    <section aria-labelledby="logged-heading">
+      <h2 id="logged-heading">Logged hoop entries</h2>
+      <div id="logged-hoops" class="table-wrap" aria-live="polite">No logged entries.</div>
+    </section>
+  </main>
+  <script src="js/thread-data.js"></script>
+  <script src="app.js"></script>
+  <script src="js/hoops.js"></script>
+</body>
+</html>

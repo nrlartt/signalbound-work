@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sign an off-chain stitch pledge and wrap Sepolia test ETH into WETH on the Hoopstitch wallet bench.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Wallet bench | Hoopstitch Embroidery Hoop & Thread Studio</title>
+  <link rel="stylesheet" href="css/hoopstitch.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <h1 class="site-title">Hoopstitch Embroidery Hoop &amp; Thread Studio</h1>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="hoops.html">Hoops</a>
+      <a href="threads.html">Threads</a>
+      <a href="wallet.html" aria-current="page">Wallet bench</a>
+      <a href="stitches.html">Stitches</a>
+    </nav>
+    <div class="wallet-bar" aria-label="Wallet bar">
+      <button type="button" id="connect-btn" data-testid="connect-btn">Connect wallet</button>
+      <span class="wallet-bar__account" data-testid="account"></span>
+      <span class="wallet-bar__status" data-testid="wallet-status" role="status" aria-live="polite">Not connected</span>
+      <span data-testid="balance"></span>
+      <button type="button" id="switch-btn" data-testid="switch-btn" hidden>Switch to Sepolia</button>
+      <button type="button" id="disconnect-btn" data-testid="disconnect-btn" hidden>Disconnect</button>
+      <button type="button" id="retry-btn" data-testid="retry-btn" hidden>Retry</button>
+    </div>
+  </header>
+  <main id="main">
+    <section aria-labelledby="pledge-heading">
+      <h2 id="pledge-heading">Stitch pledge</h2>
+      <p>Sign the pledge off chain with personal_sign. No transaction is sent.</p>
+      <div class="details-panel">
+        <p id="pledge-text">I will return each skein to its drawer and loosen the hoop after stitching. - &lt;my address&gt; - &lt;today's date&gt;</p>
+        <button type="button" id="sign-pledge-btn">Sign pledge</button>
+        <label for="pledge-signature">Signature
+          <input id="pledge-signature" class="readonly-field" type="text" readonly>
+        </label>
+        <button type="button" id="copy-signature-btn">Copy</button>
+        <div id="pledge-status" class="status" role="status" aria-live="polite">No pledge signed yet.</div>
+      </div>
+      <div id="pledge-history" class="table-wrap" aria-live="polite">No saved pledges.</div>
+    </section>
+    <section aria-labelledby="wrap-heading">
+      <h2 id="wrap-heading">Wrap test ETH</h2>
+      <p>Call deposit() on WETH only. Amount must be at least 0.0001 ETH and leave at least 0.001 ETH.</p>
+      <form id="wrap-form" class="details-panel">
+        <label for="wrap-amount">Amount in ETH
+          <input id="wrap-amount" name="amount" type="text" inputmode="decimal" required>
+        </label>
+        <button type="button" id="half-btn" class="secondary">Half</button>
+        <button type="submit">Review wrap</button>
+      </form>
+      <details data-testid="write-summary" class="details-panel">
+        <summary>Review transaction</summary>
+        <p>Contract: 0xfFf9976782d46CC05630D1f6eBAb18b2324d6B14</p>
+        <p>Selector: 0xd0e30db0</p>
+        <p id="review-value">Value: </p>
+        <p id="review-calldata">Calldata: 0xd0e30db0</p>
+        <button type="button" id="confirm-wrap-btn">Confirm wrap</button>
+      </details>
+      <div id="wrap-status" class="status" role="status" aria-live="polite">No wrap submitted.</div>
+      <div id="wrap-balances" class="status" aria-live="polite">Balances will appear after a wrap.</div>
+      <div id="wrap-history" class="table-wrap" aria-live="polite">No wrap actions.</div>
+      <button type="button" id="clear-history-btn" class="danger">Clear history</button>
+    </section>
+  </main>
+  <script src="js/thread-data.js"></script>
+  <script src="app.js"></script>
+  <script src="js/wallet.js"></script>
+</body>
+</html>

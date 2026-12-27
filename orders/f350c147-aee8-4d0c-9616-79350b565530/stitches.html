@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="View Hoopstitch stitch-order notes, an inline SVG hoop and needle scene, and WETH wrap transaction details.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Stitches | Hoopstitch Embroidery Hoop & Thread Studio</title>
+  <link rel="stylesheet" href="css/hoopstitch.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <h1 class="site-title">Hoopstitch Embroidery Hoop &amp; Thread Studio</h1>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="hoops.html">Hoops</a>
+      <a href="threads.html">Threads</a>
+      <a href="wallet.html">Wallet bench</a>
+      <a href="stitches.html" aria-current="page">Stitches</a>
+    </nav>
+    <div class="wallet-bar" aria-label="Wallet bar">
+      <button type="button" id="connect-btn" data-testid="connect-btn">Connect wallet</button>
+      <span class="wallet-bar__account" data-testid="account"></span>
+      <span class="wallet-bar__status" data-testid="wallet-status" role="status" aria-live="polite">Not connected</span>
+      <span data-testid="balance"></span>
+      <button type="button" id="switch-btn" data-testid="switch-btn" hidden>Switch to Sepolia</button>
+      <button type="button" id="disconnect-btn" data-testid="disconnect-btn" hidden>Disconnect</button>
+      <button type="button" id="retry-btn" data-testid="retry-btn" hidden>Retry</button>
+    </div>
+  </header>
+  <main id="main">
+    <section aria-labelledby="scene-heading">
+      <h2 id="scene-heading">Hoop, needle and skeins</h2>
+      <svg class="svg-scene" viewBox="0 0 320 220" role="img" aria-labelledby="scene-title scene-desc">
+        <title id="scene-title">Embroidery hoop with needle and thread skeins</title>
+        <desc id="scene-desc">A wooden hoop holds linen while a needle and coloured skeins rest beside it.</desc>
+        <circle cx="135" cy="110" r="78" fill="none" stroke="#A16207" stroke-width="12" />
+        <circle cx="135" cy="110" r="66" fill="#FBF7EF" stroke="#D6CFC2" stroke-width="2" />
+        <line x1="185" y1="52" x2="235" y2="102" stroke="#1C1917" stroke-width="4" stroke-linecap="round" />
+        <circle cx="235" cy="102" r="4" fill="#1C1917" />
+        <rect x="225" y="135" width="28" height="42" rx="6" fill="#BE123C" />
+        <rect x="258" y="125" width="28" height="42" rx="6" fill="#1D4ED8" />
+        <rect x="200" y="155" width="28" height="42" rx="6" fill="#3F6212" />
+      </svg>
+    </section>
+    <section aria-labelledby="order-heading">
+      <h2 id="order-heading">Stitch order notes</h2>
+      <ol>
+        <li>Stretch the linen evenly in the hoop and tighten the screw.</li>
+        <li>Choose a skein, cut a manageable length, and thread the needle.</li>
+        <li>Stitch from the centre outward, keeping tension even.</li>
+        <li>Return the skein to its drawer and loosen the hoop after stitching.</li>
+      </ol>
+    </section>
+    <section aria-labelledby="weth-heading">
+      <h2 id="weth-heading">WETH wrap details</h2>
+      <p>Wrap calls deposit() only on the WETH contract below.</p>
+      <p><strong>WETH address:</strong> 0xfFf9976782d46CC05630D1f6eBAb18b2324d6B14</p>
+      <p><strong>Selector:</strong> 0xd0e30db0</p>
+    </section>
+  </main>
+  <script src="js/thread-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
