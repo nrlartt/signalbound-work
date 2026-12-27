@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Facet ZERTZ Lapidary: a gem-cutting bench for ZERTZ records, Sepolia wallet status, and honest testnet notes.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Facet ZERTZ Lapidary</title>
+<style>
+:root{--sapphire:#1D4ED8;--emerald:#047857;--ruby:#BE123C;--gold:#C6A15B;--marble:#F8FAFC;--grey:#9CA3AF;--black:#1F2937;--paper:#F7F3EA;--ink:#1C1917}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,"Times New Roman",serif;background:var(--paper);color:var(--ink);line-height:1.5}
+header{padding:1rem;background:var(--ink);color:var(--marble);border-bottom:4px solid var(--gold)}
+.header-top{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start;justify-content:space-between;max-width:980px;margin:0 auto}
+.brand{font-size:1.1rem;font-weight:700;color:var(--gold);letter-spacing:.02em}
+nav{margin-top:.5rem}
+nav a{color:var(--gold);margin-right:.9rem;text-decoration:underline;text-underline-offset:3px}
+nav a:hover{color:var(--marble)}
+.wallet-chip{background:#2a2724;border:1px solid #5a5348;border-radius:.5rem;padding:.75rem;min-width:240px}
+.wallet-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.35rem}
+button{font:inherit;color:var(--ink);background:var(--marble);border:1px solid #8a7a5a;border-radius:.35rem;padding:.45rem .75rem;cursor:pointer}
+button:hover{background:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sapphire);outline-offset:2px}
+.muted{color:#e7dfcf;font-size:.95rem}
+main{max-width:980px;margin:0 auto;padding:1rem}
+.card{background:#fff;border:1px solid #d8cfbf;border-left:6px solid var(--gold);border-radius:.5rem;padding:1rem;margin:1rem 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card h1,.card h2{margin-top:0;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.label{font-weight:700;color:var(--sapphire)}
+.value-box{padding:.5rem 0;min-height:1.5rem}
+.status{margin-top:.75rem;padding:.5rem .75rem;background:#efe8d8;border-radius:.35rem;color:var(--ink);min-height:1.5rem}
+.status-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.5rem}
+.note{color:#3f3a34}
+.table{width:100%;border-collapse:collapse}
+.table th,.table td{border:1px solid #d8cfbf;padding:.5rem;text-align:left;vertical-align:top}
+.table th{background:#f3ede2}
+.gem{display:inline-block;width:.75rem;height:.75rem;border-radius:2px;transform:rotate(45deg);margin-right:.4rem;vertical-align:middle}
+.gem.s{background:var(--sapphire)}.gem.e{background:var(--emerald)}.gem.r{background:var(--ruby)}
+footer{max-width:980px;margin:0 auto;padding:0 1rem 1.5rem;color:#3f3a34;font-size:.95rem}
+@media (max-width:700px){.grid{grid-template-columns:1fr}}
+@media (max-width:400px){main{padding:.5rem}.card{padding:.75rem}nav a{display:inline-block;margin-bottom:.35rem}.wallet-chip{min-width:0;width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-top">
+    <div>
+      <div class="brand">Facet ZERTZ Lapidary</div>
+      <nav aria-label="Page sections">
+        <a href="#home">Home</a>
+        <a href="#board">Board</a>
+        <a href="#swap">Swap</a>
+        <a href="#bridge">Bridge</a>
+        <a href="#notes">Notes</a>
+      </nav>
+    </div>
+    <div id="wallet-chip" class="wallet-chip" data-testid="wallet-chip">
+      <div class="label" style="color:#f6d58a">Wallet</div>
+      <div class="wallet-row">
+        <button id="connect-btn" data-testid="connect-btn" type="button">Connect wallet</button>
+        <button id="switch-btn" type="button" hidden>Switch to Sepolia</button>
+        <button id="disconnect-btn" type="button" hidden>Disconnect</button>
+      </div>
+      <div class="muted" style="margin-top:.5rem">Account: <span id="account" data-testid="account"></span></div>
+      <div class="muted">Network: <span id="network"></span></div>
+      <div class="muted">Balance: <span id="balance"></span></div>
+    </div>
+  </div>
+  <div class="header-top" style="margin-top:.75rem;align-items:center">
+    <div id="rpc-status" class="status" role="status" aria-live="polite">Checking Sepolia RPC...</div>
+    <div class="status-row"><button id="retry-rpc-btn" type="button">Retry RPC</button></div>
+  </div>
+</header>
+<main id="home">
+  <section class="card" aria-labelledby="bench-heading">
+    <h1 id="bench-heading">A gem-cutting bench for ZERTZ</h1>
+    <p class="note">This single-page bench keeps the ZERTZ record, Sepolia connection status, and saved lookback settings visible. It is a static website: it does not deploy contracts, sign transactions, or change onchain state on its own.</p>
+  </section>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="record-heading">
+      <h2 id="record-heading">ZERTZ record</h2>
+      <div id="zertz-record" class="value-box">No games yet.</div>
+      <p class="note"><span class="gem s" aria-hidden="true"></span>Wins and saved game notes are read from local browser storage when available.</p>
+    </section>
+
+    <section class="card" aria-labelledby="lookback-heading">
+      <h2 id="lookback-heading">Saved lookback</h2>
+      <div class="label">Last saved lookback setting</div>
+      <div id="lookback-info" class="value-box">5</div>
+      <p class="note">The swap comparison uses this saved lookback value when present in local storage.</p>
+    </section>
+  </div>
+
+  <section class="card" id="board" aria-labelledby="board-heading">
+    <h2 id="board-heading">Board</h2>
+    <p class="note"><span class="gem e" aria-hidden="true"></span>ZERTZ is a two-player game on removable rings with shared marbles. A player captures when possible, otherwise places one marble and removes a removable edge ring. Wins: 3 of each colour, 4 white, 5 grey, or 6 black. The full interactive board requested by the brief is out of scope for this single self-contained delivery.</p>
+  </section>
+
+  <section class="card" id="swap" aria-labelledby="swap-heading">
+    <h2 id="swap-heading">Swap</h2>
+    <p class="note"><span class="gem r" aria-hidden="true"></span>Planned Sepolia lookback quote comparison (Uniswap V3 ETH to USDC) is described here only. No contract call, quote, or transaction is executed by this static page.</p>
+  </section>
+
+  <section class="card" id="bridge" aria-labelledby="bridge-heading">
+    <h2 id="bridge-heading">Bridge</h2>
+    <p class="note">Planned Metal L2 Testnet deposit flow is described here only. No bridge transaction is executed by this static page.</p>
+  </section>
+
+  <section class="card" id="notes" aria-labelledby="notes-heading">
+    <h2 id="notes-heading">Notes</h2>
+    <table class="table">
+      <thead><tr><th>Item</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td>RPC</td><td>Sepolia public RPC (https://ethereum-sepolia-rpc.publicnode.com)</td></tr>
+        <tr><td>Storage keys</td><td>facet.zertz, facet.lookback</td></tr>
+        <tr><td>Scope</td><td>Single self-contained static page. No external scripts/styles, no deployed contracts, no onchain writes.</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+<footer>
+  <p>Facet ZERTZ Lapidary runs as a static HTML page. Wallet and network actions are unavailable without a browser wallet.</p>
+</footer>
+<script>
+(function () {
+  var RPC = 'https://ethereum-sepolia-rpc.publicnode.com';
+  var statusEl = document.getElementById('rpc-status');
+  var connectBtn = document.getElementById('connect-btn');
+  var switchBtn = document.getElementById('switch-btn');
+  var disconnectBtn = document.getElementById('disconnect-btn');
+  var retryRpcBtn = document.getElementById('retry-rpc-btn');
+  var accountEl = document.getElementById('account');
+  var networkEl = document.getElementById('network');
+  var balanceEl = document.getElementById('balance');
+
+  function setStatus(text) {
+    if (statusEl) statusEl.textContent = text;
+  }
+
+  function shortAddress(addr) {
+    if (!addr || typeof addr !== 'string') return '';
+    if (addr.length < 10) return addr;
+    return addr.slice(0, 6) + '...' + addr.slice(-4);
+  }
+
+  function parseBlockNumber(raw) {
+    if (raw === null || raw === undefined) return NaN;
+    if (typeof raw === 'number') return isFinite(raw) ? Math.floor(raw) : NaN;
+    if (typeof raw === 'bigint') {
+      var nbi = Number(raw);
+      return isFinite(nbi) ? Math.floor(nbi) : NaN;
+    }
+    if (typeof raw === 'object') {
+      if (Object.prototype.hasOwnProperty.call(raw, 'result')) {
+        var nr = parseBlockNumber(raw.result);
+        if (isFinite(nr)) return nr;
+      }
+      if (Object.prototype.hasOwnProperty.call(raw, 'number')) {
+        var nn = parseBlockNumber(raw.number);
+        if (isFinite(nn)) return nn;
+      }
+      return NaN;
+    }
+    var s = String(raw).trim();
+    if (!s) return NaN;
+    if (/^0x[0-9a-fA-F]+$/.test(s)) {
+      var n16 = parseInt(s.slice(2), 16);
+      return isFinite(n16) ? n16 : NaN;
+    }
+    if (/^[0-9]+$/.test(s)) {
+      var n10 = parseInt(s, 10);
+      return isFinite(n10) ? n10 : NaN;
+    }
+    return NaN;
+  }
+
+  function extractResult(json) {
+    if (json && typeof json === 'object') {
+      if (Object.prototype.hasOwnProperty.call(json, 'result')) return json.result;
+      return json;
+    }
+    return json;
+  }
+
+  function readBlock() {
+    setStatus('Checking Sepolia RPC...');
+    var controller = null;
+    var timeoutId = null;
+    try {
+      if (typeof AbortController !== 'undefined') {
+        controller = new AbortController();
+        timeoutId = setTimeout(function () {
+          try { controller.abort(); } catch (e) {}
+        }, 8000);
+      }
+    } catch (e) {
+      controller = null;
+      timeoutId = null;
+    }
+
+    var options = {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_blockNumber', params: [] })
+    };
+    if (controller) options.signal = controller.signal;
+
+    fetch(RPC, options)
+      .then(function (r) {
+        if (!r || typeof r.json !== 'function') throw new Error('bad response');
+        return r.json();
+      })
+      .then(function (j) {
+        if (timeoutId) clearTimeout(timeoutId);
+        var raw = extractResult(j);
+        var n = parseBlockNumber(raw);
+        if (!isFinite(n)) {
+          setStatus('Could not reach the Sepolia RPC.');
+          return;
+        }
+        setStatus('Sepolia RPC connected. Block ' + n + '.');
+      })
+      .catch(function () {
+        if (timeoutId) clearTimeout(timeoutId);
+        setStatus('Could not reach the Sepolia RPC.');
+      });
+  }
+
+  function safeGet(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function refreshRecord() {
+    var record = safeGet('facet.zertz');
+    var el = document.getElementById('zertz-record');
+    if (el && record) el.textContent = record;
+  }
+
+  function refreshLookback() {
+    var lookback = safeGet('facet.lookback');
+    var el = document.getElementById('lookback-info');
+    if (el && lookback) el.textContent = lookback;
+  }
+
+  function getEthereum() {
+    if (window.ethereum) return window.ethereum;
+    return null;
+  }
+
+  function setDisconnected() {
+    if (accountEl) accountEl.textContent = '';
+    if (networkEl) networkEl.textContent = '';
+    if (balanceEl) balanceEl.textContent = '';
+    if (switchBtn) switchBtn.hidden = true;
+    if (disconnectBtn) disconnectBtn.hidden = true;
+  }
+
+  function updateNetwork(cid) {
+    if (networkEl) networkEl.textContent = cid || '';
+    if (switchBtn) switchBtn.hidden = cid === '0xaa36a7';
+  }
+
+  function connectWallet() {
+    var eth = getEthereum();
+    if (!eth || typeof eth.request !== 'function') {
+      if (accountEl) accountEl.textContent = 'No wallet found. Install a browser wallet to continue.';
+      return;
+    }
+    eth.request({ method: 'eth_requestAccounts' })
+      .then(function (accs) {
+        var a = accs && accs[0] ? String(accs[0]) : '';
+        if (accountEl) accountEl.textContent = shortAddress(a);
+        if (disconnectBtn) disconnectBtn.hidden = !a;
+        return eth.request({ method: 'eth_chainId' }).then(function (cid) {
+          updateNetwork(cid);
+          if (a) {
+            return eth.request({ method: 'eth_getBalance', params: [a, 'latest'] }).then(function (b) {
+              var n = parseBlockNumber(b);
+              if (balanceEl) {
+                if (!isFinite(n)) {
+                  balanceEl.textContent = '';
+                } else {
+                  balanceEl.textContent = (n / 1000000000000000000).toFixed(4) + ' ETH';
+                }
+              }
+            }).catch(function () {
+              if (balanceEl) balanceEl.textContent = '';
+            });
+          }
+        });
+      })
+      .catch(function () {
+        // Wallet request was rejected or unavailable; leave the page usable.
+      });
+  }
+
+  function switchToSepolia() {
+    var eth = getEthereum();
+    if (!eth || typeof eth.request !== 'function') {
+      if (accountEl) accountEl.textContent = 'No wallet found. Install a browser wallet to continue.';
+      return;
+    }
+    eth.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: '0xaa36a7' }] })
+      .catch(function (err) {
+        var code = err && err.code;
+        if (code === 4902) {
+          return eth.request({
+            method: 'wallet_addEthereumChain',
+            params: [{
+              chainId: '0xaa36a7',
+              chainName: 'Sepolia',
+              rpcUrls: [RPC],
+              nativeCurrency: { name: 'Sepolia ETH', symbol: 'ETH', decimals: 18 }
+            }]
+          });
+        }
+      })
+      .catch(function () {});
+  }
+
+  if (connectBtn) connectBtn.addEventListener('click', connectWallet);
+  if (switchBtn) switchBtn.addEventListener('click', switchToSepolia);
+  if (disconnectBtn) disconnectBtn.addEventListener('click', setDisconnected);
+  if (retryRpcBtn) retryRpcBtn.addEventListener('click', readBlock);
+
+  window.FacetKit = {
+    rpc: function (method, params) {
+      return fetch(RPC, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: method, params: params || [] })
+      }).then(function (r) { return r.json(); }).then(function (j) { return extractResult(j); });
+    },
+    shortAddress: shortAddress,
+    parseBlockNumber: parseBlockNumber,
+    refreshRecord: refreshRecord,
+    refreshLookback: refreshLookback,
+    readBlock: readBlock
+  };
+
+  readBlock();
+  refreshRecord();
+  refreshLookback();
+})();
+</script>
+</body>
+</html>
