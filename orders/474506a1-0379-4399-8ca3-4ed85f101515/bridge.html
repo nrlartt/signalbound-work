@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Deposit Sepolia ETH toward Boba Sepolia on Carousel Gyges Jukebox with recipient, balance, and review details.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Carousel Gyges Jukebox - Bridge</title>
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+<header class="site-header">
+<h1>Carousel Gyges Jukebox</h1>
+<nav class="site-nav" aria-label="Primary">
+<a href="index.html">Home</a>
+<a href="board.html">Board</a>
+<a href="swap.html">Swap</a>
+<a href="bridge.html">Bridge</a>
+<a href="notes.html">Notes</a>
+</nav>
+<div class="wallet-chip" data-testid="wallet-chip" aria-label="Wallet"></div>
+</header>
+<main>
+<section class="card">
+<h2>Boba Sepolia deposit</h2>
+<p class="status" role="status" aria-live="polite" id="bridge-status">Connect a wallet or read Sepolia by RPC.</p>
+<div class="grid two-col">
+<div>
+<label for="recipient-address">Recipient on Boba Sepolia</label>
+<input id="recipient-address" type="text" inputmode="text" aria-label="Recipient address" placeholder="0x..."></div>
+<div>
+<label for="bridge-amount">ETH amount</label>
+<input id="bridge-amount" type="number" min="0.0001" step="0.0001" inputmode="decimal" aria-label="ETH amount to bridge"></div>
+</div>
+<div class="grid two-col">
+<p>Sepolia ETH: <span id="sepolia-balance">-</span></p>
+<p>Boba Sepolia ETH: <span id="boba-balance">-</span></p>
+</div>
+<div class="grid two-col">
+<button type="button" id="add-boba-chain" data-action="add-boba">Add Boba Sepolia to wallet</button>
+<button type="button" id="deposit-btn" data-action="deposit">Deposit</button>
+</div>
+</section>
+<section class="card">
+<h2>Transaction</h2>
+<p>Hash: <span id="tx-hash">-</span></p>
+<button type="button" id="copy-hash" data-action="copy-hash">Copy</button>
+</section>
+<section class="card">
+<h2>Review</h2>
+<details class="details" data-testid="write-summary">
+<summary>Bridge review</summary>
+<p>Bridge: 0x244d7b81EE3949788Da5F1178D911e83bA24E157</p>
+<p>Selector: 0x9a2ac6d5</p>
+<p>Recipient: <span id="review-recipient">-</span></p>
+<p>Min gas limit: <span id="review-min-gas">200000</span></p>
+<p>Value: <span id="review-value">-</span></p>
+<p>Calldata: <span id="review-calldata">-</span></p>
+</details>
+</section>
+</main>
+<script src="app.js"></script>
+<script src="js/bridge.js"></script>
+</body>
+</html>

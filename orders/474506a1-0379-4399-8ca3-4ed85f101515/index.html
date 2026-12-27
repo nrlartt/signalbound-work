@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Carousel Gyges Jukebox home page for wallet access, Gyges records, gas-floor settings, and cabinet pages.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Carousel Gyges Jukebox</title>
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+<header class="site-header">
+<h1>Carousel Gyges Jukebox</h1>
+<nav class="site-nav" aria-label="Primary">
+<a href="index.html">Home</a>
+<a href="board.html">Board</a>
+<a href="swap.html">Swap</a>
+<a href="bridge.html">Bridge</a>
+<a href="notes.html">Notes</a>
+</nav>
+<div class="wallet-chip" data-testid="wallet-chip" aria-label="Wallet"></div>
+</header>
+<main>
+<section class="card">
+<h2>Wallet</h2>
+<button type="button" id="connect-wallet-btn" data-action="connect" data-testid="connect-btn">Connect wallet</button>
+<p class="status" role="status" aria-live="polite"></p>
+</section>
+<section class="card">
+<h2>Gyges record</h2>
+<p id="gyges-record">Wins and draws are saved in your browser under carousel.gyges.</p>
+</section>
+<section class="card">
+<h2>Saved gas floor</h2>
+<p id="gas-floor">The last swap floor is saved under carousel.gasfloor.</p>
+</section>
+<section class="grid three-col" aria-label="Pages">
+<article class="card"><h3>Board</h3><p>Play Gyges on the 6 by 6 cabinet board.</p><a href="board.html">Open board</a></article>
+<article class="card"><h3>Swap</h3><p>Swap Sepolia ETH for USDC with an output-per-gas floor.</p><a href="swap.html">Open swap</a></article>
+<article class="card"><h3>Bridge</h3><p>Deposit Sepolia ETH toward Boba Sepolia.</p><a href="bridge.html">Open bridge</a></article>
+<article class="card"><h3>Notes</h3><p>Rules, ring counts, and contract table.</p><a href="notes.html">Open notes</a></article>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

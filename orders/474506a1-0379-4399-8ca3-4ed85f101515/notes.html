@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Carousel Gyges Jukebox notes page with board diagram, ring counts, gas-floor explanation, and contract table.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Carousel Gyges Jukebox - Notes</title>
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+<header class="site-header">
+<h1>Carousel Gyges Jukebox</h1>
+<nav class="site-nav" aria-label="Primary">
+<a href="index.html">Home</a>
+<a href="board.html">Board</a>
+<a href="swap.html">Swap</a>
+<a href="bridge.html">Bridge</a>
+<a href="notes.html">Notes</a>
+</nav>
+<div class="wallet-chip" data-testid="wallet-chip" aria-label="Wallet"></div>
+</header>
+<main>
+<section class="card">
+<h2>Wallet</h2>
+<button type="button" id="connect-wallet-btn" data-action="connect" data-testid="connect-btn">Connect wallet</button>
+<p class="status" role="status" aria-live="polite"></p>
+</section>
+<section class="card">
+<h2>Gyges board diagram</h2>
+<svg viewBox="0 0 420 450" role="img" aria-label="Six by six Gyges board with a bounce path and goals at both ends">
+<rect x="10" y="10" width="400" height="400" fill="none" stroke="#D1D5DB" stroke-width="2"></rect>
+<g stroke="#D1D5DB" stroke-width="1">
+<line x1="76.67" y1="10" x2="76.67" y2="410"></line>
+<line x1="143.33" y1="10" x2="143.33" y2="410"></line>
+<line x1="210" y1="10" x2="210" y2="410"></line>
+<line x1="276.67" y1="10" x2="276.67" y2="410"></line>
+<line x1="343.33" y1="10" x2="343.33" y2="410"></line>
+<line x1="10" y1="76.67" x2="410" y2="76.67"></line>
+<line x1="10" y1="143.33" x2="410" y2="143.33"></line>
+<line x1="10" y1="210" x2="410" y2="210"></line>
+<line x1="10" y1="276.67" x2="410" y2="276.67"></line>
+<line x1="10" y1="343.33" x2="410" y2="343.33"></line>
+</g>
+<rect x="185" y="0" width="50" height="10" fill="#F59E0B" stroke="#D1D5DB"></rect>
+<rect x="185" y="440" width="50" height="10" fill="#F59E0B" stroke="#D1D5DB"></rect>
+<text x="210" y="8" text-anchor="middle" fill="#FEF3C7" font-size="8">Goal</text>
+<text x="210" y="448" text-anchor="middle" fill="#FEF3C7" font-size="8">Goal</text>
+<polyline points="210,376.67 210,310 276.67,310 276.67,243.33" fill="none" stroke="#DB2777" stroke-width="4"></polyline>
+<circle cx="210" cy="376.67" r="12" fill="#111827" stroke="#D1D5DB"></circle>
+<text x="210" y="381" text-anchor="middle" fill="#FEF3C7" font-size="10">2</text>
+<circle cx="276.67" cy="310" r="12" fill="#111827" stroke="#D1D5DB"></circle>
+<text x="276.67" y="314" text-anchor="middle" fill="#FEF3C7" font-size="10">1</text>
+</svg>
+<p>The pink path shows a two-ring piece moving, landing on a one-ring piece, then bouncing one more square.</p>
+</section>
+<section class="card">
+<h2>Ring counts</h2>
+<ul>
+<li>Twelve neutral pieces total.</li>
+<li>Four pieces with 1 ring.</li>
+<li>Four pieces with 2 rings.</li>
+<li>Four pieces with 3 rings.</li>
+<li>Each player places two pieces of each size on their starting row.</li>
+</ul>
+</section>
+<section class="card">
+<h2>Gas-unit floor</h2>
+<p>The swap compares quoted USDC per 100000 gas units against the visitor's minimum. If the quoted value is below the floor, Swap stays disabled.</p>
+</section>
+<section class="card">
+<h2>Contracts</h2>
+<table class="table">
+<thead><tr><th>Name</th><th>Address</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>WETH</td><td>0xfFf9976782d46CC05630D1f6eBAb18b2324d6B14</td><td>18 decimals</td></tr>
+<tr><td>USDC</td><td>0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238</td><td>6 decimals</td></tr>
+<tr><td>QuoterV2</td><td>0xEd1f6473345F45b75F8179591dd5bA1888cf2FB3</td><td>quoteExactInputSingle, selector 0xc6a5026a</td></tr>
+<tr><td>SwapRouter02</td><td>0x3bFA4769FB09eefC5a80d6E87c3B9C650f7Ae48E</td><td>exactInputSingle, selector 0x04e45aaf, fee 3000</td></tr>
+<tr><td>Boba Sepolia L1StandardBridge</td><td>0x244d7b81EE3949788Da5F1178D911e83bA24E157</td><td>depositETHTo, selector 0x9a2ac6d5</td></tr>
+</tbody>
+</table>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

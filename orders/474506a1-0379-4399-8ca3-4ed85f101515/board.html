@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Play Carousel Gyges on a 6 by 6 board with neutral ring pieces, bounce moves, goals, undo, and AI.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Carousel Gyges Jukebox - Board</title>
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+<header class="site-header">
+<h1>Carousel Gyges Jukebox</h1>
+<nav class="site-nav" aria-label="Primary">
+<a href="index.html">Home</a>
+<a href="board.html">Board</a>
+<a href="swap.html">Swap</a>
+<a href="bridge.html">Bridge</a>
+<a href="notes.html">Notes</a>
+</nav>
+<div class="wallet-chip" data-testid="wallet-chip" aria-label="Wallet"></div>
+</header>
+<main>
+<section class="card">
+<h2>Game</h2>
+<p class="status" role="status" aria-live="polite" id="game-status">Choose a mode and start a new game.</p>
+<div class="grid two-col">
+<div>
+<label for="mode">Mode</label>
+<select id="mode" aria-label="Game mode">
+<option value="two">Two players</option>
+<option value="ai">Play vs AI</option>
+</select>
+</div>
+<div>
+<label>Turn</label>
+<p id="turn" aria-live="polite">Player 1</p>
+</div>
+</div>
+<div class="grid two-col">
+<div>
+<label>Move from row</label>
+<p id="move-row">Row 1</p>
+</div>
+<div>
+<label>Selected piece</label>
+<p id="selected-piece">None</p>
+</div>
+</div>
+<div class="grid two-col">
+<button type="button" id="new-game" data-action="new-game">New game</button>
+<button type="button" id="undo" data-action="undo">Undo</button>
+</div>
+</section>
+<section class="card">
+<h2>Board</h2>
+<svg viewBox="0 0 420 450" role="img" aria-label="Gyges board with six by six squares and two goals" id="board-svg">
+<rect x="10" y="10" width="400" height="400" fill="none" stroke="#D1D5DB" stroke-width="2"></rect>
+<g id="board-grid"></g>
+<rect x="185" y="0" width="50" height="10" fill="#F59E0B" stroke="#D1D5DB"></rect>
+<rect x="185" y="440" width="50" height="10" fill="#F59E0B" stroke="#D1D5DB"></rect>
+<text x="210" y="8" text-anchor="middle" fill="#FEF3C7" font-size="8">Goal</text>
+<text x="210" y="448" text-anchor="middle" fill="#FEF3C7" font-size="8">Goal</text>
+</svg>
+<div id="board" class="board" aria-label="Gyges board"></div>
+</section>
+<section class="card">
+<h2>Move list</h2>
+<ol id="move-list"></ol>
+</section>
+<section class="card">
+<h2>Win record</h2>
+<p id="win-record">Wins and draws are saved in your browser under carousel.gyges.</p>
+</section>
+</main>
+<script src="app.js"></script>
+<script src="js/gyges.js"></script>
+</body>
+</html>

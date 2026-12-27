@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Swap Sepolia ETH for USDC on Carousel Gyges Jukebox with a quoted output-per-gas-unit floor and review panel.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Carousel Gyges Jukebox - Swap</title>
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+<header class="site-header">
+<h1>Carousel Gyges Jukebox</h1>
+<nav class="site-nav" aria-label="Primary">
+<a href="index.html">Home</a>
+<a href="board.html">Board</a>
+<a href="swap.html">Swap</a>
+<a href="bridge.html">Bridge</a>
+<a href="notes.html">Notes</a>
+</nav>
+<div class="wallet-chip" data-testid="wallet-chip" aria-label="Wallet"></div>
+</header>
+<main>
+<section class="card">
+<h2>Swap Sepolia ETH for USDC</h2>
+<p class="status" role="status" aria-live="polite" id="swap-status">Connect a wallet or read Sepolia by RPC.</p>
+<div class="grid two-col">
+<div>
+<label for="eth-amount">ETH amount</label>
+<input id="eth-amount" type="number" min="0.0001" step="0.0001" inputmode="decimal" aria-label="ETH amount">
+</div>
+<div>
+<label for="slippage-bps">Slippage (basis points)</label>
+<input id="slippage-bps" type="number" min="0" max="10000" step="1" value="50" inputmode="numeric" aria-label="Slippage in basis points">
+</div>
+</div>
+<div>
+<label for="min-usdc-gas">Minimum USDC per 100000 gas units</label>
+<input id="min-usdc-gas" type="number" min="0.01" max="1000" step="0.01" value="0.50" inputmode="decimal" aria-label="Minimum USDC per 100000 gas units">
+</div>
+<div class="grid two-col">
+<button type="button" id="check-quote" data-action="check-quote">Check quote</button>
+<button type="button" id="swap-btn" data-action="swap" disabled>Swap</button>
+</div>
+</section>
+<section class="card">
+<h2>Quote</h2>
+<p>Quoted USDC: <span id="quoted-usdc">-</span></p>
+<p>Gas estimate: <span id="gas-estimate">-</span></p>
+<p>USDC per 100000 gas units: <span id="usdc-per-gas">-</span></p>
+<p>Floor: <span id="floor-value">-</span></p>
+<div class="bar" aria-label="Computed USDC per 100000 gas units"><span id="gas-bar" style="width:0%"></span></div>
+<div class="marker" aria-hidden="true"></div>
+</section>
+<section class="card">
+<h2>Review</h2>
+<details class="details" data-testid="write-summary">
+<summary>Swap review</summary>
+<p>Router: 0x3bFA4769FB09eefC5a80d6E87c3B9C650f7Ae48E</p>
+<p>Selector: 0x04e45aaf</p>
+<p>Value: <span id="review-value">-</span></p>
+<p>amountOutMinimum: <span id="review-minimum">-</span></p>
+<p>Gas estimate: <span id="review-gas">-</span></p>
+<p>USDC per 100000 gas units: <span id="review-per-gas">-</span></p>
+<p>Calldata: <span id="review-calldata">-</span></p>
+</details>
+</section>
+</main>
+<script src="app.js"></script>
+<script src="js/swap.js"></script>
+</body>
+</html>
