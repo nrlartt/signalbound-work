@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compute the equation of time, convert clock time to sundial time, and keep a local log of antique dial checks.">
+  <title>Gnomon Equation-of-Time Sundial Bench</title>
+  <link rel="stylesheet" href="css/gnomon.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Gnomon Equation-of-Time Sundial Bench</h1>
+      <p>Offline sundial checking tools for antique dial restoration.</p>
+    </header>
+
+    <section aria-labelledby="inputs-heading">
+      <h2 id="inputs-heading">Dial inputs</h2>
+      <form id="inputs-form">
+        <label for="date-input">Date</label>
+        <input id="date-input" name="date" type="date">
+
+        <label for="longitude-input">Longitude (degrees, east positive)</label>
+        <input id="longitude-input" name="longitude" type="number" min="-180" max="180" step="any" value="29">
+
+        <label for="offset-input">Time-zone offset from UTC (hours)</label>
+        <input id="offset-input" name="offset" type="number" min="-12" max="14" step="0.5" value="3">
+
+        <label for="clock-hour">Clock hour</label>
+        <input id="clock-hour" name="clockHour" type="number" min="0" max="23" step="1" value="12">
+
+        <label for="clock-minute">Clock minute</label>
+        <input id="clock-minute" name="clockMinute" type="number" min="0" max="59" step="1" value="0">
+
+        <label for="latitude-input">Latitude (degrees)</label>
+        <input id="latitude-input" name="latitude" type="number" min="-66" max="66" step="any" value="41">
+      </form>
+    </section>
+
+    <section aria-labelledby="results-heading">
+      <h2 id="results-heading">Calculated results</h2>
+      <dl>
+        <dt>Day number of year</dt>
+        <dd id="day-number">0</dd>
+        <dt>Equation of time (minutes, approximation)</dt>
+        <dd id="equation-of-time">0.0</dd>
+        <dt>Longitude correction (minutes)</dt>
+        <dd id="longitude-correction">0.0</dd>
+        <dt>Sundial time (minutes from midnight)</dt>
+        <dd id="sundial-time">0</dd>
+      </dl>
+      <p id="approximation-note">The equation of time is an approximation.</p>
+
+      <label for="sundial-hour-input">Chosen sundial hour</label>
+      <input id="sundial-hour-input" name="sundialHour" type="number" min="0" max="23" step="1" value="12">
+      <p>Clock time for chosen sundial hour: <span id="clock-time-result">--:--</span></p>
+    </section>
+
+    <section aria-labelledby="drawing-heading">
+      <h2 id="drawing-heading">Sundial drawing</h2>
+      <svg id="sundial-svg" viewBox="0 0 320 220" role="img" aria-label="Horizontal sundial face with hour lines, gnomon, and shadow"></svg>
+    </section>
+
+    <section aria-labelledby="checks-heading">
+      <h2 id="checks-heading">Dial check log</h2>
+      <form id="check-form">
+        <label for="dial-name-input">Dial name</label>
+        <input id="dial-name-input" name="dialName" type="text" minlength="2" maxlength="40">
+        <label for="check-note-input">Note</label>
+        <input id="check-note-input" name="note" type="text">
+        <button id="save-check-button" type="submit">Save check</button>
+      </form>
+      <button id="sort-checks-button" type="button">Sort by date</button>
+      <ul id="checks-list"></ul>
+    </section>
+
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
