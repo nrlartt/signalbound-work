@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gran Sasso Deep-Cavern Observatory Lab</title>
+<meta name="description" content="Interactive web lab for the Gran Sasso liquid-scintillator neutrino observatory with a PMT dome visualizer and a muon-veto classifier mini-game.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="bar">
+  <h1>Gran Sasso Observatory Lab</h1>
+  <nav>
+    <button id="mode-viz" data-mode="viz" class="mode-btn active" type="button">PMT Dome Visualizer</button>
+    <button id="mode-game" data-mode="game" class="mode-btn" type="button">Muon-Veto Classifier</button>
+  </nav>
+</header>
+<main>
+  <section id="viz" class="panel">
+    <div class="controls">
+      <label>Event <select id="event-type"><option value="solar">Solar neutrino</option><option value="geo">Geoneutrino</option><option value="muon">Cosmic muon</option></select></label>
+      <label>Overburden (m.w.e.) <input id="overburden" type="range" min="800" max="4000" value="3400"></label>
+      <span id="overburden-val">3400</span>
+      <label>Attenuation (m) <input id="attenuation" type="range" min="5" max="60" value="20"></label>
+      <span id="attenuation-val">20</span>
+      <button id="inject" type="button">Inject Event</button>
+      <button id="reset-viz" type="button">Reset</button>
+    </div>
+    <svg id="dome" viewBox="0 0 400 400" role="img" aria-label="PMT dome cross section"></svg>
+    <div id="viz-status" role="status" aria-live="polite"></div>
+  </section>
+  <section id="game" class="panel hidden" hidden>
+    <div class="hud">
+      <span>Time: <strong id="time">60</strong></span>
+      <span>Score: <strong id="score">0</strong></span>
+      <span>Streak: <strong id="streak">0</strong></span>
+      <span>Best: <strong id="best">0</strong></span>
+    </div>
+    <div id="arena" tabindex="0" aria-label="veto arena"></div>
+    <div class="gates">
+      <button id="gate-left" type="button">Left Gate (A)</button>
+      <button id="gate-right" type="button">Right Gate (D)</button>
+    </div>
+    <button id="start-game" type="button">Start</button>
+    <button id="restart-game" type="button">Restart</button>
+    <div id="game-status" role="status" aria-live="polite"></div>
+  </section>
+</main>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
