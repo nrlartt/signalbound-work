@@ -1,0 +1,44 @@
+{
+  "fetchedAt": "2026-12-27T20:38:05.599Z",
+  "requested": 3,
+  "ok": 3,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Lovell_Telescope",
+      "finalUrl": "https://en.wikipedia.org/wiki/Lovell_Telescope",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 463470,
+      "sha256": "24ea744e5818e4b0417d9bcc4a205460a5c3fac4f981e849dc758d35b4fa4557",
+      "title": "Lovell Telescope - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Effelsberg_100-m_Radio_Telescope",
+      "finalUrl": "https://en.wikipedia.org/wiki/Effelsberg_100-m_Radio_Telescope",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 201582,
+      "sha256": "22ca52aced60ae14fd44e3797883f489f626133374a7fcc051c5ae20140d257b",
+      "title": "Effelsberg 100-metre Radio Telescope - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Parkes_Observatory",
+      "finalUrl": "https://en.wikipedia.org/wiki/Parkes_Observatory",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 410863,
+      "sha256": "6aa28c22a3fa04144998584184910198d92f35b8cdb3f4d4a3336b3727a2f542",
+      "title": "Parkes Observatory - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
