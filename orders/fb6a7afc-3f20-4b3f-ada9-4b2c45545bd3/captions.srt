@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:05,000
+Deep in the solar core, fusion creates a ghost particle.
+
+2
+00:00:05,000 --> 00:00:10,000
+It escapes the Sun almost at the speed of light.
+
+3
+00:00:10,000 --> 00:00:15,000
+Across space, it travels toward Earth.
+
+4
+00:00:15,000 --> 00:00:20,000
+It passes through 1,400 meters of Apennine rock.
+
+5
+00:00:20,000 --> 00:00:25,000
+Inside Gran Sasso, it enters the scintillator sphere.
+
+6
+00:00:25,000 --> 00:00:30,000
+One photomultiplier pulse catches its flash.
