@@ -1,0 +1,49 @@
+{
+  "contract": "SalternEpochLimitHook",
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "poolManager": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+  "constructorArguments": [
+    {
+      "name": "_poolManager",
+      "type": "address",
+      "value": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543"
+    },
+    {
+      "name": "_epochLengthBlocks",
+      "type": "uint256",
+      "value": "10"
+    },
+    {
+      "name": "_maxSwapsPerEpoch",
+      "type": "uint256",
+      "value": "2"
+    }
+  ],
+  "accountsOrRolesRequiredBeforeDeployment": [
+    "Deployer wallet with sufficient Sepolia ETH for gas"
+  ],
+  "permissions": {
+    "beforeSwap": true,
+    "afterSwap": false,
+    "beforeInitialize": false,
+    "afterInitialize": false,
+    "beforeAddLiquidity": false,
+    "afterAddLiquidity": false,
+    "beforeRemoveLiquidity": false,
+    "afterRemoveLiquidity": false,
+    "beforeDonate": false,
+    "afterDonate": false,
+    "beforeSwapReturnDelta": false,
+    "afterSwapReturnDelta": false,
+    "afterAddLiquidityReturnDelta": false,
+    "afterRemoveLiquidityReturnDelta": false
+  },
+  "stepsAfterDeployment": [
+    "Record the deployed contract address.",
+    "Record the deployment transaction hash.",
+    "Verify constructor arguments and PoolManager binding onchain.",
+    "Verify getHookPermissions() declares beforeSwap = true.",
+    "Update README.md with the live contract address and deployment transaction hash."
+  ]
+}
