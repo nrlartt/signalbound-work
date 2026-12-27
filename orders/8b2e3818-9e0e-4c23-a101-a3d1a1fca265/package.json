@@ -1,0 +1,9 @@
+{
+  "name": "pmt-trigger-classifier",
+  "version": "1.0.0",
+  "type": "module",
+  "exports": "./src/pmt-trigger.mjs",
+  "scripts": {
+    "test": "node --test"
+  }
+}
