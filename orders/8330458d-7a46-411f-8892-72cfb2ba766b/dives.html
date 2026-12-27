@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Log diving-bell dives by bell, crew size, depth, and date, with readiness and depth-rating checks.">
+  <title>Dive Log | Drydock Diving-Bell Maintenance &amp; Dive Log</title>
+  <link rel="stylesheet" href="css/drydock.css">
+</head>
+<body data-page="dives">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <h1>Drydock Diving-Bell Maintenance &amp; Dive Log</h1>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html">Yard overview</a>
+      <a href="seals.html">Seal checks</a>
+      <a href="dives.html" aria-current="page">Dive log</a>
+      <a href="loans.html">Equipment loans</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="card" aria-labelledby="dive-form-heading">
+      <h2 id="dive-form-heading">Log dive</h2>
+      <form id="dive-form" class="form-grid">
+        <div>
+          <label for="dive-bell">Bell</label>
+          <select id="dive-bell" name="bell" required></select>
+        </div>
+        <div>
+          <label for="dive-crew">Crew size</label>
+          <input id="dive-crew" name="crew" type="number" min="1" max="6" required>
+        </div>
+        <div>
+          <label for="dive-depth">Depth (metres)</label>
+          <input id="dive-depth" name="depth" type="number" min="1" max="60" required>
+        </div>
+        <div>
+          <label for="dive-date">Date</label>
+          <input id="dive-date" name="date" type="date" required>
+        </div>
+        <div>
+          <button type="submit" id="log-dive">Log dive</button>
+        </div>
+      </form>
+      <p role="status" aria-live="polite" id="status" class="status">Loading dive log.</p>
+    </section>
+    <section class="card" aria-labelledby="dive-list-heading">
+      <h2 id="dive-list-heading">Dive cards by bell</h2>
+      <div id="dive-cards" class="grid"></div>
+      <div id="dive-empty" class="empty" hidden>No dives logged yet.</div>
+    </section>
+  </main>
+  <script src="js/yard-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

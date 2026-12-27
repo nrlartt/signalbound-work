@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Record diving-bell seal checks, view Pass, Leak, or Replace results, and mark bells not ready to dive.">
+  <title>Seal Checks | Drydock Diving-Bell Maintenance &amp; Dive Log</title>
+  <link rel="stylesheet" href="css/drydock.css">
+</head>
+<body data-page="seals">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <h1>Drydock Diving-Bell Maintenance &amp; Dive Log</h1>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html">Yard overview</a>
+      <a href="seals.html" aria-current="page">Seal checks</a>
+      <a href="dives.html">Dive log</a>
+      <a href="loans.html">Equipment loans</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="card" aria-labelledby="seal-form-heading">
+      <h2 id="seal-form-heading">Record seal check</h2>
+      <form id="seal-form" class="form-grid">
+        <div>
+          <label for="seal-bell">Bell</label>
+          <select id="seal-bell" name="bell" required></select>
+        </div>
+        <div>
+          <label for="seal-result">Result</label>
+          <select id="seal-result" name="result" required>
+            <option value="Pass">Pass</option>
+            <option value="Leak">Leak</option>
+            <option value="Replace">Replace</option>
+          </select>
+        </div>
+        <div>
+          <label for="seal-date">Date</label>
+          <input id="seal-date" name="date" type="date" required>
+        </div>
+        <div>
+          <button type="submit" id="record-seal">Record seal check</button>
+        </div>
+      </form>
+      <p role="status" aria-live="polite" id="status" class="status">Loading seal checks.</p>
+    </section>
+    <section class="card" aria-labelledby="seal-list-heading">
+      <h2 id="seal-list-heading">Seal checks recorded</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Bell</th>
+              <th>Result</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="seal-rows"></tbody>
+        </table>
+      </div>
+      <div id="seal-empty" class="empty" hidden>No seal checks recorded yet.</div>
+    </section>
+  </main>
+  <script src="js/yard-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

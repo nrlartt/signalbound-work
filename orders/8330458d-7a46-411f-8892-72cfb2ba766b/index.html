@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Yard overview for Drydock Diving-Bell Maintenance and Dive Log, showing bell readiness, gear loans, and recorded seal checks.">
+  <title>Drydock Diving-Bell Maintenance &amp; Dive Log</title>
+  <link rel="stylesheet" href="css/drydock.css">
+</head>
+<body data-page="index">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <h1>Drydock Diving-Bell Maintenance &amp; Dive Log</h1>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html" aria-current="page">Yard overview</a>
+      <a href="seals.html">Seal checks</a>
+      <a href="dives.html">Dive log</a>
+      <a href="loans.html">Equipment loans</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="card" aria-labelledby="overview-heading">
+      <h2 id="overview-heading">Yard overview</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="stat"><span>Bells ready</span><strong id="ready-bells">0</strong></div>
+        </div>
+        <div class="card">
+          <div class="stat"><span>Gear on loan</span><strong id="loaned-gear">0</strong></div>
+        </div>
+        <div class="card">
+          <div class="stat"><span>Seal checks recorded</span><strong id="seal-count">0</strong></div>
+        </div>
+      </div>
+      <p role="status" aria-live="polite" id="status" class="status">Loading yard data.</p>
+    </section>
+    <section class="card" aria-labelledby="dock-heading">
+      <h2 id="dock-heading">Dock and diving bell</h2>
+      <svg class="dock-bell" viewBox="0 0 240 180" role="img" aria-label="Diving bell beside a dock">
+        <rect x="0" y="130" width="240" height="50" fill="#57534E"></rect>
+        <rect x="20" y="95" width="90" height="35" fill="#D6C7A1"></rect>
+        <path d="M150 35 C120 35 110 70 110 105 C110 140 130 155 165 155 C200 155 220 140 220 105 C220 70 210 35 180 35 Z" fill="#B45309"></path>
+        <circle cx="165" cy="95" r="22" fill="#1E3A8A"></circle>
+        <rect x="150" y="15" width="30" height="20" fill="#57534E"></rect>
+      </svg>
+    </section>
+  </main>
+  <script src="js/yard-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

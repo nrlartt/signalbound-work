@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lend diving gear, mark loans returned, flag overdue loans, and view a chart of loans by gear kind.">
+  <title>Equipment Loans | Drydock Diving-Bell Maintenance &amp; Dive Log</title>
+  <link rel="stylesheet" href="css/drydock.css">
+</head>
+<body data-page="loans">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <h1>Drydock Diving-Bell Maintenance &amp; Dive Log</h1>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html">Yard overview</a>
+      <a href="seals.html">Seal checks</a>
+      <a href="dives.html">Dive log</a>
+      <a href="loans.html" aria-current="page">Equipment loans</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="card" aria-labelledby="loan-form-heading">
+      <h2 id="loan-form-heading">Lend gear</h2>
+      <form id="loan-form" class="form-grid">
+        <div>
+          <label for="loan-borrower">Borrower</label>
+          <input id="loan-borrower" name="borrower" type="text" minlength="2" maxlength="40" required>
+        </div>
+        <div>
+          <label for="loan-gear">Gear</label>
+          <select id="loan-gear" name="gear" required></select>
+        </div>
+        <div>
+          <label for="loan-due">Due date</label>
+          <input id="loan-due" name="due" type="date" required>
+        </div>
+        <div>
+          <button type="submit" id="lend-gear">Lend gear</button>
+        </div>
+      </form>
+      <p role="status" aria-live="polite" id="status" class="status">Loading equipment loans.</p>
+    </section>
+    <section class="card" aria-labelledby="loan-list-heading">
+      <h2 id="loan-list-heading">Equipment loans</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Borrower</th>
+              <th>Gear</th>
+              <th>Due date</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="loan-rows"></tbody>
+        </table>
+      </div>
+      <div id="loan-empty" class="empty" hidden>No equipment loans recorded yet.</div>
+    </section>
+    <section class="card" aria-labelledby="loan-chart-heading">
+      <h2 id="loan-chart-heading">Loans per gear kind</h2>
+      <div id="loan-chart" class="chart" role="img" aria-label="Loans per gear kind"></div>
+    </section>
+  </main>
+  <script src="js/yard-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
