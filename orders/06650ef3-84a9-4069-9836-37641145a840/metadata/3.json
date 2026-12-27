@@ -1,0 +1,12 @@
+{
+  "name": "Hall C Beamline Gallery #3",
+  "description": "Hall C Beamline Gallery, a deep-rock experimental chamber at Gran Sasso, represented as a directed beamline corridor emblem.",
+  "image": "../assets/3.svg",
+  "external_url": "",
+  "attributes": [
+    { "trait_type": "Overburden_mwe", "value": "3600" },
+    { "trait_type": "Shielding_Medium", "value": "Concrete and Steel" },
+    { "trait_type": "PMT_Count", "value": "120" },
+    { "trait_type": "Hall_Zone", "value": "Hall C" }
+  ]
+}

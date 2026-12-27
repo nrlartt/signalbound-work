@@ -1,0 +1,12 @@
+{
+  "name": "Low-Background Copper Lab #6",
+  "description": "Low-Background Copper Lab, a deep-rock experimental chamber at Gran Sasso, represented as a shielded copper-workbench emblem.",
+  "image": "../assets/6.svg",
+  "external_url": "",
+  "attributes": [
+    { "trait_type": "Overburden_mwe", "value": "3600" },
+    { "trait_type": "Shielding_Medium", "value": "Electroformed Copper" },
+    { "trait_type": "PMT_Count", "value": "16" },
+    { "trait_type": "Hall_Zone", "value": "Low-Background" }
+  ]
+}

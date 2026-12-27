@@ -1,0 +1,12 @@
+{
+  "name": "North Muon-Veto Ring #4",
+  "description": "North Muon-Veto Ring, a deep-rock experimental chamber at Gran Sasso, represented as a concentric veto-ring emblem.",
+  "image": "../assets/4.svg",
+  "external_url": "",
+  "attributes": [
+    { "trait_type": "Overburden_mwe", "value": "3600" },
+    { "trait_type": "Shielding_Medium", "value": "Water Cherenkov" },
+    { "trait_type": "PMT_Count", "value": "84" },
+    { "trait_type": "Hall_Zone", "value": "North" }
+  ]
+}

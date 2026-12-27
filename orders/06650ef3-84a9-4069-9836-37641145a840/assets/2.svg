@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="24" fill="#0b1220"/>
+  <rect x="88" y="48" width="80" height="150" rx="18" fill="url(#g2)" stroke="#93c5fd" stroke-width="4"/>
+  <rect x="100" y="70" width="56" height="90" rx="10" fill="#0f172a" opacity="0.35"/>
+  <path d="M108 170h40" stroke="#e0f2fe" stroke-width="4" stroke-linecap="round"/>
+  <path d="M128 70v90" stroke="#bfdbfe" stroke-width="2" opacity="0.8"/>
+  <path d="M70 198h116" stroke="#64748b" stroke-width="8" stroke-linecap="round"/>
+  <g stroke="#67e8f9" stroke-width="2" fill="none">
+    <path d="M108 90l10 8-10 8 10 8-10 8 10 8"/>
+    <path d="M148 90l-10 8 10 8-10 8 10 8-10 8"/>
+  </g>
+  <text x="128" y="236" font-family="Arial, sans-serif" font-size="14" fill="#93c5fd" text-anchor="middle">HALL B</text>
+</svg>

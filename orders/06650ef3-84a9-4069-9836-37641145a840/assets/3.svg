@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="24" fill="#0b1220"/>
+  <path d="M28 78 L228 78 L200 178 L56 178 Z" fill="#1f2937" stroke="#94a3b8" stroke-width="4"/>
+  <path d="M56 178 L56 210 L200 210 L200 178" fill="#111827" stroke="#64748b" stroke-width="3"/>
+  <path d="M40 128h176" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+  <path d="M176 116l24 12-24 12" fill="none" stroke="#fbbf24" stroke-width="4" stroke-linejoin="round"/>
+  <g stroke="#38bdf8" stroke-width="2" opacity="0.8">
+    <line x1="80" y1="92" x2="80" y2="164"/>
+    <line x1="128" y1="92" x2="128" y2="164"/>
+    <line x1="176" y1="92" x2="176" y2="164"/>
+  </g>
+  <circle cx="80" cy="128" r="5" fill="#fde68a"/>
+  <circle cx="128" cy="128" r="5" fill="#fde68a"/>
+  <text x="128" y="236" font-family="Arial, sans-serif" font-size="14" fill="#93c5fd" text-anchor="middle">HALL C</text>
+</svg>

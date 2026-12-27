@@ -1,0 +1,12 @@
+{
+  "name": "Hall A Scintillator Sphere #1",
+  "description": "Hall A Scintillator Sphere, a deep-rock experimental chamber at Gran Sasso, represented as a luminous spherical detector emblem.",
+  "image": "../assets/1.svg",
+  "external_url": "",
+  "attributes": [
+    { "trait_type": "Overburden_mwe", "value": "3600" },
+    { "trait_type": "Shielding_Medium", "value": "Liquid Scintillator" },
+    { "trait_type": "PMT_Count", "value": "2200" },
+    { "trait_type": "Hall_Zone", "value": "Hall A" }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Radon Stripping Tower #5",
+  "description": "Radon Stripping Tower, a deep-rock experimental chamber at Gran Sasso, represented as a vertical filtration tower emblem.",
+  "image": "../assets/5.svg",
+  "external_url": "",
+  "attributes": [
+    { "trait_type": "Overburden_mwe", "value": "3600" },
+    { "trait_type": "Shielding_Medium", "value": "Activated Carbon" },
+    { "trait_type": "PMT_Count", "value": "12" },
+    { "trait_type": "Hall_Zone", "value": "Service" }
+  ]
+}

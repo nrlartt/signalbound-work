@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="24" fill="#0b1220"/>
+  <path d="M52 72h152v96H52z" fill="#7c2d12" stroke="#fdba74" stroke-width="4"/>
+  <path d="M68 88h120v64H68z" fill="#1c1917" stroke="#fb923c" stroke-width="3"/>
+  <path d="M88 168v24M168 168v24" stroke="#a8a29e" stroke-width="8" stroke-linecap="round"/>
+  <path d="M40 192h176" stroke="#78716c" stroke-width="8" stroke-linecap="round"/>
+  <g stroke="#fcd34d" stroke-width="2" fill="none">
+    <rect x="92" y="104" width="28" height="20" rx="3"/>
+    <rect x="136" y="104" width="28" height="20" rx="3"/>
+    <path d="M120 114h16"/>
+  </g>
+  <circle cx="128" cy="138" r="6" fill="#fdba74"/>
+  <text x="128" y="236" font-family="Arial, sans-serif" font-size="14" fill="#93c5fd" text-anchor="middle">COPPER LAB</text>
+</svg>

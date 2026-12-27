@@ -1,0 +1,12 @@
+{
+  "name": "Hall B Xenon Cryostat #2",
+  "description": "Hall B Xenon Cryostat, a deep-rock experimental chamber at Gran Sasso, represented as a chilled cryostat vessel emblem.",
+  "image": "../assets/2.svg",
+  "external_url": "",
+  "attributes": [
+    { "trait_type": "Overburden_mwe", "value": "3600" },
+    { "trait_type": "Shielding_Medium", "value": "Xenon and Copper" },
+    { "trait_type": "PMT_Count", "value": "800" },
+    { "trait_type": "Hall_Zone", "value": "Hall B" }
+  ]
+}
