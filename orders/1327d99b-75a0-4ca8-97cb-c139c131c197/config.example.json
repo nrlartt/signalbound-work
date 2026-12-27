@@ -1,0 +1,9 @@
+{
+  "endpoint": "https://example.invalid/sepolia-rpc",
+  "intervalMs": 30000,
+  "timeoutMs": 10000,
+  "maxBaseFeeGwei": 100,
+  "maxLagBlocks": 32,
+  "consecutiveBadReadsToAlarm": 1,
+  "alarmCooldownMs": 300000
+}
