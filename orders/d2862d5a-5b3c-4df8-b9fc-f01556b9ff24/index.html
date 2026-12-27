@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Casepin Beetle Specimen &amp; Label Bench helps collectors log specimen length, size band, drawer fit and specimen records offline.">
+<title>Casepin Beetle Specimen &amp; Label Bench</title>
+<link rel="stylesheet" href="css/casepin.css">
+</head>
+<body>
+<main>
+<h1>Casepin Beetle Specimen &amp; Label Bench</h1>
+<p>An offline bench for recording specimen length, size band, drawer fit and specimen notes.</p>
+
+<section aria-labelledby="size-heading">
+<h2 id="size-heading">Size check</h2>
+<label for="spec-length">Specimen length (mm)</label>
+<input id="spec-length" type="number" min="1" max="120" value="18">
+<p id="size-message" role="status" aria-live="polite"></p>
+<p>Size band: <output id="size-band">Medium</output></p>
+<svg id="beetle-svg" viewBox="0 0 120 60" width="90" height="45" aria-label="Pinned beetle scaled to specimen length">
+<ellipse cx="60" cy="30" rx="34" ry="16" fill="#B45309"></ellipse>
+<line x1="60" y1="14" x2="60" y2="46" stroke="#6B7280" stroke-width="2"></line>
+<circle cx="60" cy="30" r="3" fill="#1C1917"></circle>
+</svg>
+</section>
+
+<section aria-labelledby="drawer-heading">
+<h2 id="drawer-heading">Drawer space</h2>
+<label for="drawer-count">Number of specimens</label>
+<input id="drawer-count" type="number" min="1" max="200" value="12">
+<label for="avg-width">Average width (mm)</label>
+<input id="avg-width" type="number" min="2" max="60" value="8">
+<p>Drawer width: 400 mm</p>
+<p>Specimens per row: <output id="per-row">50</output></p>
+<p>Rows needed: <output id="rows-needed">1</output></p>
+</section>
+
+<section aria-labelledby="log-heading">
+<h2 id="log-heading">Specimen log</h2>
+<label for="spec-name">Specimen name</label>
+<input id="spec-name" type="text" minlength="2" maxlength="40">
+<button id="save-specimen" type="button">Save specimen</button>
+<button id="log-sort" type="button">Sort by date</button>
+<p>Total specimens logged: <output id="log-total">0</output></p>
+<ul id="spec-log"></ul>
+<p id="status" role="status" aria-live="polite"></p>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
