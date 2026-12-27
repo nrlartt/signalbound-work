@@ -1,0 +1,13 @@
+# Independent Verification
+
+NO-FINDINGS: The delivered source and tests satisfy the brief's required hook mechanics, permissions, PoolManager binding, access control, fee calculation, clamping, and test coverage; no brief-required behaviour was found broken.
+
+OBSERVATION: src/VetoSpreadFeeHook.sol `_beforeSwap` reads `(, int24 currentTick,,) = poolManager.getSlot0(id)` and computes absolute displacement from `lastTick[id]` when `hasLastTick[id]` is true (source: src/VetoSpreadFeeHook.sol, `_beforeSwap`).
+INFERENCE: The prior critical placeholder-tick finding is corrected because the current tick now comes from PoolManager state rather than a hard-coded zero (source: src/VetoSpreadFeeHook.sol, `_beforeSwap`).
+OBSERVATION: src/VetoSpreadFeeHook.sol `_afterSwap` reads `(, int24 observedTick,,) = poolManager.getSlot0(id)` and stores it in `lastTick[id]` with `hasLastTick[id] = true` (source: src/VetoSpreadFeeHook.sol, `_afterSwap`).
+INFERENCE: The prior critical synthetic-observed-tick finding is corrected because each swap records the pool's actual observed tick (source: src/VetoSpreadFeeHook.sol, `_afterSwap`).
+OBSERVATION: test/VetoSpreadFeeHook.t.sol contains 14 tests covering constructor validation, permissions, observed-tick recording, positive and negative displacement, zero displacement, min/max clamping, fee-cap boundary, and the dynamic-fee flag (source: test/VetoSpreadFeeHook.t.sol, test functions).
+INFERENCE: The prior high-severity test-coverage finding is corrected because the suite now exercises beforeSwap/afterSwap and the dynamic fee branches (source: test/VetoSpreadFeeHook.t.sol, test functions).
+OBSERVATION: `getHookPermissions()` sets only `beforeSwap` and `afterSwap` to true and the test asserts those plus false for the other permissions (source: src/VetoSpreadFeeHook.sol, `getHookPermissions`; test/VetoSpreadFeeHook.t.sol, `testGetHookPermissionsEnablesOnlyBeforeAndAfterSwap`).
+INFERENCE: The prior medium-severity permission-test finding is corrected because the returned `Hooks.Permissions` is actually inspected (source: test/VetoSpreadFeeHook.t.sol, `testGetHookPermissionsEnablesOnlyBeforeAndAfterSwap`).
+UNKNOWN: A source-only reading could not execute `forge build` or `forge test`, so runtime compilation, test execution, fuzz results, and bytecode hashes could not be independently reproduced (source: no command execution available in this verification step).
