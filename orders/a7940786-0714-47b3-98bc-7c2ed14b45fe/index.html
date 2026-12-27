@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cuecloth Tumbleweed Billiard Room home page for the hexagonal Tumbleweed game, Sepolia wallet tools, and room notes.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Cuecloth Tumbleweed Billiard Room</title>
+  <link rel="stylesheet" href="css/cuecloth.css">
+</head>
+<body>
+  <header class="top-strip">
+    <nav aria-label="Room pages">
+      <a href="index.html">Room</a>
+      <a href="board.html">Board</a>
+      <a href="swap.html">Swap</a>
+      <a href="bridge.html">Bridge</a>
+      <a href="notes.html">Notes</a>
+    </nav>
+    <div class="wallet-panel" id="wallet-panel" data-testid="wallet-panel" aria-live="polite"></div>
+  </header>
+  <main>
+    <section aria-labelledby="room-title">
+      <h1 id="room-title">Cuecloth Tumbleweed Billiard Room</h1>
+      <p>A billiard room for Tumbleweed, Sepolia wallet tools, and room notes.</p>
+    </section>
+    <section aria-labelledby="results-title">
+      <h2 id="results-title">Tumbleweed results</h2>
+      <div id="tumbleweed-results" data-testid="tumbleweed-results" class="empty">No saved Tumbleweed results yet.</div>
+    </section>
+    <section aria-labelledby="limit-title">
+      <h2 id="limit-title">Saved next-block limit</h2>
+      <output id="nextblock-limit" data-testid="nextblock-limit">Not set</output>
+    </section>
+    <section aria-labelledby="pages-title">
+      <h2 id="pages-title">Pages</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Board</h3>
+          <p>Play Tumbleweed on a hexagonal board.</p>
+          <a href="board.html">Open board</a>
+        </article>
+        <article class="card">
+          <h3>Swap</h3>
+          <p>Quote and swap Sepolia ETH for USDC.</p>
+          <a href="swap.html">Open swap</a>
+        </article>
+        <article class="card">
+          <h3>Bridge</h3>
+          <p>Deposit Sepolia ETH to GIWA Sepolia.</p>
+          <a href="bridge.html">Open bridge</a>
+        </article>
+        <article class="card">
+          <h3>Notes</h3>
+          <p>Read the Tumbleweed rules and contract table.</p>
+          <a href="notes.html">Open notes</a>
+        </article>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

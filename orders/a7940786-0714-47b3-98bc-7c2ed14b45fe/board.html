@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Play Cuecloth Tumbleweed on a hexagonal board with setup, moves, passing, undo, AI, and scoring.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Cuecloth Tumbleweed Board</title>
+  <link rel="stylesheet" href="css/cuecloth.css">
+</head>
+<body>
+  <header class="top-strip">
+    <nav aria-label="Room pages">
+      <a href="index.html">Room</a>
+      <a href="board.html">Board</a>
+      <a href="swap.html">Swap</a>
+      <a href="bridge.html">Bridge</a>
+      <a href="notes.html">Notes</a>
+    </nav>
+    <div class="wallet-panel" id="wallet-panel" data-testid="wallet-panel" aria-live="polite"></div>
+  </header>
+  <main>
+    <section aria-labelledby="board-title">
+      <h1 id="board-title">Tumbleweed Board</h1>
+      <div id="board-status" data-testid="board-status" class="status" role="status" aria-live="polite">Loading board...</div>
+      <div id="board" data-testid="board" aria-label="Tumbleweed hexagonal board"></div>
+      <div class="grid">
+        <article class="card">
+          <h2>Turn</h2>
+          <p id="turn" data-testid="turn">Red to move</p>
+          <p id="heights" data-testid="heights">Heights shown on stacks</p>
+          <p id="scores" data-testid="scores">Red 0 - Ivory 0</p>
+        </article>
+        <article class="card">
+          <h2>Controls</h2>
+          <label for="mode">Mode</label>
+          <select id="mode" data-testid="mode">
+            <option value="two">Two players</option>
+            <option value="ai">Play vs AI</option>
+          </select>
+          <div class="grid">
+            <button id="undo-btn" data-testid="undo-btn" type="button">Undo</button>
+            <button id="pass-btn" data-testid="pass-btn" type="button">Pass</button>
+            <button id="new-game-btn" data-testid="new-game-btn" type="button">New game</button>
+          </div>
+        </article>
+      </div>
+      <section aria-labelledby="moves-title">
+        <h2 id="moves-title">Move list</h2>
+        <ol id="move-list" data-testid="move-list"></ol>
+      </section>
+      <section aria-labelledby="results-title">
+        <h2 id="results-title">Results</h2>
+        <div id="results" data-testid="results" class="empty">No result yet.</div>
+      </section>
+    </section>
+  </main>
+  <script src="app.js"></script>
+  <script src="js/tumbleweed.js"></script>
+</body>
+</html>

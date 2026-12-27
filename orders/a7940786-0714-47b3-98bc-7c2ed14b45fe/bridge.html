@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Deposit Sepolia ETH to GIWA Sepolia through the Cuecloth Tumbleweed bridge page.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Cuecloth Tumbleweed Bridge</title>
+  <link rel="stylesheet" href="css/cuecloth.css">
+</head>
+<body>
+  <header class="top-strip">
+    <nav aria-label="Room pages">
+      <a href="index.html">Room</a>
+      <a href="board.html">Board</a>
+      <a href="swap.html">Swap</a>
+      <a href="bridge.html">Bridge</a>
+      <a href="notes.html">Notes</a>
+    </nav>
+    <div class="wallet-panel" id="wallet-panel" data-testid="wallet-panel" aria-live="polite"></div>
+  </header>
+  <main>
+    <section aria-labelledby="bridge-title">
+      <h1 id="bridge-title">GIWA Sepolia Deposit</h1>
+      <div id="bridge-status" data-testid="bridge-status" class="status" role="status" aria-live="polite">Loading bridge tools...</div>
+      <div class="grid">
+        <article class="card">
+          <h2>Deposit amount</h2>
+          <label for="bridge-amount">ETH amount</label>
+          <input id="bridge-amount" data-testid="bridge-amount" type="text" inputmode="decimal" placeholder="0.0001">
+          <p>Minimum gas limit: <output id="min-gas-limit" data-testid="min-gas-limit">200000</output></p>
+          <div class="grid">
+            <button id="add-giwa-btn" data-testid="add-giwa-btn" type="button">Add GIWA Sepolia to wallet</button>
+            <button id="deposit-btn" data-testid="deposit-btn" type="button">Deposit</button>
+          </div>
+          <p id="deposit-hash" data-testid="deposit-hash" class="status">No deposit submitted.</p>
+          <button id="copy-hash-btn" data-testid="copy-hash-btn" type="button">Copy</button>
+        </article>
+        <article class="card">
+          <h2>Balances</h2>
+          <p>Sepolia ETH: <output id="sepolia-eth-balance" data-testid="sepolia-eth-balance">-</output></p>
+          <p>GIWA Sepolia ETH: <output id="giwa-eth-balance" data-testid="giwa-eth-balance">-</output></p>
+        </article>
+      </div>
+      <section aria-labelledby="review-title">
+        <h2 id="review-title">Review</h2>
+        <div id="write-summary" data-testid="write-summary" class="status">
+          <details>
+            <summary>Transaction review</summary>
+            <p>Bridge: 0x77b2ffc0F57598cAe1DB76cb398059cF5d10A7E7</p>
+            <p>Selector: 0xb1a1a882</p>
+            <p>Minimum gas limit, value, and calldata appear here before deposit.</p>
+          </details>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script src="app.js"></script>
+  <script src="js/bridge.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Notes for Cuecloth Tumbleweed: hex board sight lines, scoring rules, and Sepolia contract addresses.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Cuecloth Tumbleweed Notes</title>
+  <link rel="stylesheet" href="css/cuecloth.css">
+</head>
+<body>
+  <header class="top-strip">
+    <nav aria-label="Room pages">
+      <a href="index.html">Room</a>
+      <a href="board.html">Board</a>
+      <a href="swap.html">Swap</a>
+      <a href="bridge.html">Bridge</a>
+      <a href="notes.html">Notes</a>
+    </nav>
+    <div class="wallet-panel" id="wallet-panel" data-testid="wallet-panel" aria-live="polite"></div>
+  </header>
+  <main>
+    <section aria-labelledby="notes-title">
+      <h1 id="notes-title">Room Notes</h1>
+      <p>Reference material for Tumbleweed sight lines, scoring, and the Sepolia contracts used by the swap and bridge pages.</p>
+    </section>
+    <section aria-labelledby="sight-title">
+      <h2 id="sight-title">Hex board and lines of sight</h2>
+      <svg viewBox="-150 -130 300 260" width="420" height="360" role="img" aria-label="Hexagonal board showing straight sight lines between cells">
+        <polygon points="0,-104 90,-52 90,52 0,104 -90,52 -90,-52" class="hex-cell" />
+        <line x1="-90" y1="-52" x2="90" y2="52" stroke="#1D4ED8" stroke-width="3" />
+        <line x1="-90" y1="52" x2="90" y2="-52" stroke="#1D4ED8" stroke-width="3" />
+        <line x1="0" y1="-104" x2="0" y2="104" stroke="#1D4ED8" stroke-width="3" />
+        <circle cx="0" cy="0" r="8" fill="#B91C1C" />
+        <circle cx="60" cy="0" r="6" fill="#FEF3C7" stroke="#1F2937" />
+        <circle cx="-60" cy="0" r="6" fill="#FEF3C7" stroke="#1F2937" />
+        <text x="0" y="-118" text-anchor="middle" font-size="12" fill="#1F2937">A stack sees another cell along one of six straight hex directions when no stack stands between them.</text>
+      </svg>
+      <p>A new stack's height equals the number of friendly stacks that can see its cell at the moment of placement. Replacement is allowed only when that new height is strictly greater than the existing stack's height.</p>
+    </section>
+    <section aria-labelledby="scoring-title">
+      <h2 id="scoring-title">Scoring rule</h2>
+      <p>Each player scores one point for each cell occupied by their own stack. Each empty cell scores one point for the player whose stacks it sees more of. The higher score wins; equal scores are shown as a draw.</p>
+    </section>
+    <section aria-labelledby="contracts-title">
+      <h2 id="contracts-title">Contract table</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Item</th>
+            <th scope="col">Address or selector</th>
+            <th scope="col">Use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>WETH</td>
+            <td>0xfFf9976782d46CC05630D1f6eBAb18b2324d6B14</td>
+            <td>Sepolia WETH, 18 decimals</td>
+          </tr>
+          <tr>
+            <td>USDC</td>
+            <td>0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238</td>
+            <td>Sepolia USDC, 6 decimals</td>
+          </tr>
+          <tr>
+            <td>QuoterV2</td>
+            <td>0xEd1f6473345F45b75F8179591dd5bA1888cf2FB3</td>
+            <td>quoteExactInputSingle, 0xc6a5026a</td>
+          </tr>
+          <tr>
+            <td>SwapRouter02</td>
+            <td>0x3bFA4769FB09eefC5a80d6E87c3B9C650f7Ae48E</td>
+            <td>exactInputSingle, 0x04e45aaf</td>
+          </tr>
+          <tr>
+            <td>GIWA L1StandardBridge</td>
+            <td>0x77b2ffc0F57598cAe1DB76cb398059cF5d10A7E7</td>
+            <td>depositETH, 0xb1a1a882</td>
+          </tr>
+          <tr>
+            <td>GIWA Sepolia chain ID</td>
+            <td>0x164ce</td>
+            <td>91342</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

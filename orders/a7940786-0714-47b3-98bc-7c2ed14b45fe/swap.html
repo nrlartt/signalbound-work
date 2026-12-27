@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Quote and swap Sepolia ETH for USDC with next-block quote confirmation on the Cuecloth Tumbleweed swap page.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Cuecloth Tumbleweed Swap</title>
+  <link rel="stylesheet" href="css/cuecloth.css">
+</head>
+<body>
+  <header class="top-strip">
+    <nav aria-label="Room pages">
+      <a href="index.html">Room</a>
+      <a href="board.html">Board</a>
+      <a href="swap.html">Swap</a>
+      <a href="bridge.html">Bridge</a>
+      <a href="notes.html">Notes</a>
+    </nav>
+    <div class="wallet-panel" id="wallet-panel" data-testid="wallet-panel" aria-live="polite"></div>
+  </header>
+  <main>
+    <section aria-labelledby="swap-title">
+      <h1 id="swap-title">Sepolia ETH to USDC Swap</h1>
+      <div id="swap-status" data-testid="swap-status" class="status" role="status" aria-live="polite">Loading swap tools...</div>
+      <div class="grid">
+        <article class="card">
+          <h2>Quote inputs</h2>
+          <label for="eth-amount">ETH amount</label>
+          <input id="eth-amount" data-testid="eth-amount" type="text" inputmode="decimal" placeholder="0.0001">
+          <label for="slippage-bps">Slippage (basis points)</label>
+          <input id="slippage-bps" data-testid="slippage-bps" type="number" min="0" value="50">
+          <label for="limit-bps">Most the next-block quote may fall (basis points)</label>
+          <input id="limit-bps" data-testid="limit-bps" type="number" min="1" max="300" value="25">
+          <div class="grid">
+            <button id="start-confirmation" data-testid="start-confirmation" type="button">Start confirmation</button>
+            <button id="swap-btn" data-testid="swap-btn" type="button" disabled>Swap</button>
+          </div>
+          <p id="wait-message" data-testid="wait-message" class="status" role="status" aria-live="polite">No confirmation running.</p>
+        </article>
+        <article class="card">
+          <h2>Quote comparison</h2>
+          <p>First block: <output id="first-block" data-testid="first-block">-</output></p>
+          <p>Next block: <output id="next-block" data-testid="next-block">-</output></p>
+          <p>First quote: <output id="first-output" data-testid="first-output">-</output> USDC</p>
+          <p>Next quote: <output id="next-output" data-testid="next-output">-</output> USDC</p>
+          <p>Fall: <output id="fall-bps" data-testid="fall-bps">0</output> bps</p>
+          <div class="bar-chart" aria-label="Quote comparison chart">
+            <div class="bar" id="first-bar" data-testid="first-bar" style="height: 2rem;"></div>
+            <div class="bar" id="next-bar" data-testid="next-bar" style="height: 2rem;"></div>
+          </div>
+        </article>
+      </div>
+      <section aria-labelledby="review-title">
+        <h2 id="review-title">Review</h2>
+        <div id="write-summary" data-testid="write-summary" class="status">
+          <details>
+            <summary>Transaction review</summary>
+            <p>Router: 0x3bFA4769FB09eefC5a80d6E87c3B9C650f7Ae48E</p>
+            <p>Selector: 0x04e45aaf</p>
+            <p>Value, amountOutMinimum, block numbers, fall, and calldata appear here after confirmation.</p>
+          </details>
+        </div>
+      </section>
+      <section aria-labelledby="balances-title">
+        <h2 id="balances-title">Balances</h2>
+        <p>Sepolia ETH: <output id="eth-balance" data-testid="eth-balance">-</output></p>
+        <p>USDC: <output id="usdc-balance" data-testid="usdc-balance">-</output></p>
+      </section>
+    </section>
+  </main>
+  <script src="app.js"></script>
+  <script src="js/swap.js"></script>
+</body>
+</html>
