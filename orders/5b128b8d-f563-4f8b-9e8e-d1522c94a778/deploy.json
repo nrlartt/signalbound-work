@@ -1,0 +1,21 @@
+{
+  "contract": "WindTunnelRunLedger",
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "constructorArguments": [],
+  "accounts": [
+    {
+      "name": "deployer",
+      "role": "tunnelSupervisor",
+      "address": "0x9628BF1D2995D2BEffC856412d671042Ea48704e"
+    }
+  ],
+  "steps": [
+    "Deploy the compiled WindTunnelRunLedger artifact to Ethereum Sepolia with no constructor arguments.",
+    "Record the verified deployment receipt and deployed contract address.",
+    "Verify the contract on Sepolia.",
+    "Confirm tunnelSupervisor equals 0x9628BF1D2995D2BEffC856412d671042Ea48704e.",
+    "Confirm runCount is 0 on the fresh deployment.",
+    "Bind the read-only website to the deployed contract address."
+  ]
+}

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Read wind tunnel run records from WindTunnelRunLedger on Ethereum Sepolia, including counts, supervisor, and model runs.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Wind Tunnel Run Ledger — Sepolia</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-bg">
+    <header class="site-header">
+      <div class="brand-block">
+        <p class="eyebrow">Aerodynamics Lab / On-chain Record</p>
+        <h1 class="site-title">
+          <span class="title-mark" aria-hidden="true">◌</span>
+          Wind Tunnel Run Ledger
+        </h1>
+        <p class="site-lead">A read-only view of scale-model test runs recorded on Ethereum Sepolia. Each entry stores model code, airspeed, angle of attack, drag coefficient, engineer, and run time.</p>
+      </div>
+      <div class="header-actions">
+        <div class="network-pill" aria-label="Network">
+          <span class="network-dot" aria-hidden="true"></span>
+          <span class="network-name">Sepolia</span>
+          <span class="network-id">Chain 11155111</span>
+        </div>
+        <button id="connect-wallet" class="button button-primary" type="button">Connect Wallet</button>
+        <p id="wallet-status" class="wallet-status">Wallet not connected. Read access works without a wallet.</p>
+      </div>
+    </header>
+
+    <main id="main" class="main" tabindex="-1">
+      <section class="panel status-panel" aria-labelledby="ledger-status-heading">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">Live ledger</p>
+            <h2 id="ledger-status-heading" class="panel-title">Tunnel status</h2>
+          </div>
+          <button id="refresh-button" class="button button-secondary" type="button">Refresh ledger</button>
+        </div>
+        <p id="status" class="status-message" role="status" aria-live="polite">Loading ledger data from Sepolia…</p>
+        <p class="status-note">Data is read from the deployed contract through public Sepolia JSON-RPC. No transactions are sent from this page.</p>
+      </section>
+
+      <section class="overview-grid" aria-label="Ledger overview">
+        <article class="panel metric-card">
+          <p class="metric-label">Deployed contract</p>
+          <p class="metric-value metric-value-address">
+            <span id="contract-address" class="mono-value">0x1cfeA63521BEBb383E2694bc8d1329d17E4AAf62</span>
+          </p>
+          <p class="metric-meta">WindTunnelRunLedger on Sepolia</p>
+        </article>
+
+        <article class="panel metric-card">
+          <p class="metric-label">Tunnel supervisor</p>
+          <p class="metric-value metric-value-address">
+            <span id="supervisor-address" class="mono-value">Loading…</span>
+          </p>
+          <p class="metric-meta">Deployer address recorded by the contract</p>
+        </article>
+
+        <article class="panel metric-card">
+          <p class="metric-label">Recorded runs</p>
+          <p class="metric-value">
+            <span id="run-count" class="count-value">—</span>
+          </p>
+          <p class="metric-meta">Total run entries stored on-chain</p>
+        </article>
+      </section>
+
+      <section class="panel filter-panel" aria-labelledby="filter-heading">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">Inspect by model</p>
+            <h2 id="filter-heading" class="panel-title">Find runs for a model code</h2>
+          </div>
+        </div>
+        <p class="panel-text">Enter an 8-character model code to look up its on-chain run indices. Leave the field empty and refresh to return to the latest ledger view.</p>
+        <div class="filter-row">
+          <div class="field-group">
+            <label class="field-label" for="model-filter">Model code</label>
+            <input id="model-filter" class="text-input" type="text" name="model-filter" maxlength="8" autocomplete="off" spellcheck="false" placeholder="MODEL001" inputmode="text" aria-describedby="model-filter-help">
+            <p id="model-filter-help" class="field-help">Uses the contract's model lookup. Codes are stored as 8-byte ASCII values.</p>
+          </div>
+          <div class="filter-action">
+            <button id="model-filter-button" class="button button-primary" type="button">Show model runs</button>
+          </div>
+        </div>
+        <p id="model-filter-status" class="status-message status-message-inline" role="status" aria-live="polite">Showing latest ledger runs.</p>
+      </section>
+
+      <section class="panel runs-panel" aria-labelledby="runs-heading">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">Run records</p>
+            <h2 id="runs-heading" class="panel-title">Latest wind tunnel runs</h2>
+          </div>
+          <p class="panel-meta">Values are decoded from contract read calls.</p>
+        </div>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Wind tunnel runs table" aria-describedby="runs-table-caption">
+          <table class="runs-table">
+            <caption id="runs-table-caption" class="sr-only">Wind tunnel run records showing index, model code, airspeed, angle of attack, drag coefficient, engineer address, and run timestamp.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Run</th>
+                <th scope="col">Model code</th>
+                <th scope="col">Airspeed</th>
+                <th scope="col">Angle of attack</th>
+                <th scope="col">Drag coefficient</th>
+                <th scope="col">Engineer</th>
+                <th scope="col">Recorded at (UTC)</th>
+              </tr>
+            </thead>
+            <tbody id="runs-table-body">
+              <tr class="loading-row">
+                <td colspan="7">Loading run records…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="runs-empty" class="empty-state" hidden>
+          <p class="empty-title">No runs recorded yet</p>
+          <p class="empty-text">This ledger is empty. When a run is recorded on-chain, it will appear here with its decoded model code and measurements.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-left">
+        <span class="footer-label">Read-only contract view</span>
+        <span class="footer-sep" aria-hidden="true">/</span>
+        <span class="footer-value">Ethereum Sepolia</span>
+      </p>
+      <p class="footer-right">
+        <span class="footer-label">Contract</span>
+        <span class="mono-value footer-address">0x1cfeA63521BEBb383E2694bc8d1329d17E4AAf62</span>
+      </p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
