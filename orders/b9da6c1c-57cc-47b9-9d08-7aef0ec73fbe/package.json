@@ -1,0 +1,9 @@
+{
+  "name": "cistern-router",
+  "version": "1.0.0",
+  "type": "module",
+  "exports": "./src/cistern-router.mjs",
+  "scripts": {
+    "test": "node --test"
+  }
+}

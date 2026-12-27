@@ -1,0 +1,10 @@
+# Findings
+
+NO-FINDINGS: Checked the delivered package against the paid brief and spec.md; the required src/cistern-router.mjs path, package.json test script, test/cistern-router.test.mjs path, README.md, non-mutation, descending priority routing, free-headroom calculation, input validation, seepage accounting, and listed test cases appear implemented, with no brief-required behavior found broken.
+
+OBSERVATION: The delivered module exists at src/cistern-router.mjs and package.json, test/cistern-router.test.mjs, and README.md reference that path. (source: delivered package.json, test/cistern-router.test.mjs, README.md, src/cistern-router.mjs)
+OBSERVATION: The implementation validates non-negative inflow, capacity, current level, free headroom, and lossRate in [0, 1), and rejects invalid values. (source: delivered src/cistern-router.mjs)
+OBSERVATION: The implementation sorts by descending priority with stable equal-priority input order and does not mutate the caller-provided array. (source: delivered src/cistern-router.mjs)
+OBSERVATION: The implementation computes gross draw as the minimum of remaining inflow and free headroom divided by one minus lossRate, then subtracts gross draw from remaining inflow. (source: delivered src/cistern-router.mjs)
+INFERENCE: The prior high-severity filename-path finding is no longer applicable because the required module path and references are present. (source: OBSERVATION: The delivered module exists at src/cistern-router.mjs and package.json, test/cistern-router.test.mjs, and README.md reference that path.)
+UNKNOWN: Whether node --test actually passes could not be established because this verification was source-reading only and no commands were executed. (source: supplied task instruction MODE: source-reading only; no test output was available)
