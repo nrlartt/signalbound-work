@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bridge Sepolia ETH to Shape Sepolia through the Wingcase bridge page.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Wingcase Bridge</title>
+  <link rel="stylesheet" href="css/wingcase.css">
+</head>
+<body>
+  <header class="top-strip">
+    <a class="brand" href="index.html">Wingcase Butterfly House</a>
+    <nav aria-label="Primary">
+      <a href="index.html">House</a>
+      <a href="board.html">Board</a>
+      <a href="swap.html">Swap</a>
+      <a href="bridge.html">Bridge</a>
+      <a href="notes.html">Notes</a>
+    </nav>
+    <section class="wallet-panel" aria-label="Wallet">
+      <button id="connect-wallet" data-testid="connect-btn" type="button">Connect wallet</button>
+      <span id="account" data-testid="account"></span>
+      <span id="chain-name"></span>
+      <span id="sepolia-balance"></span>
+      <button id="switch-sepolia" type="button" hidden>Switch to Sepolia</button>
+      <button id="disconnect" type="button">Disconnect</button>
+      <button id="rpc-retry" type="button">Retry</button>
+      <p id="wallet-status" role="status" aria-live="polite"></p>
+    </section>
+  </header>
+  <main>
+    <h1>Shape Sepolia ETH Bridge</h1>
+    <p class="status" id="bridge-status" role="status" aria-live="polite">Enter an amount to bridge.</p>
+    <section class="card" aria-labelledby="bridge-form-heading">
+      <h2 id="bridge-form-heading">Bridge ETH</h2>
+      <label for="eth-amount">ETH amount</label>
+      <input id="eth-amount" name="eth-amount" type="text" inputmode="decimal" placeholder="0.001">
+      <p>Sepolia ETH: <span id="sepolia-balance-display"></span></p>
+      <p>Shape Sepolia ETH: <span id="shape-balance-display"></span></p>
+      <div class="button-row">
+        <button id="add-shape-sepolia" type="button">Add Shape Sepolia to wallet</button>
+        <button id="bridge" type="button">Bridge</button>
+      </div>
+      <p>Transaction hash: <span id="tx-hash"></span> <button id="copy-hash" type="button">Copy</button></p>
+      <details>
+        <summary>Review panel</summary>
+        <div data-testid="write-summary" id="write-summary"></div>
+      </details>
+    </section>
+    <section class="card" aria-labelledby="bridge-history-heading">
+      <h2 id="bridge-history-heading">Recent deposits</h2>
+      <ul id="bridge-list"></ul>
+    </section>
+  </main>
+  <script src="app.js"></script>
+  <script src="js/bridge.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Wingcase notes page with an inline SVG of roamers and barriers, the capture rule, and contract details.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Wingcase Notes</title>
+  <link rel="stylesheet" href="css/wingcase.css">
+</head>
+<body>
+  <header class="top-strip">
+    <a class="brand" href="index.html">Wingcase Butterfly House</a>
+    <nav aria-label="Primary">
+      <a href="index.html">House</a>
+      <a href="board.html">Board</a>
+      <a href="swap.html">Swap</a>
+      <a href="bridge.html">Bridge</a>
+      <a href="notes.html">Notes</a>
+    </nav>
+    <section class="wallet-panel" aria-label="Wallet">
+      <button id="connect-wallet" data-testid="connect-btn" type="button">Connect wallet</button>
+      <span id="account" data-testid="account"></span>
+      <span id="chain-name"></span>
+      <span id="sepolia-balance"></span>
+      <button id="switch-sepolia" type="button" hidden>Switch to Sepolia</button>
+      <button id="disconnect" type="button">Disconnect</button>
+      <button id="rpc-retry" type="button">Retry</button>
+      <p id="wallet-status" role="status" aria-live="polite"></p>
+    </section>
+  </header>
+  <main>
+    <h1>House Notes</h1>
+    <section class="card" aria-labelledby="svg-heading">
+      <h2 id="svg-heading">Roamers and barriers</h2>
+      <svg viewBox="0 0 260 120" width="100%" height="120" role="img" aria-label="Orange and green roamers with resting and upright barriers">
+        <circle cx="40" cy="60" r="22" class="roamer-orange"></circle>
+        <circle cx="95" cy="60" r="22" class="roamer-green"></circle>
+        <rect x="145" y="48" width="52" height="10" rx="5" class="barrier-resting"></rect>
+        <rect x="210" y="30" width="10" height="60" rx="5" class="barrier-upright"></rect>
+      </svg>
+    </section>
+    <section class="card" aria-labelledby="capture-heading">
+      <h2 id="capture-heading">Capture rule</h2>
+      <p>A roamer is captured and removed when it cannot make any legal move, because each of its four sides is blocked by an enemy roamer, an enemy barrier, an upright barrier, or the edge of the board. A roamer boxed in but still having a friendly penetrable side is not captured; its owner must move that roamer or the friendly piece blocking it on the next turn. If a second roamer of the same player is forced in this way, that second roamer is captured at once.</p>
+    </section>
+    <section class="card" aria-labelledby="contracts-heading">
+      <h2 id="contracts-heading">Contracts</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Address</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>WETH</td><td>0xfFf9976782d46CC05630D1f6eBAb18b2324d6B14</td></tr>
+          <tr><td>USDC</td><td>0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238</td></tr>
+          <tr><td>QuoterV2</td><td>0xEd1f6473345F45b75F8179591dd5bA1888cf2FB3</td></tr>
+          <tr><td>SwapRouter02</td><td>0x3bFA4769FB09eefC5a80d6E87c3B9C650f7Ae48E</td></tr>
+          <tr><td>Shape Sepolia L1StandardBridge</td><td>0x341ab1DAFdfB73b3D6D075ef10b29e3cACB2A653</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

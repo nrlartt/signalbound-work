@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Wingcase Butterfly House home page with wallet access, Entrapment results, quote budget, and links to board, swap, bridge, and notes.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Wingcase Butterfly House</title>
+  <link rel="stylesheet" href="css/wingcase.css">
+</head>
+<body>
+  <header class="top-strip">
+    <a class="brand" href="index.html">Wingcase Butterfly House</a>
+    <nav aria-label="Primary">
+      <a href="index.html">House</a>
+      <a href="board.html">Board</a>
+      <a href="swap.html">Swap</a>
+      <a href="bridge.html">Bridge</a>
+      <a href="notes.html">Notes</a>
+    </nav>
+    <section class="wallet-panel" aria-label="Wallet">
+      <button id="connect-wallet" data-testid="connect-btn" type="button">Connect wallet</button>
+      <span id="account" data-testid="account"></span>
+      <span id="chain-name"></span>
+      <span id="sepolia-balance"></span>
+      <button id="switch-sepolia" type="button" hidden>Switch to Sepolia</button>
+      <button id="disconnect" type="button">Disconnect</button>
+      <button id="rpc-retry" type="button">Retry</button>
+      <p id="wallet-status" role="status" aria-live="polite"></p>
+    </section>
+  </header>
+  <main>
+    <h1>Wingcase Butterfly House</h1>
+    <p class="status" role="status" aria-live="polite">A tropical butterfly house with Entrapment, Sepolia swaps, and Shape Sepolia bridging.</p>
+    <section class="card" aria-labelledby="results-heading">
+      <h2 id="results-heading">Entrapment results</h2>
+      <p id="entrapment-result" role="status" aria-live="polite">No saved result yet.</p>
+    </section>
+    <section class="card" aria-labelledby="budget-heading">
+      <h2 id="budget-heading">Saved quote budget</h2>
+      <p>Quote budget: <span id="saved-quote-budget">3</span> quotes</p>
+    </section>
+    <section class="card" aria-labelledby="pages-heading">
+      <h2 id="pages-heading">Pages</h2>
+      <div class="button-row">
+        <a class="card" href="board.html">Entrapment board</a>
+        <a class="card" href="swap.html">ETH to USDC swap</a>
+        <a class="card" href="bridge.html">Shape Sepolia bridge</a>
+        <a class="card" href="notes.html">House notes</a>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

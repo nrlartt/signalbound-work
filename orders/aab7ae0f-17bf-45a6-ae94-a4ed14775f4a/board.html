@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Play Entrapment on the Wingcase board, a two-player butterfly house game of roamers and barriers.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Wingcase Entrapment Board</title>
+  <link rel="stylesheet" href="css/wingcase.css">
+</head>
+<body>
+  <header class="top-strip">
+    <a class="brand" href="index.html">Wingcase Butterfly House</a>
+    <nav aria-label="Primary">
+      <a href="index.html">House</a>
+      <a href="board.html">Board</a>
+      <a href="swap.html">Swap</a>
+      <a href="bridge.html">Bridge</a>
+      <a href="notes.html">Notes</a>
+    </nav>
+    <section class="wallet-panel" aria-label="Wallet">
+      <button id="connect-wallet" data-testid="connect-btn" type="button">Connect wallet</button>
+      <span id="account" data-testid="account"></span>
+      <span id="chain-name"></span>
+      <span id="sepolia-balance"></span>
+      <button id="switch-sepolia" type="button" hidden>Switch to Sepolia</button>
+      <button id="disconnect" type="button">Disconnect</button>
+      <button id="rpc-retry" type="button">Retry</button>
+      <p id="wallet-status" role="status" aria-live="polite"></p>
+    </section>
+  </header>
+  <main>
+    <h1>Entrapment Board</h1>
+    <p class="status" id="game-status" role="status" aria-live="polite">Place roamers to begin.</p>
+    <div class="button-row">
+      <label for="game-mode">Mode</label>
+      <select id="game-mode" name="game-mode">
+        <option value="two-player">Two players</option>
+        <option value="ai">Play vs AI</option>
+      </select>
+      <button id="new-game" type="button">New game</button>
+      <button id="undo" type="button">Undo</button>
+    </div>
+    <section class="card" aria-labelledby="board-heading">
+      <h2 id="board-heading">7 by 7 board</h2>
+      <div id="board" class="board-grid" aria-label="Entrapment board"></div>
+    </section>
+    <section class="card" aria-labelledby="move-list-heading">
+      <h2 id="move-list-heading">Move list</h2>
+      <ol id="move-list"></ol>
+    </section>
+    <section class="card" aria-labelledby="score-heading">
+      <h2 id="score-heading">Roamers and barriers</h2>
+      <p>Orange roamers: <span id="orange-roamers">3</span>, barriers: <span id="orange-barriers">25</span></p>
+      <p>Green roamers: <span id="green-roamers">3</span>, barriers: <span id="green-barriers">25</span></p>
+    </section>
+    <section class="card" aria-labelledby="results-heading">
+      <h2 id="results-heading">Results</h2>
+      <p id="result-text" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+  <script src="js/entrapment.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Swap Sepolia ETH for USDC with a session quote-refresh budget on the Wingcase swap page.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Wingcase Swap</title>
+  <link rel="stylesheet" href="css/wingcase.css">
+</head>
+<body>
+  <header class="top-strip">
+    <a class="brand" href="index.html">Wingcase Butterfly House</a>
+    <nav aria-label="Primary">
+      <a href="index.html">House</a>
+      <a href="board.html">Board</a>
+      <a href="swap.html">Swap</a>
+      <a href="bridge.html">Bridge</a>
+      <a href="notes.html">Notes</a>
+    </nav>
+    <section class="wallet-panel" aria-label="Wallet">
+      <button id="connect-wallet" data-testid="connect-btn" type="button">Connect wallet</button>
+      <span id="account" data-testid="account"></span>
+      <span id="chain-name"></span>
+      <span id="sepolia-balance"></span>
+      <button id="switch-sepolia" type="button" hidden>Switch to Sepolia</button>
+      <button id="disconnect" type="button">Disconnect</button>
+      <button id="rpc-retry" type="button">Retry</button>
+      <p id="wallet-status" role="status" aria-live="polite"></p>
+    </section>
+  </header>
+  <main>
+    <h1>Sepolia ETH to USDC Swap</h1>
+    <p class="status" id="swap-status" role="status" aria-live="polite">Enter an amount and get a quote.</p>
+    <section class="card" aria-labelledby="swap-form-heading">
+      <h2 id="swap-form-heading">Quote and swap</h2>
+      <form id="swap-form">
+        <label for="eth-amount">ETH amount</label>
+        <input id="eth-amount" name="eth-amount" type="text" inputmode="decimal" placeholder="0.001">
+        <label for="slippage-bps">Slippage (basis points)</label>
+        <input id="slippage-bps" name="slippage-bps" type="number" min="0" max="10000" value="50">
+        <label for="quote-budget">Quote budget</label>
+        <select id="quote-budget" name="quote-budget">
+          <option value="2">2 quotes</option>
+          <option value="3" selected>3 quotes</option>
+          <option value="5">5 quotes</option>
+        </select>
+        <p>Quotes left: <span id="quotes-left">3</span></p>
+        <div id="budget-tokens" aria-label="Quote budget tokens"></div>
+        <div class="button-row">
+          <button id="get-quote" type="button">Get quote</button>
+          <button id="swap" type="button" disabled>Swap</button>
+        </div>
+      </form>
+      <p id="quote-result" role="status" aria-live="polite"></p>
+      <details>
+        <summary>Review panel</summary>
+        <div data-testid="write-summary" id="write-summary"></div>
+      </details>
+    </section>
+    <section class="card" aria-labelledby="swap-history-heading">
+      <h2 id="swap-history-heading">Recent swaps</h2>
+      <ul id="swap-list"></ul>
+    </section>
+  </main>
+  <script src="app.js"></script>
+  <script src="js/swap.js"></script>
+</body>
+</html>
