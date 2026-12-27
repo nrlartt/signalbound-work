@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tankline Aquarium Water & Feeding Log</title>
+<meta name="description" content="Check aquarium temperature, estimate water-change volume, and keep a freshwater tank care log offline.">
+<link rel="stylesheet" href="css/tankline.css">
+</head>
+<body>
+<header class="site-header">
+<h1>Tankline Aquarium Water & Feeding Log</h1>
+<nav aria-label="Primary navigation">
+<a href="#temperature">Temperature</a>
+<a href="#water">Water change</a>
+<a href="#care">Care log</a>
+</nav>
+</header>
+<main>
+<section id="temperature" aria-labelledby="temperature-heading">
+<h2 id="temperature-heading">Temperature check</h2>
+<label for="temperature">Temperature (C)</label>
+<input id="temperature" type="number" min="10" max="35" step="0.1" value="24">
+<button type="button" id="checkTemp">Check temperature</button>
+<p id="tempResult" role="status" aria-live="polite"></p>
+<div id="tankSvg" aria-label="Tank illustration with plants"></div>
+</section>
+<section id="water" aria-labelledby="water-heading">
+<h2 id="water-heading">Water change estimate</h2>
+<label for="volume">Tank volume (litres)</label>
+<input id="volume" type="number" min="10" max="500" step="1" value="80">
+<label for="percent">Change percent</label>
+<input id="percent" type="number" min="5" max="50" step="1" value="20">
+<button type="button" id="calcWater">Calculate water to replace</button>
+<p id="waterResult" role="status" aria-live="polite"></p>
+</section>
+<section id="care" aria-labelledby="care-heading">
+<h2 id="care-heading">Care log</h2>
+<label for="tankName">Tank name</label>
+<input id="tankName" type="text" minlength="2" maxlength="40">
+<label for="careType">Care type</label>
+<select id="careType">
+<option value="Water change">Water change</option>
+<option value="Feed">Feed</option>
+<option value="Clean">Clean</option>
+</select>
+<label for="careDate">Date</label>
+<input id="careDate" type="date">
+<button type="button" id="logCare">Log care</button>
+<p id="careError" role="alert"></p>
+<label for="careFilter">Filter by care type</label>
+<select id="careFilter">
+<option value="All">All</option>
+<option value="Water change">Water change</option>
+<option value="Feed">Feed</option>
+<option value="Clean">Clean</option>
+</select>
+<p id="careTotal" role="status" aria-live="polite"></p>
+<ul id="careList"></ul>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
