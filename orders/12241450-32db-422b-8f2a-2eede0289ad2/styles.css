@@ -1,0 +1,1019 @@
+/* Meridian Cartograph Chart & Survey Desk - visual system */
+.meridian-body {
+  --paper: #F8F4EA;
+  --paper-deep: #F1EBDD;
+  --ink: #1F2937;
+  --ink-muted: #4B5563;
+  --blue: #1E40AF;
+  --blue-dark: #17337F;
+  --ochre: #CA8A04;
+  --ochre-soft: #F5E6B8;
+  --sea: #BAE6FD;
+  --sea-soft: #E6F5FC;
+  --red: #B91C1C;
+  --red-soft: #FBEAEA;
+  --line: #C9C0AE;
+  --line-dark: #8A8275;
+  --white: #FFFDF9;
+  --radius: 8px;
+  --shadow: 0 2px 8px rgba(31, 41, 55, 0.08);
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+.meridian-body,
+.meridian-body *,
+.meridian-body *::before,
+.meridian-body *::after {
+  box-sizing: border-box;
+}
+
+.meridian-body img,
+.meridian-body svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.meridian-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--blue);
+  color: #fff;
+  padding: 0.75rem 1rem;
+  z-index: 1000;
+  border-radius: 0 0 var(--radius) var(--radius);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+.meridian-skip-link:focus {
+  left: 0.75rem;
+  top: 0.5rem;
+}
+
+.meridian-body a:focus-visible,
+.meridian-body button:focus-visible,
+.meridian-body input:focus-visible,
+.meridian-body select:focus-visible,
+.meridian-body textarea:focus-visible {
+  outline: 3px solid var(--ochre);
+  outline-offset: 2px;
+}
+
+/* Header */
+.meridian-header {
+  background: linear-gradient(180deg, #FDF9F1 0%, var(--paper) 100%);
+  border-bottom: 2px solid var(--ink);
+  padding: 1.5rem 1.25rem 1rem;
+  position: relative;
+}
+.meridian-header::before {
+  content: "";
+  display: block;
+  height: 6px;
+  background: linear-gradient(90deg, var(--blue) 0%, var(--blue) 28%, var(--ochre) 28%, var(--ochre) 52%, var(--sea) 52%, var(--sea) 76%, var(--red) 76%, var(--red) 100%);
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+.meridian-header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.meridian-brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.meridian-brand-mark {
+  flex: 0 0 auto;
+  width: 56px;
+  height: 56px;
+  margin-top: 0.25rem;
+}
+.meridian-eyebrow {
+  margin: 0 0 0.2rem;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.meridian-title {
+  margin: 0;
+  font-size: clamp(1.7rem, 4vw, 2.6rem);
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+.meridian-tagline {
+  margin: 0.35rem 0 0;
+  font-size: 1rem;
+  color: var(--ink-muted);
+  max-width: 38rem;
+}
+.meridian-header-note {
+  margin: 0;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  border-left: 3px solid var(--ochre);
+  padding-left: 0.75rem;
+  max-width: 16rem;
+}
+
+/* Navigation */
+.meridian-nav {
+  background: var(--paper-deep);
+  border-bottom: 1px solid var(--line);
+  padding: 0 1.25rem;
+}
+.meridian-nav-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+.meridian-nav-btn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: var(--ink);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.9rem 1rem 0.75rem;
+  cursor: pointer;
+  margin-bottom: -1px;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+.meridian-nav-btn:hover {
+  color: var(--blue);
+  background: rgba(30, 64, 175, 0.05);
+}
+.meridian-nav-btn.is-active {
+  color: var(--blue);
+  border-bottom-color: var(--blue);
+  background: rgba(186, 230, 253, 0.25);
+}
+.meridian-nav-label {
+  display: block;
+}
+
+/* Main layout */
+.meridian-main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem 2.5rem;
+}
+.meridian-panel {
+  animation: meridian-fade 0.18s ease-out;
+}
+.meridian-panel[hidden] {
+  display: none !important;
+}
+@keyframes meridian-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.meridian-panel-header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.meridian-panel-kicker {
+  margin: 0 0 0.25rem;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ochre);
+}
+.meridian-panel-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+  color: var(--ink);
+}
+.meridian-panel-lead {
+  margin: 0.6rem 0 0;
+  max-width: 44rem;
+  color: var(--ink-muted);
+  font-size: 1rem;
+}
+
+/* Stats */
+.meridian-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.meridian-stat {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--blue);
+  border-radius: var(--radius);
+  padding: 1rem 1rem 0.9rem;
+  box-shadow: var(--shadow);
+}
+.meridian-stat:nth-child(2) {
+  border-top-color: var(--ochre);
+}
+.meridian-stat:nth-child(3) {
+  border-top-color: var(--red);
+}
+.meridian-stat:nth-child(4) {
+  border-top-color: #0E7490;
+}
+.meridian-stat-label {
+  margin: 0 0 0.35rem;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.meridian-stat-value {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.1;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Surfaces / layout blocks */
+.meridian-surface {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+.meridian-surface-header {
+  margin-bottom: 1rem;
+}
+.meridian-surface-title {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+.meridian-surface-lead {
+  margin: 0.35rem 0 0;
+  color: var(--ink-muted);
+  font-size: 0.94rem;
+}
+.meridian-overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+.meridian-overview-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.meridian-note-card {
+  background: var(--sea-soft);
+  border: 1px solid #A9D4EA;
+  border-left: 5px solid var(--blue);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+}
+.meridian-note-card-title {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+  color: var(--blue-dark);
+}
+.meridian-note-card-text {
+  margin: 0;
+  font-size: 0.94rem;
+  color: #244056;
+}
+.meridian-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+.meridian-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+.meridian-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid rgba(31, 41, 55, 0.2);
+  flex: 0 0 auto;
+}
+.meridian-swatch-blue { background: var(--blue); }
+.meridian-swatch-ochre { background: var(--ochre); }
+.meridian-swatch-sea { background: var(--sea); }
+.meridian-swatch-red { background: var(--red); }
+
+/* SVG */
+.meridian-svg-wrap {
+  width: 100%;
+  overflow: hidden;
+}
+.meridian-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Toolbar / chips */
+.meridian-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.25rem;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  padding: 1rem;
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.meridian-toolbar-group {
+  min-width: 0;
+}
+.meridian-toolbar-label {
+  display: block;
+  margin: 0 0 0.5rem;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.meridian-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.meridian-chip {
+  appearance: none;
+  border: 1px solid var(--line-dark);
+  background: var(--white);
+  color: var(--ink);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.meridian-chip:hover {
+  background: var(--sea-soft);
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.meridian-chip.is-active {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+.meridian-search-wrap {
+  min-width: 240px;
+  flex: 1 1 260px;
+  max-width: 420px;
+}
+
+/* Form controls */
+.meridian-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.meridian-input,
+.meridian-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 0.75rem;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid #9CA3AF;
+  border-radius: 6px;
+  line-height: 1.3;
+}
+.meridian-input:hover,
+.meridian-select:hover {
+  border-color: var(--blue);
+}
+.meridian-input::placeholder {
+  color: #6B7280;
+}
+.meridian-select {
+  cursor: pointer;
+  padding-right: 2rem;
+}
+.meridian-field {
+  margin: 0;
+  min-width: 0;
+}
+.meridian-form {
+  display: grid;
+  gap: 1rem;
+}
+.meridian-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.meridian-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  padding-top: 0.25rem;
+}
+.meridian-help {
+  margin: 0.35rem 0 0;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Buttons */
+.meridian-btn {
+  appearance: none;
+  border: 1px solid var(--blue);
+  background: var(--blue);
+  color: #fff;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 0.7rem 1.1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  line-height: 1.2;
+  min-height: 44px;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.meridian-btn:hover {
+  background: var(--blue-dark);
+  border-color: var(--blue-dark);
+}
+.meridian-btn-secondary {
+  background: var(--white);
+  color: var(--blue);
+  border-color: var(--blue);
+}
+.meridian-btn-secondary:hover {
+  background: var(--sea-soft);
+  color: var(--blue-dark);
+}
+.meridian-btn-danger {
+  background: var(--white);
+  color: var(--red);
+  border-color: #D88A8A;
+  padding: 0.55rem 0.9rem;
+  min-height: 40px;
+  font-size: 0.86rem;
+}
+.meridian-btn-danger:hover {
+  background: var(--red-soft);
+  border-color: var(--red);
+}
+
+/* Status messages */
+.meridian-status {
+  min-height: 1.25rem;
+  margin: 0.75rem 0 0;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  padding: 0;
+}
+.meridian-status.is-error {
+  color: #991B1B;
+  background: #FEF2F2;
+  border: 1px solid #F2CACA;
+  border-left: 4px solid var(--red);
+  padding: 0.65rem 0.8rem;
+  border-radius: 4px;
+}
+.meridian-status.is-ok {
+  color: #1A5C3A;
+  background: #F0FAF4;
+  border: 1px solid #C6E3D1;
+  border-left: 4px solid #2F855A;
+  padding: 0.65rem 0.8rem;
+  border-radius: 4px;
+}
+
+/* Chart catalogue */
+.meridian-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.meridian-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.meridian-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.meridian-card-id {
+  margin: 0;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+.meridian-card-title {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.meridian-meta {
+  margin: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+.meridian-meta div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px dashed #DDD5C6;
+  font-size: 0.92rem;
+}
+.meridian-meta div:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+.meridian-meta dt {
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 600;
+  color: var(--ink-muted);
+  font-size: 0.84rem;
+}
+.meridian-meta dd {
+  margin: 0;
+  color: var(--ink);
+  text-align: right;
+  font-weight: 500;
+}
+.meridian-card-actions {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 0.5rem;
+}
+.meridian-inline-controls {
+  display: flex;
+  gap: 0.6rem;
+  align-items: stretch;
+}
+.meridian-inline-controls .meridian-select {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.meridian-inline-controls .meridian-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* Badges and conditions */
+.meridian-badge {
+  display: inline-block;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.meridian-badge-region {
+  background: var(--sea-soft);
+  color: #164E63;
+  border-color: #A9D4EA;
+}
+.meridian-badge-active {
+  background: #FEF8E7;
+  color: #8A5A00;
+  border-color: #F0D78A;
+}
+.meridian-badge-overdue {
+  background: var(--red-soft);
+  color: #991B1B;
+  border-color: #E8BABA;
+}
+.meridian-badge-returned {
+  background: #ECF7EF;
+  color: #1F6A41;
+  border-color: #B9DCC6;
+}
+.meridian-condition {
+  display: inline-block;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 0.15rem 0.55rem;
+  border-radius: 4px;
+}
+.meridian-condition-good {
+  color: #1F6A41;
+  background: #ECF7EF;
+}
+.meridian-condition-faded {
+  color: #8A5A00;
+  background: #FEF8E7;
+}
+.meridian-condition-torn {
+  color: #991B1B;
+  background: var(--red-soft);
+}
+.meridian-note {
+  margin: 0;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+.meridian-note-warn {
+  color: #8A1C1C;
+  background: #FDF4F4;
+  border-left: 3px solid var(--red);
+  padding: 0.5rem 0.7rem;
+  border-radius: 0 4px 4px 0;
+}
+.meridian-muted {
+  color: var(--ink-muted);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.86rem;
+  font-style: italic;
+}
+.meridian-empty {
+  margin: 0;
+  padding: 1.25rem 1rem;
+  background: #FBF8F2;
+  border: 1px dashed var(--line-dark);
+  border-radius: var(--radius);
+  color: var(--ink-muted);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.94rem;
+  text-align: center;
+}
+
+/* Record lists (surveys/loans) */
+.meridian-record-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+.meridian-record-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.meridian-list-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  background: #FCFAF6;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--blue);
+  border-radius: 6px;
+}
+.meridian-list-item.is-overdue {
+  border-left-color: var(--red);
+  background: #FFF9F8;
+}
+.meridian-list-main {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.meridian-list-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.meridian-list-meta {
+  margin: 0.3rem 0 0;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+.meridian-list-action {
+  flex: 0 0 auto;
+  padding-top: 0.1rem;
+}
+
+/* Totals */
+.meridian-totals-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--white);
+}
+.meridian-totals-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0.9rem;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.88rem;
+  border-bottom: 1px solid #EBE5D9;
+}
+.meridian-totals-item:last-child {
+  border-bottom: none;
+}
+.meridian-totals-item:nth-child(even) {
+  background: #FBF8F2;
+}
+.meridian-totals-name {
+  color: var(--ink);
+}
+.meridian-totals-value {
+  color: var(--blue);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.meridian-totals-block {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.meridian-totals-title {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+/* Loan chart / export */
+.meridian-export-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.meridian-export-note {
+  margin: 0;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  max-width: 32rem;
+}
+.meridian-loan-chart-block {
+  margin-top: 1.25rem;
+}
+
+/* Footer */
+.meridian-footer {
+  border-top: 2px solid var(--ink);
+  background: #F2EBDF;
+  padding: 1.25rem;
+  margin-top: 1rem;
+}
+.meridian-footer-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.meridian-footer-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.meridian-footer-text {
+  margin: 0.25rem 0 0;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  max-width: 40rem;
+}
+.meridian-footer-meta {
+  margin: 0;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  text-align: right;
+}
+
+/* Utility */
+.meridian-sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap;
+  border: 0;
+}
+.meridian-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.meridian-section-divider {
+  height: 1px;
+  background: var(--line);
+  border: 0;
+  margin: 1.25rem 0;
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+  .meridian-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .meridian-overview-grid,
+  .meridian-record-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .meridian-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .meridian-header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .meridian-header-note {
+    max-width: none;
+  }
+  .meridian-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .meridian-card-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .meridian-inline-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .meridian-list-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .meridian-list-action {
+    width: 100%;
+  }
+  .meridian-list-action .meridian-btn {
+    width: 100%;
+  }
+  .meridian-export-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .meridian-footer-meta {
+    text-align: left;
+  }
+}
+
+@media (max-width: 400px) {
+  .meridian-body {
+    font-size: 16px;
+  }
+  .meridian-header {
+    padding: 1.2rem 0.9rem 0.9rem;
+  }
+  .meridian-nav {
+    padding: 0 0.9rem;
+  }
+  .meridian-nav-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .meridian-nav-btn {
+    width: 100%;
+    text-align: left;
+    padding: 0.8rem 0.25rem;
+    border-bottom: 1px solid #DDD5C6;
+    border-left: 3px solid transparent;
+    margin-bottom: 0;
+  }
+  .meridian-nav-btn.is-active {
+    border-bottom-color: #DDD5C6;
+    border-left-color: var(--blue);
+  }
+  .meridian-main {
+    padding: 1.1rem 0.9rem 1.75rem;
+  }
+  .meridian-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .meridian-card-grid,
+  .meridian-form-grid,
+  .meridian-overview-grid,
+  .meridian-record-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .meridian-toolbar {
+    padding: 0.85rem;
+  }
+  .meridian-search-wrap {
+    min-width: 0;
+    max-width: none;
+    width: 100%;
+  }
+  .meridian-chip-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .meridian-chip {
+    width: 100%;
+    text-align: left;
+  }
+  .meridian-inline-controls {
+    flex-direction: column;
+  }
+  .meridian-inline-controls .meridian-btn,
+  .meridian-form-actions .meridian-btn {
+    width: 100%;
+  }
+  .meridian-list-item {
+    flex-direction: column;
+  }
+  .meridian-stat-value {
+    font-size: 1.75rem;
+  }
+  .meridian-footer-inner {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meridian Cartograph Chart & Survey Desk</title>
+<meta name="description" content="Offline map-room desk for cataloguing hand-drawn charts, recording survey sheets, and tracking borrowed atlases.">
+<style>
+/* Meridian Cartograph Chart & Survey Desk - visual system */
+.meridian-body {
+  --paper: #F8F4EA;
+  --paper-deep: #F1EBDD;
+  --ink: #1F2937;
+  --ink-muted: #4B5563;
+  --blue: #1E40AF;
+  --blue-dark: #17337F;
+  --ochre: #CA8A04;
+  --ochre-soft: #F5E6B8;
+  --sea: #BAE6FD;
+  --sea-soft: #E6F5FC;
+  --red: #B91C1C;
+  --red-soft: #FBEAEA;
+  --line: #C9C0AE;
+  --line-dark: #8A8275;
+  --white: #FFFDF9;
+  --radius: 8px;
+  --shadow: 0 2px 8px rgba(31, 41, 55, 0.08);
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1.55;
+  min-height: 100vh;
+}
+.meridian-body,
+.meridian-body *,
+.meridian-body *::before,
+.meridian-body *::after {
+  box-sizing: border-box;
+}
+.meridian-body img,
+.meridian-body svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.meridian-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--blue);
+  color: #fff;
+  padding: 0.75rem 1rem;
+  z-index: 1000;
+  border-radius: 0 0 var(--radius) var(--radius);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+.meridian-skip-link:focus {
+  left: 0.75rem;
+  top: 0.5rem;
+}
+.meridian-body a:focus-visible,
+.meridian-body button:focus-visible,
+.meridian-body input:focus-visible,
+.meridian-body select:focus-visible,
+.meridian-body textarea:focus-visible {
+  outline: 3px solid var(--ochre);
+  outline-offset: 2px;
+}
+.meridian-header {
+  background: linear-gradient(180deg, #FDF9F1 0%, var(--paper) 100%);
+  border-bottom: 2px solid var(--ink);
+  padding: 1.5rem 1.25rem 1rem;
+  position: relative;
+}
+.meridian-header::before {
+  content: "";
+  display: block;
+  height: 6px;
+  background: linear-gradient(90deg, var(--blue) 0%, var(--blue) 28%, var(--ochre) 28%, var(--ochre) 52%, var(--sea) 52%, var(--sea) 76%, var(--red) 76%, var(--red) 100%);
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+.meridian-header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.meridian-brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.meridian-brand-mark {
+  flex: 0 0 auto;
+  width: 56px;
+  height: 56px;
+  margin-top: 0.25rem;
+}
+.meridian-eyebrow {
+  margin: 0 0 0.2rem;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.meridian-title {
+  margin: 0;
+  font-size: clamp(1.7rem, 4vw, 2.6rem);
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+.meridian-tagline {
+  margin: 0.35rem 0 0;
+  font-size: 1rem;
+  color: var(--ink-muted);
+  max-width: 38rem;
+}
+.meridian-header-note {
+  margin: 0;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  border-left: 3px solid var(--ochre);
+  padding-left: 0.75rem;
+  max-width: 16rem;
+}
+.meridian-nav {
+  background: var(--paper-deep);
+  border-bottom: 1px solid var(--line);
+  padding: 0 1.25rem;
+}
+.meridian-nav-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+.meridian-nav-btn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: var(--ink);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.9rem 1rem 0.75rem;
+  cursor: pointer;
+  margin-bottom: -1px;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+.meridian-nav-btn:hover {
+  color: var(--blue);
+  background: rgba(30, 64, 175, 0.05);
+}
+.meridian-nav-btn.is-active {
+  color: var(--blue);
+  border-bottom-color: var(--blue);
+  background: rgba(186, 230, 253, 0.25);
+}
+.meridian-nav-label {
+  display: block;
+}
+.meridian-main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem 2.5rem;
+}
+.meridian-panel {
+  animation: meridian-fade 0.18s ease-out;
+}
+.meridian-panel[hidden] {
+  display: none !important;
+}
+@keyframes meridian-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.meridian-panel-header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.meridian-panel-kicker {
+  margin: 0 0 0.25rem;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ochre);
+}
+.meridian-panel-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+  color: var(--ink);
+}
+.meridian-panel-lead {
+  margin: 0.6rem 0 0;
+  max-width: 44rem;
+  color: var(--ink-muted);
+  font-size: 1rem;
+}
+.meridian-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.meridian-stat {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--blue);
+  border-radius: var(--radius);
+  padding: 1rem 1rem 0.9rem;
+  box-shadow: var(--shadow);
+}
+.meridian-stat:nth-child(2) {
+  border-top-color: var(--ochre);
+}
+.meridian-stat:nth-child(3) {
+  border-top-color: var(--red);
+}
+.meridian-stat:nth-child(4) {
+  border-top-color: #0E7490;
+}
+.meridian-stat-label {
+  margin: 0 0 0.35rem;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.meridian-stat-value {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.1;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.meridian-surface {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+.meridian-surface-header {
+  margin-bottom: 1rem;
+}
+.meridian-surface-title {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+.meridian-surface-lead {
+  margin: 0.35rem 0 0;
+  color: var(--ink-muted);
+  font-size: 0.94rem;
+}
+.meridian-overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+.meridian-overview-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.meridian-note-card {
+  background: var(--sea-soft);
+  border: 1px solid #A9D4EA;
+  border-left: 5px solid var(--blue);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+}
+.meridian-note-card-title {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+  color: var(--blue-dark);
+}
+.meridian-note-card-text {
+  margin: 0;
+  font-size: 0.94rem;
+  color: #244056;
+}
+.meridian-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+.meridian-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+.meridian-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid rgba(31, 41, 55, 0.2);
+  flex: 0 0 auto;
+}
+.meridian-swatch-blue { background: var(--blue); }
+.meridian-swatch-ochre { background: var(--ochre); }
+.meridian-swatch-sea { background: var(--sea); }
+.meridian-swatch-red { background: var(--red); }
+.meridian-svg-wrap {
+  width: 100%;
+  overflow: hidden;
+}
+.meridian-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.meridian-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.25rem;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  padding: 1rem;
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.meridian-toolbar-group {
+  min-width: 0;
+}
+.meridian-toolbar-label {
+  display: block;
+  margin: 0 0 0.5rem;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.meridian-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.meridian-chip {
+  appearance: none;
+  border: 1px solid var(--line-dark);
+  background: var(--white);
+  color: var(--ink);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.meridian-chip:hover {
+  background: var(--sea-soft);
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.meridian-chip.is-active {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+.meridian-search-wrap {
+  min-width: 240px;
+  flex: 1 1 260px;
+  max-width: 420px;
+}
+.meridian-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.meridian-input,
+.meridian-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 0.75rem;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid #9CA3AF;
+  border-radius: 6px;
+  line-height: 1.3;
+}
+.meridian-input:hover,
+.meridian-select:hover {
+  border-color: var(--blue);
+}
+.meridian-input::placeholder {
+  color: #6B7280;
+}
+.meridian-select {
+  cursor: pointer;
+  padding-right: 2rem;
+}
+.meridian-field {
+  margin: 0;
+  min-width: 0;
+}
+.meridian-form {
+  display: grid;
+  gap: 1rem;
+}
+.meridian-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.meridian-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  padding-top: 0.25rem;
+}
+.meridian-help {
+  margin: 0.35rem 0 0;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+.meridian-btn {
+  appearance: none;
+  border: 1px solid var(--blue);
+  background: var(--blue);
+  color: #fff;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 0.7rem 1.1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  line-height: 1.2;
+  min-height: 44px;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.meridian-btn:hover {
+  background: var(--blue-dark);
+  border-color: var(--blue-dark);
+}
+.meridian-btn-secondary {
+  background: var(--white);
+  color: var(--blue);
+  border-color: var(--blue);
+}
+.meridian-btn-secondary:hover {
+  background: var(--sea-soft);
+  color: var(--blue-dark);
+}
+.meridian-btn-danger {
+  background: var(--white);
+  color: var(--red);
+  border-color: #D88A8A;
+  padding: 0.55rem 0.9rem;
+  min-height: 40px;
+  font-size: 0.86rem;
+}
+.meridian-btn-danger:hover {
+  background: var(--red-soft);
+  border-color: var(--red);
+}
+.meridian-status {
+  min-height: 1.25rem;
+  margin: 0.75rem 0 0;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  padding: 0;
+}
+.meridian-status.is-error {
+  color: #991B1B;
+  background: #FEF2F2;
+  border: 1px solid #F2CACA;
+  border-left: 4px solid var(--red);
+  padding: 0.65rem 0.8rem;
+  border-radius: 4px;
+}
+.meridian-status.is-ok {
+  color: #1A5C3A;
+  background: #F0FAF4;
+  border: 1px solid #C6E3D1;
+  border-left: 4px solid #2F855A;
+  padding: 0.65rem 0.8rem;
+  border-radius: 4px;
+}
+.meridian-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.meridian-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.meridian-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.meridian-card-id {
+  margin: 0;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+.meridian-card-title {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.meridian-meta {
+  margin: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+.meridian-meta div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px dashed #DDD5C6;
+  font-size: 0.92rem;
+}
+.meridian-meta div:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+.meridian-meta dt {
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 600;
+  color: var(--ink-muted);
+  font-size: 0.84rem;
+}
+.meridian-meta dd {
+  margin: 0;
+  color: var(--ink);
+  text-align: right;
+  font-weight: 500;
+}
+.meridian-card-actions {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 0.5rem;
+}
+.meridian-inline-controls {
+  display: flex;
+  gap: 0.6rem;
+  align-items: stretch;
+}
+.meridian-inline-controls .meridian-select {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.meridian-inline-controls .meridian-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.meridian-badge {
+  display: inline-block;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.meridian-badge-region {
+  background: var(--sea-soft);
+  color: #164E63;
+  border-color: #A9D4EA;
+}
+.meridian-badge-active {
+  background: #FEF8E7;
+  color: #8A5A00;
+  border-color: #F0D78A;
+}
+.meridian-badge-overdue {
+  background: var(--red-soft);
+  color: #991B1B;
+  border-color: #E8BABA;
+}
+.meridian-badge-returned {
+  background: #ECF7EF;
+  color: #1F6A41;
+  border-color: #B9DCC6;
+}
+.meridian-condition {
+  display: inline-block;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 0.15rem 0.55rem;
+  border-radius: 4px;
+}
+.meridian-condition-good {
+  color: #1F6A41;
+  background: #ECF7EF;
+}
+.meridian-condition-faded {
+  color: #8A5A00;
+  background: #FEF8E7;
+}
+.meridian-condition-torn {
+  color: #991B1B;
+  background: var(--red-soft);
+}
+.meridian-note {
+  margin: 0;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+.meridian-note-warn {
+  color: #8A1C1C;
+  background: #FDF4F4;
+  border-left: 3px solid var(--red);
+  padding: 0.5rem 0.7rem;
+  border-radius: 0 4px 4px 0;
+}
+.meridian-muted {
+  color: var(--ink-muted);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.86rem;
+  font-style: italic;
+}
+.meridian-empty {
+  margin: 0;
+  padding: 1.25rem 1rem;
+  background: #FBF8F2;
+  border: 1px dashed var(--line-dark);
+  border-radius: var(--radius);
+  color: var(--ink-muted);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.94rem;
+  text-align: center;
+}
+.meridian-record-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+.meridian-record-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.meridian-list-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  background: #FCFAF6;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--blue);
+  border-radius: 6px;
+}
+.meridian-list-item.is-overdue {
+  border-left-color: var(--red);
+  background: #FFF9F8;
+}
+.meridian-list-main {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.meridian-list-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.meridian-list-meta {
+  margin: 0.3rem 0 0;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+.meridian-list-action {
+  flex: 0 0 auto;
+  padding-top: 0.1rem;
+}
+.meridian-totals-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--white);
+}
+.meridian-totals-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0.9rem;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.88rem;
+  border-bottom: 1px solid #EBE5D9;
+}
+.meridian-totals-item:last-child {
+  border-bottom: none;
+}
+.meridian-totals-item:nth-child(even) {
+  background: #FBF8F2;
+}
+.meridian-totals-name {
+  color: var(--ink);
+}
+.meridian-totals-value {
+  color: var(--blue);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.meridian-totals-block {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.meridian-totals-title {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  color: var(--ink);
+}
+.meridian-export-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.meridian-export-note {
+  margin: 0;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  max-width: 32rem;
+}
+.meridian-loan-chart-block {
+  margin-top: 1.25rem;
+}
+.meridian-footer {
+  border-top: 2px solid var(--ink);
+  background: #F2EBDF;
+  padding: 1.25rem;
+  margin-top: 1rem;
+}
+.meridian-footer-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.meridian-footer-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.meridian-footer-text {
+  margin: 0.25rem 0 0;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  max-width: 40rem;
+}
+.meridian-footer-meta {
+  margin: 0;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  text-align: right;
+}
+.meridian-sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap;
+  border: 0;
+}
+.meridian-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.meridian-section-divider {
+  height: 1px;
+  background: var(--line);
+  border: 0;
+  margin: 1.25rem 0;
+}
+@media (max-width: 980px) {
+  .meridian-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .meridian-overview-grid,
+  .meridian-record-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .meridian-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .meridian-header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .meridian-header-note {
+    max-width: none;
+  }
+  .meridian-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .meridian-card-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .meridian-inline-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .meridian-list-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .meridian-list-action {
+    width: 100%;
+  }
+  .meridian-list-action .meridian-btn {
+    width: 100%;
+  }
+  .meridian-export-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .meridian-footer-meta {
+    text-align: left;
+  }
+}
+@media (max-width: 400px) {
+  .meridian-body {
+    font-size: 16px;
+  }
+  .meridian-header {
+    padding: 1.2rem 0.9rem 0.9rem;
+  }
+  .meridian-nav {
+    padding: 0 0.9rem;
+  }
+  .meridian-nav-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .meridian-nav-btn {
+    width: 100%;
+    text-align: left;
+    padding: 0.8rem 0.25rem;
+    border-bottom: 1px solid #DDD5C6;
+    border-left: 3px solid transparent;
+    margin-bottom: 0;
+  }
+  .meridian-nav-btn.is-active {
+    border-bottom-color: #DDD5C6;
+    border-left-color: var(--blue);
+  }
+  .meridian-main {
+    padding: 1.1rem 0.9rem 1.75rem;
+  }
+  .meridian-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .meridian-card-grid,
+  .meridian-form-grid,
+  .meridian-overview-grid,
+  .meridian-record-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .meridian-toolbar {
+    padding: 0.85rem;
+  }
+  .meridian-search-wrap {
+    min-width: 0;
+    max-width: none;
+    width: 100%;
+  }
+  .meridian-chip-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .meridian-chip {
+    width: 100%;
+    text-align: left;
+  }
+  .meridian-inline-controls {
+    flex-direction: column;
+  }
+  .meridian-inline-controls .meridian-btn,
+  .meridian-form-actions .meridian-btn {
+    width: 100%;
+  }
+  .meridian-list-item {
+    flex-direction: column;
+  }
+  .meridian-stat-value {
+    font-size: 1.75rem;
+  }
+  .meridian-footer-inner {
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+<body class="meridian-body" data-page="desk">
+<a class="meridian-skip-link" href="#main-content">Skip to main content</a>
+<header class="meridian-header">
+  <div class="meridian-header-inner">
+    <div class="meridian-brand">
+      <svg class="meridian-brand-mark" viewBox="0 0 56 56" role="img" aria-labelledby="brandTitle" xmlns="http://www.w3.org/2000/svg">
+        <title id="brandTitle">Meridian Cartograph mark</title>
+        <rect x="2" y="2" width="52" height="52" rx="8" fill="#F8F4EA" stroke="#1F2937" stroke-width="2"/>
+        <circle cx="28" cy="28" r="18" fill="none" stroke="#1E40AF" stroke-width="2"/>
+        <polygon points="28,12 31,26 28,23 25,26" fill="#B91C1C"/>
+        <path d="M14 38 C20 34 26 40 32 36 C38 32 42 38 44 36" fill="none" stroke="#CA8A04" stroke-width="2"/>
+      </svg>
+      <div>
+        <p class="meridian-eyebrow">Map room desk</p>
+        <h1 class="meridian-title">Meridian Cartograph Chart &amp; Survey Desk</h1>
+        <p class="meridian-tagline">Hand-drawn charts, survey sheets, and borrowed atlases kept in one offline record.</p>
+      </div>
+    </div>
+    <p class="meridian-header-note">No network calls. Staff entries are saved in this browser.</p>
+  </div>
+</header>
+<nav class="meridian-nav" aria-label="Desk sections">
+  <div class="meridian-nav-inner">
+    <button type="button" class="meridian-nav-btn is-active" data-section="overview" aria-pressed="true" aria-current="page"><span class="meridian-nav-label">Overview</span></button>
+    <button type="button" class="meridian-nav-btn" data-section="charts" aria-pressed="false" aria-current="false"><span class="meridian-nav-label">Charts</span></button>
+    <button type="button" class="meridian-nav-btn" data-section="surveys" aria-pressed="false" aria-current="false"><span class="meridian-nav-label">Surveys</span></button>
+    <button type="button" class="meridian-nav-btn" data-section="loans" aria-pressed="false" aria-current="false"><span class="meridian-nav-label">Loans</span></button>
+  </div>
+</nav>
+<main id="main-content" class="meridian-main" tabindex="-1">
+  <section class="meridian-panel" data-panel="overview" aria-labelledby="overview-title">
+    <header class="meridian-panel-header">
+      <p class="meridian-panel-kicker">Map room</p>
+      <h2 class="meridian-panel-title" id="overview-title">Overview</h2>
+      <p class="meridian-panel-lead">Charts catalogued, charts on loan, torn charts, and the map-room orientation chart.</p>
+    </header>
+    <div class="meridian-stats" id="overview-stats" role="status" aria-live="polite"></div>
+    <div class="meridian-overview-grid">
+      <div class="meridian-surface">
+        <div class="meridian-surface-header">
+          <h3 class="meridian-surface-title">Map room chart</h3>
+          <p class="meridian-surface-lead">Compass rose and coastline for the current map room.</p>
+        </div>
+        <div class="meridian-svg-wrap" id="overview-svg"></div>
+      </div>
+      <div class="meridian-overview-aside">
+        <div class="meridian-note-card">
+          <h3 class="meridian-note-card-title">Offline record</h3>
+          <p class="meridian-note-card-text">Condition updates, survey sheets, and loans are stored in this browser under meridian.conditions, meridian.surveys, and meridian.loans.</p>
+        </div>
+        <div class="meridian-surface">
+          <h3 class="meridian-surface-title">Legend</h3>
+          <ul class="meridian-legend">
+            <li class="meridian-legend-item"><span class="meridian-swatch meridian-swatch-blue"></span>Chart blue</li>
+            <li class="meridian-legend-item"><span class="meridian-swatch meridian-swatch-ochre"></span>Land ochre</li>
+            <li class="meridian-legend-item"><span class="meridian-swatch meridian-swatch-sea"></span>Sea wash</li>
+            <li class="meridian-legend-item"><span class="meridian-swatch meridian-swatch-red"></span>Compass red</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="meridian-panel" data-panel="charts" hidden aria-labelledby="charts-title">
+    <header class="meridian-panel-header">
+      <p class="meridian-panel-kicker">Catalogue</p>
+      <h2 class="meridian-panel-title" id="charts-title">Charts</h2>
+      <p class="meridian-panel-lead">Chart cards with region, scale, and condition. Filter by region or search by title.</p>
+    </header>
+    <div class="meridian-toolbar">
+      <div class="meridian-toolbar-group">
+        <span class="meridian-toolbar-label">Region filter</span>
+        <div class="meridian-chip-row" id="region-chips" role="group" aria-label="Region filters"></div>
+      </div>
+      <div class="meridian-toolbar-group meridian-search-wrap">
+        <label class="meridian-label" for="chart-search">Search charts</label>
+        <input class="meridian-input" id="chart-search" type="search" placeholder="Search by title" autocomplete="off">
+      </div>
+    </div>
+    <div class="meridian-card-grid" id="chart-list" role="list" aria-label="Chart catalogue"></div>
+    <p class="meridian-status" id="chart-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="meridian-panel" data-panel="surveys" hidden aria-labelledby="surveys-title">
+    <header class="meridian-panel-header">
+      <p class="meridian-panel-kicker">Field records</p>
+      <h2 class="meridian-panel-title" id="surveys-title">Surveys</h2>
+      <p class="meridian-panel-lead">Add survey sheets with chart, surveyor, points, and date. Totals are shown per chart.</p>
+    </header>
+    <div class="meridian-record-layout">
+      <div class="meridian-surface">
+        <div class="meridian-surface-header">
+          <h3 class="meridian-surface-title">Add survey</h3>
+          <p class="meridian-surface-lead">Surveyor name must be 2 to 40 characters. Points must be 1 to 200.</p>
+        </div>
+        <form class="meridian-form" id="survey-form">
+          <div class="meridian-form-grid">
+            <div class="meridian-field">
+              <label class="meridian-label" for="survey-chart">Chart</label>
+              <select class="meridian-select" id="survey-chart" data-chart-select required></select>
+            </div>
+            <div class="meridian-field">
+              <label class="meridian-label" for="survey-surveyor">Surveyor</label>
+              <input class="meridian-input" id="survey-surveyor" type="text" minlength="2" maxlength="40" required>
+            </div>
+            <div class="meridian-field">
+              <label class="meridian-label" for="survey-points">Points</label>
+              <input class="meridian-input" id="survey-points" type="number" min="1" max="200" step="1" required>
+            </div>
+            <div class="meridian-field">
+              <label class="meridian-label" for="survey-date">Date</label>
+              <input class="meridian-input" id="survey-date" type="date" required>
+            </div>
+          </div>
+          <div class="meridian-form-actions">
+            <button type="submit" class="meridian-btn">Add survey</button>
+          </div>
+        </form>
+        <p class="meridian-status" id="survey-status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="meridian-surface">
+        <div class="meridian-surface-header">
+          <h3 class="meridian-surface-title">Survey sheets</h3>
+          <p class="meridian-surface-lead">Delete a sheet to remove it from the record.</p>
+        </div>
+        <div class="meridian-record-list" id="survey-list" aria-label="Survey sheets"></div>
+        <div class="meridian-totals-block">
+          <h3 class="meridian-totals-title">Total survey points per chart</h3>
+          <div id="survey-totals" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="meridian-panel" data-panel="loans" hidden aria-labelledby="loans-title">
+    <header class="meridian-panel-header">
+      <p class="meridian-panel-kicker">Loan log</p>
+      <h2 class="meridian-panel-title" id="loans-title">Loans</h2>
+      <p class="meridian-panel-lead">Lend charts, mark returns, review overdue loans, and export the loan log.</p>
+    </header>
+    <div class="meridian-record-layout">
+      <div class="meridian-surface">
+        <div class="meridian-surface-header">
+          <h3 class="meridian-surface-title">Lend chart</h3>
+          <p class="meridian-surface-lead">Borrower name must be 2 to 40 characters. Torn and already lent charts are refused.</p>
+        </div>
+        <form class="meridian-form" id="loan-form">
+          <div class="meridian-form-grid">
+            <div class="meridian-field">
+              <label class="meridian-label" for="loan-chart">Chart</label>
+              <select class="meridian-select" id="loan-chart" data-chart-select required></select>
+            </div>
+            <div class="meridian-field">
+              <label class="meridian-label" for="loan-borrower">Borrower</label>
+              <input class="meridian-input" id="loan-borrower" type="text" minlength="2" maxlength="40" required>
+            </div>
+            <div class="meridian-field">
+              <label class="meridian-label" for="loan-due">Due date</label>
+              <input class="meridian-input" id="loan-due" type="date" required>
+            </div>
+          </div>
+          <div class="meridian-form-actions">
+            <button type="submit" class="meridian-btn">Lend chart</button>
+          </div>
+        </form>
+        <p class="meridian-status" id="loan-status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="meridian-surface">
+        <div class="meridian-surface-header">
+          <h3 class="meridian-surface-title">Loan records</h3>
+          <p class="meridian-surface-lead">Overdue active loans are marked with an Overdue badge.</p>
+        </div>
+        <div class="meridian-record-list" id="loan-list" aria-label="Loan records"></div>
+        <div class="meridian-export-bar">
+          <p class="meridian-export-note">Export all loan records as meridian-loans.csv.</p>
+          <button type="button" class="meridian-btn meridian-btn-secondary" id="export-csv">Export CSV</button>
+        </div>
+        <div class="meridian-loan-chart-block">
+          <h3 class="meridian-totals-title">Loans by region</h3>
+          <div class="meridian-svg-wrap" id="loan-chart-svg"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="meridian-footer">
+  <div class="meridian-footer-inner">
+    <div>
+      <p class="meridian-footer-title">Meridian Cartograph Chart &amp; Survey Desk</p>
+      <p class="meridian-footer-text">Offline chart, survey, and loan records for the map room. No external requests, wallets, or live market data.</p>
+    </div>
+    <p class="meridian-footer-meta">Storage keys: meridian.conditions, meridian.surveys, meridian.loans</p>
+  </div>
+</footer>
+<script>
+var Meridian = (function () {
+  'use strict';
+
+  var data = {
+    charts: [
+      { id: 'C1', title: 'Harbour Mouth 1894', scale: '1:25000', region: 'Coast', year: 1894, condition: 'Good' },
+      { id: 'C2', title: 'Lower Fen Reach', scale: '1:50000', region: 'River', year: 1912, condition: 'Faded' },
+      { id: 'C3', title: 'Market Town Plan', scale: '1:10000', region: 'Town', year: 1928, condition: 'Good' },
+      { id: 'C4', title: 'Granite Pass', scale: '1:75000', region: 'Mountain', year: 1901, condition: 'Torn' },
+      { id: 'C5', title: 'Saltmarsh Inlet', scale: '1:25000', region: 'Coast', year: 1888, condition: 'Good' },
+      { id: 'C6', title: 'Upper Wye Bend', scale: '1:50000', region: 'River', year: 1934, condition: 'Good' },
+      { id: 'C7', title: 'North Quay Survey', scale: '1:12500', region: 'Coast', year: 1947, condition: 'Faded' },
+      { id: 'C8', title: 'Millford Streets', scale: '1:5000', region: 'Town', year: 1952, condition: 'Good' },
+      { id: 'C9', title: 'Red Ridge Traverse', scale: '1:100000', region: 'Mountain', year: 1876, condition: 'Faded' },
+      { id: 'C10', title: 'Otterford Crossing', scale: '1:20000', region: 'River', year: 1909, condition: 'Torn' }
+    ],
+    surveys: [
+      { id: 'S1', chartId: 'C1', surveyor: 'Eleanor Marsh', points: 42, date: '2025-01-14' },
+      { id: 'S2', chartId: 'C3', surveyor: 'Thomas Hale', points: 18, date: '2025-02-03' },
+      { id: 'S3', chartId: 'C5', surveyor: 'Ada Penn', points: 65, date: '2025-03-22' },
+      { id: 'S4', chartId: 'C6', surveyor: 'Jonah Reed', points: 31, date: '2025-04-10' },
+      { id: 'S5', chartId: 'C8', surveyor: 'Miriam Cole', points: 12, date: '2025-05-01' },
+      { id: 'S6', chartId: 'C2', surveyor: 'Eleanor Marsh', points: 27, date: '2025-05-18' }
+    ],
+    loans: [
+      { id: 'L1', chartId: 'C2', borrower: 'Harriet Lowe', dueDate: '2025-06-01', returned: false },
+      { id: 'L2', chartId: 'C5', borrower: 'Peter Vane', dueDate: '2026-07-15', returned: false },
+      { id: 'L3', chartId: 'C7', borrower: 'Samuel Briggs', dueDate: '2025-04-20', returned: true },
+      { id: 'L4', chartId: 'C9', borrower: 'Clara Finch', dueDate: '2026-09-01', returned: false },
+      { id: 'L5', chartId: 'C3', borrower: 'Owen Pike', dueDate: '2025-05-30', returned: false },
+      { id: 'L6', chartId: 'C8', borrower: 'Nora Bell', dueDate: '2025-03-10', returned: true }
+    ]
+  };
+
+  var CONDITIONS = ['Good', 'Faded', 'Torn'];
+  var REGIONS = ['Coast', 'River', 'Town', 'Mountain'];
+
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  var storage = {
+    get: function (key, fallback) {
+      try {
+        var raw = localStorage.getItem(key);
+        if (raw === null) return fallback;
+        return JSON.parse(raw);
+      } catch (e) {
+        return fallback;
+      }
+    },
+    set: function (key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+  };
+
+  function clone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function mergeConditions(charts, savedMap) {
+    var map = savedMap && typeof savedMap === 'object' && !Array.isArray(savedMap) ? savedMap : {};
+    return (charts || []).map(function (chart) {
+      var next = clone(chart);
+      var saved = map[chart.id];
+      if (CONDITIONS.indexOf(saved) !== -1) next.condition = saved;
+      return next;
+    });
+  }
+
+  function mergeSurveys(defaults, saved) {
+    if (Array.isArray(saved)) return clone(saved);
+    return clone(defaults || []);
+  }
+
+  function mergeLoans(defaults, saved) {
+    if (Array.isArray(saved)) return clone(saved);
+    return clone(defaults || []);
+  }
+
+  function findChart(charts, chartId) {
+    for (var i = 0; i < (charts || []).length; i++) {
+      if (charts[i].id === chartId) return charts[i];
+    }
+    return null;
+  }
+
+  function validateSurvey(input, charts) {
+    var inp = input || {};
+    var surveyor = String(inp.surveyor == null ? '' : inp.surveyor).trim();
+    if (surveyor.length < 2 || surveyor.length > 40) {
+      return { ok: false, error: 'Enter a surveyor name.' };
+    }
+    var chartId = String(inp.chartId || '');
+    var chart = findChart(charts, chartId);
+    if (!chart) {
+      return { ok: false, error: 'Choose a chart.' };
+    }
+    var points = Number(inp.points);
+    if (!Number.isFinite(points) || Math.floor(points) !== points || points < 1 || points > 200) {
+      return { ok: false, error: 'Enter survey points from 1 to 200.' };
+    }
+    var date = String(inp.date || '').trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      return { ok: false, error: 'Enter a survey date.' };
+    }
+    return {
+      ok: true,
+      value: {
+        id: String(inp.id || ('S' + Date.now())),
+        chartId: chartId,
+        surveyor: surveyor,
+        points: points,
+        date: date
+      }
+    };
+  }
+
+  function isOverdue(loan, todayISO) {
+    if (!loan || loan.returned) return false;
+    var due = String(loan.dueDate || '');
+    var today = String(todayISO || '');
+    if (!due || !today) return false;
+    return due < today;
+  }
+
+  function validateLoan(input, charts, loans) {
+    var inp = input || {};
+    var borrower = String(inp.borrower == null ? '' : inp.borrower).trim();
+    if (borrower.length < 2 || borrower.length > 40) {
+      return { ok: false, error: 'Enter a borrower name.' };
+    }
+    var chartId = String(inp.chartId || '');
+    var chart = findChart(charts, chartId);
+    if (!chart) {
+      return { ok: false, error: 'Choose a chart.' };
+    }
+    if (chart.condition === 'Torn') {
+      return { ok: false, error: 'Torn charts cannot be lent.' };
+    }
+    var active = (loans || []).some(function (loan) {
+      return loan.chartId === chartId && !loan.returned;
+    });
+    if (active) {
+      return { ok: false, error: 'Chart already on loan.' };
+    }
+    var dueDate = String(inp.dueDate || '').trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dueDate)) {
+      return { ok: false, error: 'Enter a due date.' };
+    }
+    return {
+      ok: true,
+      value: {
+        id: String(inp.id || ('L' + Date.now())),
+        chartId: chartId,
+        borrower: borrower,
+        dueDate: dueDate,
+        returned: false
+      }
+    };
+  }
+
+  function totalPointsByChart(surveys) {
+    var map = {};
+    (surveys || []).forEach(function (s) {
+      var id = s.chartId;
+      var pts = Number(s.points);
+      if (!id || !Number.isFinite(pts)) return;
+      map[id] = (map[id] || 0) + pts;
+    });
+    return map;
+  }
+
+  function loanCountsByRegion(charts, activeLoans) {
+    var map = { Coast: 0, River: 0, Town: 0, Mountain: 0 };
+    var chartById = {};
+    (charts || []).forEach(function (c) { chartById[c.id] = c; });
+    (activeLoans || []).forEach(function (loan) {
+      if (loan.returned) return;
+      var chart = chartById[loan.chartId];
+      if (chart && Object.prototype.hasOwnProperty.call(map, chart.region)) {
+        map[chart.region] += 1;
+      }
+    });
+    return map;
+  }
+
+  function csvCell(value) {
+    var s = String(value == null ? '' : value);
+    if (/[",\n\r]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  function loansToCsv(loans, charts) {
+    var chartById = {};
+    (charts || []).forEach(function (c) { chartById[c.id] = c; });
+    var lines = [['Loan ID', 'Chart ID', 'Chart Title', 'Region', 'Borrower', 'Due Date', 'Returned', 'Overdue'].join(',')];
+    (loans || []).forEach(function (loan) {
+      var chart = chartById[loan.chartId] || {};
+      var overdue = isOverdue(loan, todayISO()) ? 'Yes' : 'No';
+      lines.push([
+        csvCell(loan.id),
+        csvCell(loan.chartId),
+        csvCell(chart.title || ''),
+        csvCell(chart.region || ''),
+        csvCell(loan.borrower),
+        csvCell(loan.dueDate),
+        csvCell(loan.returned ? 'Yes' : 'No'),
+        csvCell(overdue)
+      ].join(','));
+    });
+    return lines.join('\n');
+  }
+
+  function todayISO() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+
+  function uid(prefix) {
+    return prefix + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+  }
+
+  function byId(id) { return document.getElementById(id); }
+  function qsa(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  function setStatus(id, msg, isError) {
+    var el = byId(id);
+    if (!el) return;
+    el.textContent = msg || '';
+    el.className = 'meridian-status' + (msg ? (isError ? ' is-error' : ' is-ok') : '');
+  }
+
+  function showPanel(name) {
+    var panels = qsa('[data-panel]');
+    var navs = qsa('[data-section]');
+    panels.forEach(function (p) {
+      var active = p.getAttribute('data-panel') === name;
+      p.hidden = !active;
+      p.classList.toggle('is-active', active);
+    });
+    navs.forEach(function (n) {
+      var active = n.getAttribute('data-section') === name;
+      n.classList.toggle('is-active', active);
+      if (n.tagName === 'BUTTON' || n.tagName === 'A') {
+        n.setAttribute('aria-current', active ? 'page' : 'false');
+      }
+      n.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  function getActiveLoans(state) {
+    return (state.loans || []).filter(function (l) { return !l.returned; });
+  }
+
+  function renderOverview(state) {
+    var statsEl = byId('overview-stats');
+    var svgEl = byId('overview-svg');
+    var activeLoans = getActiveLoans(state);
+    var torn = (state.charts || []).filter(function (c) { return c.condition === 'Torn'; }).length;
+    if (statsEl) {
+      statsEl.innerHTML =
+        '<div class="meridian-stat"><p class="meridian-stat-label">Charts catalogued</p><p class="meridian-stat-value">' + (state.charts || []).length + '</p></div>' +
+        '<div class="meridian-stat"><p class="meridian-stat-label">Charts on loan</p><p class="meridian-stat-value">' + activeLoans.length + '</p></div>' +
+        '<div class="meridian-stat"><p class="meridian-stat-label">Torn charts</p><p class="meridian-stat-value">' + torn + '</p></div>' +
+        '<div class="meridian-stat"><p class="meridian-stat-label">Survey sheets</p><p class="meridian-stat-value">' + (state.surveys || []).length + '</p></div>';
+    }
+    if (svgEl) {
+      svgEl.innerHTML = buildCompassSvg();
+    }
+  }
+
+  function buildCompassSvg() {
+    return '<svg class="meridian-svg" viewBox="0 0 420 260" role="img" aria-labelledby="compassTitle compassDesc" xmlns="http://www.w3.org/2000/svg">' +
+      '<title id="compassTitle">Map room overview chart</title>' +
+      '<desc id="compassDesc">A compass rose beside a stylised coastline showing the map room orientation.</desc>' +
+      '<rect x="0" y="0" width="420" height="260" rx="12" fill="#F8F4EA"/>' +
+      '<rect x="10" y="10" width="400" height="240" rx="8" fill="none" stroke="#1F2937" stroke-width="1.5"/>' +
+      '<path d="M150 30 C190 50 210 40 250 60 C290 80 320 70 360 90 L360 230 L150 230 Z" fill="#BAE6FD" opacity="0.9"/>' +
+      '<path d="M150 30 C190 50 210 40 250 60 C290 80 320 70 360 90" fill="none" stroke="#1E40AF" stroke-width="2.5"/>' +
+      '<path d="M170 120 C200 110 230 130 260 115 C290 100 320 120 350 110" fill="none" stroke="#CA8A04" stroke-width="2" stroke-dasharray="5 4"/>' +
+      '<path d="M180 170 C220 160 250 180 290 165 C320 155 340 170 355 160" fill="none" stroke="#1F2937" stroke-width="1.2" opacity="0.5"/>' +
+      '<circle cx="82" cy="130" r="52" fill="#F8F4EA" stroke="#1F2937" stroke-width="1.5"/>' +
+      '<circle cx="82" cy="130" r="38" fill="none" stroke="#1E40AF" stroke-width="1"/>' +
+      '<polygon points="82,82 88,126 82,118 76,126" fill="#B91C1C"/>' +
+      '<polygon points="82,178 88,134 82,142 76,134" fill="#1F2937" opacity="0.7"/>' +
+      '<polygon points="34,130 78,124 70,130 78,136" fill="#1F2937" opacity="0.7"/>' +
+      '<polygon points="130,130 86,124 94,130 86,136" fill="#1F2937" opacity="0.7"/>' +
+      '<circle cx="82" cy="130" r="4" fill="#CA8A04" stroke="#1F2937" stroke-width="1"/>' +
+      '<text x="82" y="74" text-anchor="middle" font-size="12" font-family="Georgia,serif" fill="#B91C1C" font-weight="bold">N</text>' +
+      '<text x="82" y="198" text-anchor="middle" font-size="11" font-family="Georgia,serif" fill="#1F2937">S</text>' +
+      '<text x="22" y="134" text-anchor="middle" font-size="11" font-family="Georgia,serif" fill="#1F2937">W</text>' +
+      '<text x="142" y="134" text-anchor="middle" font-size="11" font-family="Georgia,serif" fill="#1F2937">E</text>' +
+      '<text x="285" y="210" text-anchor="middle" font-size="11" font-family="Georgia,serif" fill="#1E40AF">Coastal shelf</text>' +
+      '<text x="285" y="105" text-anchor="middle" font-size="10" font-family="Georgia,serif" fill="#CA8A04">Survey traverse</text>' +
+      '</svg>';
+  }
+
+  function buildRegionChartSvg(charts, loans) {
+    var counts = loanCountsByRegion(charts, getActiveLoans({ loans: loans }));
+    var regions = REGIONS;
+    var max = 1;
+    regions.forEach(function (r) { if (counts[r] > max) max = counts[r]; });
+    var barW = 56;
+    var gap = 28;
+    var left = 50;
+    var base = 180;
+    var chartH = 120;
+    var bars = '';
+    regions.forEach(function (r, i) {
+      var val = counts[r] || 0;
+      var h = Math.round((val / max) * chartH);
+      if (val === 0) h = 2;
+      var x = left + i * (barW + gap);
+      var y = base - h;
+      var color = r === 'Coast' ? '#1E40AF' : r === 'River' ? '#0E7490' : r === 'Town' ? '#CA8A04' : '#7C5A2B';
+      bars += '<rect x="' + x + '" y="' + y + '" width="' + barW + '" height="' + h + '" rx="4" fill="' + color + '">' +
+        '<title>' + escapeHtml(r) + ': ' + val + ' active loan' + (val === 1 ? '' : 's') + '</title></rect>' +
+        '<text x="' + (x + barW / 2) + '" y="' + (y - 6) + '" text-anchor="middle" font-size="12" font-family="Georgia,serif" fill="#1F2937">' + val + '</text>' +
+        '<text x="' + (x + barW / 2) + '" y="' + (base + 20) + '" text-anchor="middle" font-size="11" font-family="Georgia,serif" fill="#1F2937">' + escapeHtml(r) + '</text>';
+    });
+    return '<svg class="meridian-svg" viewBox="0 0 420 230" role="img" aria-labelledby="loanChartTitle loanChartDesc" xmlns="http://www.w3.org/2000/svg">' +
+      '<title id="loanChartTitle">Loans by region</title>' +
+      '<desc id="loanChartDesc">Bar chart showing the number of active loans for each chart region.</desc>' +
+      '<rect x="0" y="0" width="420" height="230" rx="12" fill="#F8F4EA"/>' +
+      '<line x1="40" y1="30" x2="40" y2="180" stroke="#1F2937" stroke-width="1"/>' +
+      '<line x1="40" y1="180" x2="390" y2="180" stroke="#1F2937" stroke-width="1"/>' +
+      '<text x="14" y="110" font-size="10" font-family="Georgia,serif" fill="#1F2937" transform="rotate(-90 14 110)">Active loans</text>' +
+      bars +
+      '</svg>';
+  }
+
+  function renderRegionChips(state) {
+    var el = byId('region-chips');
+    if (!el) return;
+    var regions = ['All'].concat(REGIONS);
+    el.innerHTML = regions.map(function (r) {
+      var active = state.region === r;
+      return '<button type="button" class="meridian-chip' + (active ? ' is-active' : '') + '" data-region="' + escapeHtml(r) + '" aria-pressed="' + (active ? 'true' : 'false') + '">' + escapeHtml(r) + '</button>';
+    }).join('');
+  }
+
+  function chartMatches(state, chart) {
+    var q = String(state.search || '').toLowerCase().trim();
+    var regionOk = state.region === 'All' || chart.region === state.region;
+    var searchOk = !q || String(chart.title || '').toLowerCase().indexOf(q) !== -1;
+    return regionOk && searchOk;
+  }
+
+  function renderCharts(state) {
+    var list = byId('chart-list');
+    if (!list) return;
+    var items = (state.charts || []).filter(function (c) { return chartMatches(state, c); });
+    if (items.length === 0) {
+      list.innerHTML = '<p class="meridian-empty">No charts match the current region or search.</p>';
+      return;
+    }
+    list.innerHTML = items.map(function (chart) {
+      var opts = CONDITIONS.map(function (cond) {
+        return '<option value="' + cond + '"' + (chart.condition === cond ? ' selected' : '') + '>' + cond + '</option>';
+      }).join('');
+      var tornNote = chart.condition === 'Torn' ? '<p class="meridian-note meridian-note-warn">Torn charts cannot be lent.</p>' : '';
+      return '<article class="meridian-card" data-chart-id="' + escapeHtml(chart.id) + '">' +
+        '<div class="meridian-card-head">' +
+          '<p class="meridian-card-id">' + escapeHtml(chart.id) + '</p>' +
+          '<span class="meridian-badge meridian-badge-region">' + escapeHtml(chart.region) + '</span>' +
+        '</div>' +
+        '<h3 class="meridian-card-title">' + escapeHtml(chart.title) + '</h3>' +
+        '<dl class="meridian-meta">' +
+          '<div><dt>Scale</dt><dd>' + escapeHtml(chart.scale) + '</dd></div>' +
+          '<div><dt>Year</dt><dd>' + escapeHtml(String(chart.year)) + '</dd></div>' +
+          '<div><dt>Condition</dt><dd><span class="meridian-condition meridian-condition-' + escapeHtml(chart.condition.toLowerCase()) + '">' + escapeHtml(chart.condition) + '</span></dd></div>' +
+        '</dl>' +
+        tornNote +
+        '<div class="meridian-card-actions">' +
+          '<label class="meridian-label" for="cond-' + escapeHtml(chart.id) + '">Condition for ' + escapeHtml(chart.id) + '</label>' +
+          '<div class="meridian-inline-controls">' +
+            '<select id="cond-' + escapeHtml(chart.id) + '" class="meridian-select" data-condition-select="' + escapeHtml(chart.id) + '">' + opts + '</select>' +
+            '<button type="button" class="meridian-btn meridian-btn-secondary" data-action="update-condition" data-chart-id="' + escapeHtml(chart.id) + '">Update condition</button>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+  }
+
+  function renderChartOptions(state) {
+    var selects = qsa('[data-chart-select]');
+    selects.forEach(function (sel) {
+      var current = sel.value;
+      var options = '<option value="">Select a chart</option>' + (state.charts || []).map(function (c) {
+        return '<option value="' + escapeHtml(c.id) + '">' + escapeHtml(c.id + ' — ' + c.title) + '</option>';
+      }).join('');
+      sel.innerHTML = options;
+      if (current && findChart(state.charts, current)) sel.value = current;
+    });
+  }
+
+  function renderSurveyTotals(state) {
+    var el = byId('survey-totals');
+    if (!el) return;
+    var totals = totalPointsByChart(state.surveys);
+    var charts = state.charts || [];
+    if (charts.length === 0) {
+      el.innerHTML = '<p class="meridian-empty">No charts available.</p>';
+      return;
+    }
+    el.innerHTML = '<ul class="meridian-totals-list">' + charts.map(function (c) {
+      var pts = totals[c.id] || 0;
+      return '<li class="meridian-totals-item"><span class="meridian-totals-name">' + escapeHtml(c.title) + '</span><span class="meridian-totals-value">' + pts + ' pts</span></li>';
+    }).join('') + '</ul>';
+  }
+
+  function renderSurveys(state) {
+    var list = byId('survey-list');
+    if (!list) return;
+    var surveys = state.surveys || [];
+    if (surveys.length === 0) {
+      list.innerHTML = '<p class="meridian-empty">No survey sheets recorded yet. Add a sheet to begin the field record.</p>';
+      renderSurveyTotals(state);
+      return;
+    }
+    list.innerHTML = surveys.map(function (s) {
+      var chart = findChart(state.charts, s.chartId);
+      var chartLabel = chart ? (chart.id + ' — ' + chart.title) : s.chartId;
+      return '<article class="meridian-list-item" data-survey-id="' + escapeHtml(s.id) + '">' +
+        '<div class="meridian-list-main">' +
+          '<p class="meridian-list-title">' + escapeHtml(s.surveyor) + '</p>' +
+          '<p class="meridian-list-meta">' + escapeHtml(chartLabel) + ' · ' + escapeHtml(String(s.points)) + ' points · ' + escapeHtml(s.date) + '</p>' +
+        '</div>' +
+        '<button type="button" class="meridian-btn meridian-btn-danger" data-action="delete-survey" data-survey-id="' + escapeHtml(s.id) + '">Delete</button>' +
+      '</article>';
+    }).join('');
+    renderSurveyTotals(state);
+  }
+
+  function renderLoans(state) {
+    var list = byId('loan-list');
+    var svgEl = byId('loan-chart-svg');
+    if (svgEl) svgEl.innerHTML = buildRegionChartSvg(state.charts, state.loans);
+    if (!list) return;
+    var loans = state.loans || [];
+    if (loans.length === 0) {
+      list.innerHTML = '<p class="meridian-empty">No loans recorded. Lend a chart to track its return.</p>';
+      return;
+    }
+    var today = todayISO();
+    list.innerHTML = loans.map(function (loan) {
+      var chart = findChart(state.charts, loan.chartId);
+      var chartLabel = chart ? (chart.id + ' — ' + chart.title) : loan.chartId;
+      var overdue = isOverdue(loan, today);
+      var statusBadge = loan.returned
+        ? '<span class="meridian-badge meridian-badge-returned">Returned</span>'
+        : (overdue ? '<span class="meridian-badge meridian-badge-overdue">Overdue</span>' : '<span class="meridian-badge meridian-badge-active">On loan</span>');
+      var action = loan.returned
+        ? '<span class="meridian-muted">Closed</span>'
+        : '<button type="button" class="meridian-btn meridian-btn-secondary" data-action="return-loan" data-loan-id="' + escapeHtml(loan.id) + '">Mark returned</button>';
+      return '<article class="meridian-list-item' + (overdue ? ' is-overdue' : '') + '" data-loan-id="' + escapeHtml(loan.id) + '">' +
+        '<div class="meridian-list-main">' +
+          '<p class="meridian-list-title">' + escapeHtml(loan.borrower) + ' ' + statusBadge + '</p>' +
+          '<p class="meridian-list-meta">' + escapeHtml(chartLabel) + ' · Due ' + escapeHtml(loan.dueDate) + '</p>' +
+        '</div>' +
+        '<div class="meridian-list-action">' + action + '</div>' +
+      '</article>';
+    }).join('');
+  }
+
+  function renderAll(state) {
+    renderOverview(state);
+    renderRegionChips(state);
+    renderCharts(state);
+    renderChartOptions(state);
+    renderSurveys(state);
+    renderLoans(state);
+  }
+
+  function persistConditions(state) {
+    var map = {};
+    (state.charts || []).forEach(function (c) { map[c.id] = c.condition; });
+    storage.set('meridian.conditions', map);
+  }
+
+  function persistSurveys(state) {
+    storage.set('meridian.surveys', state.surveys || []);
+  }
+
+  function persistLoans(state) {
+    storage.set('meridian.loans', state.loans || []);
+  }
+
+  function downloadCsv(filename, text) {
+    var blob = new Blob([text], { type: 'text/csv;charset=utf-8;' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function initDom() {
+    if (typeof document === 'undefined') return;
+    var body = document.body;
+    if (!body || body.getAttribute('data-page') !== 'desk') return;
+
+    var state = {
+      charts: mergeConditions(data.charts, storage.get('meridian.conditions', null)),
+      surveys: mergeSurveys(data.surveys, storage.get('meridian.surveys', null)),
+      loans: mergeLoans(data.loans, storage.get('meridian.loans', null)),
+      region: 'All',
+      search: ''
+    };
+
+    qsa('[data-section]').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        var target = e.currentTarget.getAttribute('data-section');
+        if (target) showPanel(target);
+      });
+    });
+
+    var first = qsa('[data-section]')[0];
+    var initial = first ? first.getAttribute('data-section') : 'overview';
+    var activeNav = qsa('[data-section].is-active')[0];
+    if (activeNav) initial = activeNav.getAttribute('data-section') || initial;
+    showPanel(initial);
+
+    var searchInput = byId('chart-search');
+    if (searchInput) {
+      searchInput.addEventListener('input', function (e) {
+        state.search = e.target.value || '';
+        renderCharts(state);
+      });
+    }
+
+    var chips = byId('region-chips');
+    if (chips) {
+      chips.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-region]');
+        if (!btn) return;
+        state.region = btn.getAttribute('data-region') || 'All';
+        renderRegionChips(state);
+        renderCharts(state);
+      });
+    }
+
+    var chartList = byId('chart-list');
+    if (chartList) {
+      chartList.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-action="update-condition"]');
+        if (!btn) return;
+        var chartId = btn.getAttribute('data-chart-id');
+        var sel = chartList.querySelector('[data-condition-select="' + CSS.escape(chartId) + '"]');
+        if (!sel) return;
+        var value = sel.value;
+        if (CONDITIONS.indexOf(value) === -1) return;
+        var chart = findChart(state.charts, chartId);
+        if (!chart) return;
+        chart.condition = value;
+        persistConditions(state);
+        renderAll(state);
+        setStatus('chart-status', 'Condition updated for ' + chart.id + '.', false);
+      });
+    }
+
+    var surveyForm = byId('survey-form');
+    if (surveyForm) {
+      surveyForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var input = {
+          id: uid('S'),
+          chartId: (byId('survey-chart') || {}).value || '',
+          surveyor: (byId('survey-surveyor') || {}).value || '',
+          points: (byId('survey-points') || {}).value || '',
+          date: (byId('survey-date') || {}).value || ''
+        };
+        var pointsNum = Number(input.points);
+        var result = validateSurvey({
+          id: input.id,
+          chartId: input.chartId,
+          surveyor: input.surveyor,
+          points: input.points === '' ? NaN : pointsNum,
+          date: input.date
+        }, state.charts);
+        if (!result.ok) {
+          setStatus('survey-status', result.error, true);
+          return;
+        }
+        state.surveys.push(result.value);
+        persistSurveys(state);
+        renderSurveys(state);
+        renderOverview(state);
+        surveyForm.reset();
+        setStatus('survey-status', 'Survey sheet added for ' + result.value.chartId + '.', false);
+      });
+    }
+
+    var surveyList = byId('survey-list');
+    if (surveyList) {
+      surveyList.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-action="delete-survey"]');
+        if (!btn) return;
+        var id = btn.getAttribute('data-survey-id');
+        var before = state.surveys.length;
+        state.surveys = state.surveys.filter(function (s) { return s.id !== id; });
+        if (state.surveys.length !== before) {
+          persistSurveys(state);
+          renderSurveys(state);
+          renderOverview(state);
+          setStatus('survey-status', 'Survey sheet removed.', false);
+        }
+      });
+    }
+
+    var loanForm = byId('loan-form');
+    if (loanForm) {
+      loanForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var input = {
+          id: uid('L'),
+          chartId: (byId('loan-chart') || {}).value || '',
+          borrower: (byId('loan-borrower') || {}).value || '',
+          dueDate: (byId('loan-due') || {}).value || ''
+        };
+        var result = validateLoan(input, state.charts, state.loans);
+        if (!result.ok) {
+          setStatus('loan-status', result.error, true);
+          return;
+        }
+        state.loans.push(result.value);
+        persistLoans(state);
+        renderLoans(state);
+        renderOverview(state);
+        loanForm.reset();
+        setStatus('loan-status', 'Loan recorded for ' + result.value.chartId + '.', false);
+      });
+    }
+
+    var loanList = byId('loan-list');
+    if (loanList) {
+      loanList.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-action="return-loan"]');
+        if (!btn) return;
+        var id = btn.getAttribute('data-loan-id');
+        var loan = null;
+        for (var i = 0; i < state.loans.length; i++) {
+          if (state.loans[i].id === id) { loan = state.loans[i]; break; }
+        }
+        if (!loan || loan.returned) return;
+        loan.returned = true;
+        persistLoans(state);
+        renderLoans(state);
+        renderOverview(state);
+        setStatus('loan-status', 'Chart marked as returned.', false);
+      });
+    }
+
+    var exportBtn = byId('export-csv');
+    if (exportBtn) {
+      exportBtn.addEventListener('click', function () {
+        var csv = loansToCsv(state.loans, state.charts);
+        downloadCsv('meridian-loans.csv', csv);
+        setStatus('loan-status', 'CSV export ready: meridian-loans.csv.', false);
+      });
+    }
+
+    renderAll(state);
+  }
+
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initDom);
+    } else {
+      initDom();
+    }
+  }
+
+  var api = {
+    data: data,
+    storage: storage,
+    mergeConditions: mergeConditions,
+    mergeSurveys: mergeSurveys,
+    mergeLoans: mergeLoans,
+    validateSurvey: validateSurvey,
+    validateLoan: validateLoan,
+    isOverdue: isOverdue,
+    totalPointsByChart: totalPointsByChart,
+    loanCountsByRegion: loanCountsByRegion,
+    loansToCsv: loansToCsv,
+    escapeHtml: escapeHtml
+  };
+
+  return api;
+})();
+
+if (typeof window !== 'undefined') {
+  window.Meridian = Meridian;
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = Meridian;
+}
+</script>
+</body>
+</html>
