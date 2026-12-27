@@ -1,0 +1,36 @@
+{
+  "contract": "SiphonFloodGate",
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "constructorArguments": [
+    {
+      "name": "operators_",
+      "type": "address[3]",
+      "value": [
+        "0x9628BF1D2995D2BEffC856412d671042Ea48704e",
+        "0x9628BF1D2995D2BEffC856412d671042Ea48704e",
+        "0x9628BF1D2995D2BEffC856412d671042Ea48704e"
+      ]
+    }
+  ],
+  "requiredAccountsOrRoles": [
+    {
+      "role": "deployer",
+      "description": "Account that broadcasts the SiphonFloodGate deployment transaction on Ethereum Sepolia; must hold sufficient Sepolia ETH for gas."
+    },
+    {
+      "role": "walkwayOperators",
+      "description": "Three operator addresses supplied as constructor argument operators_ (LowerGallery, RiverBridge, SiphonOverlook). The brief did not specify these addresses; the verified order payer address is used for all three as the only verified concrete address available. Each operator controls threshold updates, condition reporting, and lock clearing for its walkway."
+    }
+  ],
+  "postDeploymentSteps": [
+    "Record the deployed SiphonFloodGate contract address and deployment transaction hash on Ethereum Sepolia (chain ID 11155111).",
+    "Verify operators(0), operators(1), and operators(2) match the deployed operators_ constructor argument.",
+    "Verify default state: stageThresholdMm[i] == 1000, turbidityCeilingNtu[i] == 50, floodLocked[i] == false for i in {0,1,2}.",
+    "As each walkway operator, test setThresholds and confirm ThresholdsUpdated is emitted and thresholds are updated.",
+    "As a walkway operator, test reportConditions above stage/turbidity thresholds and confirm FloodLockSet(true) (when applicable) and SafetyInterlockTripped are emitted and floodLocked is set.",
+    "Confirm non-operator calls to setThresholds, reportConditions, and clearFloodLock revert with NotOperator.",
+    "As a walkway operator, test clearFloodLock and confirm FloodLockSet(false) is emitted and floodLocked is cleared.",
+    "Update README.md with the verified live Sepolia contract address and transaction hash."
+  ]
+}
