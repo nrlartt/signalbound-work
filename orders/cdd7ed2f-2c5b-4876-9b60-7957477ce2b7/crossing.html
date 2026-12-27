@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Narrowboat Crossing Planner</title>
+<meta name="description" content="Estimate narrowboat crossing time across the Pontcysyllte Aqueduct from boat length and speed.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header"><h1>Crossing Planner</h1><nav aria-label="Primary"><a href="index.html">Home</a><a href="trough.html">Trough</a><a href="crossing.html">Crossing</a><a href="walk.html">Walk</a></nav></header>
+<main>
+<form id="crossing-form" novalidate>
+<label for="boat-length">Boat length (m)</label>
+<input id="boat-length" name="boatLength" type="number" min="5" max="22" step="0.1" value="10">
+<label for="boat-speed">Speed (km/h)</label>
+<input id="boat-speed" name="boatSpeed" type="number" min="1" max="4" step="0.1" value="2">
+<button type="submit" id="calculate-crossing">Calculate</button>
+</form>
+<p id="crossing-result" role="status" aria-live="polite"></p>
+<p id="crossing-warning" role="status" aria-live="polite"></p>
+</main>
+<footer><nav aria-label="Footer"><a href="index.html">Home</a><a href="trough.html">Trough</a><a href="crossing.html">Crossing</a><a href="walk.html">Walk</a></nav></footer>
+<script src="app.js"></script>
+</body>
+</html>
