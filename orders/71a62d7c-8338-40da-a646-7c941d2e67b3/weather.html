@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Weather stop log for the carousel fairground ride.">
+<title>Weather Stops</title>
+<link rel="stylesheet" href="css/carousel-fair.css">
+</head>
+<body>
+<main>
+<h1>Weather Stops</h1>
+<form id="weather-form">
+<label for="weather-date">Date</label>
+<input id="weather-date" type="date">
+<label for="wind">Wind speed km/h</label>
+<input id="wind" type="number" min="0" max="120">
+<label for="reason">Reason</label>
+<input id="reason" type="text">
+<button type="submit">Record stop</button>
+</form>
+<p id="weather-message" role="status" aria-live="polite"></p>
+<ul id="weather-list"></ul>
+</main>
+<script src="js/fair-data.js"></script>
+<script src="app.js"></script>
+<script src="js/weather.js"></script>
+</body>
+</html>

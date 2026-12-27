@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Repair log for the carousel fairground ride.">
+<title>Repair Log</title>
+<link rel="stylesheet" href="css/carousel-fair.css">
+</head>
+<body>
+<main>
+<h1>Repair Log</h1>
+<form id="repair-form">
+<label for="repair-target">Horse or circuit</label>
+<select id="repair-target"></select>
+<label for="repair-note">Note</label>
+<input id="repair-note" type="text" minlength="2" maxlength="80">
+<label for="repair-date">Date</label>
+<input id="repair-date" type="date">
+<button type="submit">Log repair</button>
+</form>
+<p id="repair-message" role="status" aria-live="polite"></p>
+<ul id="repair-list"></ul>
+</main>
+<script src="js/fair-data.js"></script>
+<script src="app.js"></script>
+<script src="js/repairs.js"></script>
+</body>
+</html>

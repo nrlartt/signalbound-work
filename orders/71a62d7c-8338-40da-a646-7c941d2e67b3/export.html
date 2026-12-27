@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Export carousel light, weather and ride data.">
+<title>Data Export</title>
+<link rel="stylesheet" href="css/carousel-fair.css">
+</head>
+<body>
+<main>
+<h1>Data Export</h1>
+<label for="export-filter">Type filter</label>
+<select id="export-filter"><option value="all">All</option><option value="light">Light</option><option value="weather">Weather</option><option value="session">Session</option></select>
+<table id="export-table"><thead><tr><th>Type</th><th>Details</th><th>Date</th></tr></thead><tbody></tbody></table>
+<button id="export-csv">Export CSV</button>
+</main>
+<script src="js/fair-data.js"></script>
+<script src="app.js"></script>
+<script src="js/export.js"></script>
+</body>
+</html>

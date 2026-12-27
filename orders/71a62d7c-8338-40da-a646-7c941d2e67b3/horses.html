@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Horse register for the carousel fairground ride.">
+<title>Horse Register</title>
+<link rel="stylesheet" href="css/carousel-fair.css">
+</head>
+<body>
+<main>
+<h1>Horse Register</h1>
+<label for="horse-filter">Status filter</label>
+<select id="horse-filter"><option value="all">All</option><option value="Ready">Ready</option><option value="Repair">Repair</option><option value="Stored">Stored</option></select>
+<label for="horse-search">Search by name</label>
+<input id="horse-search" type="search">
+<ul id="horse-list"></ul>
+</main>
+<script src="js/fair-data.js"></script>
+<script src="app.js"></script>
+<script src="js/horses.js"></script>
+</body>
+</html>

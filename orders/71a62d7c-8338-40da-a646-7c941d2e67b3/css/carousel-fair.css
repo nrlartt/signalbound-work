@@ -1,0 +1,9 @@
+:root{--red:#DC2626;--gold:#CA8A04;--sky:#DBEAFE;--cream:#FEF3C7;--pole:#F8FAFC;--ink:#0F172A}
+body{font-family:system-ui,sans-serif;color:var(--ink);background:var(--sky);margin:0}
+main{max-width:900px;margin:0 auto;padding:1rem}
+a{color:var(--red)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.night{background:#0f172a;color:#f8fafc}
+@media (max-width:400px){main{padding:.5rem}table{font-size:.8rem}}
+button{background:var(--red);color:#fff;border:0;padding:.5rem 1rem;border-radius:.5rem}
+.card{background:var(--cream);padding:1rem;border-radius:.75rem;margin:.5rem 0}

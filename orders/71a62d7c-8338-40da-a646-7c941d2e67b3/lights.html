@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Light circuit log for the carousel fairground ride.">
+<title>Lights</title>
+<link rel="stylesheet" href="css/carousel-fair.css">
+</head>
+<body>
+<main>
+<h1>Lights</h1>
+<form id="light-form">
+<label for="circuit">Circuit</label>
+<select id="circuit"></select>
+<label for="bulbs">Bulbs out</label>
+<input id="bulbs" type="number" min="0" max="40">
+<label for="light-date">Date</label>
+<input id="light-date" type="date">
+<button type="submit">Record circuit</button>
+</form>
+<p id="light-message" role="status" aria-live="polite"></p>
+<ul id="light-list"></ul>
+</main>
+<script src="js/fair-data.js"></script>
+<script src="app.js"></script>
+<script src="js/lights.js"></script>
+</body>
+</html>
