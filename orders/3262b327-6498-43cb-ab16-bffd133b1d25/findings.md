@@ -1,0 +1,10 @@
+# Independent Verification — RadonCleanroomOracle
+
+NO-FINDINGS: all brief-required behaviours are present in src/RadonCleanroomOracle.sol and exercised by test/RadonCleanroomOracle.t.sol — steward-managed registry (registerMonitor/deactivateMonitor guarded by onlySteward), bounded reading submission with timestamps (submitReading rejects future timestamps via InvalidTimestamp), configurable staleness expiry (maxAgeSeconds via setMaxAge and isFresh), weighted median consensus requiring at least 4 fresh monitors (consensus reverts InsufficientFreshMonitors when n<4), and RadonExcursion event on safety-limit exceedance (testRadonExcursion). Recorded checks (forge build 0.8.24, 5/5 tests pass, replay pass) are consistent with the delivered source.
+
+OBSERVATION: src/RadonCleanroomOracle.sol defines onlySteward, registerMonitor, deactivateMonitor, setMaxAge, submitReading, isFresh, consensus, weightedMedianRadon, weightedMedianPressure (source: src/RadonCleanroomOracle.sol lines 40-170).
+OBSERVATION: test/RadonCleanroomOracle.t.sol contains 5 tests: testConsensus, testStaleRead, testUnauthorizedWrite, testUnsetFeed, testRadonExcursion (source: test/RadonCleanroomOracle.t.sol).
+OBSERVATION: foundry.toml pins solc_version = "0.8.24" matching the brief (source: foundry.toml).
+OBSERVATION: consensus() is non-view and emits ConsensusComputed and conditionally RadonExcursion (source: src/RadonCleanroomOracle.sol consensus function).
+INFERENCE: the recorded forge build/test results are plausible for this source because the contract compiles under 0.8.24 and the tests map 1:1 to the brief's behaviours (source: OBSERVATION lines above plus recorded step-1 checks).
+UNKNOWN: whether forge build and forge test actually pass on this exact source could not be executed in this verification step; only a static source reading was performed, so runtime/revert-selector and event-emission behaviour is inferred, not executed (source: no tool execution available in this step; recorded checks from step 1 were treated as verified facts).
