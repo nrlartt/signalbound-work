@@ -1,0 +1,17 @@
+:root{--cap:#7C4A2D;--cream:#F6F0E2;--moss:#3F6212;--mist:#BAE6FD;--stem:#E7E5E4;--ink:#1C1917;--focus:#1D4ED8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.5}
+main{max-width:760px;margin:0 auto;padding:1rem}
+h1,h2{color:var(--cap);line-height:1.2}
+section{background:#fff;border:1px solid var(--stem);border-radius:.75rem;padding:1rem;margin:1rem 0}
+label{display:block;margin:.75rem 0 .25rem;font-weight:700}
+input,select,button{font:inherit;padding:.55rem .7rem;border:1px solid var(--cap);border-radius:.5rem;background:#fff;color:var(--ink)}
+button{background:var(--moss);color:#fff;border-color:var(--moss);cursor:pointer}
+button:hover{filter:brightness(1.08)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+[role="status"]{min-height:1.5rem;margin:.75rem 0 0;color:var(--cap);font-weight:700}
+#fruiting-block{width:100%;max-width:240px;height:auto;display:block;margin:.75rem 0}
+#harvest-log{list-style:none;padding:0;margin:.75rem 0}
+#harvest-log li{display:flex;justify-content:space-between;gap:.75rem;align-items:center;padding:.65rem 0;border-bottom:1px solid var(--stem)}
+#harvest-log button{padding:.35rem .6rem}
+@media (max-width:399px){main{padding:.75rem}section{padding:.75rem}#harvest-log li{flex-direction:column;align-items:flex-start}input,select,button{width:100%}}

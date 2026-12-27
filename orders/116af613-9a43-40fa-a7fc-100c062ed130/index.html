@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An offline log for mushroom fruiting conditions, next flush estimates, and harvest weights stored in the browser.">
+<title>Sporebed Mushroom Fruiting &amp; Harvest Log</title>
+<link rel="stylesheet" href="css/sporebed.css">
+</head>
+<body>
+<main>
+<h1>Sporebed Mushroom Fruiting &amp; Harvest Log</h1>
+
+<section aria-labelledby="fruiting-heading">
+<h2 id="fruiting-heading">Fruiting check</h2>
+<label for="humidity">Humidity (%)</label>
+<input id="humidity" name="humidity" type="number" min="40" max="100" value="85">
+<label for="temperature">Temperature (C)</label>
+<input id="temperature" name="temperature" type="number" min="5" max="35" value="18">
+<button id="check-fruiting" type="button">Check fruiting</button>
+<p id="fruiting-result" role="status" aria-live="polite"></p>
+<svg id="fruiting-block" viewBox="0 0 240 120" aria-label="Fruiting block with mushrooms" role="img">
+<rect x="20" y="45" width="200" height="55" rx="8" fill="#E7E5E4"></rect>
+<circle cx="65" cy="42" r="16" fill="#F6F0E2"></circle>
+<rect x="61" y="42" width="8" height="20" fill="#E7E5E4"></rect>
+<circle cx="120" cy="34" r="20" fill="#F6F0E2"></circle>
+<rect x="115" y="34" width="10" height="24" fill="#E7E5E4"></rect>
+<circle cx="175" cy="40" r="15" fill="#F6F0E2"></circle>
+<rect x="171" y="40" width="8" height="18" fill="#E7E5E4"></rect>
+</svg>
+</section>
+
+<section aria-labelledby="flush-heading">
+<h2 id="flush-heading">Flush estimate</h2>
+<label for="days-since">Days since last harvest</label>
+<input id="days-since" name="days-since" type="number" min="0" max="30" value="4">
+<button id="estimate-flush" type="button">Estimate flush</button>
+<p id="flush-result" role="status" aria-live="polite"></p>
+</section>
+
+<section aria-labelledby="harvest-heading">
+<h2 id="harvest-heading">Harvest log</h2>
+<label for="block-name">Block name</label>
+<input id="block-name" name="block-name" type="text" minlength="2" maxlength="40">
+<label for="weight-grams">Weight (grams)</label>
+<input id="weight-grams" name="weight-grams" type="number" min="1" max="5000">
+<button id="save-harvest" type="button">Save harvest</button>
+<label for="sort-harvests">Sort by</label>
+<select id="sort-harvests" name="sort-harvests">
+<option value="date">Date</option>
+</select>
+<p>Total grams harvested: <span id="total-grams">0</span></p>
+<ul id="harvest-log" aria-label="Harvest log"></ul>
+<p id="harvest-status" role="status" aria-live="polite"></p>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
