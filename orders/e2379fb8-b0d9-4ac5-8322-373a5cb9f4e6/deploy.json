@@ -1,0 +1,26 @@
+{
+  "contract": "SluiceTideController",
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "constructorArguments": [
+    {
+      "name": "initialSalinityMinimumTenths",
+      "type": "uint256",
+      "value": "300"
+    }
+  ],
+  "accounts": [
+    {
+      "address": "0x9628BF1D2995D2BEffC856412d671042Ea48704e",
+      "role": "deployer and initial owner (payer)"
+    }
+  ],
+  "steps": [
+    "Sign and broadcast the deployment with the payer wallet.",
+    "Verify owner() equals 0x9628BF1D2995D2BEffC856412d671042Ea48704e.",
+    "Verify salinityMinimumTenths() equals 300.",
+    "Verify stormSurgeActive() is false.",
+    "Verify all three gates are initially closed.",
+    "Record the verified deployed address and broadcast transaction hash."
+  ]
+}
