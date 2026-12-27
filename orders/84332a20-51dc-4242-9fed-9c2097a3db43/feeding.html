@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Feeding station assignments with bird and station selection, capacity warnings, and persisted volunteer entries.">
+  <title>Feeding Stations - Aviary Nestbox Bird & Feeding Desk</title>
+  <link rel="stylesheet" href="css/aviary.css">
+</head>
+<body data-page="feeding">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header page">
+    <h1 class="site-title">Aviary Nestbox Bird & Feeding Desk</h1>
+    <nav aria-label="Primary">
+      <ul class="nav">
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="birds.html">Bird register</a></li>
+        <li><a href="feeding.html" aria-current="page">Feeding stations</a></li>
+        <li><a href="health.html">Health checks</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main" class="page">
+    <section class="card" aria-labelledby="feeding-heading">
+      <h2 id="feeding-heading">Feeding stations</h2>
+      <p class="muted">Assign birds to stations. Resting birds cannot be assigned, and full stations are flagged.</p>
+      <form id="feeding-form" class="form-row">
+        <label>Bird
+          <select id="feeding-bird" name="birdId" required aria-label="Bird to assign"></select>
+        </label>
+        <label>Station
+          <select id="feeding-station" name="stationId" required aria-label="Feeding station"></select>
+        </label>
+        <button type="submit" data-action="assign-station">Assign station</button>
+      </form>
+      <div id="feeding-status" class="status-region" role="status" aria-live="polite">Loading feeding assignments...</div>
+      <div id="feeding-list" class="grid" aria-live="polite"></div>
+    </section>
+  </main>
+  <script src="js/aviary-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

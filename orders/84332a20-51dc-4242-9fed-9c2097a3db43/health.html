@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Health checks with bird weight records, latest weights by bird and species, and CSV export for the offline aviary desk.">
+  <title>Health Checks - Aviary Nestbox Bird & Feeding Desk</title>
+  <link rel="stylesheet" href="css/aviary.css">
+</head>
+<body data-page="health">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header page">
+    <h1 class="site-title">Aviary Nestbox Bird & Feeding Desk</h1>
+    <nav aria-label="Primary">
+      <ul class="nav">
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="birds.html">Bird register</a></li>
+        <li><a href="feeding.html">Feeding stations</a></li>
+        <li><a href="health.html" aria-current="page">Health checks</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main" class="page">
+    <section class="card" aria-labelledby="health-heading">
+      <h2 id="health-heading">Health checks</h2>
+      <p class="muted">Record weights in grams, review the latest weight per bird, and export all checks as CSV.</p>
+      <form id="health-form" class="form-row">
+        <label>Bird
+          <select id="health-bird" name="birdId" required aria-label="Bird for health check"></select>
+        </label>
+        <label>Weight (grams)
+          <input id="health-weight" name="weightG" type="number" min="5" max="800" step="1" required aria-label="Weight in grams">
+        </label>
+        <label>Date
+          <input id="health-date" name="date" type="date" required aria-label="Check date">
+        </label>
+        <button type="submit" data-action="record-check">Record check</button>
+      </form>
+      <div id="health-status" class="status-region" role="status" aria-live="polite">Loading health checks...</div>
+      <div id="latest-weights" class="grid" aria-live="polite"></div>
+      <div id="checks-list" aria-live="polite"></div>
+      <div class="chart" aria-labelledby="chart-heading">
+        <h3 id="chart-heading">Latest weights by species</h3>
+        <svg class="svg-chart" viewBox="0 0 420 220" role="img" aria-label="Bar chart of latest bird weights by species">
+          <g id="weight-chart"></g>
+        </svg>
+      </div>
+      <button type="button" class="secondary" data-action="export-csv">Export CSV</button>
+    </section>
+  </main>
+  <script src="js/aviary-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

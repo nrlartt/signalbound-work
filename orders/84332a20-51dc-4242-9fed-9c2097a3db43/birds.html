@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bird register with species filters, name search, status updates, and bird cards for the offline aviary desk.">
+  <title>Bird Register - Aviary Nestbox Bird & Feeding Desk</title>
+  <link rel="stylesheet" href="css/aviary.css">
+</head>
+<body data-page="birds">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header page">
+    <h1 class="site-title">Aviary Nestbox Bird & Feeding Desk</h1>
+    <nav aria-label="Primary">
+      <ul class="nav">
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="birds.html" aria-current="page">Bird register</a></li>
+        <li><a href="feeding.html">Feeding stations</a></li>
+        <li><a href="health.html">Health checks</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main" class="page">
+    <section class="card" aria-labelledby="birds-heading">
+      <h2 id="birds-heading">Bird register</h2>
+      <p class="muted">Filter by species, search by name, and update a bird's status.</p>
+      <div class="form-row">
+        <label>Search by name
+          <input id="bird-search" type="search" data-search="birds" placeholder="Search birds" aria-label="Search birds by name">
+        </label>
+      </div>
+      <div id="species-filters" role="group" aria-label="Species filters">
+        <button class="chip active" type="button" data-action="filter-species" data-filter="all">All</button>
+        <button class="chip" type="button" data-action="filter-species" data-filter="Finch">Finch</button>
+        <button class="chip" type="button" data-action="filter-species" data-filter="Canary">Canary</button>
+        <button class="chip" type="button" data-action="filter-species" data-filter="Dove">Dove</button>
+        <button class="chip" type="button" data-action="filter-species" data-filter="Budgie">Budgie</button>
+      </div>
+      <div id="bird-status" class="status-region" role="status" aria-live="polite">Loading birds...</div>
+      <div id="birds-list" class="grid" aria-live="polite"></div>
+    </section>
+    <section class="card" aria-labelledby="status-heading">
+      <h2 id="status-heading">Update status</h2>
+      <form id="status-form" class="form-row">
+        <label>Bird
+          <select id="status-bird" name="birdId" required aria-label="Bird to update"></select>
+        </label>
+        <label>Status
+          <select id="status-value" name="status" required aria-label="New bird status">
+            <option value="Healthy">Healthy</option>
+            <option value="Watch">Watch</option>
+            <option value="Resting">Resting</option>
+          </select>
+        </label>
+        <button type="submit" data-action="update-status">Update status</button>
+      </form>
+    </section>
+  </main>
+  <script src="js/aviary-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
