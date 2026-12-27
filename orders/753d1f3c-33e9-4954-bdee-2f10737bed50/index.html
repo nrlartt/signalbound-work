@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Millrace Watermill Wheel & Stone Log records wheel readings, stone gaps, and flour batch yields offline.">
+<title>Millrace Watermill Wheel & Stone Log</title>
+<style>
+:root{--grey:#6B7280;--oak:#8B5E3C;--water:#1D4ED8;--flour:#F5E6C8;--moss:#3F6212;--white:#F8FAFC;--ink:#1F2937}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,serif;background:var(--white);color:var(--ink);line-height:1.5}
+.mr-shell{max-width:1100px;margin:0 auto;padding:1rem}
+.mr-nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.mr-nav button{border:2px solid var(--grey);background:var(--white);color:var(--ink);padding:.5rem .75rem;border-radius:.5rem;cursor:pointer}
+.mr-nav button.is-active,.mr-nav button[aria-current="page"]{background:var(--oak);color:#fff}
+.mr-section{padding:1rem 0}
+.mr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.mr-card{border:1px solid var(--grey);border-radius:.75rem;padding:1rem;background:#fff}
+.mr-card-title{margin:.25rem 0 .5rem;color:var(--oak)}
+.mr-badge{display:inline-block;padding:.15rem .5rem;border-radius:999px;background:var(--flour);color:var(--ink);font-size:.85rem}
+.mr-dl div{display:flex;justify-content:space-between;gap:.5rem}
+.mr-form{display:grid;gap:.75rem;max-width:560px;margin:1rem 0}
+.mr-form label{display:grid;gap:.25rem;font-weight:600}
+.mr-form input,.mr-form select{padding:.5rem;border:1px solid var(--grey);border-radius:.5rem;font:inherit}
+.mr-btn{padding:.55rem .85rem;border:0;border-radius:.5rem;background:var(--water);color:#fff;cursor:pointer;font:inherit}
+.mr-btn-secondary{background:var(--grey)}
+.mr-btn-small{padding:.35rem .6rem;font-size:.85rem}
+.mr-status{min-height:1.25rem;padding:.5rem;border-radius:.5rem;background:var(--flour)}
+.mr-status-error{background:#fee2e2;color:#991b1b}
+.mr-status-ok{background:#dcfce7;color:#166534}
+.mr-empty{color:var(--grey);font-style:italic}
+.mr-reading-list,.mr-gap-list{list-style:none;padding:0;margin:0;display:grid;gap:.75rem}
+.mr-reading-item,.mr-gap-item{display:flex;justify-content:space-between;gap:1rem;align-items:center;border:1px solid #d1d5db;border-radius:.75rem;padding:.75rem;background:#fff}
+.mr-reading-meta,.mr-gap-meta{display:block;color:var(--grey);font-size:.9rem}
+.mr-speed-value{font-weight:700;color:var(--water)}
+.mr-gap-label{padding:.2rem .5rem;border-radius:.4rem;font-size:.85rem}
+.mr-label-fine{background:#dcfce7;color:#166534}
+.mr-label-coarse{background:#fee2e2;color:#991b1b}
+.mr-label-standard{background:var(--flour);color:var(--ink)}
+.mr-table-wrap{overflow-x:auto}
+.mr-table{width:100%;border-collapse:collapse;background:#fff}
+.mr-table th,.mr-table td{border:1px solid #d1d5db;padding:.5rem;text-align:left}
+.mr-table th{background:var(--flour)}
+.mr-waterwheel{width:100%;max-width:320px;height:auto}
+:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+@media (max-width:400px){.mr-shell{padding:.5rem}.mr-nav button{width:100%}.mr-reading-item,.mr-gap-item{flex-direction:column;align-items:flex-start}.mr-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="overview">
+<main class="mr-shell">
+<nav class="mr-nav" aria-label="Mill sections">
+<button type="button" data-nav="overview" class="is-active" aria-current="page">Overview</button>
+<button type="button" data-nav="wheels">Wheel readings</button>
+<button type="button" data-nav="stones">Stone settings</button>
+<button type="button" data-nav="batches">Flour batches</button>
+</nav>
+<section data-section="overview">
+<h1>Millrace Watermill Wheel & Stone Log</h1>
+<p>Our heritage mill keeps a working watermill, with a waterwheel, millstones and grain bins. Volunteers record wheel speed, stone gap and flour output.</p>
+<div class="mr-grid">
+<article class="mr-card"><h2>Wheels recorded</h2><p id="stat-wheels">0</p></article>
+<article class="mr-card"><h2>Batches milled</h2><p id="stat-batches">0</p></article>
+<article class="mr-card"><h2>Flour yield</h2><p id="stat-yield">0%</p></article>
+</div>
+<svg id="waterwheel-svg" class="mr-waterwheel" viewBox="0 0 200 200" role="img" aria-labelledby="wheel-title"><title id="wheel-title">Waterwheel beside a millrace</title><circle cx="100" cy="100" r="78" fill="none" stroke="#6B7280" stroke-width="8"/><circle cx="100" cy="100" r="18" fill="#8B5E3C"/><g stroke="#1D4ED8" stroke-width="4"><line x1="100" y1="22" x2="100" y2="58"/><line x1="100" y1="142" x2="100" y2="178"/><line x1="22" y1="100" x2="58" y2="100"/><line x1="142" y1="100" x2="178" y2="100"/></g><rect x="0" y="150" width="200" height="20" fill="#1D4ED8" opacity=".35"/></svg>
+</section>
+<section data-section="wheels" hidden>
+<h2>Wheel readings</h2>
+<div id="wheel-filters">
+<button type="button" data-filter-type="All" class="mr-btn mr-btn-secondary is-active" aria-pressed="true">All</button>
+<button type="button" data-filter-type="Overshot" class="mr-btn mr-btn-secondary" aria-pressed="false">Overshot</button>
+<button type="button" data-filter-type="Breast" class="mr-btn mr-btn-secondary" aria-pressed="false">Breast</button>
+<button type="button" data-filter-type="Undershot" class="mr-btn mr-btn-secondary" aria-pressed="false">Undershot</button>
+</div>
+<div id="wheel-cards" class="mr-grid"></div>
+<form id="wheel-form" class="mr-form">
+<label>Wheel<select id="wheel-select"></select></label>
+<label>Revolutions per minute<input id="rpm-input" type="number" min="0" max="40" step="0.1"></label>
+<label>Water level<input id="water-level-input" type="text"></label>
+<button type="submit" class="mr-btn">Record reading</button>
+</form>
+<p id="wheel-status" class="mr-status" role="status" aria-live="polite"></p>
+<div id="wheel-readings"></div>
+</section>
+<section data-section="stones" hidden>
+<h2>Stone settings</h2>
+<div id="stone-cards" class="mr-grid"></div>
+<form id="stone-form" class="mr-form">
+<label>Stone<select id="stone-select"></select></label>
+<label>Gap (mm)<input id="gap-input" type="number" min="0.1" max="5" step="0.1"></label>
+<label>Date<input id="gap-date-input" type="date"></label>
+<button type="submit" class="mr-btn">Set gap</button>
+</form>
+<p id="stone-status" class="mr-status" role="status" aria-live="polite"></p>
+<div id="stone-gaps"></div>
+</section>
+<section data-section="batches" hidden>
+<h2>Flour batches</h2>
+<form id="batch-form" class="mr-form">
+<label>Stone<select id="batch-stone-select"></select></label>
+<label>Grain<select id="grain-select"><option>Wheat</option><option>Rye</option><option>Barley</option></select></label>
+<label>Kg in<input id="kg-in-input" type="number" min="0.1" max="500" step="0.1"></label>
+<label>Kg out<input id="kg-out-input" type="number" min="0.1" max="500" step="0.1"></label>
+<button type="submit" class="mr-btn">Add batch</button>
+</form>
+<p id="batch-status" class="mr-status" role="status" aria-live="polite"></p>
+<div id="batch-list"></div>
+<div id="grain-yield-chart"></div>
+<button type="button" id="export-csv" class="mr-btn">Export CSV</button>
+</section>
+</main>
+<script>
+window.MillData = { wheels: [{id:'w1',name:'Breast Wheel',type:'Breast',diameterM:4.2,buckets:48},{id:'w2',name:'High Overshot Wheel',type:'Overshot',diameterM:3.6,buckets:36},{id:'w3',name:'Millrace Undershot',type:'Undershot',diameterM:2.8,buckets:24}], stones: [{id:'s1',name:'French Burr Runner',pair:'Runner',diameterCm:122,dress:'Harrow Pattern'},{id:'s2',name:'French Burr Bed',pair:'Bed',diameterCm:122,dress:'Harrow Pattern'},{id:'s3',name:'Derbyshire Peak Runner',pair:'Runner',diameterCm:107,dress:'Sickle Dress'},{id:'s4',name:'Derbyshire Peak Bed',pair:'Bed',diameterCm:107,dress:'Sickle Dress'}], batches: [{id:'b1',stoneId:'s1',grain:'Wheat',kgIn:50,kgOut:38.5,date:'2026-03-02'},{id:'b2',stoneId:'s3',grain:'Rye',kgIn:40,kgOut:29.2,date:'2026-03-05'},{id:'b3',stoneId:'s1',grain:'Wheat',kgIn:60,kgOut:46.8,date:'2026-03-09'},{id:'b4',stoneId:'s3',grain:'Barley',kgIn:35,kgOut:24.5,date:'2026-03-12'},{id:'b5',stoneId:'s1',grain:'Rye',kgIn:45,kgOut:33.3,date:'2026-03-16'},{id:'b6',stoneId:'s3',grain:'Wheat',kgIn:55,kgOut:42.9,date:'2026-03-20'},{id:'b7',stoneId:'s1',grain:'Barley',kgIn:30,kgOut:21.6,date:'2026-03-24'},{id:'b8',stoneId:'s3',grain:'Rye',kgIn:48,kgOut:35.5,date:'2026-03-28'}] };
+</script>
+<script>
+(function(){'use strict';
+var STORAGE_KEYS={wheel:'millrace.wheel',gaps:'millrace.gaps',batches:'millrace.batches'};
+var defaultData={wheels:[{id:'w1',name:'Breast Wheel',type:'Breast',diameterM:4.2,buckets:48},{id:'w2',name:'High Overshot Wheel',type:'Overshot',diameterM:3.6,buckets:36},{id:'w3',name:'Millrace Undershot',type:'Undershot',diameterM:2.8,buckets:24}],stones:[{id:'s1',name:'French Burr Runner',pair:'Runner',diameterCm:122,dress:'Harrow Pattern'},{id:'s2',name:'French Burr Bed',pair:'Bed',diameterCm:122,dress:'Harrow Pattern'},{id:'s3',name:'Derbyshire Peak Runner',pair:'Runner',diameterCm:107,dress:'Sickle Dress'},{id:'s4',name:'Derbyshire Peak Bed',pair:'Bed',diameterCm:107,dress:'Sickle Dress'}],batches:[{id:'b1',stoneId:'s1',grain:'Wheat',kgIn:50,kgOut:38.5,date:'2026-03-02'},{id:'b2',stoneId:'s3',grain:'Rye',kgIn:40,kgOut:29.2,date:'2026-03-05'},{id:'b3',stoneId:'s1',grain:'Wheat',kgIn:60,kgOut:46.8,date:'2026-03-09'},{id:'b4',stoneId:'s3',grain:'Barley',kgIn:35,kgOut:24.5,date:'2026-03-12'},{id:'b5',stoneId:'s1',grain:'Rye',kgIn:45,kgOut:33.3,date:'2026-03-16'},{id:'b6',stoneId:'s3',grain:'Wheat',kgIn:55,kgOut:42.9,date:'2026-03-20'},{id:'b7',stoneId:'s1',grain:'Barley',kgIn:30,kgOut:21.6,date:'2026-03-24'},{id:'b8',stoneId:'s3',grain:'Rye',kgIn:48,kgOut:35.5,date:'2026-03-28'}]};
+var source=(typeof window!=='undefined'&&window.MillData&&typeof window.MillData==='object')?window.MillData:null;
+var data={wheels:Array.isArray(source&&source.wheels)?source.wheels.slice():defaultData.wheels.slice(),stones:Array.isArray(source&&source.stones)?source.stones.slice():defaultData.stones.slice(),batches:Array.isArray(source&&source.batches)?source.batches.slice():defaultData.batches.slice()};
+function hasStorage(){try{var k='__millrace_test__';localStorage.setItem(k,'1');localStorage.removeItem(k);return true;}catch(e){return false;}}
+var memoryStore={};
+var storage={available:function(){return hasStorage();},load:function(key,fallback){try{var raw=localStorage.getItem(key);if(raw===null||raw==='')return Object.prototype.hasOwnProperty.call(memoryStore,key)?memoryStore[key]:fallback;var parsed=JSON.parse(raw);var val=parsed===null?fallback:parsed;memoryStore[key]=val;return val;}catch(e){return Object.prototype.hasOwnProperty.call(memoryStore,key)?memoryStore[key]:fallback;}},save:function(key,value){try{localStorage.setItem(key,JSON.stringify(value));memoryStore[key]=value;return true;}catch(e){memoryStore[key]=value;return false;}},remove:function(key){try{localStorage.removeItem(key);delete memoryStore[key];return true;}catch(e){delete memoryStore[key];return false;}}};
+function toNumber(v){if(v===null||v===undefined||v==='')return NaN;var n=Number(v);return isFinite(n)?n:NaN;}
+function round(v,d){var f=Math.pow(10,d);return Math.round(v*f)/f;}
+function tipSpeedMps(rpm,diameterM){var r=toNumber(rpm),d=toNumber(diameterM);if(!isFinite(r)||!isFinite(d)||d<0)return 0;return (r*Math.PI*d)/60;}
+function yieldPercent(kgOut,kgIn){var o=toNumber(kgOut),i=toNumber(kgIn);if(!isFinite(o)||!isFinite(i)||i===0)return 0;return (o/i)*100;}
+function gapLabel(g){var n=toNumber(g);if(n<0.5)return 'Fine';if(n>2)return 'Coarse';return 'Standard';}
+function validateRpm(v){var n=toNumber(v);if(!isFinite(n)||n<0||n>40)return{ok:false,error:'Enter 0 to 40 rpm.'};return{ok:true,value:n};}
+function validateGapMm(v){var n=toNumber(v);if(!isFinite(n)||n<0.1||n>5)return{ok:false,error:'Enter 0.1 to 5 mm.'};return{ok:true,value:n};}
+function validateKg(v){var n=toNumber(v);if(!isFinite(n)||n<0.1||n>500)return{ok:false,error:'Enter 0.1 to 500 kg.'};return{ok:true,value:n};}
+var calc={tipSpeedMps:tipSpeedMps,yieldPercent:yieldPercent,gapLabel:gapLabel,validateRpm:validateRpm,validateGapMm:validateGapMm,validateKg:validateKg};
+function byId(doc,id){return doc.getElementById(id);}
+function qsa(doc,s){return Array.prototype.slice.call(doc.querySelectorAll(s));}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function uid(p){return p+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);}
+function getWheelById(id){for(var i=0;i<data.wheels.length;i++)if(data.wheels[i].id===id)return data.wheels[i];return null;}
+function getStoneById(id){for(var i=0;i<data.stones.length;i++)if(data.stones[i].id===id)return data.stones[i];return null;}
+function loadReadings(){var l=storage.load(STORAGE_KEYS.wheel,[]);return Array.isArray(l)?l:[];}
+function saveReadings(l){return storage.save(STORAGE_KEYS.wheel,l);}
+function loadGaps(){var l=storage.load(STORAGE_KEYS.gaps,[]);return Array.isArray(l)?l:[];}
+function saveGaps(l){return storage.save(STORAGE_KEYS.gaps,l);}
+function loadUserBatches(){var l=storage.load(STORAGE_KEYS.batches,[]);return Array.isArray(l)?l:[];}
+function saveUserBatches(l){return storage.save(STORAGE_KEYS.batches,l);}
+function allBatches(){return data.batches.concat(loadUserBatches());}
+function setStatus(doc,id,msg,isError){var el=byId(doc,id);if(!el)return;el.textContent=msg||'';el.className=isError?'mr-status mr-status-error':'mr-status mr-status-ok';}
+function formatNumber(v,d){var n=toNumber(v);if(!isFinite(n))return '0';return String(round(n,d));}
+function formatPercent(v){return formatNumber(v,1)+'%';}
+function renderOverview(doc){var ws=byId(doc,'stat-wheels'),bs=byId(doc,'stat-batches'),ys=byId(doc,'stat-yield');var readings=loadReadings(),batches=allBatches(),ti=0,to=0;for(var i=0;i<batches.length;i++){ti+=toNumber(batches[i].kgIn);to+=toNumber(batches[i].kgOut);}var ay=ti>0?calc.yieldPercent(to,ti):0;if(ws)ws.textContent=String(readings.length);if(bs)bs.textContent=String(batches.length);if(ys)ys.textContent=formatPercent(ay);}
+function ensureWheelSelect(doc){var s=byId(doc,'wheel-select');if(!s||s.tagName.toLowerCase()!=='select'||(s.options&&s.options.length>0))return;var h='';for(var i=0;i<data.wheels.length;i++){var w=data.wheels[i];h+='<option value="'+esc(w.id)+'">'+esc(w.name)+'</option>';}s.innerHTML=h;}
+function renderWheelCards(doc,filterType){var c=byId(doc,'wheel-cards');if(!c)return;var items=[];for(var i=0;i<data.wheels.length;i++)if(!filterType||filterType==='All'||data.wheels[i].type===filterType)items.push(data.wheels[i]);if(!items.length){c.innerHTML='<p class="mr-empty">No wheels match this filter.</p>';return;}var h='';for(var j=0;j<items.length;j++){var w=items[j];h+='<article class="mr-card mr-wheel-card" data-wheel-id="'+esc(w.id)+'"><h3 class="mr-card-title">'+esc(w.name)+'</h3><p class="mr-card-meta"><span class="mr-badge">'+esc(w.type)+'</span></p><dl class="mr-dl"><div><dt>Diameter</dt><dd>'+esc(formatNumber(w.diameterM,2))+' m</dd></div><div><dt>Buckets</dt><dd>'+esc(String(w.buckets))+'</dd></div></dl></article>';}c.innerHTML=h;}
+function renderReadings(doc){var l=byId(doc,'wheel-readings');if(!l)return;var readings=loadReadings();if(!readings.length){l.innerHTML='<p class="mr-empty">No readings recorded yet. Add the first wheel reading to track tip speed.</p>';return;}var h='<ul class="mr-reading-list">';for(var i=readings.length-1;i>=0;i--){var r=readings[i],w=getWheelById(r.wheelId),name=w?w.name:'Unknown wheel',diam=w?w.diameterM:0,speed=calc.tipSpeedMps(r.rpm,diam);h+='<li class="mr-reading-item"><div class="mr-reading-main"><strong class="mr-reading-name">'+esc(name)+'</strong><span class="mr-reading-meta">'+esc(formatNumber(r.rpm,2))+' rpm · Water level: '+esc(String(r.waterLevel||'Not set'))+'</span></div><div class="mr-reading-speed"><span class="mr-speed-label">Tip speed</span><span class="mr-speed-value">'+esc(formatNumber(speed,2))+' m/s</span></div></li>';}h+='</ul>';l.innerHTML=h;}
+function renderWheels(doc,filterType){ensureWheelSelect(doc);renderWheelCards(doc,filterType||'All');renderReadings(doc);}
+function ensureStoneSelect(doc,id){var s=byId(doc,id);if(!s||s.tagName.toLowerCase()!=='select'||(s.options&&s.options.length>0))return;var h='';for(var i=0;i<data.stones.length;i++){var st=data.stones[i];h+='<option value="'+esc(st.id)+'">'+esc(st.name)+' ('+esc(st.pair)+')</option>';}s.innerHTML=h;}
+function renderStoneCards(doc){var c=byId(doc,'stone-cards');if(!c)return;if(!data.stones.length){c.innerHTML='<p class="mr-empty">No stones available.</p>';return;}var h='';for(var i=0;i<data.stones.length;i++){var s=data.stones[i];h+='<article class="mr-card mr-stone-card"><h3 class="mr-card-title">'+esc(s.name)+'</h3><p class="mr-card-meta"><span class="mr-badge">'+esc(s.pair)+'</span></p><dl class="mr-dl"><div><dt>Diameter</dt><dd>'+esc(formatNumber(s.diameterCm,0))+' cm</dd></div><div><dt>Dress</dt><dd>'+esc(s.dress)+'</dd></div></dl></article>';}c.innerHTML=h;}
+function renderGaps(doc){var l=byId(doc,'stone-gaps');if(!l)return;var gaps=loadGaps();if(!gaps.length){l.innerHTML='<p class="mr-empty">No gap settings saved yet. Record a stone gap to guide the next grind.</p>';return;}var h='<ul class="mr-gap-list">';for(var i=gaps.length-1;i>=0;i--){var g=gaps[i],st=getStoneById(g.stoneId),name=st?st.name:'Unknown stone',label=calc.gapLabel(g.gapMm),cls=label==='Fine'?'mr-label-fine':(label==='Coarse'?'mr-label-coarse':'mr-label-standard');h+='<li class="mr-gap-item" data-gap-id="'+esc(String(g.id))+'"><div class="mr-gap-main"><strong class="mr-gap-name">'+esc(name)+'</strong><span class="mr-gap-meta">'+esc(formatNumber(g.gapMm,2))+' mm · '+esc(g.date||'No date')+'</span></div><div class="mr-gap-actions"><span class="mr-gap-label '+cls+'">'+esc(label)+'</span><button type="button" class="mr-btn mr-btn-secondary mr-btn-small" data-action="delete-gap" data-id="'+esc(String(g.id))+'">Delete</button></div></li>';}h+='</ul>';l.innerHTML=h;}
+function renderStones(doc){ensureStoneSelect(doc,'stone-select');ensureStoneSelect(doc,'batch-stone-select');renderStoneCards(doc);renderGaps(doc);}
+function renderBatchTable(doc){var c=byId(doc,'batch-list');if(!c)return;var batches=allBatches();if(!batches.length){c.innerHTML='<p class="mr-empty">No flour batches yet. Add a batch to see yield and the grain chart.</p>';return;}var h='<div class="mr-table-wrap"><table class="mr-table"><thead><tr><th scope="col">Date</th><th scope="col">Stone</th><th scope="col">Grain</th><th scope="col">Kg in</th><th scope="col">Kg out</th><th scope="col">Yield</th></tr></thead><tbody>';for(var i=batches.length-1;i>=0;i--){var b=batches[i],st=getStoneById(b.stoneId),name=st?st.name:'Stone',y=calc.yieldPercent(b.kgOut,b.kgIn);h+='<tr><td>'+esc(b.date||'')+'</td><td>'+esc(name)+'</td><td>'+esc(b.grain||'')+'</td><td>'+esc(formatNumber(b.kgIn,2))+'</td><td>'+esc(formatNumber(b.kgOut,2))+'</td><td>'+esc(formatPercent(y))+'</td></tr>';}h+='</tbody></table></div>';c.innerHTML=h;}
+function computeYieldByGrain(batches){var grains=['Wheat','Rye','Barley'],result=[];for(var i=0;i<grains.length;i++){var grain=grains[i],ti=0,to=0;for(var j=0;j<batches.length;j++)if(batches[j].grain===grain){ti+=toNumber(batches[j].kgIn);to+=toNumber(batches[j].kgOut);}var pct=ti>0?calc.yieldPercent(to,ti):0;result.push({grain:grain,yieldPct:pct,countIn:ti});}return result;}
+function renderYieldChart(doc){var svg=byId(doc,'grain-yield-chart');if(!svg)return;var batches=allBatches(),stats=computeYieldByGrain(batches),width=520,height=280,pad={top:20,right:20,bottom:40,left:48},cw=width-pad.left-pad.right,ch=height-pad.top-pad.bottom,maxY=100;for(var m=0;m<stats.length;m++)if(stats[m].yieldPct>maxY)maxY=Math.ceil(stats[m].yieldPct/10)*10;if(maxY<100)maxY=100;var barGap=28,barWidth=(cw-barGap*(stats.length+1))/stats.length;if(barWidth<30)barWidth=30;var colors={Wheat:'#8B5E3C',Rye:'#6B7280',Barley:'#3F6212'},parts=[];parts.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+width+' '+height+'" role="img" aria-labelledby="grain-yield-title grain-yield-desc">');parts.push('<title id="grain-yield-title">Flour yield by grain</title>');parts.push('<desc id="grain-yield-desc">Bar chart showing average yield percent for Wheat, Rye, and Barley batches.</desc>');parts.push('<rect x="0" y="0" width="'+width+'" height="'+height+'" fill="#F8FAFC" rx="8" />');for(var g=0;g<=4;g++){var gv=(maxY/4)*g,gy=pad.top+ch-(gv/maxY)*ch;parts.push('<line x1="'+pad.left+'" y1="'+gy.toFixed(1)+'" x2="'+(width-pad.right)+'" y2="'+gy.toFixed(1)+'" stroke="#D1D5DB" stroke-width="1" />');parts.push('<text x="'+(pad.left-8)+'" y="'+(gy+4).toFixed(1)+'" text-anchor="end" font-size="11" fill="#1F2937">'+Math.round(gv)+'%</text>');}for(var i=0;i<stats.length;i++){var s=stats[i],x=pad.left+barGap+i*(barWidth+barGap),barH=(s.yieldPct/maxY)*ch,y=pad.top+ch-barH,color=colors[s.grain]||'#1D4ED8';parts.push('<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+barWidth.toFixed(1)+'" height="'+Math.max(0,barH).toFixed(1)+'" fill="'+color+'" rx="4"><title>'+esc(s.grain)+': '+esc(formatPercent(s.yieldPct))+'</title></rect>');parts.push('<text x="'+(x+barWidth/2).toFixed(1)+'" y="'+(height-12)+'" text-anchor="middle" font-size="12" fill="#1F2937">'+esc(s.grain)+'</text>');var ly=y-6;if(ly<pad.top+12)ly=y+14;parts.push('<text x="'+(x+barWidth/2).toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="middle" font-size="11" fill="#1F2937">'+esc(formatPercent(s.yieldPct))+'</text>');}parts.push('</svg>');svg.innerHTML=parts.join('');}
+function renderBatches(doc){ensureStoneSelect(doc,'batch-stone-select');renderBatchTable(doc);renderYieldChart(doc);}
+function csvEscape(v){var s=String(v==null?'':v);if(s.indexOf(',')!==-1||s.indexOf('"')!==-1||s.indexOf('\n')!==-1)return '"'+s.replace(/"/g,'""')+'"';return s;}
+function buildBatchesCsv(doc){var batches=allBatches(),lines=['Date,Stone,Grain,Kg In,Kg Out,Yield Percent'];for(var i=0;i<batches.length;i++){var b=batches[i],st=getStoneById(b.stoneId),name=st?st.name:'Stone',y=calc.yieldPercent(b.kgOut,b.kgIn);lines.push([csvEscape(b.date||''),csvEscape(name),csvEscape(b.grain||''),csvEscape(formatNumber(b.kgIn,2)),csvEscape(formatNumber(b.kgOut,2)),csvEscape(formatNumber(y,2))].join(','));}return lines.join('\n');}
+function exportBatchesCsv(doc){var csv=buildBatchesCsv(doc),filename='millrace-batches.csv';try{var blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url='';if(typeof URL!=='undefined'&&URL.createObjectURL)url=URL.createObjectURL(blob);if(url){var link=doc.createElement('a');link.setAttribute('href',url);link.setAttribute('download',filename);link.style.display='none';var body=doc.body||doc.documentElement;if(body)body.appendChild(link);link.click();if(link.parentNode)link.parentNode.removeChild(link);if(URL.revokeObjectURL)URL.revokeObjectURL(url);setStatus(doc,'batch-status','CSV export ready: '+filename+'.',false);return csv;}}catch(e){}try{var dataUrl='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);var link2=doc.createElement('a');link2.setAttribute('href',dataUrl);link2.setAttribute('download',filename);link2.style.display='none';var body2=doc.body||doc.documentElement;if(body2)body2.appendChild(link2);link2.click();if(link2.parentNode)link2.parentNode.removeChild(link2);setStatus(doc,'batch-status','CSV export ready: '+filename+'.',false);return csv;}catch(e2){setStatus(doc,'batch-status','CSV export could not start in this browser. You can copy the table data instead.',true);return csv;}}
+function getActiveFilter(doc){var a=doc.querySelector('[data-filter-type].is-active');if(a)return a.getAttribute('data-filter-type')||'All';return 'All';}
+function setActiveFilter(doc,type){var chips=qsa(doc,'[data-filter-type]');for(var i=0;i<chips.length;i++){var chip=chips[i],ct=chip.getAttribute('data-filter-type')||'All',ia=ct===type;if(chip.classList&&chip.classList.toggle)chip.classList.toggle('is-active',ia);else if(ia)chip.className=(chip.className||'')+' is-active';chip.setAttribute('aria-pressed',ia?'true':'false');}}
+function showSection(doc,name){var sections=qsa(doc,'[data-section]');if(!sections.length)return;var found=false;for(var i=0;i<sections.length;i++)if(sections[i].getAttribute('data-section')===name){found=true;break;}var target=found?name:(sections[0].getAttribute('data-section')||'overview');for(var j=0;j<sections.length;j++){var sec=sections[j],it=sec.getAttribute('data-section')===target;sec.hidden=!it;sec.setAttribute('aria-hidden',it?'false':'true');}var nav=qsa(doc,'[data-nav]');for(var k=0;k<nav.length;k++){var n=nav[k],inav=n.getAttribute('data-nav')===target;if(n.classList&&n.classList.toggle)n.classList.toggle('is-active',inav);if(inav)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current');}}
+function handleNavClick(doc,event){var t=event.target;if(!t||!t.closest)return;var nav=t.closest('[data-nav]');if(!nav)return;var name=nav.getAttribute('data-nav');if(!name)return;event.preventDefault();showSection(doc,name);if(name==='overview')renderOverview(doc);if(name==='wheels')renderWheels(doc,getActiveFilter(doc));if(name==='stones')renderStones(doc);if(name==='batches')renderBatches(doc);}
+function handleWheelFormSubmit(doc,event){event.preventDefault();var form=byId(doc,'wheel-form');if(!form)return;var ws=byId(doc,'wheel-select'),ri=byId(doc,'rpm-input'),wi=byId(doc,'water-level-input');var wheelId=ws?ws.value:'',rpmRaw=ri?ri.value:'',waterLevel=wi?wi.value:'';var rpmCheck=calc.validateRpm(rpmRaw);if(!wheelId||!getWheelById(wheelId)){setStatus(doc,'wheel-status','Select a wheel before saving a reading.',true);if(ws&&ws.focus)ws.focus();return;}if(!rpmCheck.ok){setStatus(doc,'wheel-status',rpmCheck.error,true);if(ri&&ri.focus)ri.focus();return;}var readings=loadReadings();readings.push({id:uid('reading'),wheelId:wheelId,rpm:rpmCheck.value,waterLevel:waterLevel||'Not recorded',createdAt:new Date().toISOString()});var saved=saveReadings(readings);renderReadings(doc);renderOverview(doc);if(ri)ri.value='';if(wi)wi.value='';if(saved)setStatus(doc,'wheel-status','Wheel reading saved.',false);else setStatus(doc,'wheel-status','Reading added for this session, but browser storage is unavailable so it will not persist.',true);}
+function handleStoneFormSubmit(doc,event){event.preventDefault();var ss=byId(doc,'stone-select'),gi=byId(doc,'gap-input'),di=byId(doc,'gap-date-input');var stoneId=ss?ss.value:'',gapRaw=gi?gi.value:'',dateValue=di?di.value:'';var gapCheck=calc.validateGapMm(gapRaw);if(!stoneId||!getStoneById(stoneId)){setStatus(doc,'stone-status','Select a stone before saving a gap setting.',true);if(ss&&ss.focus)ss.focus();return;}if(!gapCheck.ok){setStatus(doc,'stone-status',gapCheck.error,true);if(gi&&gi.focus)gi.focus();return;}if(!dateValue){setStatus(doc,'stone-status','Choose a date for the gap setting.',true);if(di&&di.focus)di.focus();return;}var gaps=loadGaps();gaps.push({id:uid('gap'),stoneId:stoneId,gapMm:gapCheck.value,date:dateValue});var saved=saveGaps(gaps);renderGaps(doc);if(gi)gi.value='';if(di)di.value='';if(saved)setStatus(doc,'stone-status','Stone gap saved.',false);else setStatus(doc,'stone-status','Gap added for this session, but browser storage is unavailable so it will not persist.',true);}
+function handleGapListClick(doc,event){var t=event.target;if(!t||!t.closest)return;var btn=t.closest('[data-action="delete-gap"]');if(!btn)return;var id=btn.getAttribute('data-id');if(!id)return;var gaps=loadGaps(),next=[],removed=false;for(var i=0;i<gaps.length;i++){if(String(gaps[i].id)===String(id))removed=true;else next.push(gaps[i]);}if(!removed){setStatus(doc,'stone-status','That gap setting could not be found.',true);return;}var saved=saveGaps(next);renderGaps(doc);if(saved)setStatus(doc,'stone-status','Gap setting deleted.',false);else setStatus(doc,'stone-status','Gap removed for this session, but browser storage is unavailable so the change will not persist.',true);}
+function handleBatchFormSubmit(doc,event){event.preventDefault();var ss=byId(doc,'batch-stone-select'),gs=byId(doc,'grain-select'),ki=byId(doc,'kg-in-input'),ko=byId(doc,'kg-out-input');var stoneId=ss?ss.value:'',grain=gs?gs.value:'',kgInRaw=ki?ki.value:'',kgOutRaw=ko?ko.value:'';var kgInCheck=calc.validateKg(kgInRaw),kgOutCheck=calc.validateKg(kgOutRaw);if(!stoneId||!getStoneById(stoneId)){setStatus(doc,'batch-status','Select a stone for the batch.',true);if(ss&&ss.focus)ss.focus();return;}if(grain!=='Wheat'&&grain!=='Rye'&&grain!=='Barley'){setStatus(doc,'batch-status','Choose Wheat, Rye, or Barley.',true);if(gs&&gs.focus)gs.focus();return;}if(!kgInCheck.ok){setStatus(doc,'batch-status','Kg in: '+kgInCheck.error,true);if(ki&&ki.focus)ki.focus();return;}if(!kgOutCheck.ok){setStatus(doc,'batch-status','Kg out: '+kgOutCheck.error,true);if(ko&&ko.focus)ko.focus();return;}if(kgOutCheck.value>kgInCheck.value){setStatus(doc,'batch-status','Kg out cannot be greater than kg in.',true);if(ko&&ko.focus)ko.focus();return;}var batches=loadUserBatches(),today=new Date(),dateStr=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');batches.push({id:uid('batch'),stoneId:stoneId,grain:grain,kgIn:kgInCheck.value,kgOut:kgOutCheck.value,date:dateStr});var saved=saveUserBatches(batches);renderBatches(doc);renderOverview(doc);if(ki)ki.value='';if(ko)ko.value='';if(saved)setStatus(doc,'batch-status','Batch saved. Yield: '+formatPercent(calc.yieldPercent(kgOutCheck.value,kgInCheck.value))+'.',false);else setStatus(doc,'batch-status','Batch added for this session, but browser storage is unavailable so it will not persist.',true);}
+function bindNav(doc){var items=qsa(doc,'[data-nav]');for(var i=0;i<items.length;i++)items[i].addEventListener('click',function(e){handleNavClick(doc,e);});}
+function bindWheelSection(doc){var form=byId(doc,'wheel-form');if(form)form.addEventListener('submit',function(e){handleWheelFormSubmit(doc,e);});var wrap=byId(doc,'wheel-filters');if(wrap)wrap.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;var chip=t.closest('[data-filter-type]');if(!chip)return;var type=chip.getAttribute('data-filter-type')||'All';setActiveFilter(doc,type);renderWheelCards(doc,type);});}
+function bindStoneSection(doc){var form=byId(doc,'stone-form');if(form)form.addEventListener('submit',function(e){handleStoneFormSubmit(doc,e);});var list=byId(doc,'stone-gaps');if(list)list.addEventListener('click',function(e){handleGapListClick(doc,e);});}
+function bindBatchSection(doc){var form=byId(doc,'batch-form');if(form)form.addEventListener('submit',function(e){handleBatchFormSubmit(doc,e);});var btn=byId(doc,'export-csv');if(btn)btn.addEventListener('click',function(){exportBatchesCsv(doc);});}
+function init(doc){var d=doc||document;if(!d||!d.getElementById)return;bindNav(d);bindWheelSection(d);bindStoneSection(d);bindBatchSection(d);ensureWheelSelect(d);ensureStoneSelect(d,'stone-select');ensureStoneSelect(d,'batch-stone-select');renderOverview(d);renderWheels(d,getActiveFilter(d));renderStones(d);renderBatches(d);var sections=qsa(d,'[data-section]');if(sections.length){var active=d.querySelector('[data-nav].is-active');var initial=active?active.getAttribute('data-nav'):'overview';showSection(d,initial||'overview');}var page=d.body&&d.body.getAttribute?d.body.getAttribute('data-page'):'';if(page==='overview'||page==='index'){renderOverview(d);showSection(d,'overview');}else if(page==='wheel'||page==='wheels'){renderWheels(d,getActiveFilter(d));showSection(d,'wheels');}else if(page==='stones'){renderStones(d);showSection(d,'stones');}else if(page==='batches'){renderBatches(d);showSection(d,'batches');}}
+window.Millrace={data:data,storage:storage,calc:calc,ui:{init:init,renderOverview:renderOverview,renderWheels:renderWheels,renderStones:renderStones,renderBatches:renderBatches,exportBatchesCsv:exportBatchesCsv}};
+if(typeof document!=='undefined'){document.addEventListener('DOMContentLoaded',function(){init(document);});}
+})();
+</script>
+</body>
+</html>
