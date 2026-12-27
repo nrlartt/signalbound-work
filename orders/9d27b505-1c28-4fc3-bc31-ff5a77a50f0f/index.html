@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Log snow crystal sightings, classify six shapes, and estimate real crystal width from a photo scale measurement.">
+  <title>Flake Atlas Snow-Crystal Shape Log</title>
+  <style>
+    :root {
+      --ice: #DBEAFE;
+      --white: #F8FAFC;
+      --teal: #0E7490;
+      --night: #1E293B;
+      --silver: #94A3B8;
+      --ink: #0F172A;
+      --error: #B91C1C;
+      --radius: 10px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    .body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Segoe UI", Tahoma, sans-serif;
+      line-height: 1.5;
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--ice) 0%, var(--white) 40%, #EFF6FF 100%);
+      min-height: 100vh;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--night);
+      color: #FFFFFF;
+      padding: 0.6rem 1rem;
+      z-index: 100;
+      border-radius: 0 0 6px 0;
+    }
+    .skip-link:focus {
+      left: 0;
+    }
+    .site-header {
+      background: var(--night);
+      color: #F8FAFC;
+      padding: 1.25rem 1rem 1rem;
+      border-bottom: 4px solid var(--teal);
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      margin: 0 0 0.25rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #BFDBFE;
+    }
+    .page-title {
+      margin: 0;
+      font-size: 2rem;
+      line-height: 1.2;
+      color: #F8FAFC;
+    }
+    .tagline {
+      margin: 0.6rem 0 0;
+      max-width: 70ch;
+      color: #E2E8F0;
+      font-size: 1rem;
+    }
+    .site-nav {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1rem;
+    }
+    .nav-link {
+      color: #DBEAFE;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.35rem 0.7rem;
+      border: 1px solid #64748B;
+      border-radius: 999px;
+      font-size: 0.95rem;
+    }
+    .nav-link:hover {
+      background: #334155;
+      color: #FFFFFF;
+    }
+    .main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 2rem;
+    }
+    .panel {
+      background: var(--white);
+      border: 1px solid #CBD5E1;
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+    .section-head {
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      margin: 0;
+      font-size: 1.45rem;
+      color: var(--night);
+    }
+    .section-lead {
+      margin: 0.35rem 0 0;
+      color: #334155;
+      max-width: 72ch;
+    }
+    .field-label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      color: var(--night);
+      font-size: 0.95rem;
+    }
+    .field-input, .field-select {
+      width: 100%;
+      padding: 0.7rem 0.75rem;
+      font: inherit;
+      font-size: 1rem;
+      color: var(--ink);
+      background: #FFFFFF;
+      border: 1px solid #64748B;
+      border-radius: 6px;
+      min-height: 44px;
+    }
+    .field-input:hover, .field-select:hover {
+      border-color: var(--teal);
+    }
+    .filter-bar {
+      max-width: 320px;
+      margin-bottom: 1rem;
+    }
+    .shape-guide {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .shape-card {
+      background: #FFFFFF;
+      border: 1px solid #BFDBFE;
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+    }
+    .shape-art {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 72px;
+      margin-bottom: 0.5rem;
+    }
+    .shape-art svg {
+      display: block;
+      width: 72px;
+      height: 72px;
+    }
+    .shape-name {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--night);
+    }
+    .shape-family {
+      margin: 0.25rem 0 0;
+      font-size: 0.9rem;
+      color: #475569;
+    }
+    .shape-empty {
+      margin: 0;
+      padding: 1rem;
+      background: #F1F5F9;
+      border-radius: 6px;
+      color: #334155;
+      grid-column: 1 / -1;
+    }
+    .log-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+    .form-card {
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 1rem;
+    }
+    .form-title {
+      margin: 0 0 0.75rem;
+      font-size: 1.1rem;
+      color: var(--night);
+    }
+    .sighting-form, .size-form {
+      display: block;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem 1rem;
+    }
+    .field {
+      min-width: 0;
+    }
+    .field-wide {
+      grid-column: 1 / -1;
+    }
+    .field-error {
+      min-height: 1.25em;
+      margin: 0.3rem 0 0;
+      font-size: 0.9rem;
+      color: var(--error);
+    }
+    .form-actions {
+      margin-top: 0.75rem;
+    }
+    .btn-primary {
+      display: inline-block;
+      padding: 0.75rem 1.1rem;
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: var(--teal);
+      border: 2px solid var(--teal);
+      border-radius: 6px;
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .btn-primary:hover {
+      background: #155E75;
+      border-color: #155E75;
+    }
+    .form-status {
+      min-height: 1.25em;
+      margin: 0.75rem 0 0;
+      font-size: 0.95rem;
+      color: #0F766E;
+      font-weight: 600;
+    }
+    .log-panel {
+      min-width: 0;
+    }
+    .summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      padding: 0.85rem 1rem;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+    .summary-item {
+      margin: 0;
+      color: var(--night);
+      font-size: 0.98rem;
+    }
+    .summary-label {
+      font-weight: 700;
+    }
+    .summary-value {
+      color: #0F172A;
+    }
+    .sighting-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .sighting-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: 0.5rem 1rem;
+      align-items: center;
+      padding: 0.9rem 1rem;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+    }
+    .sighting-main {
+      min-width: 0;
+    }
+    .sighting-place {
+      margin: 0;
+      font-weight: 700;
+      color: var(--ink);
+      word-wrap: break-word;
+    }
+    .sighting-shape {
+      margin: 0.15rem 0 0;
+      color: #334155;
+      font-size: 0.95rem;
+    }
+    .sighting-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.9rem;
+      font-size: 0.9rem;
+      color: #334155;
+    }
+    .sighting-date, .sighting-width, .sighting-temp {
+      white-space: nowrap;
+    }
+    .delete-sighting {
+      padding: 0.55rem 0.85rem;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #991B1B;
+      background: #FFFFFF;
+      border: 1px solid #DC2626;
+      border-radius: 6px;
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .delete-sighting:hover {
+      background: #FEF2F2;
+    }
+    .sighting-empty {
+      padding: 1rem;
+      background: #F1F5F9;
+      border: 1px dashed #94A3B8;
+      border-radius: 8px;
+      color: #334155;
+      margin: 0;
+      list-style: none;
+    }
+    .size-layout {
+      max-width: 720px;
+    }
+    .size-result-wrap {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 8px;
+    }
+    .size-result-label {
+      margin: 0;
+      font-weight: 700;
+      color: var(--night);
+    }
+    .size-result {
+      margin: 0.35rem 0 0;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #0F766E;
+      min-height: 1.4em;
+    }
+    .site-footer {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1rem 2rem;
+      color: #334155;
+      font-size: 0.92rem;
+    }
+    .footer-note {
+      margin: 0;
+      padding: 1rem 0 0;
+      border-top: 1px solid #CBD5E1;
+    }
+    .footer-code {
+      font-family: Consolas, "Courier New", monospace;
+      background: #E2E8F0;
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      color: #0F172A;
+    }
+    .nav-link:focus-visible,
+    .field-input:focus-visible,
+    .field-select:focus-visible,
+    .btn-primary:focus-visible,
+    .delete-sighting:focus-visible,
+    .skip-link:focus-visible {
+      outline: 3px solid #F59E0B;
+      outline-offset: 2px;
+    }
+    @media (max-width: 900px) {
+      .log-layout {
+        grid-template-columns: 1fr;
+      }
+      .shape-guide {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .sighting-row {
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+    }
+    @media (max-width: 399px) {
+      .page-title {
+        font-size: 1.65rem;
+      }
+      .shape-guide {
+        grid-template-columns: 1fr;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .field-wide {
+        grid-column: auto;
+      }
+      .main {
+        padding: 1rem 0.75rem 1.5rem;
+      }
+      .panel {
+        padding: 1rem;
+      }
+      .site-nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body class="body">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <p class="eyebrow">Winter science club field log</p>
+      <h1 class="page-title">Flake Atlas Snow-Crystal Shape Log</h1>
+      <p class="tagline">Photograph a crystal, sort it by shape, record the conditions, and estimate its real size from a photo scale.</p>
+      <nav class="site-nav" aria-label="Page sections">
+        <a class="nav-link" href="#guide-section">Shape guide</a>
+        <a class="nav-link" href="#log-section">Sighting log</a>
+        <a class="nav-link" href="#size-section">Size estimate</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="main" tabindex="-1">
+    <section id="guide-section" class="panel" aria-labelledby="guide-title">
+      <div class="section-head">
+        <h2 id="guide-title" class="section-title">Shape guide</h2>
+        <p class="section-lead">Compare your photo to these six common snow-crystal shapes. Use the family filter to narrow the guide.</p>
+      </div>
+      <div class="filter-bar">
+        <label class="field-label" for="shape-family-filter">Filter by shape family</label>
+        <select id="shape-family-filter" class="field-select">
+          <option value="all">All families</option>
+          <option value="branched">Branched</option>
+          <option value="flat">Flat</option>
+          <option value="long">Long</option>
+          <option value="irregular">Irregular</option>
+        </select>
+      </div>
+      <div id="shape-guide" class="shape-guide" aria-label="Snow crystal shape cards">
+        <p class="shape-empty">Loading shape guide...</p>
+      </div>
+    </section>
+
+    <section id="log-section" class="panel" aria-labelledby="log-title">
+      <div class="section-head">
+        <h2 id="log-title" class="section-title">Sighting log</h2>
+        <p class="section-lead">Record where and when you found a crystal, then track your sightings below. Entries are saved in this browser.</p>
+      </div>
+
+      <div class="log-layout">
+        <div class="form-card">
+          <h3 class="form-title">Log a sighting</h3>
+          <form id="sighting-form" class="sighting-form" novalidate>
+            <div class="form-grid">
+              <div class="field field-wide">
+                <label class="field-label" for="place">Place</label>
+                <input id="place" class="field-input" type="text" name="place" maxlength="40" autocomplete="off" aria-describedby="place-error" placeholder="e.g. Schoolyard fence">
+                <p id="place-error" class="field-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="sighting-date">Date</label>
+                <input id="sighting-date" class="field-input" type="date" name="sighting-date">
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="temp-c">Air temperature (C)</label>
+                <input id="temp-c" class="field-input" type="number" name="temp-c" min="-40" max="5" step="0.1" inputmode="decimal" aria-describedby="temp-error" placeholder="-12">
+                <p id="temp-error" class="field-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="shape-select">Crystal shape</label>
+                <select id="shape-select" class="field-select" name="shape-select">
+                  <option value="stellar-dendrite">Stellar dendrite</option>
+                  <option value="plate">Plate</option>
+                  <option value="column">Column</option>
+                  <option value="needle">Needle</option>
+                  <option value="capped-column">Capped column</option>
+                  <option value="irregular">Irregular</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="width-mm">Crystal width (mm)</label>
+                <input id="width-mm" class="field-input" type="number" name="width-mm" min="0.1" max="15" step="0.1" inputmode="decimal" aria-describedby="width-error" placeholder="2.4">
+                <p id="width-error" class="field-error" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Log sighting</button>
+            </div>
+            <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div class="log-panel">
+          <div class="summary-bar" aria-label="Sighting summary">
+            <p class="summary-item"><span class="summary-label">Sightings logged:</span> <span id="sighting-total" class="summary-value">0</span></p>
+            <p class="summary-item"><span class="summary-label">Most common shape:</span> <span id="most-common-shape" class="summary-value">No sightings yet</span></p>
+          </div>
+
+          <div class="filter-bar">
+            <label class="field-label" for="sighting-filter">Filter sightings by shape</label>
+            <select id="sighting-filter" class="field-select">
+              <option value="all">All shapes</option>
+            </select>
+          </div>
+
+          <ul id="sighting-list" class="sighting-list" aria-label="Logged sightings">
+            <li class="sighting-empty">No sightings logged yet. Record a crystal using the form.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="size-section" class="panel" aria-labelledby="size-title">
+      <div class="section-head">
+        <h2 id="size-title" class="section-title">Size estimate</h2>
+        <p class="section-lead">Measure the crystal on your photo, enter the photo scale, and calculate the real crystal width.</p>
+      </div>
+
+      <div class="size-layout">
+        <form id="size-form" class="size-form" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label class="field-label" for="photo-width">Photo width (mm)</label>
+              <input id="photo-width" class="field-input" type="number" name="photo-width" min="0.01" step="0.01" inputmode="decimal" aria-describedby="size-error" placeholder="12">
+            </div>
+            <div class="field">
+              <label class="field-label" for="scale-factor">Scale factor (photo mm per real mm)</label>
+              <input id="scale-factor" class="field-input" type="number" name="scale-factor" min="1" max="100" step="0.1" inputmode="decimal" aria-describedby="size-error" placeholder="4">
+            </div>
+          </div>
+          <p id="size-error" class="field-error" aria-live="polite"></p>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Calculate real width</button>
+          </div>
+        </form>
+
+        <div class="size-result-wrap" aria-label="Calculated real width">
+          <p class="size-result-label">Estimated real width</p>
+          <p id="size-result" class="size-result" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-note">Offline field tool for the winter science club. Sightings are stored locally in your browser under the key <code class="footer-code">flake.sightings</code>. To use the page, open this <code class="footer-code">index.html</code> file in a web browser.</p>
+  </footer>
+
+  <script>
+(function () {
+  'use strict';
+
+  function crystalSvg(inner) {
+    return '<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" focusable="false">' +
+      '<g fill="none" stroke="#0E7490" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+      inner + '</g></svg>';
+  }
+
+  var SHAPES = [
+    {
+      id: 'stellar-dendrite',
+      label: 'Stellar dendrite',
+      family: 'branched',
+      svg: crystalSvg('<line x1="32" y1="8" x2="32" y2="56"/><line x1="11" y1="20" x2="53" y2="44"/><line x1="11" y1="44" x2="53" y2="20"/><line x1="32" y1="14" x2="26" y2="20"/><line x1="32" y1="14" x2="38" y2="20"/><line x1="32" y1="50" x2="26" y2="44"/><line x1="32" y1="50" x2="38" y2="44"/><line x1="17" y1="23" x2="17" y2="30"/><line x1="17" y1="23" x2="23" y2="23"/><line x1="47" y1="41" x2="47" y2="34"/><line x1="47" y1="41" x2="41" y2="41"/><line x1="17" y1="41" x2="17" y2="34"/><line x1="17" y1="41" x2="23" y2="41"/><line x1="47" y1="23" x2="47" y2="30"/><line x1="47" y1="23" x2="41" y2="23"/><circle cx="32" cy="32" r="2.5"/>')
+    },
+    {
+      id: 'plate',
+      label: 'Plate',
+      family: 'flat',
+      svg: crystalSvg('<polygon points="32,10 50,21 50,43 32,54 14,43 14,21"/><line x1="32" y1="10" x2="32" y2="54"/><line x1="14" y1="21" x2="50" y2="43"/><line x1="50" y1="21" x2="14" y2="43"/><polygon points="32,20 40,25 40,39 32,44 24,39 24,25"/>')
+    },
+    {
+      id: 'column',
+      label: 'Column',
+      family: 'long',
+      svg: crystalSvg('<rect x="24" y="12" width="16" height="40" rx="1.5"/><line x1="24" y1="20" x2="40" y2="20"/><line x1="24" y1="44" x2="40" y2="44"/><line x1="28" y1="12" x2="28" y2="52"/><line x1="36" y1="12" x2="36" y2="52"/>')
+    },
+    {
+      id: 'needle',
+      label: 'Needle',
+      family: 'long',
+      svg: crystalSvg('<polygon points="32,6 36,16 36,48 32,58 28,48 28,16"/><line x1="32" y1="6" x2="32" y2="58"/><line x1="29" y1="11" x2="35" y2="11"/><line x1="29" y1="53" x2="35" y2="53"/>')
+    },
+    {
+      id: 'capped-column',
+      label: 'Capped column',
+      family: 'long',
+      svg: crystalSvg('<rect x="27" y="22" width="10" height="20" rx="1"/><polygon points="32,6 44,14 44,22 20,22 20,14"/><polygon points="20,42 44,42 44,50 32,58 20,50"/><line x1="32" y1="6" x2="32" y2="22"/><line x1="32" y1="42" x2="32" y2="58"/><line x1="27" y1="32" x2="37" y2="32"/>')
+    },
+    {
+      id: 'irregular',
+      label: 'Irregular',
+      family: 'irregular',
+      svg: crystalSvg('<polygon points="20,16 38,10 50,24 44,46 26,54 14,38"/><line x1="20" y1="16" x2="44" y2="46"/><line x1="38" y1="10" x2="26" y2="54"/><line x1="14" y1="38" x2="50" y2="24"/><circle cx="32" cy="32" r="3"/>')
+    }
+  ];
+
+  var FAMILIES = [
+    { id: 'all', label: 'All families' },
+    { id: 'branched', label: 'Branched' },
+    { id: 'flat', label: 'Flat' },
+    { id: 'long', label: 'Long' },
+    { id: 'irregular', label: 'Irregular' }
+  ];
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/\"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function escapeAttr(str) {
+    return escapeHtml(str);
+  }
+
+  function parseNum(value) {
+    if (value === '' || value === null || value === undefined) return NaN;
+    var n = Number(value);
+    return Number.isFinite(n) ? n : NaN;
+  }
+
+  function shapeById(id) {
+    for (var i = 0; i < SHAPES.length; i++) {
+      if (SHAPES[i].id === id) return SHAPES[i];
+    }
+    return null;
+  }
+
+  function familyLabel(id) {
+    for (var i = 0; i < FAMILIES.length; i++) {
+      if (FAMILIES[i].id === id) return FAMILIES[i].label;
+    }
+    return id;
+  }
+
+  function todayStr() {
+    var now = new Date();
+    var y = now.getFullYear();
+    var m = String(now.getMonth() + 1);
+    if (m.length < 2) m = '0' + m;
+    var day = String(now.getDate());
+    if (day.length < 2) day = '0' + day;
+    return y + '-' + m + '-' + day;
+  }
+
+  function makeId() {
+    return 's_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+  }
+
+  function validatePlace(value) {
+    var v = String(value === null || value === undefined ? '' : value).trim();
+    if (v.length < 2 || v.length > 40) {
+      return { ok: false, error: 'Enter a place.' };
+    }
+    return { ok: true, value: v };
+  }
+
+  function validateTemp(value) {
+    var raw = String(value === null || value === undefined ? '' : value).trim();
+    var n = parseNum(raw);
+    if (raw === '' || !Number.isFinite(n) || n < -40 || n > 5) {
+      return { ok: false, error: 'Enter -40 to 5 C.' };
+    }
+    return { ok: true, value: n };
+  }
+
+  function validateWidth(value) {
+    var raw = String(value === null || value === undefined ? '' : value).trim();
+    var n = parseNum(raw);
+    if (raw === '' || !Number.isFinite(n) || n < 0.1 || n > 15) {
+      return { ok: false, error: 'Enter 0.1 to 15 mm.' };
+    }
+    return { ok: true, value: n };
+  }
+
+  function validateScale(value) {
+    var raw = String(value === null || value === undefined ? '' : value).trim();
+    var n = parseNum(raw);
+    if (raw === '' || !Number.isFinite(n) || n < 1 || n > 100) {
+      return { ok: false, error: 'Enter 1 to 100.' };
+    }
+    return { ok: true, value: n };
+  }
+
+  function computeRealWidth(photoMm, scale) {
+    return Number(photoMm) / Number(scale);
+  }
+
+  function formatMm(value) {
+    var n = Number(value);
+    if (!Number.isFinite(n)) return '0.00';
+    return n.toFixed(2);
+  }
+
+  function formatTemp(n) {
+    var v = Number(n);
+    if (!Number.isFinite(v)) return '';
+    var rounded = Math.round(v * 10) / 10;
+    var s = String(rounded);
+    return s + ' C';
+  }
+
+  function isValidSighting(s) {
+    return !!s && typeof s === 'object' &&
+      typeof s.id === 'string' &&
+      typeof s.place === 'string' &&
+      typeof s.date === 'string' &&
+      typeof s.tempC === 'number' && Number.isFinite(s.tempC) &&
+      typeof s.shape === 'string' &&
+      typeof s.widthMm === 'number' && Number.isFinite(s.widthMm);
+  }
+
+  function mostCommonShape(sightings) {
+    if (!sightings || !sightings.length) return null;
+    var counts = {};
+    for (var i = 0; i < sightings.length; i++) {
+      var id = sightings[i] && sightings[i].shape;
+      if (typeof id !== 'string') continue;
+      counts[id] = (counts[id] || 0) + 1;
+    }
+    var bestId = null;
+    var bestCount = 0;
+    for (var j = 0; j < SHAPES.length; j++) {
+      var sid = SHAPES[j].id;
+      var c = counts[sid] || 0;
+      if (c > bestCount) {
+        bestCount = c;
+        bestId = sid;
+      }
+    }
+    if (!bestId || bestCount === 0) return null;
+    var shape = shapeById(bestId);
+    return { id: bestId, label: shape ? shape.label : bestId, count: bestCount };
+  }
+
+  function createStore(storageKey) {
+    var key = storageKey || 'flake.sightings';
+    var memory = [];
+    var useLS = false;
+    try {
+      var testKey = '__flake_atlas_test__';
+      localStorage.setItem(testKey, '1');
+      localStorage.removeItem(testKey);
+      useLS = true;
+    } catch (e) {
+      useLS = false;
+    }
+
+    function load() {
+      if (useLS) {
+        try {
+          var raw = localStorage.getItem(key);
+          if (!raw) {
+            memory = [];
+            return memory.slice();
+          }
+          var parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            var cleaned = [];
+            for (var i = 0; i < parsed.length; i++) {
+              if (isValidSighting(parsed[i])) cleaned.push(parsed[i]);
+            }
+            memory = cleaned;
+          } else {
+            memory = [];
+          }
+          return memory.slice();
+        } catch (err) {
+          memory = [];
+          return memory.slice();
+        }
+      }
+      return memory.slice();
+    }
+
+    function save(list) {
+      memory = Array.isArray(list) ? list.slice() : [];
+      if (useLS) {
+        try {
+          localStorage.setItem(key, JSON.stringify(memory));
+        } catch (err) {
+          // Keep in-memory copy when storage write fails.
+        }
+      }
+    }
+
+    function add(sighting) {
+      var list = load();
+      list.push(sighting);
+      save(list);
+      return list.slice();
+    }
+
+    function remove(id) {
+      var list = load();
+      var next = [];
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].id !== id) next.push(list[i]);
+      }
+      save(next);
+      return next.slice();
+    }
+
+    function reset() {
+      memory = [];
+      if (useLS) {
+        try {
+          localStorage.setItem(key, JSON.stringify([]));
+        } catch (err) {
+          // Ignore storage errors and keep memory reset.
+        }
+      }
+    }
+
+    return { load: load, save: save, add: add, remove: remove, reset: reset };
+  }
+
+  function setText(d, id, text) {
+    var el = d.getElementById(id);
+    if (el) el.textContent = text;
+  }
+
+  function renderGuide(d, family) {
+    var container = d.getElementById('shape-guide');
+    if (!container) return;
+    container.innerHTML = '';
+    var shown = 0;
+    for (var i = 0; i < SHAPES.length; i++) {
+      var s = SHAPES[i];
+      if (family && family !== 'all' && s.family !== family) continue;
+      shown += 1;
+      var card = d.createElement('article');
+      card.className = 'shape-card';
+      card.setAttribute('data-shape', s.id);
+      card.setAttribute('data-family', s.family);
+      card.innerHTML =
+        '<div class="shape-art">' + s.svg + '</div>' +
+        '<h3 class="shape-name">' + escapeHtml(s.label) + '</h3>' +
+        '<p class="shape-family">' + escapeHtml(familyLabel(s.family)) + '</p>';
+      container.appendChild(card);
+    }
+    if (shown === 0) {
+      var empty = d.createElement('p');
+      empty.className = 'shape-empty';
+      empty.textContent = 'No shapes match this family.';
+      container.appendChild(empty);
+    }
+  }
+
+  function populateShapeSelects(d) {
+    var shapeSelect = d.getElementById('shape-select');
+    if (shapeSelect) {
+      shapeSelect.innerHTML = '';
+      for (var i = 0; i < SHAPES.length; i++) {
+        var opt = d.createElement('option');
+        opt.value = SHAPES[i].id;
+        opt.textContent = SHAPES[i].label;
+        shapeSelect.appendChild(opt);
+      }
+    }
+
+    var sightingFilter = d.getElementById('sighting-filter');
+    if (sightingFilter) {
+      var keep = sightingFilter.value || 'all';
+      sightingFilter.innerHTML = '';
+      var allOpt = d.createElement('option');
+      allOpt.value = 'all';
+      allOpt.textContent = 'All shapes';
+      sightingFilter.appendChild(allOpt);
+      for (var j = 0; j < SHAPES.length; j++) {
+        var opt2 = d.createElement('option');
+        opt2.value = SHAPES[j].id;
+        opt2.textContent = SHAPES[j].label;
+        sightingFilter.appendChild(opt2);
+      }
+      sightingFilter.value = keep;
+    }
+
+    var familyFilter = d.getElementById('shape-family-filter');
+    if (familyFilter) {
+      var keepFam = familyFilter.value || 'all';
+      familyFilter.innerHTML = '';
+      for (var k = 0; k < FAMILIES.length; k++) {
+        var opt3 = d.createElement('option');
+        opt3.value = FAMILIES[k].id;
+        opt3.textContent = FAMILIES[k].label;
+        familyFilter.appendChild(opt3);
+      }
+      familyFilter.value = keepFam;
+    }
+  }
+
+  function renderList(d, store, shapeFilter) {
+    var list = store.load();
+    var totalEl = d.getElementById('sighting-total');
+    var commonEl = d.getElementById('most-common-shape');
+    var listEl = d.getElementById('sighting-list');
+
+    if (totalEl) totalEl.textContent = String(list.length);
+
+    if (commonEl) {
+      var common = mostCommonShape(list);
+      commonEl.textContent = common ? (common.label + ' (' + common.count + ')') : 'No sightings yet';
+    }
+
+    if (!listEl) return;
+    listEl.innerHTML = '';
+
+    var filtered = [];
+    for (var i = 0; i < list.length; i++) {
+      var item = list[i];
+      if (!shapeFilter || shapeFilter === 'all' || item.shape === shapeFilter) {
+        filtered.push(item);
+      }
+    }
+
+    if (filtered.length === 0) {
+      var empty = d.createElement('li');
+      empty.className = 'sighting-empty';
+      empty.textContent = list.length === 0
+        ? 'No sightings logged yet. Record a crystal using the form above.'
+        : 'No sightings match this shape filter.';
+      listEl.appendChild(empty);
+      return;
+    }
+
+    for (var j = filtered.length - 1; j >= 0; j--) {
+      var s = filtered[j];
+      var shape = shapeById(s.shape);
+      var li = d.createElement('li');
+      li.className = 'sighting-row';
+      li.setAttribute('data-id', s.id);
+      var dateLabel = s.date ? s.date : 'No date';
+      var shapeLabel = shape ? shape.label : s.shape;
+      li.innerHTML =
+        '<div class="sighting-main">' +
+          '<p class="sighting-place">' + escapeHtml(s.place) + '</p>' +
+          '<p class="sighting-shape">' + escapeHtml(shapeLabel) + '</p>' +
+        '</div>' +
+        '<div class="sighting-meta">' +
+          '<span class="sighting-date">' + escapeHtml(dateLabel) + '</span>' +
+          '<span class="sighting-width">' + escapeHtml(formatMm(s.widthMm)) + ' mm</span>' +
+          '<span class="sighting-temp">' + escapeHtml(formatTemp(s.tempC)) + '</span>' +
+        '</div>' +
+        '<button type="button" class="delete-sighting" data-id="' + escapeAttr(s.id) + '" aria-label="Delete sighting from ' + escapeAttr(s.place) + '">Delete</button>';
+      listEl.appendChild(li);
+    }
+  }
+
+  function setToday(d) {
+    var dateEl = d.getElementById('sighting-date');
+    if (dateEl && !dateEl.value) {
+      dateEl.value = todayStr();
+    }
+  }
+
+  function clearErrors(d) {
+    setText(d, 'place-error', '');
+    setText(d, 'temp-error', '');
+    setText(d, 'width-error', '');
+  }
+
+  function handleSubmit(d, store, shapeFilter) {
+    var placeEl = d.getElementById('place');
+    var dateEl = d.getElementById('sighting-date');
+    var tempEl = d.getElementById('temp-c');
+    var shapeEl = d.getElementById('shape-select');
+    var widthEl = d.getElementById('width-mm');
+
+    var placeV = validatePlace(placeEl ? placeEl.value : '');
+    var tempV = validateTemp(tempEl ? tempEl.value : '');
+    var widthV = validateWidth(widthEl ? widthEl.value : '');
+
+    setText(d, 'place-error', placeV.ok ? '' : placeV.error);
+    setText(d, 'temp-error', tempV.ok ? '' : tempV.error);
+    setText(d, 'width-error', widthV.ok ? '' : widthV.error);
+
+    if (!placeV.ok || !tempV.ok || !widthV.ok) {
+      setText(d, 'form-status', 'Please fix the highlighted fields.');
+      return;
+    }
+
+    var sighting = {
+      id: makeId(),
+      place: placeV.value,
+      date: (dateEl && dateEl.value) ? dateEl.value : todayStr(),
+      tempC: tempV.value,
+      shape: (shapeEl && shapeEl.value) ? shapeEl.value : 'stellar-dendrite',
+      widthMm: widthV.value
+    };
+
+    store.add(sighting);
+
+    if (placeEl) placeEl.value = '';
+    if (tempEl) tempEl.value = '';
+    if (widthEl) widthEl.value = '';
+    if (shapeEl) shapeEl.value = 'stellar-dendrite';
+    setToday(d);
+    clearErrors(d);
+    setText(d, 'form-status', 'Sighting logged for ' + sighting.place + '.');
+    renderList(d, store, shapeFilter);
+  }
+
+  function bindSizeForm(d) {
+    var form = d.getElementById('size-form');
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var photoEl = d.getElementById('photo-width');
+      var scaleEl = d.getElementById('scale-factor');
+      var resultEl = d.getElementById('size-result');
+      var errEl = d.getElementById('size-error');
+
+      var photoRaw = photoEl ? String(photoEl.value).trim() : '';
+      var photoN = parseNum(photoRaw);
+      var scaleV = validateScale(scaleEl ? scaleEl.value : '');
+
+      if (photoRaw === '' || !Number.isFinite(photoN) || photoN <= 0) {
+        if (errEl) errEl.textContent = 'Enter a photo width greater than 0.';
+        if (resultEl) resultEl.textContent = '';
+        return;
+      }
+      if (!scaleV.ok) {
+        if (errEl) errEl.textContent = scaleV.error;
+        if (resultEl) resultEl.textContent = '';
+        return;
+      }
+
+      if (errEl) errEl.textContent = '';
+      var real = computeRealWidth(photoN, scaleV.value);
+      if (resultEl) resultEl.textContent = formatMm(real) + ' mm';
+    });
+  }
+
+  function init(doc) {
+    var d = doc || (typeof document !== 'undefined' ? document : null);
+    if (!d || !d.getElementById) return;
+
+    var store = createStore('flake.sightings');
+    populateShapeSelects(d);
+    setToday(d);
+
+    var guideFilter = d.getElementById('shape-family-filter');
+    var getGuideFamily = function () { return guideFilter ? guideFilter.value : 'all'; };
+    if (guideFilter) {
+      guideFilter.addEventListener('change', function () {
+        renderGuide(d, getGuideFamily());
+      });
+    }
+    renderGuide(d, getGuideFamily());
+
+    var sightingFilter = d.getElementById('sighting-filter');
+    var currentFilter = function () { return sightingFilter ? sightingFilter.value : 'all'; };
+    if (sightingFilter) {
+      sightingFilter.addEventListener('change', function () {
+        renderList(d, store, currentFilter());
+      });
+    }
+
+    var form = d.getElementById('sighting-form');
+    if (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        handleSubmit(d, store, currentFilter());
+      });
+    }
+
+    var listEl = d.getElementById('sighting-list');
+    if (listEl) {
+      listEl.addEventListener('click', function (e) {
+        var target = e.target;
+        var btn = null;
+        if (target && target.closest) {
+          btn = target.closest('.delete-sighting');
+        } else if (target && target.className && String(target.className).indexOf('delete-sighting') !== -1) {
+          btn = target;
+        }
+        if (!btn || !listEl.contains(btn)) return;
+        var id = btn.getAttribute('data-id');
+        if (!id) return;
+        store.remove(id);
+        renderList(d, store, currentFilter());
+        setText(d, 'form-status', 'Sighting removed.');
+      });
+    }
+
+    bindSizeForm(d);
+    renderList(d, store, currentFilter());
+  }
+
+  var api = {
+    SHAPES: SHAPES,
+    FAMILIES: FAMILIES,
+    validatePlace: validatePlace,
+    validateTemp: validateTemp,
+    validateWidth: validateWidth,
+    validateScale: validateScale,
+    computeRealWidth: computeRealWidth,
+    formatMm: formatMm,
+    mostCommonShape: mostCommonShape,
+    createStore: createStore,
+    init: init
+  };
+
+  var root = typeof globalThis !== 'undefined' ? globalThis : this;
+  root.FlakeAtlas = api;
+  if (typeof module === 'object' && module.exports) {
+    module.exports = api;
+  }
+
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () {
+        init(document);
+      });
+    } else {
+      init(document);
+    }
+  }
+})();
+  </script>
+</body>
+</html>
