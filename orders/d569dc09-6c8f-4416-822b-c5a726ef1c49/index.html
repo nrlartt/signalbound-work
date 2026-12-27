@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skyline Cable-Car Cabin & Station Log</title>
+<meta name="description" content="Offline operations portal for the Skyline mountain cable car tracking cabins, stations, rope inspections, wind holds and passenger trips.">
+<style>
+:root{--blue:#1D4ED8;--red:#DC2626;--snow:#F8FAFC;--rock:#57534E;--pine:#166534;--steel:#94A3B8;--ink:#0F172A;--bg:var(--snow);--fg:var(--ink);--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg);line-height:1.4}
+header{background:var(--blue);color:#fff;padding:1rem}
+header h1{margin:0 0 .25rem;font-size:1.5rem}
+header p{margin:0 0 .75rem}
+nav{display:flex;flex-wrap:wrap;gap:.5rem .75rem;margin:.5rem 0}
+nav a{color:#fff;text-decoration:underline;padding:.2rem .1rem}
+nav a[aria-current="page"]{font-weight:700;text-decoration-thickness:2px}
+.header-actions{margin-top:.5rem}
+main{max-width:1000px;margin:0 auto;padding:1rem}
+section{margin:1rem 0;padding:1rem;border:1px solid var(--steel);border-radius:.5rem;background:var(--card)}
+h2{margin:.25rem 0 .75rem;color:var(--blue)}
+label{display:block;margin:.35rem 0 .15rem;font-weight:600}
+input,select,button{font:inherit;padding:.45rem .6rem;border:1px solid var(--rock);border-radius:.35rem;background:#fff;color:var(--ink)}
+button{background:var(--blue);color:#fff;border-color:var(--blue);cursor:pointer}
+button:hover{filter:brightness(0.95)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.grid{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{padding:.75rem;border:1px solid var(--steel);border-radius:.5rem;background:var(--card)}
+.card strong{display:block;margin-bottom:.25rem}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:end;margin-bottom:.75rem}
+.row > div{min-width:140px}
+.status{min-height:1.25rem;margin-top:.5rem}
+.warn{color:#991B1B;font-weight:600}
+.ok{color:var(--pine);font-weight:600}
+table{width:100%;border-collapse:collapse;margin-top:.75rem}
+th,td{border:1px solid var(--steel);padding:.45rem;text-align:left}
+th{background:#EFF6FF}
+svg{max-width:100%;height:auto;display:block;margin-top:.5rem;border:1px solid var(--steel);border-radius:.35rem;background:#F8FAFC}
+details{margin:.5rem 0;padding:.5rem;border:1px solid var(--steel);border-radius:.35rem}
+summary{cursor:pointer;font-weight:600}
+body.night{--bg:#0F172A;--fg:#F8FAFC;--card:#1E293B;--blue:#93C5FD;--rock:#CBD5E1}
+body.night header{background:#1E3A8A;color:#F8FAFC}
+body.night nav a{color:#F8FAFC}
+body.night h2{color:#93C5FD}
+body.night input,body.night select{background:#0F172A;color:#F8FAFC;border-color:#94A3B8}
+body.night button{background:#2563EB;color:#FFFFFF;border-color:#2563EB}
+body.night th{background:#1E3A8A;color:#F8FAFC}
+body.night svg{background:#0F172A}
+body.night .warn{color:#FCA5A5}
+body.night .ok{color:#86EFAC}
+@media (max-width:400px){.row{flex-direction:column;align-items:stretch}.row > div{min-width:0;width:100%}nav{flex-direction:column}table,thead,tbody,tr,th,td{display:block}thead{display:none}td{border-top:0}tr{margin-bottom:.5rem;border:1px solid var(--steel)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Skyline Cable-Car Cabin &amp; Station Log</h1>
+  <p>Operating season: Winter 2024/25</p>
+  <nav aria-label="Main navigation">
+    <a href="#dashboard" aria-current="page">Dashboard</a>
+    <a href="#cabins">Cabins</a>
+    <a href="#stations">Stations</a>
+    <a href="#ropes">Rope inspections</a>
+    <a href="#wind">Wind holds</a>
+    <a href="#trips">Trip log</a>
+    <a href="#export">Data export</a>
+    <a href="#glossary">Glossary</a>
+  </nav>
+  <div class="header-actions"><button id="nightToggle" type="button">Night service</button></div>
+</header>
+<main>
+  <section id="dashboard">
+    <h2>Dashboard</h2>
+    <p>Cabins in service: <strong id="svc">0</strong></p>
+    <p>Open wind holds: <strong id="holds">0</strong></p>
+    <p>Trips today: <strong id="trips">0</strong></p>
+    <p class="status" id="dashStatus" role="status" aria-live="polite"></p>
+    <svg id="profile" width="720" height="180" viewBox="0 0 720 180" aria-label="Cable car line profile showing stations and cabins" role="img">
+      <title>Line profile</title>
+      <desc>Stations are shown as markers along the mountain profile with cabin indicators.</desc>
+      <polyline points="20,150 220,110 420,50 620,80 700,60" fill="none" stroke="#57534E" stroke-width="4"></polyline>
+      <line x1="20" y1="150" x2="700" y2="60" stroke="#1D4ED8" stroke-width="2" stroke-dasharray="6 4"></line>
+      <circle cx="20" cy="150" r="6" fill="#166534"></circle><text x="20" y="170" font-size="12" text-anchor="middle" fill="#0F172A">Base</text>
+      <circle cx="220" cy="110" r="6" fill="#166534"></circle><text x="220" y="130" font-size="12" text-anchor="middle" fill="#0F172A">Mid</text>
+      <circle cx="420" cy="50" r="6" fill="#166534"></circle><text x="420" y="40" font-size="12" text-anchor="middle" fill="#0F172A">Top</text>
+      <circle cx="620" cy="80" r="6" fill="#166534"></circle><text x="620" y="100" font-size="12" text-anchor="middle" fill="#0F172A">Ridge</text>
+      <g id="cabinMarkers"></g>
+    </svg>
+  </section>
+
+  <section id="cabins">
+    <h2>Cabin register</h2>
+    <div class="row">
+      <div>
+        <label for="cabinSearch">Search by label</label>
+        <input id="cabinSearch" type="text" placeholder="e.g. C-07">
+      </div>
+      <div>
+        <label for="statusFilter">Status filter</label>
+        <select id="statusFilter">
+          <option value="">All statuses</option>
+          <option value="In service">In service</option>
+          <option value="Inspection">Inspection</option>
+          <option value="Stored">Stored</option>
+        </select>
+      </div>
+    </div>
+    <div id="cabinList" class="grid" aria-label="Cabin list"></div>
+    <p id="cabinMsg" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="stations">
+    <h2>Stations</h2>
+    <p>Record staffing counts for each station.</p>
+    <div id="stationList" class="grid" aria-label="Station list"></div>
+    <p id="stationMsg" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="ropes">
+    <h2>Rope inspections</h2>
+    <form id="ropeForm">
+      <div class="row">
+        <div>
+          <label for="ropeSection">Rope section</label>
+          <select id="ropeSection"></select>
+        </div>
+        <div>
+          <label for="ropeDate">Inspection date</label>
+          <input id="ropeDate" type="date" required>
+        </div>
+        <div>
+          <label for="ropeDiam">Measured diameter (mm)</label>
+          <input id="ropeDiam" type="number" step="0.1" min="0" required>
+        </div>
+        <div>
+          <label for="ropeWires">Broken wires (0-50)</label>
+          <input id="ropeWires" type="number" min="0" max="50" required>
+        </div>
+        <div>
+          <button type="submit">Save inspection</button>
+        </div>
+      </div>
+    </form>
+    <p id="ropeWarn" class="status" role="status" aria-live="polite"></p>
+    <svg id="ropeSvg" width="320" height="60" viewBox="0 0 320 60" aria-label="Rope section diagram" role="img">
+      <title>Rope section</title>
+      <line x1="10" y1="30" x2="310" y2="30" stroke="#57534E" stroke-width="10" stroke-linecap="round"></line>
+      <line x1="10" y1="26" x2="310" y2="26" stroke="#94A3B8" stroke-width="2"></line>
+      <line x1="10" y1="34" x2="310" y2="34" stroke="#94A3B8" stroke-width="2"></line>
+      <text id="ropeSvgLabel" x="160" y="55" font-size="12" text-anchor="middle" fill="#0F172A">Selected section</text>
+    </svg>
+  </section>
+
+  <section id="wind">
+    <h2>Wind holds</h2>
+    <form id="windForm">
+      <div class="row">
+        <div>
+          <label for="windStation">Station</label>
+          <select id="windStation"></select>
+        </div>
+        <div>
+          <label for="windSpeed">Wind speed (km/h)</label>
+          <input id="windSpeed" type="number" min="0" max="200" required>
+        </div>
+        <div>
+          <label for="windTime">Start time</label>
+          <input id="windTime" type="datetime-local" required>
+        </div>
+        <div>
+          <button type="submit">Save hold</button>
+        </div>
+      </div>
+    </form>
+    <p id="windMsg" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="trips">
+    <h2>Trip log</h2>
+    <form id="tripForm">
+      <div class="row">
+        <div>
+          <label for="tripCabin">Cabin</label>
+          <select id="tripCabin"></select>
+        </div>
+        <div>
+          <label for="tripFrom">From station</label>
+          <select id="tripFrom"></select>
+        </div>
+        <div>
+          <label for="tripTo">To station</label>
+          <select id="tripTo"></select>
+        </div>
+        <div>
+          <label for="tripPax">Passengers</label>
+          <input id="tripPax" type="number" min="0" required>
+        </div>
+        <div>
+          <label for="tripTime">Time</label>
+          <input id="tripTime" type="datetime-local" required>
+        </div>
+        <div>
+          <button type="submit">Log trip</button>
+        </div>
+      </div>
+    </form>
+    <p id="tripMsg" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="export">
+    <h2>Data export</h2>
+    <div class="row">
+      <div>
+        <label for="typeFilter">Record type</label>
+        <select id="typeFilter">
+          <option value="all">All</option>
+          <option value="rope">Rope</option>
+          <option value="wind">Wind</option>
+          <option value="trip">Trip</option>
+        </select>
+      </div>
+      <div>
+        <button id="exportCsv" type="button">Export CSV</button>
+      </div>
+    </div>
+    <p id="exportMsg" class="status" role="status" aria-live="polite"></p>
+    <table id="exportTable">
+      <thead><tr><th>Type</th><th>Detail</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section id="glossary">
+    <h2>Glossary</h2>
+    <details><summary>Haul rope</summary><p>The main moving cable that pulls cabins along the line between stations.</p></details>
+    <details><summary>Cabin</summary><p>A passenger car that carries people and equipment along the cable.</p></details>
+    <details><summary>Wind hold</summary><p>A temporary pause in service when wind conditions make operation unsafe.</p></details>
+    <details><summary>Station</summary><p>A loading or unloading point on the line, with platforms and staff.</p></details>
+    <details><summary>Inspection</summary><p>A scheduled check of equipment condition, such as rope diameter and broken wires.</p></details>
+  </section>
+</main>
+<script>
+(function () {
+  var data = {
+    cabins: [
+      { id: 1, label: 'C-01', seats: 8, status: 'In service', lastInspection: '2024-01-01' },
+      { id: 2, label: 'C-02', seats: 8, status: 'In service', lastInspection: '2024-01-02' },
+      { id: 3, label: 'C-03', seats: 6, status: 'Inspection', lastInspection: '2024-01-03' },
+      { id: 4, label: 'C-04', seats: 6, status: 'Stored', lastInspection: '2024-01-04' },
+      { id: 5, label: 'C-05', seats: 8, status: 'In service', lastInspection: '2024-01-05' },
+      { id: 6, label: 'C-06', seats: 8, status: 'In service', lastInspection: '2024-01-06' },
+      { id: 7, label: 'C-07', seats: 6, status: 'In service', lastInspection: '2024-01-07' },
+      { id: 8, label: 'C-08', seats: 6, status: 'Inspection', lastInspection: '2024-01-08' },
+      { id: 9, label: 'C-09', seats: 8, status: 'In service', lastInspection: '2024-01-09' },
+      { id: 10, label: 'C-10', seats: 8, status: 'In service', lastInspection: '2024-01-10' },
+      { id: 11, label: 'C-11', seats: 6, status: 'Stored', lastInspection: '2024-01-11' },
+      { id: 12, label: 'C-12', seats: 6, status: 'In service', lastInspection: '2024-01-12' }
+    ],
+    stations: [
+      { id: 1, name: 'Base', elevationM: 1200, platforms: 2 },
+      { id: 2, name: 'Mid', elevationM: 1800, platforms: 1 },
+      { id: 3, name: 'Top', elevationM: 2400, platforms: 2 },
+      { id: 4, name: 'Ridge', elevationM: 2100, platforms: 1 }
+    ],
+    ropes: [
+      { id: 1, label: 'R-1', lengthM: 500, diameterMm: 32, installedYear: 2018 },
+      { id: 2, label: 'R-2', lengthM: 400, diameterMm: 30, installedYear: 2019 },
+      { id: 3, label: 'R-3', lengthM: 600, diameterMm: 34, installedYear: 2020 },
+      { id: 4, label: 'R-4', lengthM: 300, diameterMm: 28, installedYear: 2021 },
+      { id: 5, label: 'R-5', lengthM: 450, diameterMm: 31, installedYear: 2022 }
+    ]
+  };
+
+  function safeGet(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      return JSON.parse(raw);
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function safeSet(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (e) {
+      // Storage may be blocked; the UI still works for the current session.
+    }
+  }
+
+  function byId(id) {
+    return document.getElementById(id);
+  }
+
+  function esc(text) {
+    return String(text)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  var nightToggle = byId('nightToggle');
+  var nightSaved = '0';
+  try {
+    nightSaved = localStorage.getItem('skyline.night') || '0';
+  } catch (e) {
+    nightSaved = '0';
+  }
+  if (nightSaved === '1') {
+    document.body.classList.add('night');
+  }
+  nightToggle.addEventListener('click', function () {
+    var on = !document.body.classList.contains('night');
+    document.body.classList.toggle('night', on);
+    try {
+      localStorage.setItem('skyline.night', on ? '1' : '0');
+    } catch (e) {
+      // ignore storage errors
+    }
+  });
+
+  var cabins = data.cabins.map(function (c) { return { id: c.id, label: c.label, seats: c.seats, status: c.status, lastInspection: c.lastInspection }; });
+  var storedCabins = safeGet('skyline.cabins', []);
+  if (Array.isArray(storedCabins)) {
+    storedCabins.forEach(function (s) {
+      var c = null;
+      for (var i = 0; i < cabins.length; i++) {
+        if (cabins[i].id === s.id) { c = cabins[i]; break; }
+      }
+      if (c && (s.status === 'In service' || s.status === 'Inspection' || s.status === 'Stored')) {
+        c.status = s.status;
+      }
+    });
+  }
+
+  var staffLogs = safeGet('skyline.staff', []);
+  if (!Array.isArray(staffLogs)) staffLogs = [];
+  var ropeLogs = safeGet('skyline.ropes', []);
+  if (!Array.isArray(ropeLogs)) ropeLogs = [];
+  var windLogs = safeGet('skyline.wind', []);
+  if (!Array.isArray(windLogs)) windLogs = [];
+  var tripLogs = safeGet('skyline.trips', []);
+  if (!Array.isArray(tripLogs)) tripLogs = [];
+
+  function svgEl(name) {
+    if (document.createElementNS) {
+      return document.createElementNS('http://www.w3.org/2000/svg', name);
+    }
+    return document.createElement(name);
+  }
+
+  function updateDashboard() {
+    var inService = 0;
+    for (var i = 0; i < cabins.length; i++) {
+      if (cabins[i].status === 'In service') inService++;
+    }
+    var openHolds = 0;
+    for (var j = 0; j < windLogs.length; j++) {
+      if (windLogs[j] && windLogs[j].stop) openHolds++;
+    }
+    byId('svc').textContent = String(inService);
+    byId('holds').textContent = String(openHolds);
+    byId('trips').textContent = String(tripLogs.length);
+
+    var markers = byId('cabinMarkers');
+    while (markers.firstChild) markers.removeChild(markers.firstChild);
+    var shown = 0;
+    for (var k = 0; k < cabins.length; k++) {
+      if (cabins[k].status === 'In service') {
+        var x = 60 + (shown * 55);
+        var y = 135 - (shown % 3) * 18;
+        var rect = svgEl('rect');
+        rect.setAttribute('x', String(x));
+        rect.setAttribute('y', String(y));
+        rect.setAttribute('width', '18');
+        rect.setAttribute('height', '12');
+        rect.setAttribute('rx', '2');
+        rect.setAttribute('fill', '#DC2626');
+        rect.setAttribute('stroke', '#0F172A');
+        rect.setAttribute('stroke-width', '1');
+        markers.appendChild(rect);
+        var line = svgEl('line');
+        line.setAttribute('x1', String(x + 9));
+        line.setAttribute('y1', String(y));
+        line.setAttribute('x2', String(x + 9));
+        line.setAttribute('y2', String(y - 10));
+        line.setAttribute('stroke', '#57534E');
+        line.setAttribute('stroke-width', '1');
+        markers.appendChild(line);
+        shown++;
+        if (shown >= 10) break;
+      }
+    }
+  }
+
+  function renderCabins() {
+    var q = (byId('cabinSearch').value || '').toLowerCase();
+    var f = byId('statusFilter').value;
+    var list = byId('cabinList');
+    list.innerHTML = '';
+    var count = 0;
+    for (var i = 0; i < cabins.length; i++) {
+      var c = cabins[i];
+      if (f && c.status !== f) continue;
+      if (q && c.label.toLowerCase().indexOf(q) === -1) continue;
+      count++;
+      var card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = '<strong>' + esc(c.label) + '</strong>' +
+        '<div>Seats: ' + esc(c.seats) + '</div>' +
+        '<div>Status: <span class="cabin-status">' + esc(c.status) + '</span></div>' +
+        '<div>Last inspection: ' + esc(c.lastInspection) + '</div>' +
+        '<div style="margin-top:.5rem"><label for="status-' + esc(c.id) + '">Update status</label>' +
+        '<select id="status-' + esc(c.id) + '" data-status-for="' + esc(c.id) + '">' +
+          '<option value="In service"' + (c.status === 'In service' ? ' selected' : '') + '>In service</option>' +
+          '<option value="Inspection"' + (c.status === 'Inspection' ? ' selected' : '') + '>Inspection</option>' +
+          '<option value="Stored"' + (c.status === 'Stored' ? ' selected' : '') + '>Stored</option>' +
+        '</select> ' +
+        '<button type="button" data-action="update-cabin" data-id="' + esc(c.id) + '">Update status</button></div>';
+      list.appendChild(card);
+    }
+    if (count === 0) {
+      var empty = document.createElement('p');
+      empty.className = 'status';
+      empty.textContent = 'No cabins match the current filter.';
+      list.appendChild(empty);
+    }
+  }
+
+  byId('cabinSearch').addEventListener('input', renderCabins);
+  byId('statusFilter').addEventListener('change', renderCabins);
+  byId('cabinList').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-action="update-cabin"]');
+    if (!btn) return;
+    var id = Number(btn.getAttribute('data-id'));
+    var cabin = null;
+    for (var i = 0; i < cabins.length; i++) {
+      if (cabins[i].id === id) { cabin = cabins[i]; break; }
+    }
+    if (!cabin) return;
+    var select = byId('status-' + id);
+    var next = select ? select.value : cabin.status;
+    if (next !== 'In service' && next !== 'Inspection' && next !== 'Stored') return;
+    cabin.status = next;
+    var payload = [];
+    for (var j = 0; j < cabins.length; j++) {
+      payload.push({ id: cabins[j].id, status: cabins[j].status });
+    }
+    safeSet('skyline.cabins', payload);
+    renderCabins();
+    renderTripCabins();
+    updateDashboard();
+    byId('cabinMsg').textContent = cabin.label + ' status updated to ' + cabin.status + '.';
+    byId('cabinMsg').className = 'status ok';
+  });
+
+  function renderStations() {
+    var list = byId('stationList');
+    list.innerHTML = '';
+    for (var i = 0; i < data.stations.length; i++) {
+      var s = data.stations[i];
+      var last = null;
+      for (var j = staffLogs.length - 1; j >= 0; j--) {
+        if (staffLogs[j] && Number(staffLogs[j].id) === s.id) { last = staffLogs[j]; break; }
+      }
+      var card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = '<strong>' + esc(s.name) + '</strong>' +
+        '<div>Elevation: ' + esc(s.elevationM) + ' m</div>' +
+        '<div>Platforms: ' + esc(s.platforms) + '</div>' +
+        '<div class="status">Last staffing: ' + (last ? esc(last.count) + ' staff on ' + esc(last.date || 'unspecified date') : 'No staffing logged yet.') + '</div>' +
+        '<label for="stf-' + esc(s.id) + '">Staff count</label>' +
+        '<input type="number" min="0" id="stf-' + esc(s.id) + '" placeholder="Staff count">' +
+        '<label for="std-' + esc(s.id) + '">Date</label>' +
+        '<input type="date" id="std-' + esc(s.id) + '">' +
+        '<div style="margin-top:.5rem"><button type="button" data-action="log-staff" data-id="' + esc(s.id) + '">Log staffing</button></div>';
+      list.appendChild(card);
+    }
+  }
+
+  byId('stationList').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-action="log-staff"]');
+    if (!btn) return;
+    var id = Number(btn.getAttribute('data-id'));
+    var countEl = byId('stf-' + id);
+    var dateEl = byId('std-' + id);
+    var count = countEl ? countEl.value : '';
+    var date = dateEl ? dateEl.value : '';
+    if (count === '' || Number(count) < 0) {
+      byId('stationMsg').textContent = 'Enter a valid staff count (0 or more).';
+      byId('stationMsg').className = 'status warn';
+      return;
+    }
+    var entry = { id: id, count: Number(count), date: date };
+    staffLogs.push(entry);
+    safeSet('skyline.staff', staffLogs);
+    renderStations();
+    byId('stationMsg').textContent = 'Staffing logged for station ' + id + '.';
+    byId('stationMsg').className = 'status ok';
+  });
+
+  function fillSelect(select, items, getValue, getLabel) {
+    select.innerHTML = '';
+    for (var i = 0; i < items.length; i++) {
+      var opt = document.createElement('option');
+      opt.value = String(getValue(items[i]));
+      opt.textContent = getLabel(items[i]);
+      select.appendChild(opt);
+    }
+  }
+
+  fillSelect(byId('ropeSection'), data.ropes, function (r) { return r.id; }, function (r) { return r.label + ' (' + r.lengthM + ' m)'; });
+  fillSelect(byId('windStation'), data.stations, function (s) { return s.id; }, function (s) { return s.name; });
+  fillSelect(byId('tripFrom'), data.stations, function (s) { return s.id; }, function (s) { return s.name; });
+  fillSelect(byId('tripTo'), data.stations, function (s) { return s.id; }, function (s) { return s.name; });
+
+  function renderTripCabins() {
+    var sel = byId('tripCabin');
+    var current = sel.value;
+    sel.innerHTML = '';
+    for (var i = 0; i < cabins.length; i++) {
+      var opt = document.createElement('option');
+      opt.value = String(cabins[i].id);
+      opt.textContent = cabins[i].label + ' (' + cabins[i].status + ', ' + cabins[i].seats + ' seats)';
+      sel.appendChild(opt);
+    }
+    if (current) sel.value = current;
+  }
+
+  byId('ropeForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var wiresRaw = byId('ropeWires').value;
+    var wires = parseInt(wiresRaw, 10);
+    var diam = byId('ropeDiam').value;
+    var date = byId('ropeDate').value;
+    var sectionId = Number(byId('ropeSection').value);
+    if (isNaN(wires) || wires < 0 || wires > 50) {
+      byId('ropeWarn').textContent = 'Enter broken wires between 0 and 50.';
+      byId('ropeWarn').className = 'status warn';
+      return;
+    }
+    var rec = { section: sectionId, date: date, diam: diam, wires: wires };
+    ropeLogs.push(rec);
+    safeSet('skyline.ropes', ropeLogs);
+    byId('ropeWarn').textContent = wires > 5 ? 'Schedule rope review.' : 'Inspection saved.';
+    byId('ropeWarn').className = wires > 5 ? 'status warn' : 'status ok';
+    var label = 'Section ' + sectionId;
+    for (var i = 0; i < data.ropes.length; i++) {
+      if (data.ropes[i].id === sectionId) { label = data.ropes[i].label; break; }
+    }
+    byId('ropeSvgLabel').textContent = label + ' inspected';
+    buildExportTable();
+  });
+
+  byId('windForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var sp = parseFloat(byId('windSpeed').value);
+    var msg = byId('windMsg');
+    if (isNaN(sp) || sp < 0 || sp > 200) {
+      msg.textContent = 'Enter 0 to 200 km/h.';
+      msg.className = 'status warn';
+      return;
+    }
+    var rec = {
+      station: Number(byId('windStation').value),
+      speed: sp,
+      time: byId('windTime').value,
+      stop: sp >= 70
+    };
+    windLogs.push(rec);
+    safeSet('skyline.wind', windLogs);
+    msg.textContent = sp >= 70 ? 'Stop service' : 'Hold recorded.';
+    msg.className = sp >= 70 ? 'status warn' : 'status ok';
+    updateDashboard();
+    buildExportTable();
+  });
+
+  byId('tripForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var cabinId = Number(byId('tripCabin').value);
+    var cabin = null;
+    for (var i = 0; i < cabins.length; i++) {
+      if (cabins[i].id === cabinId) { cabin = cabins[i]; break; }
+    }
+    var msg = byId('tripMsg');
+    if (!cabin || cabin.status !== 'In service') {
+      msg.textContent = 'Cabin is not in service.';
+      msg.className = 'status warn';
+      return;
+    }
+    var pax = parseInt(byId('tripPax').value, 10);
+    if (isNaN(pax) || pax < 0 || pax > cabin.seats) {
+      msg.textContent = 'Passengers must be between 0 and ' + cabin.seats + '.';
+      msg.className = 'status warn';
+      return;
+    }
+    var from = byId('tripFrom').value;
+    var to = byId('tripTo').value;
+    if (from === to) {
+      msg.textContent = 'Choose different from and to stations.';
+      msg.className = 'status warn';
+      return;
+    }
+    tripLogs.push({ cabin: cabin.id, from: Number(from), to: Number(to), pax: pax, time: byId('tripTime').value });
+    safeSet('skyline.trips', tripLogs);
+    msg.textContent = 'Logged';
+    msg.className = 'status ok';
+    updateDashboard();
+    buildExportTable();
+  });
+
+  function stationName(id) {
+    for (var i = 0; i < data.stations.length; i++) {
+      if (data.stations[i].id === Number(id)) return data.stations[i].name;
+    }
+    return String(id);
+  }
+
+  function cabinLabel(id) {
+    for (var i = 0; i < cabins.length; i++) {
+      if (cabins[i].id === Number(id)) return cabins[i].label;
+    }
+    return String(id);
+  }
+
+  function ropeLabel(id) {
+    for (var i = 0; i < data.ropes.length; i++) {
+      if (data.ropes[i].id === Number(id)) return data.ropes[i].label;
+    }
+    return String(id);
+  }
+
+  function buildExportTable() {
+    var filter = byId('typeFilter').value;
+    var rows = [];
+    if (filter === 'all' || filter === 'rope') {
+      for (var i = 0; i < ropeLogs.length; i++) {
+        var r = ropeLogs[i];
+        rows.push(['Rope', ropeLabel(r.section) + ' | ' + (r.date || '') + ' | diam ' + (r.diam || '') + ' mm | ' + (r.wires || 0) + ' broken wires']);
+      }
+    }
+    if (filter === 'all' || filter === 'wind') {
+      for (var j = 0; j < windLogs.length; j++) {
+        var w = windLogs[j];
+        rows.push(['Wind', stationName(w.station) + ' | ' + (w.speed || 0) + ' km/h | ' + (w.time || '') + (w.stop ? ' | Stop service' : '')]);
+      }
+    }
+    if (filter === 'all' || filter === 'trip') {
+      for (var k = 0; k < tripLogs.length; k++) {
+        var t = tripLogs[k];
+        rows.push(['Trip', cabinLabel(t.cabin) + ' | ' + stationName(t.from) + ' -> ' + stationName(t.to) + ' | ' + (t.pax || 0) + ' pax | ' + (t.time || '')]);
+      }
+    }
+    var tbody = byId('exportTable').querySelector('tbody');
+    tbody.innerHTML = '';
+    if (rows.length === 0) {
+      var trEmpty = document.createElement('tr');
+      var tdEmpty = document.createElement('td');
+      tdEmpty.colSpan = 2;
+      tdEmpty.textContent = 'No records to show.';
+      trEmpty.appendChild(tdEmpty);
+      tbody.appendChild(trEmpty);
+      return rows;
+    }
+    for (var m = 0; m < rows.length; m++) {
+      var tr = document.createElement('tr');
+      var tdType = document.createElement('td');
+      var tdDetail = document.createElement('td');
+      tdType.textContent = rows[m][0];
+      tdDetail.textContent = rows[m][1];
+      tr.appendChild(tdType);
+      tr.appendChild(tdDetail);
+      tbody.appendChild(tr);
+    }
+    return rows;
+  }
+
+  byId('typeFilter').addEventListener('change', buildExportTable);
+  byId('exportCsv').addEventListener('click', function () {
+    buildExportTable();
+    var lines = [['Type', 'Detail']];
+    var trs = byId('exportTable').querySelectorAll('tbody tr');
+    for (var i = 0; i < trs.length; i++) {
+      var cells = trs[i].querySelectorAll('td');
+      if (cells.length === 2) {
+        lines.push([cells[0].textContent, cells[1].textContent]);
+      }
+    }
+    var csv = lines.map(function (row) {
+      return row.map(function (cell) {
+        var value = String(cell == null ? '' : cell);
+        return '"' + value.replace(/"/g, '""') + '"';
+      }).join(',');
+    }).join('\n');
+    var blob = new Blob([csv], { type: 'text/csv' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'skyline-operations.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    byId('exportMsg').textContent = 'CSV export ready: skyline-operations.csv';
+    byId('exportMsg').className = 'status ok';
+  });
+
+  renderCabins();
+  renderStations();
+  renderTripCabins();
+  buildExportTable();
+  updateDashboard();
+})();
+</script>
+</body>
+</html>
