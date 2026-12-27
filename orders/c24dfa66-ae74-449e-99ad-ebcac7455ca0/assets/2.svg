@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f2933"/>
+      <stop offset="100%" stop-color="#3e4c59"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="28" fill="url(#bg2)"/>
+  <path d="M40 188 L40 96 C40 52 88 36 128 36 C168 36 216 52 216 96 V188 Z" fill="#52606d" stroke="#cbd2d9" stroke-width="6"/>
+  <path d="M72 188 L72 112 C72 82 96 72 128 72 C160 72 184 82 184 112 V188 Z" fill="#323f4b"/>
+  <rect x="56" y="188" width="144" height="14" fill="#9aa5b1"/>
+  <circle cx="128" cy="120" r="10" fill="#f0f4f8"/>
+  <text x="128" y="228" font-family="Georgia, serif" font-size="18" fill="#f0f4f8" text-anchor="middle">Great Limestone Hall</text>
+</svg>

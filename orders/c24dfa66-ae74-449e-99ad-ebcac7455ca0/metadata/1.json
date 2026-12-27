@@ -1,0 +1,12 @@
+{
+  "name": "Pivka River Siphon",
+  "description": "A subterranean siphon where the Pivka River plunges through limestone conduits in the Postojna-Skocjan karst system.",
+  "image": "assets/1.svg",
+  "external_url": "",
+  "attributes": [
+    { "trait_type": "Depth_m", "value": 42 },
+    { "trait_type": "Conduit_Type", "value": "Siphon" },
+    { "trait_type": "Water_Temp_C", "value": 10.5 },
+    { "trait_type": "Acoustic_Reverb_s", "value": 2.1 }
+  ]
+}

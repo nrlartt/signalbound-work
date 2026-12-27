@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3f2d20"/>
+      <stop offset="100%" stop-color="#5c3d2e"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="28" fill="url(#bg5)"/>
+  <path d="M36 48 H220" stroke="#d6b98c" stroke-width="8"/>
+  <path d="M56 48 L56 120 L66 96 L76 140 L86 100 L96 150 L106 92 L116 132 L126 104 L136 156 L146 100 L156 136 L166 92 L176 148 L186 108 L196 128 L196 48" fill="#e7d3a8" opacity="0.9"/>
+  <path d="M76 200 L86 160 L96 200 L106 168 L116 200 L126 156 L136 200 L146 164 L156 200 L166 172 L176 200" fill="#c9a66b" opacity="0.8"/>
+  <path d="M128 84 V176" stroke="#fef3c7" stroke-width="3" stroke-linecap="round"/>
+  <text x="128" y="228" font-family="Georgia, serif" font-size="17" fill="#fef3c7" text-anchor="middle">Calcite Organ Gallery</text>
+</svg>

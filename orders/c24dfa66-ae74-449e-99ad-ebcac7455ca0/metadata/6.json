@@ -1,0 +1,12 @@
+{
+  "name": "Travertine Rimstone Terrace",
+  "description": "Tiered travertine rimstone pools formed by mineral-rich water in the Postojna-Skocjan karst system.",
+  "image": "assets/6.svg",
+  "external_url": "",
+  "attributes": [
+    { "trait_type": "Depth_m", "value": 30 },
+    { "trait_type": "Conduit_Type", "value": "Terrace" },
+    { "trait_type": "Water_Temp_C", "value": 11.0 },
+    { "trait_type": "Acoustic_Reverb_s", "value": 1.8 }
+  ]
+}

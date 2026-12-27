@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg6" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a2f1b"/>
+      <stop offset="100%" stop-color="#6b4f2a"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="28" fill="url(#bg6)"/>
+  <path d="M40 170 L90 170 L90 140 L140 140 L140 110 L190 110 L190 80 L220 80" fill="none" stroke="#f3d9a6" stroke-width="8" stroke-linecap="round"/>
+  <path d="M40 182 L90 182 L90 152 L140 152 L140 122 L190 122 L190 92 L220 92" fill="none" stroke="#d6b06a" stroke-width="4"/>
+  <path d="M52 164 C62 156 78 156 88 164" fill="none" stroke="#93c5fd" stroke-width="4" stroke-linecap="round"/>
+  <path d="M102 134 C112 126 128 126 138 134" fill="none" stroke="#93c5fd" stroke-width="4" stroke-linecap="round"/>
+  <path d="M152 104 C162 96 178 96 188 104" fill="none" stroke="#93c5fd" stroke-width="4" stroke-linecap="round"/>
+  <path d="M202 74 C208 68 216 68 220 74" fill="none" stroke="#93c5fd" stroke-width="3" stroke-linecap="round"/>
+  <text x="128" y="228" font-family="Georgia, serif" font-size="15" fill="#fef3c7" text-anchor="middle">Travertine Rimstone Terrace</text>
+</svg>

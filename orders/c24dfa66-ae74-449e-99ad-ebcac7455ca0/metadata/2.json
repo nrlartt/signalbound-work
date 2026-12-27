@@ -1,0 +1,12 @@
+{
+  "name": "Great Limestone Hall",
+  "description": "A vast limestone chamber shaped by dissolution and collapse within the Postojna-Skocjan karst system.",
+  "image": "assets/2.svg",
+  "external_url": "",
+  "attributes": [
+    { "trait_type": "Depth_m", "value": 85 },
+    { "trait_type": "Conduit_Type", "value": "Chamber" },
+    { "trait_type": "Water_Temp_C", "value": 9.8 },
+    { "trait_type": "Acoustic_Reverb_s", "value": 4.6 }
+  ]
+}
