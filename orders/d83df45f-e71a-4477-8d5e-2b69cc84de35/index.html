@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Mirror Trax Kaleidoscope workshop: Trax tile game, Sepolia ETH/USDC swap, and OP Sepolia bridge.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Mirror Trax Kaleidoscope</title>
+<style>
+:root{--silver:#94A3B8;--red:#DC2626;--white:#F8FAFC;--black:#111827;--teal:#0F766E;--velvet:#4C1D95;--paper:#F8FAFC;--ink:#1F2937}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5}
+.top{display:flex;flex-wrap:wrap;gap:.5rem;padding:.75rem;background:var(--black);color:var(--white);align-items:center}
+.top a{color:var(--white);text-decoration:none;padding:.25rem .5rem;border-radius:.25rem}
+.top a:focus-visible{outline:2px solid var(--silver);outline-offset:2px}
+.wallet{margin-left:auto;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+main{max-width:960px;margin:0 auto;padding:1rem}
+.card{border:1px solid var(--silver);border-radius:.5rem;padding:1rem;margin:1rem 0;background:#fff}
+button{padding:.5rem .75rem;border:1px solid var(--silver);border-radius:.375rem;background:var(--teal);color:#fff;cursor:pointer}
+button:focus-visible{outline:2px solid var(--velvet);outline-offset:2px}
+button[hidden]{display:none}
+.status{min-height:1.25rem;color:var(--teal)}
+@media(max-width:400px){.top{flex-direction:column;align-items:stretch}.wallet{margin-left:0;flex-direction:column}main{padding:.5rem}}
+</style>
+</head>
+<body>
+<header class="top" role="banner">
+<a href="index.html">Workshop</a>
+<div class="wallet" data-testid="wallet-panel">
+<button id="connect-btn" data-testid="connect-btn" type="button">Connect wallet</button>
+<span id="account" data-testid="account"></span>
+<span id="network"></span>
+<span id="balance"></span>
+<button id="switch-btn" type="button" hidden>Switch to Sepolia</button>
+<button id="disconnect-btn" type="button" hidden>Disconnect</button>
+<button id="retry-btn" type="button" hidden>Retry</button>
+</div>
+</header>
+<main>
+<section class="card"><h1>Mirror Trax Kaleidoscope</h1><p>Trax tile game, Sepolia ETH/USDC swap, and OP Sepolia bridge.</p></section>
+<section class="card"><h2>Trax results</h2><div id="trax-results" class="status" role="status" aria-live="polite"></div></section>
+<section class="card"><h2>Saved gas cap</h2><div id="gas-cap" class="status" role="status" aria-live="polite"></div></section>
+</main>
+<script>
+(function(){
+var MirrorKit={};
+var RPC='https://ethereum-sepolia-rpc.publicnode.com';
+var TIMEOUT=8000;
+function postRpc(url,method,params){
+return new Promise(function(resolve,reject){
+var ctrl=new AbortController();
+var t=setTimeout(function(){ctrl.abort();reject(new Error('timeout'));},TIMEOUT);
+fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:method,params:params||[]}),signal:ctrl.signal})
+.then(function(r){clearTimeout(t);return r.json();})
+.then(function(j){if(j.error)reject(new Error(j.error.message));else resolve(j.result);})
+.catch(function(e){clearTimeout(t);reject(e);});
+});
+}
+MirrorKit.postRpc=postRpc;
+function formatWei(v){var n=BigInt(v);var whole=n/1000000000000000000n;var frac=n%1000000000000000000n;return whole.toString()+'.'+frac.toString().padStart(18,'0');}
+MirrorKit.formatWei=formatWei;
+function formatUsdc(v){var n=BigInt(v);var whole=n/1000000n;var frac=n%1000000n;return whole.toString()+'.'+frac.toString().padStart(6,'0');}
+MirrorKit.formatUsdc=formatUsdc;
+function padWord(v){return BigInt(v).toString(16).padStart(64,'0');}
+MirrorKit.padWord=padWord;
+function waitForReceipt(hash,rpc,intervalMs,cb){
+var iv=intervalMs||4000;
+function check(){postRpc(rpc,'eth_getTransactionReceipt',[hash]).then(function(r){if(r)cb(null,r);else setTimeout(check,iv);}).catch(function(e){cb(e);});}
+setTimeout(check,iv);
+}
+MirrorKit.waitForReceipt=waitForReceipt;
+async function getBalance(address,rpc){var r=await postRpc(rpc||RPC,'eth_getBalance',[address,'latest']);return r;}
+MirrorKit.getBalance=getBalance;
+async function connectWallet(){
+var providers=[];
+if(window.ethereum)providers.push(window.ethereum);
+if(!providers.length){var el=document.getElementById('account');if(el)el.textContent='No wallet found. Install a browser wallet to continue.';return null;}
+try{var accs=await providers[0].request({method:'eth_requestAccounts'});return accs&&accs[0];}catch(e){return null;}
+}
+MirrorKit.connectWallet=connectWallet;
+window.MirrorKit=MirrorKit;
+
+var account=null,chainId=null;
+function short(a){return a?a.slice(0,6)+'...'+a.slice(-4):'';}
+function render(){
+var accEl=document.getElementById('account');var netEl=document.getElementById('network');var balEl=document.getElementById('balance');
+if(account){if(accEl)accEl.textContent=short(account);if(netEl)netEl.textContent=chainId||'';getBalance(account,RPC).then(function(b){if(balEl)balEl.textContent=MirrorKit.formatWei(b)+' ETH';}).catch(function(){if(balEl)balEl.textContent='Could not reach the Sepolia RPC.';var rb=document.getElementById('retry-btn');if(rb)rb.hidden=false;});}
+}
+var cb=document.getElementById('connect-btn');
+if(cb)cb.addEventListener('click',async function(){account=await connectWallet();if(account){render();}});
+var sb=document.getElementById('switch-btn');
+if(sb)sb.addEventListener('click',async function(){try{await window.ethereum.request({method:'wallet_switchEthereumChain',params:[{chainId:'0xaa36a7'}]});}catch(e){if(e&&e.code===4902){try{await window.ethereum.request({method:'wallet_addEthereumChain',params:[{chainId:'0xaa36a7',rpcUrls:[RPC],chainName:'Sepolia'}]});}catch(_){}}}});
+var db=document.getElementById('disconnect-btn');
+if(db)db.addEventListener('click',function(){account=null;render();});
+var rb=document.getElementById('retry-btn');
+if(rb)rb.addEventListener('click',function(){refreshStored();render();});
+
+function refreshStored(){
+  try{var tr=localStorage.getItem('mirror.trax');var el=document.getElementById('trax-results');if(el)el.textContent=tr||'No Trax results yet.';}catch(e){var el2=document.getElementById('trax-results');if(el2)el2.textContent='Storage unavailable.';}
+  try{var gc=localStorage.getItem('mirror.gascap');var el3=document.getElementById('gas-cap');if(el3)el3.textContent=gc||'No saved gas cap.';}catch(e){var el4=document.getElementById('gas-cap');if(el4)el4.textContent='Storage unavailable.';}
+}
+window.refreshStored=refreshStored;
+refreshStored();
+})();
+</script>
+</body>
+</html>
