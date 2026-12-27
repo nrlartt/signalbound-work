@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Read the live StormSurgeGateLog closure ledger for the Maeslantkering barrier on Ethereum Sepolia.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>StormSurgeGateLog</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>StormSurgeGateLog</h1>
+    <p>On-chain closure ledger for the Maeslantkering storm surge barrier.</p>
+  </header>
+  <main>
+    <section class="wallet-panel" aria-labelledby="wallet-heading">
+      <h2 id="wallet-heading">Wallet</h2>
+      <button id="connect-wallet" type="button">Connect Wallet</button>
+      <p id="account" aria-live="polite">Not connected</p>
+    </section>
+    <section class="contract-panel" aria-labelledby="contract-heading">
+      <h2 id="contract-heading">Contract</h2>
+      <dl>
+        <dt>Address</dt>
+        <dd id="contract-address">0x6431509f93795Bfe032c305b6EfB0b20a2B039E9</dd>
+        <dt>Barrier chief</dt>
+        <dd id="barrier-chief">Loading...</dd>
+        <dt>Closure count</dt>
+        <dd id="closure-count">Loading...</dd>
+      </dl>
+      <button id="refresh" type="button">Refresh</button>
+      <button id="retry" type="button" hidden>Retry</button>
+    </section>
+    <section class="closures-panel" aria-labelledby="closures-heading">
+      <h2 id="closures-heading">Closures</h2>
+      <label for="closure-select">Closure</label>
+      <select id="closure-select" name="closure-select"></select>
+      <ul id="closures-list"></ul>
+      <p id="empty-state" hidden>No closures recorded yet.</p>
+    </section>
+    <p id="status" role="status" aria-live="polite">Loading contract state...</p>
+  </main>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "contract": "StormSurgeGateLog",
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "constructorArguments": [],
+  "accounts": [
+    {
+      "name": "deployer",
+      "role": "barrierChief"
+    }
+  ],
+  "steps": [
+    "Deploy StormSurgeGateLog to Ethereum Sepolia (chain id 11155111) with no constructor arguments.",
+    "Record the deployed contract address.",
+    "Verify barrierChief() equals the deployer address.",
+    "Verify closureCount() returns 0 before any closures are logged.",
+    "Optionally log a test closure and verify getClosure(0) and the ClosureLogged event."
+  ]
+}
