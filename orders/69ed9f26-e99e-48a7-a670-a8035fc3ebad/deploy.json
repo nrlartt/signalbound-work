@@ -1,0 +1,27 @@
+{
+  "contract": "MuonVetoTelemetry",
+  "network": "Sepolia",
+  "chainId": 11155111,
+  "constructorArguments": [
+    {
+      "name": "_steward",
+      "type": "address",
+      "value": "0x9628BF1D2995D2BEffC856412d671042Ea48704e"
+    }
+  ],
+  "accounts": [
+    {
+      "role": "steward",
+      "address": "0x9628BF1D2995D2BEffC856412d671042Ea48704e",
+      "requiredBeforeDeployment": true
+    }
+  ],
+  "steps": [
+    "Deploy MuonVetoTelemetry to Sepolia with constructor argument _steward set to 0x9628BF1D2995D2BEffC856412d671042Ea48704e.",
+    "Verify steward() returns 0x9628BF1D2995D2BEffC856412d671042Ea48704e.",
+    "Verify quadrantCount() is 0 before updates.",
+    "Verify steward-controlled updateQuadrant stores quadrant data and emits QuadrantUpdated.",
+    "Verify non-steward updateQuadrant reverts with NotSteward.",
+    "Verify FluxSpike is emitted when muonRatePerSqmHr exceeds spikeThreshold."
+  ]
+}

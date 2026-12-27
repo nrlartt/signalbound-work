@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MuonVetoTelemetry static dashboard for outer-water-tank Cherenkov quadrant telemetry on Sepolia.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>MuonVetoTelemetry Console</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>MuonVetoTelemetry</h1>
+      <p>Outer-water-tank Cherenkov quadrant telemetry on Sepolia testnet.</p>
+      <button id="connectWallet" type="button">Connect Wallet</button>
+      <span id="account" aria-live="polite">Not connected</span>
+    </header>
+
+    <section aria-labelledby="contract-heading">
+      <h2 id="contract-heading">Contract</h2>
+      <p>Address: <code id="contractAddress">0x90Db11f3C72796438e07CeB9DaB86F0Ea6BA89bd</code></p>
+      <p>Network: Sepolia (chain 11155111)</p>
+      <p>Steward: <span id="steward">Loading…</span></p>
+      <p>Quadrant count: <span id="quadrantCount">Loading…</span></p>
+    </section>
+
+    <section aria-labelledby="telemetry-heading">
+      <h2 id="telemetry-heading">Quadrant Telemetry</h2>
+      <label for="quadrantSelect">Quadrant</label>
+      <select id="quadrantSelect" aria-label="Quadrant selector">
+        <option value="">All quadrants</option>
+      </select>
+      <button id="refresh" type="button">Refresh</button>
+      <button id="retry" type="button" hidden>Retry</button>
+      <p id="status" role="status" aria-live="polite">Loading quadrant telemetry…</p>
+      <div id="loadingState" hidden>Loading quadrant records…</div>
+      <div id="emptyState" hidden>No quadrants recorded yet.</div>
+      <div id="errorState" hidden>Unable to read contract state.</div>
+      <ul id="quadrantList" aria-live="polite"></ul>
+    </section>
+  </main>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
