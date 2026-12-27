@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d7eef7"/>
+      <stop offset="100%" stop-color="#f6f1e6"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="24" fill="url(#sky)"/>
+  <rect x="28" y="150" width="200" height="70" rx="8" fill="#bfa27a"/>
+  <rect x="40" y="120" width="176" height="40" rx="6" fill="#d8c7a3"/>
+  <rect x="52" y="96" width="152" height="32" rx="6" fill="#cfe7f2"/>
+  <g fill="#ffffff" opacity="0.9">
+    <polygon points="96,112 104,128 88,128"/>
+    <polygon points="128,104 138,128 118,128"/>
+    <polygon points="160,112 168,128 152,128"/>
+  </g>
+  <circle cx="200" cy="58" r="20" fill="#f2c14e"/>
+  <text x="128" y="232" font-family="Georgia,serif" font-size="16" text-anchor="middle" fill="#5a4632">Mundo Crystallizer</text>
+</svg>

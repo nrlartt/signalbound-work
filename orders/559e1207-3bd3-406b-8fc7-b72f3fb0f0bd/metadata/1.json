@@ -1,0 +1,12 @@
+{
+  "name": "Mundo Crystallizer",
+  "description": "A token honoring the Mundo Crystallizer, a historic evaporation pan of the Peljesac saltern where brine reached its final crystallization stage.",
+  "image": "assets/1.svg",
+  "external_url": "",
+  "attributes": [
+    { "trait_type": "Baume_Range", "value": "25-28 Be" },
+    { "trait_type": "Basin_Role", "value": "Crystallizer Pan" },
+    { "trait_type": "Stone_Era", "value": "Medieval" },
+    { "trait_type": "Wind_Exposure", "value": "Sheltered" }
+  ]
+}

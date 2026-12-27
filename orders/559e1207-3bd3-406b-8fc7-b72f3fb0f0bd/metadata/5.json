@@ -1,0 +1,12 @@
+{
+  "name": "Rose Haloarchaea Pan",
+  "description": "A token honoring the Rose Haloarchaea Pan, an evaporation basin of the Peljesac saltern known for its rosy brine hue.",
+  "image": "assets/5.svg",
+  "external_url": "",
+  "attributes": [
+    { "trait_type": "Baume_Range", "value": "20-25 Be" },
+    { "trait_type": "Basin_Role", "value": "Evaporation Pan" },
+    { "trait_type": "Stone_Era", "value": "Historic" },
+    { "trait_type": "Wind_Exposure", "value": "Moderate" }
+  ]
+}

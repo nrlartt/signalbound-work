@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="rose" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdecef"/>
+      <stop offset="100%" stop-color="#f3c9cf"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="24" fill="url(#rose)"/>
+  <rect x="28" y="150" width="200" height="70" rx="8" fill="#b89a82"/>
+  <rect x="40" y="118" width="176" height="42" rx="6" fill="#d8c2a8"/>
+  <rect x="52" y="96" width="152" height="30" rx="6" fill="#e89aa8"/>
+  <g fill="#f7d7dd">
+    <circle cx="80" cy="110" r="5"/>
+    <circle cx="110" cy="106" r="4"/>
+    <circle cx="140" cy="112" r="5"/>
+    <circle cx="170" cy="107" r="4"/>
+  </g>
+  <circle cx="196" cy="58" r="20" fill="#f2b6a0"/>
+  <path d="M24 170 C60 160 90 180 128 170 C166 160 196 180 232 170" fill="none" stroke="#c96f7d" stroke-width="3"/>
+  <text x="128" y="232" font-family="Georgia,serif" font-size="15" text-anchor="middle" fill="#6a3f46">Rose Haloarchaea Pan</text>
+</svg>

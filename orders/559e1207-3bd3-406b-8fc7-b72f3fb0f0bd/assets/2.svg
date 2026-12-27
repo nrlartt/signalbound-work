@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cfe9f5"/>
+      <stop offset="100%" stop-color="#7fb6d6"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="24" fill="url(#sea)"/>
+  <path d="M0 170 C40 160 60 185 100 175 C140 165 160 190 200 180 C220 175 240 178 256 172 L256 256 L0 256 Z" fill="#5a9fc4"/>
+  <rect x="24" y="92" width="208" height="70" fill="#8a7b6a"/>
+  <g fill="#a79a8a" stroke="#6f6254" stroke-width="2">
+    <rect x="28" y="96" width="40" height="20"/>
+    <rect x="72" y="96" width="40" height="20"/>
+    <rect x="116" y="96" width="40" height="20"/>
+    <rect x="160" y="96" width="40" height="20"/>
+    <rect x="48" y="120" width="40" height="20"/>
+    <rect x="92" y="120" width="40" height="20"/>
+    <rect x="136" y="120" width="40" height="20"/>
+    <rect x="180" y="120" width="32" height="20"/>
+  </g>
+  <path d="M24 92 L128 60 L232 92 Z" fill="#7a6b5a"/>
+  <text x="128" y="232" font-family="Georgia,serif" font-size="16" text-anchor="middle" fill="#f4efe6">Ston Great Seawall</text>
+</svg>

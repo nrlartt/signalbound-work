@@ -1,0 +1,12 @@
+{
+  "name": "Mali Ston Lagoon Weir",
+  "description": "A token honoring the Mali Ston Lagoon Weir, the intake structure guiding seawater into the Peljesac saltern basins.",
+  "image": "assets/3.svg",
+  "external_url": "",
+  "attributes": [
+    { "trait_type": "Baume_Range", "value": "3-8 Be" },
+    { "trait_type": "Basin_Role", "value": "Intake Weir" },
+    { "trait_type": "Stone_Era", "value": "Medieval" },
+    { "trait_type": "Wind_Exposure", "value": "Moderate" }
+  ]
+}

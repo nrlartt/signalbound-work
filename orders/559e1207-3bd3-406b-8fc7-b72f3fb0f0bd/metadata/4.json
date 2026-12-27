@@ -1,0 +1,12 @@
+{
+  "name": "Maestral Wind-Pump Mill",
+  "description": "A token honoring the Maestral Wind-Pump Mill, a wind-driven landmark used to move brine across the Peljesac saltern.",
+  "image": "assets/4.svg",
+  "external_url": "",
+  "attributes": [
+    { "trait_type": "Baume_Range", "value": "N/A" },
+    { "trait_type": "Basin_Role", "value": "Wind-Pump Mill" },
+    { "trait_type": "Stone_Era", "value": "Traditional" },
+    { "trait_type": "Wind_Exposure", "value": "High" }
+  ]
+}

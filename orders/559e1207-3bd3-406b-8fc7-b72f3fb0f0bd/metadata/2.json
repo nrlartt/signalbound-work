@@ -1,0 +1,12 @@
+{
+  "name": "Ston Great Seawall",
+  "description": "A token honoring the Ston Great Seawall, the stone barrier protecting the Peljesac saltern works from the open sea.",
+  "image": "assets/2.svg",
+  "external_url": "",
+  "attributes": [
+    { "trait_type": "Baume_Range", "value": "N/A" },
+    { "trait_type": "Basin_Role", "value": "Protective Seawall" },
+    { "trait_type": "Stone_Era", "value": "Medieval" },
+    { "trait_type": "Wind_Exposure", "value": "Exposed" }
+  ]
+}

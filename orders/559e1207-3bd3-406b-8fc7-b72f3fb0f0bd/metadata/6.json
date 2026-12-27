@@ -1,0 +1,12 @@
+{
+  "name": "Limestone Salt Granary",
+  "description": "A token honoring the Limestone Salt Granary, the stone storehouse where harvested salt from the Peljesac saltern was kept.",
+  "image": "assets/6.svg",
+  "external_url": "",
+  "attributes": [
+    { "trait_type": "Baume_Range", "value": "N/A" },
+    { "trait_type": "Basin_Role", "value": "Salt Granary" },
+    { "trait_type": "Stone_Era", "value": "Medieval" },
+    { "trait_type": "Wind_Exposure", "value": "Sheltered" }
+  ]
+}
