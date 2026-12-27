@@ -1,0 +1,11 @@
+{
+  "PELJESAC_SEPOLIA_RPC": "https://sepolia.example-rpc.invalid",
+  "cadenceMs": 30000,
+  "staleSec": 120,
+  "minTxs": 1,
+  "timeoutMs": 10000,
+  "sampleHeaders": false,
+  "sampleHeadersPath": "",
+  "consecutiveBadReadsToAlarm": 1,
+  "checkOnce": false
+}
