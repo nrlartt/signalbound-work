@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check gondola passenger load against a 420 kg hull limit, estimate trim from bow and stern weights, and keep a local trip log.">
+  <title>Gondola Canal Hull-Balance & Passenger Log</title>
+  <link rel="stylesheet" href="css/gondola.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Gondola Canal Hull-Balance & Passenger Log</h1>
+    <nav aria-label="Page sections">
+      <a href="#load-check">Load check</a>
+      <a href="#trim-estimate">Trim estimate</a>
+      <a href="#trip-log">Trip log</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="load-check" class="panel" aria-labelledby="load-heading">
+      <h2 id="load-heading">Passenger load check</h2>
+      <form id="load-form">
+        <label for="passengers">Passengers</label>
+        <input id="passengers" name="passengers" type="number" min="0" max="6" step="1" value="0">
+        <label for="average-weight">Average passenger weight (kg)</label>
+        <input id="average-weight" name="averageWeight" type="number" min="30" max="140" step="1" value="70">
+        <button type="submit" id="check-load">Check load</button>
+      </form>
+      <p id="load-result" role="status" aria-live="polite">Enter passengers and average weight, then check the load.</p>
+      <dl class="result-grid">
+        <div><dt>Total load</dt><dd id="total-load">0 kg</dd></div>
+        <div><dt>Remaining capacity</dt><dd id="remaining-capacity">420 kg</dd></div>
+        <div><dt>Status</dt><dd id="load-status">Within limit</dd></div>
+      </dl>
+    </section>
+
+    <section id="trim-estimate" class="panel" aria-labelledby="trim-heading">
+      <h2 id="trim-heading">Trim estimate</h2>
+      <form id="trim-form">
+        <label for="bow-weight">Bow weight (kg)</label>
+        <input id="bow-weight" name="bowWeight" type="number" min="0" max="300" step="1" value="0">
+        <label for="stern-weight">Stern weight (kg)</label>
+        <input id="stern-weight" name="sternWeight" type="number" min="0" max="300" step="1" value="0">
+        <button type="submit" id="check-trim">Estimate trim</button>
+      </form>
+      <p id="trim-result" role="status" aria-live="polite">Enter bow and stern weights to estimate trim.</p>
+      <dl class="result-grid">
+        <div><dt>Difference</dt><dd id="trim-difference">0 kg</dd></div>
+        <div><dt>Label</dt><dd id="trim-label">Level</dd></div>
+        <div><dt>Tilt</dt><dd id="trim-tilt">0 deg</dd></div>
+      </dl>
+      <svg id="gondola-svg" viewBox="0 0 320 160" role="img" aria-label="Gondola on water, tilted toward the heavier end">
+        <rect x="0" y="118" width="320" height="42" fill="#BAE6FD"></rect>
+        <g id="gondola-body" transform="translate(160 92) rotate(0)">
+          <path d="M-95 0 C-70 -24 70 -24 95 0 L78 18 H-78 Z" fill="#111827"></path>
+          <rect x="-8" y="-42" width="16" height="42" fill="#A16207"></rect>
+        </g>
+      </svg>
+    </section>
+
+    <section id="trip-log" class="panel" aria-labelledby="log-heading">
+      <h2 id="log-heading">Trip log</h2>
+      <form id="trip-form">
+        <label for="route-name">Route name</label>
+        <input id="route-name" name="routeName" type="text" minlength="2" maxlength="40" placeholder="Grand Canal loop">
+        <label for="trip-passengers">Passengers</label>
+        <input id="trip-passengers" name="tripPassengers" type="number" min="0" max="6" step="1" value="0">
+        <label for="trip-load">Total load (kg)</label>
+        <input id="trip-load" name="tripLoad" type="number" min="0" max="420" step="1" value="0">
+        <label for="trip-date">Date</label>
+        <input id="trip-date" name="tripDate" type="date">
+        <button type="submit" id="log-trip">Log trip</button>
+      </form>
+      <p id="trip-status" role="status" aria-live="polite">No trips logged yet.</p>
+      <p>Trips logged: <span id="trip-count">0</span></p>
+      <ul id="trip-list" aria-label="Logged trips"></ul>
+      <p id="trip-empty">No trips logged yet.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
