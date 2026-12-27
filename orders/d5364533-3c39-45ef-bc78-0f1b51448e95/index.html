@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Semaphore Flag-Angle Signal Bench displays letters as two flag arms, encodes typed messages, and keeps a local practice log.">
+  <title>Semaphore Flag-Angle Signal Bench</title>
+  <link rel="stylesheet" href="css/semaphore.css">
+</head>
+<body>
+  <header>
+    <h1>Semaphore Flag-Angle Signal Bench</h1>
+    <p>Practise semaphore flag positions offline.</p>
+  </header>
+  <main>
+    <section id="letter-display" aria-labelledby="letter-display-heading">
+      <h2 id="letter-display-heading">Letter display</h2>
+      <label for="letter-picker">Letter</label>
+      <select id="letter-picker" name="letter">
+        <option value="A">A</option>
+        <option value="B">B</option>
+        <option value="C">C</option>
+        <option value="D">D</option>
+        <option value="E">E</option>
+        <option value="F">F</option>
+        <option value="G">G</option>
+        <option value="H">H</option>
+        <option value="I">I</option>
+        <option value="J">J</option>
+        <option value="K">K</option>
+        <option value="L">L</option>
+        <option value="M">M</option>
+        <option value="N">N</option>
+        <option value="O">O</option>
+        <option value="P">P</option>
+        <option value="Q">Q</option>
+        <option value="R">R</option>
+        <option value="S">S</option>
+        <option value="T">T</option>
+        <option value="U">U</option>
+        <option value="V">V</option>
+        <option value="W">W</option>
+        <option value="X">X</option>
+        <option value="Y">Y</option>
+        <option value="Z">Z</option>
+        <option value=" ">Space</option>
+      </select>
+      <div id="signal-display" role="img" aria-label="Semaphore signaler"></div>
+      <p id="angle-labels">Left arm: 0 degrees. Right arm: 0 degrees.</p>
+    </section>
+
+    <section id="text-sequence" aria-labelledby="text-sequence-heading">
+      <h2 id="text-sequence-heading">Text sequence</h2>
+      <label for="message-input">Message</label>
+      <input id="message-input" name="message" type="text" maxlength="40" autocomplete="off">
+      <button id="encode-button" type="button">Encode</button>
+      <p id="message-error" role="alert"></p>
+      <div id="sequence-display" aria-live="polite"></div>
+      <p id="current-character">Current character: none</p>
+      <button id="prev-button" type="button">Previous</button>
+      <button id="next-button" type="button">Next</button>
+    </section>
+
+    <section id="practice-log" aria-labelledby="practice-log-heading">
+      <h2 id="practice-log-heading">Practice log</h2>
+      <button id="save-practice" type="button">Save practice</button>
+      <label for="filter-letter">Filter by letter</label>
+      <input id="filter-letter" name="filter-letter" type="text" maxlength="1" autocomplete="off">
+      <ul id="practice-list"></ul>
+      <p id="practice-status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

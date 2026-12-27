@@ -1,0 +1,188 @@
+:root {
+  --signal-red: #B91C1C;
+  --flag-yellow: #FACC15;
+  --navy: #1E3A5F;
+  --rope: #C4A574;
+  --sky: #E0F2FE;
+  --paper: #F8FAFC;
+  --ink: #1C1917;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--sky);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 1.5rem;
+  background: linear-gradient(180deg, var(--sky), var(--paper));
+}
+
+header,
+main {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+header {
+  margin-bottom: 1.5rem;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  color: var(--signal-red);
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+h2 {
+  margin-top: 0;
+  color: var(--navy);
+}
+
+main {
+  display: grid;
+  gap: 1.5rem;
+}
+
+section {
+  background: var(--paper);
+  border: 2px solid var(--rope);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  box-shadow: 0 0.5rem 1.5rem rgba(28, 25, 23, 0.08);
+}
+
+label {
+  display: block;
+  margin: 0.75rem 0 0.35rem;
+  font-weight: 700;
+}
+
+select,
+input {
+  width: 100%;
+  max-width: 24rem;
+  padding: 0.6rem 0.75rem;
+  border: 2px solid var(--navy);
+  border-radius: 0.5rem;
+  background: #ffffff;
+  color: var(--ink);
+  font: inherit;
+}
+
+button {
+  margin: 0.75rem 0.5rem 0.75rem 0;
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--signal-red);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: var(--navy);
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--flag-yellow);
+  outline-offset: 3px;
+}
+
+#signal-display {
+  display: flex;
+  justify-content: center;
+  margin: 1rem 0;
+  min-height: 12rem;
+}
+
+#signal-display svg {
+  width: 100%;
+  max-width: 16rem;
+  height: auto;
+}
+
+#sequence-display {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1rem 0;
+  min-height: 4rem;
+}
+
+#sequence-display svg {
+  width: 4rem;
+  height: auto;
+  border: 1px solid var(--rope);
+  border-radius: 0.5rem;
+  background: #ffffff;
+}
+
+#practice-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+#practice-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--rope);
+  border-radius: 0.5rem;
+  background: #ffffff;
+}
+
+#practice-list button {
+  margin: 0;
+  background: var(--navy);
+}
+
+#message-error,
+#practice-status {
+  min-height: 1.25rem;
+  margin: 0.5rem 0;
+  color: var(--signal-red);
+  font-weight: 700;
+}
+
+#practice-status {
+  color: var(--navy);
+}
+
+@media (max-width: 399px) {
+  body {
+    padding: 1rem;
+  }
+
+  main,
+  section {
+    width: 100%;
+  }
+
+  button {
+    width: 100%;
+    margin-right: 0;
+  }
+
+  #practice-list li {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
