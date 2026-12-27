@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="NRL Art is a 3D digital art studio portfolio with gallery browsing, artwork details, wallet minting, and collection deployment tools.">
+<title>NRL Art | 3D Digital Art Studio</title>
+<style>
+:root{--bg:#F7F5F0;--ink:#1B1B1F;--accent:#2447C6;--brass:#B08D57;--grey:#E5E2DA}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header,main,footer{max-width:1180px;margin:0 auto;padding:1rem}
+.site-header{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;border-bottom:1px solid var(--grey)}
+.brand{font-weight:700;text-decoration:none;color:var(--ink)}
+nav a{margin-right:.75rem;color:var(--ink);text-decoration:none}
+nav a[aria-current="page"]{color:var(--accent);font-weight:700}
+.wallet-pill{border:1px solid var(--grey);border-radius:999px;padding:.35rem .75rem;background:#fff}
+.hero{padding:3rem 0;display:grid;gap:1rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4.5rem);margin:0}
+.button{display:inline-block;padding:.7rem 1rem;border:1px solid var(--accent);background:var(--accent);color:#fff;text-decoration:none;border-radius:.5rem}
+.button.secondary{background:#fff;color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.card{border:1px solid var(--grey);border-radius:.75rem;padding:1rem;background:#fff}
+svg{max-width:100%;height:auto;display:block}
+.status{min-height:1.5rem;padding:.5rem;border-radius:.5rem;background:#fff;border:1px solid var(--grey)}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+@media (max-width:400px){header,main,footer{padding:.75rem}.hero{padding:2rem 0}}
+</style>
+</head>
+<body data-page="home">
+<header class="site-header">
+<a class="brand" href="#home">NRL Art</a>
+<nav aria-label="Primary navigation">
+<a href="#home" aria-current="page">Home</a>
+<a href="#featured">Gallery</a>
+<a href="#drop-heading">Mint</a>
+<a href="#collections">Deploy Studio</a>
+<a href="#about">About</a>
+</nav>
+<button id="wallet-connect" class="wallet-pill" type="button">Connect wallet</button>
+</header>
+<main>
+<section id="home" class="hero">
+<h1>NRL Art</h1>
+<p>3D digital art, rendered as collectible editions and on-chain provenance.</p>
+<div>
+<a class="button" href="#featured">Gallery</a>
+<a class="button secondary" href="#drop-heading">Mint</a>
+</div>
+</section>
+<section aria-labelledby="featured-heading">
+<h2 id="featured-heading">Featured works</h2>
+<div id="featured" class="grid" role="status" aria-live="polite"></div>
+</section>
+<section aria-labelledby="drop-heading">
+<h2 id="drop-heading">Active drop spotlight</h2>
+<article class="card">
+<h3 id="drop-name">Glass Orbit #01</h3>
+<p id="drop-price">0.08 ETH</p>
+<p id="drop-remaining">Remaining editions: 12</p>
+<a class="button" href="#drop-heading">Mint this drop</a>
+</article>
+</section>
+<section aria-labelledby="collections-heading">
+<h2 id="collections-heading">Collection highlights</h2>
+<div id="collections" class="grid"></div>
+</section>
+<section id="about">
+<p>NRL Art studio links: Gallery, Mint, Deploy Studio, About.</p>
+</section>
+<p id="status" class="status" role="status" aria-live="polite">Loading studio content.</p>
+</main>
+<footer>
+<p>NRL Art studio links: Gallery, Mint, Deploy Studio, About.</p>
+</footer>
+<script>
+(function(){
+  'use strict';
+  const STORAGE_KEYS={collections:'nrlart.collections'};
+  const catalog=[
+    {id:'glass-orbit-01',title:'Glass Orbit #01',series:'Glass Orbits',medium:'3D render',price:'0.08',year:2025,available:'Available'},
+    {id:'glass-orbit-02',title:'Glass Orbit #02',series:'Glass Orbits',medium:'3D render',price:'0.09',year:2025,available:'Available'},
+    {id:'glass-orbit-03',title:'Glass Orbit #03',series:'Glass Orbits',medium:'generative',price:'0.10',year:2024,available:'Minted Out'},
+    {id:'soft-machine-01',title:'Soft Machine #01',series:'Soft Machines',medium:'generative',price:'0.11',year:2025,available:'Available'},
+    {id:'soft-machine-02',title:'Soft Machine #02',series:'Soft Machines',medium:'generative',price:'0.12',year:2025,available:'Available'},
+    {id:'soft-machine-03',title:'Soft Machine #03',series:'Soft Machines',medium:'animation still',price:'0.13',year:2024,available:'Upcoming'},
+    {id:'night-render-01',title:'Night Render #01',series:'Night Render',medium:'animation still',price:'0.14',year:2024,available:'Available'},
+    {id:'night-render-02',title:'Night Render #02',series:'Night Render',medium:'3D render',price:'0.15',year:2024,available:'Minted Out'},
+    {id:'night-render-03',title:'Night Render #03',series:'Night Render',medium:'3D render',price:'0.16',year:2023,available:'Available'}
+  ];
+  function renderArtworkSvg(id){
+    const seed=Array.from(id).reduce((a,c)=>a+c.charCodeAt(0),0);
+    const hue=seed%360;
+    return '<svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+id+'"><rect width="240" height="180" fill="#E5E2DA"/><circle cx="120" cy="90" r="52" fill="hsl('+hue+',60%,55%)"/><path d="M40 150 C90 90,150 90,200 150" stroke="#1B1B1F" stroke-width="4" fill="none"/></svg>';
+  }
+  function formatEth(wei){return (Number(wei)/1e18).toFixed(4)+' ETH';}
+  function encodeMintCall(quantity,priceWei){
+    const q=BigInt(quantity).toString(16).padStart(64,'0');
+    return '0xa0712d68'+q;
+  }
+  function encodeDeployCall(args){
+    return '0x6000';
+  }
+  function loadCollections(){
+    try{return JSON.parse(localStorage.getItem(STORAGE_KEYS.collections)||'[]');}catch(e){return[];}
+  }
+  function render(){
+    const featured=document.getElementById('featured');
+    if(featured){featured.innerHTML=catalog.map(a=>'<article class="card">'+renderArtworkSvg(a.id)+'<h3>'+a.title+'</h3><p>'+a.series+' · '+a.medium+'</p><p>'+a.price+' ETH · '+a.available+'</p></article>').join('');}
+    const collections=document.getElementById('collections');
+    if(collections){
+      const deployed=loadCollections();
+      const items=[{name:'Glass Orbits'},{name:'Soft Machines'},{name:'Night Render'}].concat(deployed.map(c=>({name:c.name||'Deployed Collection'})));
+      collections.innerHTML=items.map(c=>'<article class="card"><h3>'+c.name+'</h3><p>Series highlight</p></article>').join('');
+    }
+    const status=document.getElementById('status');
+    if(status)status.textContent='Studio content ready.';
+  }
+  const NRLArt={catalog:catalog,renderArtworkSvg:renderArtworkSvg,encodeMintCall:encodeMintCall,encodeDeployCall:encodeDeployCall,formatEth:formatEth,storageKeys:STORAGE_KEYS};
+  window.NRLArt=NRLArt;
+  if(typeof module!=='undefined'&&module.exports){module.exports=NRLArt;}
+  document.addEventListener('DOMContentLoaded',function(){
+    render();
+    const btn=document.getElementById('wallet-connect');
+    if(btn)btn.addEventListener('click',function(){
+      const status=document.getElementById('status');
+      if(!window.ethereum){if(status)status.textContent='No wallet detected. Read-only preview mode.';return;}
+      window.ethereum.request({method:'eth_requestAccounts'}).then(function(accounts){
+        const pill=document.getElementById('wallet-connect');
+        if(pill&&accounts&&accounts[0])pill.textContent=accounts[0].slice(0,6)+'...'+accounts[0].slice(-4);
+        if(status)status.textContent='Wallet connected.';
+      }).catch(function(){if(status)status.textContent='Wallet connection cancelled.';});
+    });
+  });
+})();
+</script>
+</body>
+</html>
