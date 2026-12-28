@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <meta name="description" content="Read-only log of coastal tide mill sluice operations recorded on Ethereum Sepolia by the TideMillSluiceLog contract.">
+  <title>Tide Mill Sluice Log</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="brand">
+        <p class="eyebrow">Coastal Tide Mill Record</p>
+        <h1 class="site-title">
+          <span class="title-mark" aria-hidden="true">~</span>
+          Tide Mill Sluice Log
+        </h1>
+        <p class="tagline">A read-only ledger of pond, tide, and sluice operations preserved on Ethereum Sepolia.</p>
+      </div>
+      <div class="header-actions">
+        <div class="wallet-block">
+          <p class="wallet-label">Wallet</p>
+          <p id="wallet-status" class="wallet-status" aria-label="Wallet connection status">Not connected</p>
+          <button type="button" id="connect-wallet" class="btn btn-secondary">Connect Wallet</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="main" tabindex="-1">
+      <section class="intro panel" aria-labelledby="intro-heading">
+        <div class="intro-text">
+          <p class="section-kicker">How the mill works</p>
+          <h2 id="intro-heading">From rising tide to turning wheel</h2>
+          <p class="lede">
+            Coastal tide mills trap seawater in a pond behind a dam at high tide, then let it run out through the wheel as the sea drops.
+            Millers open and close sluices to <strong>fill</strong> the pond, <strong>hold</strong> the level, or drive the wheel for <strong>milling</strong>.
+            This page reads those recorded operations directly from the deployed contract.
+          </p>
+        </div>
+        <div class="intro-aside">
+          <div class="contract-card">
+            <p class="meta-label">Deployed contract</p>
+            <p id="contract-address" class="contract-address" title="TideMillSluiceLog contract address">0x140f111923d17C06F799e1FCBD5Ef11b396CDa04</p>
+            <p class="meta-label">Network</p>
+            <p class="network-value">Ethereum Sepolia <span class="network-chain">(chain 11155111)</span></p>
+            <p class="meta-note">Read via public Sepolia JSON-RPC. No wallet is needed to view the log.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="status-panel panel" aria-labelledby="status-heading">
+        <div class="status-row">
+          <div>
+            <p class="section-kicker">Live chain state</p>
+            <h2 id="status-heading">Log status</h2>
+          </div>
+          <button type="button" id="refresh-data" class="btn btn-primary">Refresh data</button>
+        </div>
+        <p id="status" class="status-message" role="status" aria-live="polite">Loading on-chain data&hellip;</p>
+      </section>
+
+      <section class="overview panel" aria-labelledby="overview-heading">
+        <p class="section-kicker">Overview</p>
+        <h2 id="overview-heading">Mill record summary</h2>
+        <div class="stats-grid">
+          <article class="stat-card">
+            <p class="stat-label">Total operations</p>
+            <p id="op-count" class="stat-value">&mdash;</p>
+            <p class="stat-note">All sluice operations recorded</p>
+          </article>
+          <article class="stat-card stat-card-wide">
+            <p class="stat-label">Mill keeper</p>
+            <p id="mill-keeper" class="stat-value stat-value-address">&mdash;</p>
+            <p class="stat-note">The address authorized to log operations</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="sluices panel" aria-labelledby="sluices-heading">
+        <p class="section-kicker">By sluice</p>
+        <h2 id="sluices-heading">Operations per sluice</h2>
+        <p class="section-desc">Each sluice gate can be used to fill, hold, or mill. Counts below are read from the contract for sluices 1&ndash;4.</p>
+        <div class="sluice-grid">
+          <article class="sluice-card">
+            <div class="sluice-card-top">
+              <p class="sluice-name">Sluice 1</p>
+              <p class="sluice-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" focusable="false" aria-hidden="true">
+                  <path d="M4 6h16M4 12h16M4 18h16M8 4v16M16 4v16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </p>
+            </div>
+            <p class="sluice-count-label">Recorded operations</p>
+            <p id="sluice-count-1" class="sluice-count">&mdash;</p>
+          </article>
+          <article class="sluice-card">
+            <div class="sluice-card-top">
+              <p class="sluice-name">Sluice 2</p>
+              <p class="sluice-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" focusable="false" aria-hidden="true">
+                  <path d="M4 6h16M4 12h16M4 18h16M8 4v16M16 4v16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </p>
+            </div>
+            <p class="sluice-count-label">Recorded operations</p>
+            <p id="sluice-count-2" class="sluice-count">&mdash;</p>
+          </article>
+          <article class="sluice-card">
+            <div class="sluice-card-top">
+              <p class="sluice-name">Sluice 3</p>
+              <p class="sluice-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" focusable="false" aria-hidden="true">
+                  <path d="M4 6h16M4 12h16M4 18h16M8 4v16M16 4v16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </p>
+            </div>
+            <p class="sluice-count-label">Recorded operations</p>
+            <p id="sluice-count-3" class="sluice-count">&mdash;</p>
+          </article>
+          <article class="sluice-card">
+            <div class="sluice-card-top">
+              <p class="sluice-name">Sluice 4</p>
+              <p class="sluice-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" focusable="false" aria-hidden="true">
+                  <path d="M4 6h16M4 12h16M4 18h16M8 4v16M16 4v16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </p>
+            </div>
+            <p class="sluice-count-label">Recorded operations</p>
+            <p id="sluice-count-4" class="sluice-count">&mdash;</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="operations panel" aria-labelledby="operations-heading">
+        <div class="operations-header">
+          <div>
+            <p class="section-kicker">Operation log</p>
+            <h2 id="operations-heading">Latest operations</h2>
+            <p class="section-desc">Showing recorded sluice operations from the on-chain log. Use the filter to view a single sluice.</p>
+          </div>
+          <div class="filter-wrap">
+            <label class="filter-label" for="sluice-filter">Show sluice</label>
+            <select id="sluice-filter" class="filter-select" name="sluice-filter">
+              <option value="all">All sluices</option>
+              <option value="1">Sluice 1</option>
+              <option value="2">Sluice 2</option>
+              <option value="3">Sluice 3</option>
+              <option value="4">Sluice 4</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ops-legend" aria-label="Operation code legend">
+          <span class="legend-item"><span class="legend-dot legend-fill" aria-hidden="true"></span><span class="legend-text"><strong>1</strong> Filling</span></span>
+          <span class="legend-item"><span class="legend-dot legend-hold" aria-hidden="true"></span><span class="legend-text"><strong>2</strong> Holding</span></span>
+          <span class="legend-item"><span class="legend-dot legend-mill" aria-hidden="true"></span><span class="legend-text"><strong>3</strong> Milling</span></span>
+        </div>
+
+        <div class="ops-table-wrap">
+          <div class="ops-table-header" aria-hidden="true">
+            <span class="col-idx">#</span>
+            <span class="col-sluice">Sluice</span>
+            <span class="col-op">Operation</span>
+            <span class="col-pond">Pond level</span>
+            <span class="col-tide">Tide level</span>
+            <span class="col-keeper">Keeper</span>
+            <span class="col-time">Recorded</span>
+          </div>
+          <div id="ops-list" class="ops-list" aria-label="Sluice operations" aria-live="off">
+          </div>
+          <p id="ops-empty" class="ops-empty" hidden>No operations recorded for this selection.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-title">Tide Mill Sluice Log</p>
+      <p class="footer-note">Read-only view of contract <span class="footer-address">0x140f111923d17C06F799e1FCBD5Ef11b396CDa04</span> on Ethereum Sepolia. Data is fetched from a public RPC endpoint; if the network is unavailable, use Refresh data to try again.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
