@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Read-only dashboard showing Orrery Calibration Registry sessions and per-planet calibration data on Sepolia.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Orrery Calibration Registry — Sepolia Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to registry data</a>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="brand-block">
+        <p class="eyebrow">Museum Conservatory Instrument Log</p>
+        <p class="brand-mark" aria-hidden="true">&#9678;</p>
+        <h1 class="site-title">Orrery Calibration Registry</h1>
+        <p class="site-lede">A read-only record of calibration sessions for the clockwork model of the Solar System, bound to the deployed Sepolia contract.</p>
+      </div>
+      <div class="wallet-panel" aria-labelledby="wallet-panel-title">
+        <p class="panel-label" id="wallet-panel-title">Conservator wallet</p>
+        <p id="walletStatus" class="wallet-status">Not connected</p>
+        <button type="button" id="connectWalletBtn" class="button button-primary">Connect Wallet</button>
+        <p class="wallet-note">Connection is requested only when you press the button. Reading registry data does not require a wallet.</p>
+      </div>
+    </header>
+
+    <main id="main" class="main-content" tabindex="-1">
+      <section class="overview-section" aria-labelledby="overview-heading">
+        <div class="section-heading-row">
+          <div>
+            <p class="section-kicker">On-chain registry</p>
+            <h2 id="overview-heading" class="section-title">Registry overview</h2>
+          </div>
+          <p class="section-note">Live values are read from Ethereum Sepolia via public JSON-RPC.</p>
+        </div>
+        <div class="overview-grid">
+          <article class="info-card">
+            <p class="info-label" id="contract-address-label">Contract address</p>
+            <p id="contractAddressValue" class="info-value info-value-address" aria-labelledby="contract-address-label">0xb84ab08e7119636D7109EB2c006807bEC29AA677</p>
+          </article>
+          <article class="info-card">
+            <p class="info-label" id="network-label">Network</p>
+            <p id="networkStatusValue" class="info-value" aria-labelledby="network-label">Ethereum Sepolia (chain 11155111)</p>
+          </article>
+          <article class="info-card">
+            <p class="info-label" id="chief-label">Chief conservator</p>
+            <p id="chiefConservatorValue" class="info-value info-value-address" aria-labelledby="chief-label">Loading…</p>
+          </article>
+          <article class="info-card">
+            <p class="info-label" id="count-label">Calibration count</p>
+            <p id="calibrationCountValue" class="info-value info-value-count" aria-labelledby="count-label">Loading…</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="planet-section" aria-labelledby="planet-heading">
+        <div class="section-heading-row">
+          <div>
+            <p class="section-kicker">Per-planet record</p>
+            <h2 id="planet-heading" class="section-title">Latest calibration by planet</h2>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label" for="planetSelect">Show planet</label>
+            <select id="planetSelect" class="select-input" name="planetSelect">
+              <option value="all">All planets</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="planet-heading" aria-describedby="planet-table-note">
+          <table class="data-table">
+            <caption id="planet-table-note" class="table-caption">Latest recorded calibration for each orrery planet arm. Values load from the deployed contract.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Planet</th>
+                <th scope="col">Latest record</th>
+                <th scope="col">Period error (ppm)</th>
+                <th scope="col">Gear ratio</th>
+                <th scope="col">Conservator</th>
+                <th scope="col">Calibrated at (Unix)</th>
+              </tr>
+            </thead>
+            <tbody id="planetTableBody">
+              <tr class="loading-row">
+                <td colspan="6">Loading planet calibration records…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="sessions-section" aria-labelledby="sessions-heading">
+        <div class="section-heading-row">
+          <div>
+            <p class="section-kicker">Session history</p>
+            <h2 id="sessions-heading" class="section-title">Recent calibration sessions</h2>
+          </div>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="sessions-heading" aria-describedby="sessions-table-note">
+          <table class="data-table">
+            <caption id="sessions-table-note" class="table-caption">Recent calibration sessions read from the registry, newest first.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Index</th>
+                <th scope="col">Planet</th>
+                <th scope="col">Period error (ppm)</th>
+                <th scope="col">Gear ratio</th>
+                <th scope="col">Conservator</th>
+                <th scope="col">Calibrated at (Unix)</th>
+              </tr>
+            </thead>
+            <tbody id="sessionsTableBody">
+              <tr class="loading-row">
+                <td colspan="6">Loading recent sessions…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="emptyState" class="empty-state" hidden>
+          <p class="empty-state-title">No calibration sessions recorded yet.</p>
+          <p class="empty-state-text">This registry is empty on chain. When a conservator records a valid calibration session, it will appear here.</p>
+        </div>
+      </section>
+
+      <section class="status-section" aria-labelledby="status-heading">
+        <h2 id="status-heading" class="visually-hidden">Registry status</h2>
+        <div class="status-bar">
+          <p id="status" class="status-message" role="status" aria-live="polite">Loading registry data from Sepolia…</p>
+          <button type="button" id="retryBtn" class="button button-secondary">Retry</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-text">Orrery Calibration Registry dashboard. Read-only view of contract <span class="footer-address">0xb84ab08e7119636D7109EB2c006807bEC29AA677</span> on Ethereum Sepolia.</p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

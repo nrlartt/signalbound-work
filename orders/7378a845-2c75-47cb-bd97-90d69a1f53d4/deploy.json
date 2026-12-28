@@ -1,0 +1,18 @@
+{
+  "contract": "OrreryCalibrationRegistry",
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "constructorArguments": [],
+  "accountsOrRolesRequiredBeforeDeployment": [
+    {
+      "role": "chiefConservator",
+      "description": "The deployer of the contract; set immutably in the constructor."
+    }
+  ],
+  "stepsThatFollow": [
+    "Deploy the compiled OrreryCalibrationRegistry artifact on Ethereum Sepolia.",
+    "Record the verified deployment receipt and deployed contract address.",
+    "Bind the read-only dashboard to the deployed Sepolia address.",
+    "Perform the final independent review of the complete delivery."
+  ]
+}
