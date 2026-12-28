@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="NRL Art is a 3D digital artist's museum-grade portfolio and exhibition website with minting and collection deployment.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>NRL Art — Home</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="home">
+<header>
+<nav aria-label="Primary">
+<a href="index.html" aria-current="page">Home</a>
+<a href="gallery.html">Gallery</a>
+<a href="artwork.html">Artwork</a>
+<a href="mint.html">Mint</a>
+<a href="deploy.html">Deploy Studio</a>
+<a href="exhibitions.html">Exhibitions</a>
+<a href="about.html">About</a>
+</nav>
+<div id="wallet-status" class="status-region" role="status" aria-live="polite">Preview mode — no wallet connected.</div>
+<button id="connect-wallet" class="btn secondary" type="button">Connect Wallet</button>
+</header>
+<main>
+<div class="hero">
+<p class="label">NRL Art</p>
+<h1>Three-dimensional worlds rendered in light and geometry.</h1>
+<p>A 3D digital artist building museum-grade procedural artworks, minted as Ethereum NFTs and exhibited across physical and virtual spaces.</p>
+<a class="btn" href="gallery.html">Enter Gallery</a>
+</div>
+<section aria-labelledby="featured-heading">
+<p class="label">Featured Works</p>
+<h2 id="featured-heading" class="visually-hidden">Featured Works</h2>
+<div class="strip" id="featured" role="status" aria-live="polite"></div>
+</section>
+<section aria-labelledby="release-heading">
+<p class="label">Current Release</p>
+<h2 id="release-heading" class="visually-hidden">Current Release</h2>
+<div class="card" id="release">
+<h3>Lumen Fields — Genesis</h3>
+<p>Collection: Lumen Fields · Edition price: 0.08 ETH · 42 of 100 remaining</p>
+<a class="btn" href="mint.html">Mint Now</a>
+</div>
+</section>
+<section aria-labelledby="series-heading">
+<p class="label">Series</p>
+<h2 id="series-heading" class="visually-hidden">Series</h2>
+<div class="grid" id="series"></div>
+</section>
+<section aria-labelledby="exhibitions-heading">
+<p class="label">Exhibitions</p>
+<h2 id="exhibitions-heading" class="visually-hidden">Exhibitions</h2>
+<p>Upcoming: NRL Art — Quiet Machines, Lisbon, 2025. Past: Chrome Botanica, Berlin, 2024.</p>
+<a class="btn" href="exhibitions.html">View All Exhibitions</a>
+</section>
+</main>
+<footer>
+<p class="status-region">NRL Art · Ethereum NFT portfolio · Preview mode available without a wallet.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

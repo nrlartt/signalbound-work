@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Browse NRL Art&#39;s gallery of 3D digital artworks with filtering, search, sorting, and links to each artwork detail page.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>NRL Art — Gallery</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="gallery">
+<header>
+<nav aria-label="Primary">
+<a href="index.html">Home</a>
+<a href="gallery.html" aria-current="page">Gallery</a>
+<a href="artwork.html">Artwork</a>
+<a href="mint.html">Mint</a>
+<a href="deploy.html">Deploy Studio</a>
+<a href="exhibitions.html">Exhibitions</a>
+<a href="about.html">About</a>
+</nav>
+<div id="wallet-status" class="status-region" role="status" aria-live="polite">Preview mode — no wallet connected.</div>
+<button id="connect-wallet" class="btn secondary" type="button">Connect Wallet</button>
+</header>
+<main>
+<section aria-labelledby="gallery-heading">
+<p class="label">Gallery</p>
+<h1 id="gallery-heading">All Works</h1>
+<div class="filters">
+<label for="filter-series">Series</label>
+<select id="filter-series" aria-label="Filter by series">
+<option value="all">All series</option>
+<option value="Lumen Fields">Lumen Fields</option>
+<option value="Chrome Botanica">Chrome Botanica</option>
+<option value="Orbital Studies">Orbital Studies</option>
+<option value="Quiet Machines">Quiet Machines</option>
+</select>
+<label for="filter-medium">Medium</label>
+<select id="filter-medium" aria-label="Filter by medium">
+<option value="all">All media</option>
+<option value="3D Render">3D Render</option>
+</select>
+<label for="filter-status">Status</label>
+<select id="filter-status" aria-label="Filter by status">
+<option value="all">All statuses</option>
+<option value="Available">Available</option>
+<option value="Sold Out">Sold Out</option>
+<option value="Coming Soon">Coming Soon</option>
+</select>
+<label for="search">Search</label>
+<input id="search" type="search" placeholder="Search title or trait" aria-label="Search by title or trait">
+<label for="sort">Sort</label>
+<select id="sort" aria-label="Sort works">
+<option value="title">Title</option>
+<option value="year">Year</option>
+<option value="price">Price</option>
+</select>
+</div>
+<div class="grid" id="gallery-grid" role="status" aria-live="polite"></div>
+<div id="gallery-empty" class="empty" hidden>No works match your filters.</div>
+</section>
+</main>
+<footer>
+<p class="status-region">NRL Art · Gallery · Preview mode available without a wallet.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

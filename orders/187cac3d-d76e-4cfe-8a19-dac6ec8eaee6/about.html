@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Learn about NRL Art&#39;s 3D digital practice, studio philosophy, collector FAQ, and contact details.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>NRL Art — About</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="about">
+<header>
+<nav aria-label="Primary">
+<a href="index.html">Home</a>
+<a href="gallery.html">Gallery</a>
+<a href="artwork.html">Artwork</a>
+<a href="mint.html">Mint</a>
+<a href="deploy.html">Deploy Studio</a>
+<a href="exhibitions.html">Exhibitions</a>
+<a href="about.html" aria-current="page">About</a>
+</nav>
+<div id="wallet-status" class="status-region" role="status" aria-live="polite">Preview mode — no wallet connected.</div>
+<button id="connect-wallet" class="btn secondary" type="button">Connect Wallet</button>
+</header>
+<main>
+<section aria-labelledby="about-heading">
+<p class="label">About</p>
+<h1 id="about-heading">NRL Art</h1>
+<div class="card">
+<h2>Biography</h2>
+<p>NRL Art is a 3D digital artist whose practice sits at the intersection of procedural geometry, light simulation, and material study. Working from a studio that treats the screen as a gallery wall, NRL Art builds museum-grade digital artworks rendered as immersive three-dimensional scenes, then mints them as Ethereum NFTs so collectors can own verifiable editions. The work has been exhibited in New York, Berlin, Tokyo, and Lisbon, and continues to explore how digital objects can carry the weight and presence of physical sculpture.</p>
+</div>
+<div class="card">
+<h2>Studio Philosophy</h2>
+<p>Every piece begins with a constraint — a single geometric primitive, a light source, a material rule — and grows through iteration until it reaches a state of quiet complexity. The studio values restraint over spectacle: generous negative space, precise colour, and forms that reward sustained looking. Provenance matters as much as pixels; each collection is deployed on Ethereum with transparent supply, pricing, and royalty terms so collectors and the artist share a clear, on-chain record of ownership.</p>
+</div>
+</section>
+<section aria-labelledby="faq-heading">
+<p class="label">Collector FAQ</p>
+<h2 id="faq-heading">Frequently Asked Questions</h2>
+<div class="card">
+<h3>How do I mint an edition?</h3>
+<p>Connect an Ethereum wallet on the Mint page, select a collection, choose a quantity, and confirm the transaction. The page shows the encoded mint(uint256) call and the total ETH cost before you sign.</p>
+</div>
+<div class="card">
+<h3>Which wallets are supported?</h3>
+<p>Any wallet that injects window.ethereum and supports EIP-1193, such as MetaMask, Rabby, or Coinbase Wallet. Without a wallet, the site remains fully browsable in preview mode.</p>
+</div>
+<div class="card">
+<h3>Which networks can I use?</h3>
+<p>Ethereum Mainnet (chain ID 0x1) and Sepolia testnet (chain ID 0xaa36a7). The Mint page lets you switch networks and adds Sepolia automatically if your wallet does not have it configured.</p>
+</div>
+<div class="card">
+<h3>How do royalties work?</h3>
+<p>Royalties are set at collection deployment in basis points (max 1000 bps = 10%). They are enforced by the collection contract and apply to secondary sales, ensuring the artist receives a percentage of future trades.</p>
+</div>
+<div class="card">
+<h3>What happens after I mint?</h3>
+<p>Your wallet receives an ERC-721 token representing the edition. The transaction hash and receipt are displayed on the Mint page. You can view provenance and ownership history on the Exhibitions page.</p>
+</div>
+</section>
+<section aria-labelledby="contact-heading">
+<p class="label">Contact</p>
+<h2 id="contact-heading">Get in Touch</h2>
+<div class="card">
+<p>For commissions, exhibition inquiries, or collector support, reach out through the channels below.</p>
+<ul>
+<li><a href="mailto:studio@nrlart.example">studio@nrlart.example</a></li>
+<li><a href="https://twitter.com/nrlart" rel="noopener noreferrer">Twitter / X</a></li>
+<li><a href="https://instagram.com/nrlart" rel="noopener noreferrer">Instagram</a></li>
+</ul>
+</div>
+</section>
+</main>
+<footer>
+<p class="status-region">NRL Art · About · Preview mode available without a wallet.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

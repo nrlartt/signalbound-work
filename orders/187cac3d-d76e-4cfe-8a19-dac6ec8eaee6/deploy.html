@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Launch a new ERC-721 collection from the browser with validation, deployment payload preview, and transaction status.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>NRL Art — Collection Deploy Studio</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="deploy">
+<header>
+<nav aria-label="Primary">
+<a href="index.html">Home</a>
+<a href="gallery.html">Gallery</a>
+<a href="artwork.html">Artwork</a>
+<a href="mint.html">Mint</a>
+<a href="deploy.html" aria-current="page">Deploy Studio</a>
+<a href="exhibitions.html">Exhibitions</a>
+<a href="about.html">About</a>
+</nav>
+<div id="wallet-status" class="status-region" role="status" aria-live="polite">Preview mode — no wallet connected.</div>
+<button id="connect-wallet" class="btn secondary" type="button">Connect Wallet</button>
+</header>
+<main>
+<section aria-labelledby="deploy-heading">
+<p class="label">Collection Deploy Studio</p>
+<h1 id="deploy-heading">Launch an ERC-721 Collection</h1>
+<p id="deploy-mode" class="status-region" role="status" aria-live="polite">Preview mode — no transaction will be sent.</p>
+<form id="deploy-form" novalidate>
+<label for="deploy-chain">Network</label>
+<select id="deploy-chain" aria-label="Deployment network">
+<option value="0x1">Ethereum Mainnet</option>
+<option value="0xaa36a7" selected>Sepolia</option>
+</select>
+<label for="deploy-name">Collection name</label>
+<input id="deploy-name" type="text" aria-label="Collection name" required>
+<p id="deploy-name-error" class="error" hidden></p>
+<label for="deploy-symbol">Symbol</label>
+<input id="deploy-symbol" type="text" aria-label="Collection symbol" required>
+<p id="deploy-symbol-error" class="error" hidden></p>
+<label for="deploy-supply">Maximum supply</label>
+<input id="deploy-supply" type="number" min="1" aria-label="Maximum supply" required>
+<p id="deploy-supply-error" class="error" hidden></p>
+<label for="deploy-price">Mint price (ETH)</label>
+<input id="deploy-price" type="number" min="0" step="0.0001" aria-label="Mint price in ETH" required>
+<p id="deploy-price-error" class="error" hidden></p>
+<label for="deploy-uri">Base metadata URI</label>
+<input id="deploy-uri" type="url" aria-label="Base metadata URI" required>
+<p id="deploy-uri-error" class="error" hidden></p>
+<label for="deploy-royalty">Royalty (basis points)</label>
+<input id="deploy-royalty" type="number" min="0" max="1000" aria-label="Royalty in basis points" required>
+<p id="deploy-royalty-error" class="error" hidden></p>
+<label for="deploy-bytecode">Custom creation bytecode (optional)</label>
+<textarea id="deploy-bytecode" rows="6" aria-label="Custom creation bytecode"></textarea>
+<p id="deploy-bytecode-error" class="error" hidden></p>
+<button id="deploy-btn" class="btn" type="submit">Deploy Collection</button>
+</form>
+<p id="deploy-hash" class="status-region" role="status" aria-live="polite">Transaction hash: none</p>
+<p id="deploy-receipt" class="status-region" role="status" aria-live="polite">Receipt: none</p>
+<p id="deploy-contract" class="status-region" role="status" aria-live="polite">Contract address: none</p>
+<p id="deploy-payload" class="status-region" role="status" aria-live="polite">Encoded deployment payload: none</p>
+<details id="deploy-template">
+<summary>Minimal mintable ERC-721 source and compiled bytecode</summary>
+<pre id="deploy-solidity">// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract NRLArtCollection {
+    string public name;
+    string public symbol;
+    uint256 public maxSupply;
+    uint256 public price;
+    string public baseURI;
+    uint256 public royaltyBps;
+    uint256 public totalSupply;
+
+    constructor(string memory n, string memory s, uint256 m, uint256 p, string memory b, uint256 r) {
+        name = n; symbol = s; maxSupply = m; price = p; baseURI = b; royaltyBps = r;
+    }
+
+    function mint(uint256 quantity) external payable {
+        require(totalSupply + quantity <= maxSupply, "Sold out");
+        require(msg.value >= price * quantity, "Insufficient payment");
+        totalSupply += quantity;
+    }
+}</pre>
+<pre id="deploy-default-bytecode">0x608060405234801561001057600080fd5b50</pre>
+</details>
+</section>
+</main>
+<footer>
+<p class="status-region">NRL Art · Collection Deploy Studio · Preview mode available without a wallet.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

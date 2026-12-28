@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Mint NRL Art Ethereum NFT editions with a wallet, collection picker, quantity stepper, and transparent transaction preview.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>NRL Art — Mint</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="mint">
+<header>
+<nav aria-label="Primary">
+<a href="index.html">Home</a>
+<a href="gallery.html">Gallery</a>
+<a href="artwork.html">Artwork</a>
+<a href="mint.html" aria-current="page">Mint</a>
+<a href="deploy.html">Deploy Studio</a>
+<a href="exhibitions.html">Exhibitions</a>
+<a href="about.html">About</a>
+</nav>
+<div id="wallet-status" class="status-region" role="status" aria-live="polite">Preview mode — no wallet connected.</div>
+<button id="connect-wallet" class="btn secondary" type="button">Connect Wallet</button>
+</header>
+<main>
+<section aria-labelledby="mint-heading">
+<p class="label">Mint</p>
+<h1 id="mint-heading">Mint an Edition</h1>
+<label for="mint-collection">Collection</label>
+<select id="mint-collection" aria-label="Mint collection">
+<option value="lumen-fields">Lumen Fields</option>
+<option value="chrome-botanica">Chrome Botanica</option>
+</select>
+<label for="mint-qty">Quantity</label>
+<input id="mint-qty" type="number" min="1" value="1" aria-label="Mint quantity">
+<p id="mint-total" class="status-region" role="status" aria-live="polite">Total: 0.08 ETH</p>
+<p id="mint-call" class="status-region" role="status" aria-live="polite">Call preview: mint(uint256) selector 0xa0712d68</p>
+<button id="mint-btn" class="btn" type="button">Mint</button>
+<p id="mint-feedback" class="status-region" role="status" aria-live="polite">Preview mode — no transaction sent.</p>
+</section>
+</main>
+<footer>
+<p class="status-region">NRL Art · Mint · Preview mode available without a wallet.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

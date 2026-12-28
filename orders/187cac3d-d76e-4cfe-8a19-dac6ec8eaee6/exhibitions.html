@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore NRL Art exhibitions and provenance records, including a timeline and on-chain ownership lookup.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>NRL Art — Exhibitions</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="exhibitions">
+<header>
+<nav aria-label="Primary">
+<a href="index.html">Home</a>
+<a href="gallery.html">Gallery</a>
+<a href="artwork.html">Artwork</a>
+<a href="mint.html">Mint</a>
+<a href="deploy.html">Deploy Studio</a>
+<a href="exhibitions.html" aria-current="page">Exhibitions</a>
+<a href="about.html">About</a>
+</nav>
+<div id="wallet-status" class="status-region" role="status" aria-live="polite">Preview mode — no wallet connected.</div>
+<button id="connect-wallet" class="btn secondary" type="button">Connect Wallet</button>
+</header>
+<main>
+<section aria-labelledby="exhibitions-heading">
+<p class="label">Exhibitions</p>
+<h1 id="exhibitions-heading">Exhibitions & Provenance</h1>
+<div class="timeline" id="exhibition-timeline">
+<article class="card">
+<h3>Quiet Machines — Lisbon, 2025</h3>
+<p class="label">Upcoming</p>
+<p>A solo exhibition of procedural 3D works exploring mechanical stillness and light. Opening September 2025.</p>
+</article>
+<article class="card">
+<h3>Chrome Botanica — Berlin, 2024</h3>
+<p class="label">Past</p>
+<p>Group exhibition featuring chrome botanical renders and generative plant studies. Closed November 2024.</p>
+</article>
+<article class="card">
+<h3>Lumen Fields — Genesis — New York, 2023</h3>
+<p class="label">Past</p>
+<p>Inaugural solo show presenting the first Lumen Fields collection. Closed March 2023.</p>
+</article>
+<article class="card">
+<h3>Orbital Studies — Tokyo, 2023</h3>
+<p class="label">Past</p>
+<p>Collaborative exhibition of orbital motion studies and kinetic geometry. Closed August 2023.</p>
+</article>
+</div>
+</section>
+<section aria-labelledby="provenance-heading">
+<p class="label">Provenance</p>
+<h2 id="provenance-heading">How Ownership Is Recorded</h2>
+<div class="card">
+<p>NRL Art editions are minted as ERC-721 tokens on Ethereum. Each token records its owner, transfer history, and edition number on-chain. When a collector mints or receives a piece, the transaction is permanently recorded on the blockchain, creating an immutable provenance trail. Royalties are enforced at the contract level, ensuring the artist receives a percentage of secondary sales. Local records stored in this browser supplement on-chain data with exhibition history and collector notes.</p>
+</div>
+</section>
+<section aria-labelledby="lookup-heading">
+<p class="label">Lookup</p>
+<h2 id="lookup-heading">View Stored Records</h2>
+<form id="lookup-form" novalidate>
+<label for="lookup-contract">Contract address</label>
+<input id="lookup-contract" type="text" placeholder="0x..." aria-label="Contract address">
+<label for="lookup-token">Token ID</label>
+<input id="lookup-token" type="text" placeholder="1" aria-label="Token ID">
+<button id="lookup-btn" class="btn" type="submit">Look Up</button>
+</form>
+<div id="lookup-result" class="status-region" role="status" aria-live="polite">Enter a contract address and token ID to view stored records.</div>
+</section>
+</main>
+<footer>
+<p class="status-region">NRL Art · Exhibitions · Preview mode available without a wallet.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

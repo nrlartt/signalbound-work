@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Inspect an NRL Art 3D artwork in detail: viewer, render modes, provenance, traits, metadata JSON, and minting.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>NRL Art — Artwork Detail</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="artwork">
+<header>
+<nav aria-label="Primary">
+<a href="index.html">Home</a>
+<a href="gallery.html">Gallery</a>
+<a href="artwork.html" aria-current="page">Artwork</a>
+<a href="mint.html">Mint</a>
+<a href="deploy.html">Deploy Studio</a>
+<a href="exhibitions.html">Exhibitions</a>
+<a href="about.html">About</a>
+</nav>
+<div id="wallet-status" class="status-region" role="status" aria-live="polite">Preview mode — no wallet connected.</div>
+<button id="connect-wallet" class="btn secondary" type="button">Connect Wallet</button>
+</header>
+<main>
+<section aria-labelledby="artwork-heading">
+<p class="label">Artwork Detail</p>
+<h1 id="artwork-heading">Artwork</h1>
+<div id="not-found" class="error" hidden>
+<p>This artwork was not found.</p>
+<a class="btn" href="gallery.html">Back to Gallery</a>
+</div>
+<div id="artwork-view" hidden>
+<div class="viewer-wrap">
+<div id="viewer" class="art viewer" role="img" aria-label="Artwork viewer" tabindex="0"></div>
+<div class="viewer-controls">
+<button id="zoom-in" class="btn secondary" type="button">Zoom In</button>
+<button id="zoom-out" class="btn secondary" type="button">Zoom Out</button>
+<button id="pan-reset" class="btn secondary" type="button">Reset View</button>
+</div>
+<div class="render-toggles" role="group" aria-label="Render mode">
+<button id="mode-colour" class="btn secondary" type="button" data-mode="colour">Colour</button>
+<button id="mode-mono" class="btn secondary" type="button" data-mode="mono">Monochrome</button>
+<button id="mode-wire" class="btn secondary" type="button" data-mode="wire">Wireframe</button>
+</div>
+</div>
+<h2 id="art-title"></h2>
+<p id="art-series" class="label"></p>
+<p id="art-medium"></p>
+<p id="art-price"></p>
+<p id="art-status"></p>
+<div class="card">
+<h3>Provenance</h3>
+<dl id="provenance"></dl>
+</div>
+<div class="card">
+<h3>Editions</h3>
+<p id="edition-info"></p>
+</div>
+<div class="card">
+<h3>Traits</h3>
+<table id="traits-table"><tbody></tbody></table>
+</div>
+<div class="card">
+<h3>Metadata JSON</h3>
+<pre id="metadata-json"></pre>
+</div>
+<div class="card">
+<h3>Artist Statement</h3>
+<p id="artist-statement"></p>
+</div>
+<div class="nav-row">
+<button id="prev-art" class="btn secondary" type="button">Previous</button>
+<button id="next-art" class="btn secondary" type="button">Next</button>
+<a id="mint-link" class="btn" href="mint.html">Mint This Work</a>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<p class="status-region">NRL Art · Artwork Detail · Preview mode available without a wallet.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
