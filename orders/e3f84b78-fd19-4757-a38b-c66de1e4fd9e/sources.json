@@ -1,0 +1,44 @@
+{
+  "fetchedAt": "2026-12-28T00:22:39.857Z",
+  "requested": 3,
+  "ok": 3,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Yerkes_Observatory",
+      "finalUrl": "https://en.wikipedia.org/wiki/Yerkes_Observatory",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 485233,
+      "sha256": "4e781c27cafbdde9fc96b564ac9af6a61319bcdf2f77aaff0cdb273f465f6dc0",
+      "title": "Yerkes Observatory - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Mount_Wilson_Observatory",
+      "finalUrl": "https://en.wikipedia.org/wiki/Mount_Wilson_Observatory",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 311543,
+      "sha256": "955abb7d0ac3ffdbe85a7a247fe6f82fd72f4060b55bb571b0ad35a82b06850f",
+      "title": "Mount Wilson Observatory - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Lowell_Observatory",
+      "finalUrl": "https://en.wikipedia.org/wiki/Lowell_Observatory",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 384652,
+      "sha256": "ac36926248967a51a9e1d7e05ce1a66122f7b894dd17415465da8cb57190b10c",
+      "title": "Lowell Observatory - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
