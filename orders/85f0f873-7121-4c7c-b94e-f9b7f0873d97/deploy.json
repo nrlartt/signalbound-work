@@ -1,0 +1,19 @@
+{
+  "contract": "DomeShowLedger",
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "constructorArguments": [],
+  "accounts": [
+    {
+      "role": "deployer / domeDirector",
+      "address": "0x9628BF1D2995D2BEffC856412d671042Ea48704e"
+    }
+  ],
+  "steps": [
+    "Deploy DomeShowLedger to Ethereum Sepolia using the verified order payer as deployer.",
+    "Record the deployed contract address and verified deployment receipt.",
+    "Verify domeDirector equals 0x9628BF1D2995D2BEffC856412d671042Ea48704e.",
+    "Verify showCount returns 0 before any show is logged.",
+    "Publish the static viewer bound to the deployed contract address."
+  ]
+}

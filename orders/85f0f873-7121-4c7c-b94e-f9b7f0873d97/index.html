@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="View planetarium dome show records stored on the DomeShowLedger contract on Ethereum Sepolia.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>DomeShowLedger — Planetarium Show Records</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to show records</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <p class="eyebrow">Ethereum Sepolia · Chain 11155111</p>
+        <h1 class="site-title">
+          <span class="title-mark" aria-hidden="true">◐</span>
+          DomeShowLedger
+        </h1>
+        <p class="site-tagline">A live viewer for planetarium dome show records stored on-chain.</p>
+      </div>
+      <div class="wallet-panel">
+        <button id="connect-wallet-btn" type="button" class="btn btn-primary">Connect Wallet</button>
+        <p class="wallet-status">
+          <span class="label">Connected account</span>
+          <span id="wallet-account" class="wallet-account">Not connected</span>
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="main" tabindex="-1">
+    <section class="intro-card" aria-labelledby="about-heading">
+      <p class="section-kicker">About this viewer</p>
+      <h2 id="about-heading">Planetarium show records, read from the contract</h2>
+      <p class="intro-text">
+        DomeShowLedger keeps a permanent record of public sky shows presented under a planetarium dome.
+        This page reads the live contract on Ethereum Sepolia using a public JSON-RPC endpoint and shows
+        the director, the number of recorded shows, and each stored show entry.
+      </p>
+    </section>
+
+    <section class="contract-card" aria-labelledby="contract-heading">
+      <div class="section-heading-row">
+        <div>
+          <p class="section-kicker">Deployed contract</p>
+          <h2 id="contract-heading">Contract state</h2>
+        </div>
+        <p class="network-badge">Sepolia JSON-RPC</p>
+      </div>
+
+      <dl class="contract-grid">
+        <div class="contract-field">
+          <dt>Contract address</dt>
+          <dd id="contract-address" class="mono-value">0xB3Cc029E488CA2Cc46d8B7e9f9402a6F341D2c5E</dd>
+        </div>
+        <div class="contract-field">
+          <dt>Dome director</dt>
+          <dd id="director-address" class="mono-value">Loading…</dd>
+        </div>
+        <div class="contract-field">
+          <dt>Shows recorded</dt>
+          <dd id="show-count" class="mono-value">Loading…</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="records-card" aria-labelledby="records-heading">
+      <div class="section-heading-row records-heading-row">
+        <div>
+          <p class="section-kicker">Show log</p>
+          <h2 id="records-heading">Recorded shows</h2>
+          <p class="section-note">Show codes are decoded to readable text when the record is loaded.</p>
+        </div>
+        <div class="filter-wrap">
+          <label class="filter-label" for="show-filter">Filter by show</label>
+          <select id="show-filter" class="show-filter">
+            <option value="all">All shows</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="status-row">
+        <p id="status" class="status" role="status" aria-live="polite">Loading show records…</p>
+      </div>
+
+      <div id="error-box" class="error-box" hidden>
+        <div class="error-inner">
+          <p class="error-title">Could not load contract data</p>
+          <p id="error-message" class="error-message">The public Sepolia RPC endpoint could not be reached. Check your connection and try again.</p>
+          <button id="retry-btn" type="button" class="btn btn-secondary">Retry</button>
+        </div>
+      </div>
+
+      <div class="table-wrap" aria-label="Recorded show records" tabindex="0">
+        <table class="show-table">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Show code</th>
+              <th scope="col">Audience</th>
+              <th scope="col">Duration (min)</th>
+              <th scope="col">Presenter</th>
+              <th scope="col">Started at</th>
+            </tr>
+          </thead>
+          <tbody id="show-list">
+          </tbody>
+        </table>
+      </div>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <p class="empty-title">No shows recorded yet</p>
+        <p class="empty-text">This contract has no show entries. When a presenter logs a dome show, it will appear here.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      <span class="footer-label">Contract:</span>
+      <span class="mono-value">0xB3Cc029E488CA2Cc46d8B7e9f9402a6F341D2c5E</span>
+    </p>
+    <p>
+      <span class="footer-label">Network:</span>
+      Ethereum Sepolia (chain 11155111) via public RPC
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
