@@ -1,0 +1,10 @@
+{
+  "endpoint": "KARST_SEPOLIA_RPC_PLACEHOLDER_DOCUMENTATION_ONLY",
+  "intervalMs": 12000,
+  "feeCeilingGwei": 25,
+  "maxConsecutiveBadReads": 3,
+  "alertCooldownMs": 60000,
+  "requestTimeoutMs": 10000,
+  "checkOnce": false,
+  "replayHeadersPath": "REPLAY_HEADERS_PATH_PLACEHOLDER_OR_NULL"
+}

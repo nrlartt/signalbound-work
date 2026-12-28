@@ -1,0 +1,14 @@
+{
+  "name": "karst-sepolia-header-watch",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Read-only Ethereum Sepolia header-continuity and blob-fee telemetry watcher for the Postojna-Skocjan reserve operations room.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/monitor.mjs",
+    "test": "node --test"
+  }
+}
