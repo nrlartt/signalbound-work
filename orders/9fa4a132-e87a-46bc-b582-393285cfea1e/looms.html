@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review Warpbeam loom setups by width and status, then assign a piece to an available loom.">
+  <title>Loom Setups - Warpbeam Tapestry Loom & Yarn Desk</title>
+  <link rel="stylesheet" href="css/warpbeam.css">
+</head>
+<body data-page="looms">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Warpbeam Tapestry</a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Studio</a></li>
+          <li><a href="yarns.html">Yarn Lots</a></li>
+          <li><a href="looms.html" aria-current="page">Loom Setups</a></li>
+          <li><a href="pieces.html">Finished Pieces</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <h1>Loom Setups</h1>
+    <p>Review loom widths and availability, then assign a piece to a free loom.</p>
+    <section class="panel">
+      <h2>Assign Loom</h2>
+      <form id="loom-assign-form" class="controls">
+        <label for="piece-select">Piece</label>
+        <select id="piece-select" required></select>
+        <label for="loom-select">Loom</label>
+        <select id="loom-select" required></select>
+        <button type="submit" id="assign-loom">Assign loom</button>
+      </form>
+      <div class="status-region" id="loom-status" role="status" aria-live="polite">Loom data loaded.</div>
+    </section>
+    <section>
+      <h2>Loom Cards</h2>
+      <div class="grid" id="loom-list" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="inner">Warpbeam Tapestry Loom &amp; Yarn Desk</div>
+  </footer>
+  <script src="js/tapestry-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse Warpbeam yarn lots by fibre and status, search by name, and update stored yarn status.">
+  <title>Yarn Lots - Warpbeam Tapestry Loom & Yarn Desk</title>
+  <link rel="stylesheet" href="css/warpbeam.css">
+</head>
+<body data-page="yarns">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Warpbeam Tapestry</a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Studio</a></li>
+          <li><a href="yarns.html" aria-current="page">Yarn Lots</a></li>
+          <li><a href="looms.html">Loom Setups</a></li>
+          <li><a href="pieces.html">Finished Pieces</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <h1>Yarn Lots</h1>
+    <p>Review fibre, metreage, and readiness for each stored yarn lot.</p>
+    <section class="panel">
+      <h2>Filter Yarns</h2>
+      <div class="controls">
+        <label for="yarn-search">Search by name</label>
+        <input id="yarn-search" type="search" placeholder="Madder Red">
+        <div class="chips" id="yarn-filters" aria-label="Fibre filters">
+          <button class="chip active" type="button" data-fibre="All">All</button>
+          <button class="chip" type="button" data-fibre="Wool">Wool</button>
+          <button class="chip" type="button" data-fibre="Linen">Linen</button>
+          <button class="chip" type="button" data-fibre="Silk">Silk</button>
+        </div>
+      </div>
+      <div class="status-region" id="yarn-status" role="status" aria-live="polite">Yarn data loaded.</div>
+    </section>
+    <section>
+      <h2>Yarn Cards</h2>
+      <div class="grid" id="yarn-list" aria-live="polite"></div>
+    </section>
+    <section class="panel">
+      <h2>Update Status</h2>
+      <form id="yarn-status-form" class="controls">
+        <label for="yarn-select">Yarn lot</label>
+        <select id="yarn-select" required></select>
+        <label for="yarn-status-select">Status</label>
+        <select id="yarn-status-select" required>
+          <option value="Ready">Ready</option>
+          <option value="Low">Low</option>
+          <option value="Reserved">Reserved</option>
+        </select>
+        <button type="submit" id="update-yarn-status">Update status</button>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="inner">Warpbeam Tapestry Loom &amp; Yarn Desk</div>
+  </footer>
+  <script src="js/tapestry-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

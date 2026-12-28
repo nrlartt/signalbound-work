@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Record Warpbeam finished pieces, validate loom width, delete entries, view pieces by status, chart pieces per loom, and export CSV.">
+  <title>Finished Pieces - Warpbeam Tapestry Loom & Yarn Desk</title>
+  <link rel="stylesheet" href="css/warpbeam.css">
+</head>
+<body data-page="pieces">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Warpbeam Tapestry</a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Studio</a></li>
+          <li><a href="yarns.html">Yarn Lots</a></li>
+          <li><a href="looms.html">Loom Setups</a></li>
+          <li><a href="pieces.html" aria-current="page">Finished Pieces</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <h1>Finished Pieces</h1>
+    <p>Record wall hangings, check widths against loom capacity, and export the studio piece list.</p>
+    <section class="panel">
+      <h2>Record Piece</h2>
+      <form id="record-piece-form" class="controls">
+        <label for="piece-title">Title</label>
+        <input id="piece-title" name="title" type="text" minlength="2" maxlength="40" required placeholder="River Bend">
+        <label for="piece-loom">Loom</label>
+        <select id="piece-loom" name="loomId" required></select>
+        <label for="piece-width">Width in cm</label>
+        <input id="piece-width" name="widthCm" type="number" min="10" max="200" required placeholder="80">
+        <label for="piece-date">Date</label>
+        <input id="piece-date" name="date" type="date" required>
+        <button type="submit" id="record-piece">Record piece</button>
+      </form>
+      <div class="status-region" id="piece-status" role="status" aria-live="polite">Piece data loaded.</div>
+    </section>
+    <section class="panel">
+      <h2>Pieces by Status</h2>
+      <div id="pieces-by-status" aria-live="polite"></div>
+    </section>
+    <section class="panel">
+      <h2>Pieces per Loom</h2>
+      <svg class="chart" id="loom-chart" viewBox="0 0 420 220" role="img" aria-labelledby="loom-chart-title">
+        <title id="loom-chart-title">Chart of pieces per loom</title>
+      </svg>
+    </section>
+    <section>
+      <h2>Piece List</h2>
+      <div class="controls">
+        <button type="button" id="export-csv" class="secondary">Export CSV</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Loom</th>
+              <th>Width</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="pieces-list"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="inner">Warpbeam Tapestry Loom &amp; Yarn Desk</div>
+  </footer>
+  <script src="js/tapestry-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
