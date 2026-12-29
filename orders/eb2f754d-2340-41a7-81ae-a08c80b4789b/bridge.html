@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Bridge Sepolia ETH to MegaETH Testnet through the Stirrup L1StandardBridge review flow with balances and transaction history.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Bridge - Stirrup Dara Saddlery Atelier</title>
+<link rel="stylesheet" href="css/stirrup.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">Stirrup Dara Saddlery Atelier</a>
+  <nav aria-label="Primary navigation">
+    <a href="index.html">Home</a>
+    <a href="board.html">Play Dara</a>
+    <a href="swap.html">Swap</a>
+    <a href="bridge.html">Bridge</a>
+    <a href="notes.html">Notes</a>
+  </nav>
+  <div class="wallet" role="group" aria-label="Wallet controls">
+    <button id="wallet-connect" type="button">Connect wallet</button>
+    <button id="wallet-disconnect" type="button" hidden>Disconnect</button>
+    <span id="wallet-account" aria-live="polite"></span>
+    <span id="wallet-network"></span>
+    <span id="wallet-balance"></span>
+    <p id="wallet-notice" role="status" aria-live="polite"></p>
+  </div>
+</header>
+<main>
+  <section aria-labelledby="bridge-title">
+    <h1 id="bridge-title">Bridge Sepolia ETH to MegaETH Testnet</h1>
+    <p>Enter an amount, review the bridge call, then send it through the Sepolia L1StandardBridge.</p>
+    <form id="bridge-form">
+      <label for="bridge-amount">Amount in ETH
+        <input id="bridge-amount" name="amount" type="number" min="0.0001" step="0.0001" inputmode="decimal" required>
+      </label>
+      <div class="controls" role="group" aria-label="Bridge actions">
+        <button id="bridge-send" type="button" data-requires-wallet disabled>Send bridge</button>
+        <button id="add-megaeth" type="button" class="secondary">Add MegaETH Testnet</button>
+      </div>
+    </form>
+    <p id="bridge-status" class="status" role="status" aria-live="polite">Enter an amount to bridge.</p>
+    <section aria-labelledby="balances-title">
+      <h2 id="balances-title">Balances</h2>
+      <p>Sepolia ETH: <output id="sepolia-balance" role="status" aria-live="polite">Loading...</output></p>
+      <p>MegaETH Testnet ETH: <output id="megaeth-balance" role="status" aria-live="polite">Loading...</output></p>
+      <p id="destination-status" role="status" aria-live="polite"></p>
+    </section>
+    <details id="bridge-review">
+      <summary>Transaction review</summary>
+      <p>Destination contract: <code id="review-to">0x8033d50C753B3F19748F239ac8cF915b2888cD32</code></p>
+      <p>Value: <code id="review-value">0 ETH</code></p>
+      <p>Calldata: <code id="review-data">0x</code></p>
+    </details>
+    <section aria-labelledby="bridge-tx-title">
+      <h2 id="bridge-tx-title">Latest transaction</h2>
+      <p id="bridge-tx-hash" role="status" aria-live="polite">No transaction yet.</p>
+      <button id="copy-tx" type="button" disabled>Copy transaction hash</button>
+    </section>
+    <section aria-labelledby="bridge-history-title">
+      <h2 id="bridge-history-title">Saved bridge history</h2>
+      <ul id="bridge-history"><li>No saved bridges yet.</li></ul>
+    </section>
+  </section>
+</main>
+<script src="app.js"></script>
+<script src="js/bridge.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Swap Sepolia ETH for USDC through the Stirrup quiet-pool quote guard with slippage and transaction review.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Swap - Stirrup Dara Saddlery Atelier</title>
+<link rel="stylesheet" href="css/stirrup.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">Stirrup Dara Saddlery Atelier</a>
+  <nav aria-label="Primary navigation">
+    <a href="index.html">Home</a>
+    <a href="board.html">Play Dara</a>
+    <a href="swap.html">Swap</a>
+    <a href="bridge.html">Bridge</a>
+    <a href="notes.html">Notes</a>
+  </nav>
+  <div class="wallet" role="group" aria-label="Wallet controls">
+    <button id="wallet-connect" type="button">Connect wallet</button>
+    <button id="wallet-disconnect" type="button" hidden>Disconnect</button>
+    <span id="wallet-account" aria-live="polite"></span>
+    <span id="wallet-network"></span>
+    <span id="wallet-balance"></span>
+    <p id="wallet-notice" role="status" aria-live="polite"></p>
+  </div>
+</header>
+<main>
+  <section aria-labelledby="swap-title">
+    <h1 id="swap-title">Swap Sepolia ETH for USDC</h1>
+    <p>Enter an amount, get a quiet-pool quote, then review and send the swap.</p>
+    <form id="swap-form">
+      <label for="swap-amount">Amount in ETH
+        <input id="swap-amount" name="amount" type="number" min="0.0001" step="0.0001" inputmode="decimal" required>
+      </label>
+      <label for="swap-slippage">Slippage in bps
+        <input id="swap-slippage" name="slippage" type="number" min="0" max="500" value="50" required>
+      </label>
+      <div class="controls" role="group" aria-label="Swap actions">
+        <button id="swap-quote" type="button">Get quiet-pool quote</button>
+        <button id="swap-send" type="button" data-requires-wallet disabled>Send swap</button>
+      </div>
+    </form>
+    <p id="swap-status" class="status" role="status" aria-live="polite">Enter an amount and get a quote.</p>
+    <output id="swap-quote-output" role="status" aria-live="polite">No active quote.</output>
+    <svg class="inline" id="pool-counters" viewBox="0 0 420 150" role="img" aria-label="Pool fee growth counters showing steady or changed state">
+      <rect x="10" y="10" width="400" height="130" fill="#FFF8EC" stroke="#29201B" stroke-width="2" rx="10"/>
+      <text x="30" y="45" font-size="16" fill="#29201B">Counter 0</text>
+      <text id="counter0" x="30" y="70" font-size="14" fill="#7C2D12">0</text>
+      <text id="diff0" x="30" y="95" font-size="14" fill="#3F6212">difference: 0</text>
+      <text x="220" y="45" font-size="16" fill="#29201B">Counter 1</text>
+      <text id="counter1" x="220" y="70" font-size="14" fill="#7C2D12">0</text>
+      <text id="diff1" x="220" y="95" font-size="14" fill="#3F6212">difference: 0</text>
+      <text id="counter-state" x="30" y="125" font-size="15" fill="#29201B">Steady</text>
+    </svg>
+    <details id="swap-review">
+      <summary>Transaction review</summary>
+      <p>Destination contract: <code id="review-to">0x3bFA4769FB09eefC5a80d6E87c3B9C650f7Ae48E</code></p>
+      <p>Value: <code id="review-value">0 ETH</code></p>
+      <p>Calldata: <code id="review-data">0x</code></p>
+    </details>
+    <section aria-labelledby="swap-history-title">
+      <h2 id="swap-history-title">Saved swap history</h2>
+      <ul id="swap-history"><li>No saved swaps yet.</li></ul>
+    </section>
+    <section aria-labelledby="swap-tx-title">
+      <h2 id="swap-tx-title">Latest transaction</h2>
+      <p id="swap-tx-hash" role="status" aria-live="polite">No transaction yet.</p>
+      <button id="copy-tx" type="button" disabled>Copy transaction hash</button>
+    </section>
+  </section>
+</main>
+<script src="app.js"></script>
+<script src="js/swap.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Play Stirrup Dara on a five-by-six board with placement rules, movement, captures, undo, restart, and saved scores.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Play Dara - Stirrup Dara Saddlery Atelier</title>
+<link rel="stylesheet" href="css/stirrup.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">Stirrup Dara Saddlery Atelier</a>
+  <nav aria-label="Primary navigation">
+    <a href="index.html">Home</a>
+    <a href="board.html">Play Dara</a>
+    <a href="swap.html">Swap</a>
+    <a href="bridge.html">Bridge</a>
+    <a href="notes.html">Notes</a>
+  </nav>
+  <div class="wallet" role="group" aria-label="Wallet controls">
+    <button id="wallet-connect" type="button">Connect wallet</button>
+    <button id="wallet-disconnect" type="button" hidden>Disconnect</button>
+    <span id="wallet-account" aria-live="polite"></span>
+    <span id="wallet-network"></span>
+    <span id="wallet-balance"></span>
+    <p id="wallet-notice" role="status" aria-live="polite"></p>
+  </div>
+</header>
+<main>
+  <section aria-labelledby="dara-title">
+    <h1 id="dara-title">Dara board</h1>
+    <p>Chestnut moves first. Place all 24 counters, then slide one counter into an adjacent empty cell.</p>
+    <div class="controls" role="group" aria-label="Dara controls">
+      <label for="dara-mode">Opponent
+        <select id="dara-mode">
+          <option value="human">Local two-player</option>
+          <option value="computer">Computer opponent</option>
+        </select>
+      </label>
+      <button id="dara-start" type="button">Start match</button>
+      <button id="dara-restart" type="button">Restart</button>
+      <button id="dara-undo" type="button">Undo cycle</button>
+    </div>
+    <p id="dara-phase" aria-live="polite">Phase: not started</p>
+    <p id="dara-remaining" aria-live="polite">Remaining counters: Chestnut 12, Olive 12</p>
+    <div id="dara-board" class="board" role="grid" aria-label="Dara board with 5 rows and 6 columns"></div>
+    <p id="dara-status" class="status" role="status" aria-live="polite">Choose a mode and start a match.</p>
+    <output id="dara-score" role="status" aria-live="polite">No saved Dara score yet.</output>
+  </section>
+</main>
+<script src="app.js"></script>
+<script src="js/dara.js"></script>
+</body>
+</html>

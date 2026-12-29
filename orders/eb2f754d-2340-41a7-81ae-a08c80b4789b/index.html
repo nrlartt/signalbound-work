@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Stirrup Dara Saddlery Atelier is a leather saddlery site with a Dara board game, Sepolia swap, bridge, and workshop notes.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Stirrup Dara Saddlery Atelier</title>
+<link rel="stylesheet" href="css/stirrup.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">Stirrup Dara Saddlery Atelier</a>
+  <nav aria-label="Primary navigation">
+    <a href="index.html">Home</a>
+    <a href="board.html">Play Dara</a>
+    <a href="swap.html">Swap</a>
+    <a href="bridge.html">Bridge</a>
+    <a href="notes.html">Notes</a>
+  </nav>
+  <div class="wallet" role="group" aria-label="Wallet controls">
+    <button id="wallet-connect" type="button">Connect wallet</button>
+    <button id="wallet-disconnect" type="button" hidden>Disconnect</button>
+    <span id="wallet-account" aria-live="polite"></span>
+    <span id="wallet-network"></span>
+    <span id="wallet-balance"></span>
+    <p id="wallet-notice" role="status" aria-live="polite"></p>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="home-title">
+    <div>
+      <h1 id="home-title">Hand-stitched saddles and bridles</h1>
+      <p>Visit the workshop, play Dara on the saddle board, and use the Sepolia tools for swaps and bridging.</p>
+    </div>
+    <svg class="saddle" viewBox="0 0 320 220" role="img" aria-label="Illustration of a leather saddle">
+      <path d="M42 150 C70 95 125 78 175 92 C225 106 262 132 278 172" fill="none" stroke="#7C2D12" stroke-width="18" stroke-linecap="round"/>
+      <path d="M62 154 C95 122 145 112 190 124 C225 134 252 154 268 178" fill="none" stroke="#A16207" stroke-width="8" stroke-linecap="round"/>
+      <ellipse cx="165" cy="105" rx="58" ry="24" fill="#F3E5D0" stroke="#29201B" stroke-width="3"/>
+      <path d="M118 108 C145 88 190 88 212 108" fill="none" stroke="#3F6212" stroke-width="5" stroke-linecap="round"/>
+      <rect x="132" y="126" width="66" height="12" rx="6" fill="#29201B"/>
+      <path d="M78 166 L58 198 M242 176 L262 204" stroke="#7C2D12" stroke-width="10" stroke-linecap="round"/>
+    </svg>
+  </section>
+  <section aria-labelledby="score-title">
+    <h2 id="score-title">Latest Dara score</h2>
+    <output id="latest-score" role="status" aria-live="polite">No saved Dara score yet.</output>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

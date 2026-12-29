@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Stirrup Dara Saddlery Atelier notes explain Dara lines and list the Sepolia swap and bridge contract addresses.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Notes - Stirrup Dara Saddlery Atelier</title>
+<link rel="stylesheet" href="css/stirrup.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">Stirrup Dara Saddlery Atelier</a>
+  <nav aria-label="Primary navigation">
+    <a href="index.html">Home</a>
+    <a href="board.html">Play Dara</a>
+    <a href="swap.html">Swap</a>
+    <a href="bridge.html">Bridge</a>
+    <a href="notes.html">Notes</a>
+  </nav>
+  <div class="wallet" role="group" aria-label="Wallet controls">
+    <button id="wallet-connect" type="button">Connect wallet</button>
+    <button id="wallet-disconnect" type="button" hidden>Disconnect</button>
+    <span id="wallet-account" aria-live="polite"></span>
+    <span id="wallet-network"></span>
+    <span id="wallet-balance"></span>
+    <p id="wallet-notice" role="status" aria-live="polite"></p>
+  </div>
+</header>
+<main>
+  <section aria-labelledby="notes-title">
+    <h1 id="notes-title">Workshop notes</h1>
+    <p>Dara is played on a five-row, six-column board. Three or more consecutive counters of one colour may not be created during placement. In movement, four or more consecutive counters is illegal, while one or two exact lines of three through the destination allow removing one opposing counter.</p>
+    <svg class="inline" viewBox="0 0 360 180" role="img" aria-label="Dara line example showing a legal three-counter line and an illegal four-counter line">
+      <rect x="10" y="10" width="340" height="160" fill="#FFF8EC" stroke="#29201B" stroke-width="2" rx="10"/>
+      <g fill="#7C2D12">
+        <circle cx="60" cy="50" r="18"/>
+        <circle cx="110" cy="50" r="18"/>
+        <circle cx="160" cy="50" r="18"/>
+      </g>
+      <text x="60" y="105" text-anchor="middle" font-size="14" fill="#29201B">Legal line of three</text>
+      <g fill="#3F6212">
+        <circle cx="220" cy="125" r="18"/>
+        <circle cx="270" cy="125" r="18"/>
+        <circle cx="320" cy="125" r="18"/>
+      </g>
+      <circle cx="320" cy="125" r="18" fill="none" stroke="#A16207" stroke-width="4"/>
+      <text x="270" y="95" text-anchor="middle" font-size="14" fill="#29201B">A fourth would be illegal</text>
+    </svg>
+  </section>
+  <section aria-labelledby="contracts-title">
+    <h2 id="contracts-title">Contract reference</h2>
+    <table>
+      <thead>
+        <tr><th>Name</th><th>Address</th><th>Decimals</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>WETH</td><td>0xfFf9976782d46CC05630D1f6eBAb18b2324d6B14</td><td>18</td></tr>
+        <tr><td>USDC</td><td>0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238</td><td>6</td></tr>
+        <tr><td>Uniswap V3 pool, fee 3000</td><td>0x6Ce0896eAE6D4BD668fDe41BB784548fb8F59b50</td><td>-</td></tr>
+        <tr><td>QuoterV2</td><td>0xEd1f6473345F45b75F8179591dd5bA1888cf2FB3</td><td>-</td></tr>
+        <tr><td>SwapRouter02</td><td>0x3bFA4769FB09eefC5a80d6E87c3B9C650f7Ae48E</td><td>-</td></tr>
+        <tr><td>Sepolia L1StandardBridge</td><td>0x8033d50C753B3F19748F239ac8cF915b2888cD32</td><td>-</td></tr>
+      </tbody>
+    </table>
+    <p>Sepolia public RPC: https://ethereum-sepolia-rpc.publicnode.com. MegaETH Testnet RPC: https://carrot.megaeth.com/rpc, chain ID 6343.</p>
+  </section>
+  <section aria-labelledby="score-title">
+    <h2 id="score-title">Latest Dara score</h2>
+    <output id="latest-score" role="status" aria-live="polite">No saved Dara score yet.</output>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
