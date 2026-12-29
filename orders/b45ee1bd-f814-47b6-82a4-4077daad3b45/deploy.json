@@ -1,0 +1,18 @@
+{
+  "contract": "OrganTuningJournal",
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "constructorArguments": [],
+  "accounts": [
+    {
+      "role": "deployer",
+      "address": "0x9628BF1D2995D2BEffC856412d671042Ea48704e"
+    }
+  ],
+  "steps": [
+    "Deploy OrganTuningJournal with no constructor arguments",
+    "Verify masterBuilder is the deployer",
+    "Verify sessionCount is 0",
+    "License tuners as needed using licenseTuner"
+  ]
+}
