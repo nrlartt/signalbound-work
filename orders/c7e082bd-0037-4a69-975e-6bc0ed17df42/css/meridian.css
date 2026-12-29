@@ -1,0 +1,179 @@
+:root {
+  --ochre: #FDE68A;
+  --red-earth: #9A3412;
+  --eucalyptus: #365314;
+  --sand: #FFFBEB;
+  --basalt: #292524;
+  --text: #292524;
+  --muted: #57534e;
+  --surface: #FFFBEB;
+  --accent: #9A3412;
+  --focus: #365314;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--text);
+  background: var(--sand);
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--sand);
+  color: var(--text);
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+header,
+nav,
+section,
+article,
+aside,
+footer {
+  margin-bottom: 1.25rem;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  background: var(--red-earth);
+}
+
+nav a {
+  color: var(--ochre);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+nav a:hover,
+nav a:focus {
+  text-decoration: underline;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--red-earth);
+  line-height: 1.2;
+}
+
+p,
+li,
+label {
+  color: var(--text);
+}
+
+a {
+  color: var(--eucalyptus);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: var(--text);
+}
+
+button {
+  background: var(--red-earth);
+  color: var(--ochre);
+  border: 2px solid var(--red-earth);
+  border-radius: 0.375rem;
+  padding: 0.5rem 0.875rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--eucalyptus);
+  border-color: var(--eucalyptus);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+input,
+select,
+textarea {
+  background: #ffffff;
+  border: 2px solid var(--muted);
+  border-radius: 0.375rem;
+  padding: 0.45rem 0.6rem;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #d6d3d1;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  box-shadow: 0 1px 2px rgba(41, 37, 36, 0.08);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.status {
+  min-height: 1.5rem;
+  color: var(--eucalyptus);
+  font-weight: 700;
+}
+
+.error {
+  color: var(--red-earth);
+  font-weight: 700;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.stage-list {
+  list-style: none;
+  padding: 0;
+}
+
+.stage-list li {
+  margin: 0.5rem 0;
+}
+
+@media (max-width: 640px) {
+  main {
+    padding: 1rem;
+  }
+
+  nav {
+    padding: 0.75rem 1rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

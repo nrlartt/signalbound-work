@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Safety guidance and a boomerang quiz for beginners at the Meridian Boomerang Carving School.">
+  <title>Meridian Boomerang Carving School</title>
+  <link rel="stylesheet" href="css/meridian.css">
+</head>
+<body data-page="index">
+  <nav aria-label="Primary">
+    <a href="index.html">Home</a>
+    <a href="design.html">Design</a>
+    <a href="carve.html">Carve</a>
+    <a href="throws.html">Throws</a>
+  </nav>
+  <main>
+    <header>
+      <h1>Meridian Boomerang Carving School</h1>
+      <p>An offline manual and planner for beginners learning to design, carve and throw a returning boomerang.</p>
+    </header>
+    <section class="card" aria-labelledby="safety-heading">
+      <h2 id="safety-heading">Safety first</h2>
+      <p>Choose a wide open field, check for bystanders and throw away from hard surfaces. Never throw near people, animals, roads or buildings.</p>
+      <svg viewBox="0 0 320 180" role="img" aria-label="Large returning boomerang illustration" width="320" height="180">
+        <path d="M45 120 C95 20, 225 20, 275 120 C235 150, 190 135, 160 95 C130 135, 85 150, 45 120 Z" fill="#FDE68A" stroke="#9A3412" stroke-width="6" />
+        <path d="M160 95 L160 55" stroke="#365314" stroke-width="4" stroke-linecap="round" />
+        <circle cx="160" cy="95" r="6" fill="#292524" />
+      </svg>
+    </section>
+    <section class="card" aria-labelledby="quiz-heading">
+      <h2 id="quiz-heading">Safety quiz</h2>
+      <p>Check every safe practice before you throw.</p>
+      <form id="safety-quiz">
+        <ul class="stage-list">
+          <li>
+            <label><input type="checkbox" id="quiz-open-field"> I choose an open field.</label>
+            <p id="feedback-open-field" class="status" role="status" aria-live="polite"></p>
+          </li>
+          <li>
+            <label><input type="checkbox" id="quiz-bystanders"> I check for bystanders.</label>
+            <p id="feedback-bystanders" class="status" role="status" aria-live="polite"></p>
+          </li>
+          <li>
+            <label><input type="checkbox" id="quiz-hard-surfaces"> I throw away from hard surfaces.</label>
+            <p id="feedback-hard-surfaces" class="status" role="status" aria-live="polite"></p>
+          </li>
+        </ul>
+      </form>
+    </section>
+  </main>
+  <script src="js/school-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Design a returning boomerang by setting wing length, elbow angle, thickness and material, with a live SVG preview and saved designs.">
+  <title>Design a Boomerang - Meridian Boomerang Carving School</title>
+  <link rel="stylesheet" href="css/meridian.css">
+</head>
+<body data-page="design">
+  <nav aria-label="Primary">
+    <a href="index.html">Home</a>
+    <a href="design.html">Design</a>
+    <a href="carve.html">Carve</a>
+    <a href="throws.html">Throws</a>
+  </nav>
+  <main>
+    <header>
+      <h1>Design your boomerang</h1>
+      <p>Adjust the measurements and material, then save up to eight named designs.</p>
+    </header>
+    <section class="card" aria-labelledby="design-form-heading">
+      <h2 id="design-form-heading">Parameters</h2>
+      <form id="design-form">
+        <label for="design-name">Design name</label>
+        <input id="design-name" name="name" type="text" maxlength="40" required>
+        <label for="wing-length">Wing length (mm)</label>
+        <input id="wing-length" name="wingLength" type="number" min="150" max="450" step="1" value="250" required>
+        <label for="elbow-angle">Elbow angle (degrees)</label>
+        <input id="elbow-angle" name="elbowAngle" type="number" min="70" max="140" step="1" value="100" required>
+        <label for="thickness">Thickness (mm)</label>
+        <input id="thickness" name="thickness" type="number" min="4" max="12" step="1" value="6" required>
+        <label for="material">Material</label>
+        <select id="material" name="material">
+          <option value="plywood">Plywood</option>
+          <option value="birch">Birch</option>
+          <option value="balsa">Balsa</option>
+        </select>
+        <button type="submit" id="save-design">Save design</button>
+        <button type="button" id="load-design">Load selected</button>
+        <button type="button" id="reset-design">Reset</button>
+      </form>
+      <p id="design-status" class="status" role="status" aria-live="polite"></p>
+      <p id="mass-estimate">Estimated mass: 0 g</p>
+    </section>
+    <section class="card" aria-labelledby="preview-heading">
+      <h2 id="preview-heading">Live preview</h2>
+      <svg id="design-svg" viewBox="0 0 320 200" role="img" aria-label="Boomerang design preview" width="320" height="200">
+        <path id="boomerang-path" d="M60 140 C110 40, 210 40, 260 140 C225 165, 190 150, 160 110 C130 150, 95 165, 60 140 Z" fill="#FDE68A" stroke="#9A3412" stroke-width="6"></path>
+        <line id="elbow-line" x1="160" y1="110" x2="160" y2="70" stroke="#365314" stroke-width="4" stroke-linecap="round"></line>
+      </svg>
+    </section>
+    <section class="card" aria-labelledby="saved-designs-heading">
+      <h2 id="saved-designs-heading">Saved designs</h2>
+      <label for="saved-design-list">Saved design</label>
+      <select id="saved-design-list"></select>
+      <p id="saved-design-count">0 of 8 designs saved.</p>
+    </section>
+  </main>
+  <script src="js/school-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

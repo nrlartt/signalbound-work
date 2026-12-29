@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Record boomerang throw outcomes, plot them in an SVG field, and view return rates by design.">
+  <title>Record Throws - Meridian Boomerang Carving School</title>
+  <link rel="stylesheet" href="css/meridian.css">
+</head>
+<body data-page="throws">
+  <nav aria-label="Primary">
+    <a href="index.html">Home</a>
+    <a href="design.html">Design</a>
+    <a href="carve.html">Carve</a>
+    <a href="throws.html">Throws</a>
+  </nav>
+  <main>
+    <header>
+      <h1>Record practice throws</h1>
+      <p>Log each throw and review return rates for your saved designs.</p>
+    </header>
+    <section class="card" aria-labelledby="throw-form-heading">
+      <h2 id="throw-form-heading">New throw</h2>
+      <form id="throw-form">
+        <label for="throw-design">Design</label>
+        <select id="throw-design" name="design" required></select>
+        <label for="wind-speed">Wind speed (m/s)</label>
+        <input id="wind-speed" name="windSpeed" type="number" min="0" max="15" step="0.1" value="0" required>
+        <label for="throw-distance">Throw distance (m)</label>
+        <input id="throw-distance" name="distance" type="number" min="0" step="0.1" value="20" required>
+        <label for="throw-outcome">Outcome</label>
+        <select id="throw-outcome" name="outcome" required>
+          <option value="Returned">Returned</option>
+          <option value="Veered left">Veered left</option>
+          <option value="Veered right">Veered right</option>
+          <option value="Dropped">Dropped</option>
+        </select>
+        <button type="submit" id="record-throw">Record throw</button>
+      </form>
+      <p id="throw-status" class="status" role="status" aria-live="polite"></p>
+    </section>
+    <section class="card" aria-labelledby="plot-heading">
+      <h2 id="plot-heading">Throw plot</h2>
+      <svg id="throw-plot" viewBox="0 0 320 200" role="img" aria-label="Coloured throw outcome dots" width="320" height="200">
+        <rect x="0" y="0" width="320" height="200" fill="#FFFBEB" stroke="#9A3412" stroke-width="2"></rect>
+        <g id="throw-dots"></g>
+      </svg>
+      <p id="plot-empty" class="status">No throws recorded yet.</p>
+    </section>
+    <section class="card" aria-labelledby="rates-heading">
+      <h2 id="rates-heading">Return rate by design</h2>
+      <ul id="return-rates" class="stage-list"></ul>
+      <p id="rates-empty" class="status">No return rates yet.</p>
+    </section>
+    <section class="card" aria-labelledby="export-heading">
+      <h2 id="export-heading">Export</h2>
+      <button type="button" id="export-json">Download JSON</button>
+      <p id="export-status" class="status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <script src="js/school-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
