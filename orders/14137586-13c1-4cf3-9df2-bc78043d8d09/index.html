@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Brasswell Periscope Makers Guild builds tabletop periscopes from mirrors and wooden tubes, cataloguing scopes and recording mirror alignment.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Brasswell Periscope Makers Guild</title>
+  <link rel="stylesheet" href="css/brasswell.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <h1>Brasswell Periscope Makers Guild</h1>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="scopes.html">Scopes</a>
+      <a href="alignment.html">Alignment</a>
+      <a href="members.html">Members</a>
+      <a href="workshop.html">Workshop</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="panel">
+      <h2>Build periscopes from mirrors and wooden tubes</h2>
+      <p>The guild catalogues tabletop periscopes, records mirror alignment sessions, and maintains a members area for workshop promises and Sepolia tooling.</p>
+      <div class="periscope-diagram" aria-label="Periscope cross-section diagram">
+        <svg viewBox="0 0 220 320" role="img" aria-labelledby="periscope-title">
+          <title id="periscope-title">Cross-section of a periscope</title>
+          <rect x="95" y="20" width="30" height="280" class="tube" rx="6"></rect>
+          <line x1="95" y1="45" x2="125" y2="45" class="mirror"></line>
+          <line x1="95" y1="275" x2="125" y2="275" class="mirror"></line>
+          <line x1="110" y1="45" x2="110" y2="10" class="light-ray"></line>
+          <line x1="110" y1="45" x2="110" y2="275" class="light-ray"></line>
+          <line x1="110" y1="275" x2="110" y2="310" class="light-ray"></line>
+        </svg>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Recent alignment work</h2>
+      <p id="recent-alignment">Loading recent alignment status...</p>
+      <div role="status" aria-live="polite" class="status" id="status">Ready.</div>
+    </section>
+  </main>
+  <script src="js/guild.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

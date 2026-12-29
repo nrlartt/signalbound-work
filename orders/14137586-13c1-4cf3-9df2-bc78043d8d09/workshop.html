@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Brasswell workshop checklist for building tabletop periscopes, with persistent progress and guild record export.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Workshop Checklist | Brasswell Periscope Makers Guild</title>
+  <link rel="stylesheet" href="css/brasswell.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <h1>Brasswell Periscope Makers Guild</h1>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="scopes.html">Scopes</a>
+      <a href="alignment.html">Alignment</a>
+      <a href="members.html">Members</a>
+      <a href="workshop.html" aria-current="page">Workshop</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="panel">
+      <h2>Printable periscope build checklist</h2>
+      <p>Track each build step. Progress is saved in this browser when storage is available.</p>
+      <div id="workshop-checklist" class="grid">
+        <label class="card"><input type="checkbox" id="cut-tube" data-checklist="cut-tube"> Cut and square the wooden tube</label>
+        <label class="card"><input type="checkbox" id="prepare-mirrors" data-checklist="prepare-mirrors"> Clean both mirrors with gloves</label>
+        <label class="card"><input type="checkbox" id="mount-upper" data-checklist="mount-upper"> Mount the upper mirror at 45 degrees</label>
+        <label class="card"><input type="checkbox" id="mount-lower" data-checklist="mount-lower"> Mount the lower mirror at 45 degrees</label>
+        <label class="card"><input type="checkbox" id="seal-tube" data-checklist="seal-tube"> Seal and finish the tube</label>
+        <label class="card"><input type="checkbox" id="test-view" data-checklist="test-view"> Test the sight line and image offset</label>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Export guild records</h2>
+      <p>Download scopes, alignment sessions, and checklist progress as JSON.</p>
+      <button type="button" id="export-records">Export records as JSON</button>
+      <div role="status" aria-live="polite" class="status" id="status">Ready.</div>
+    </section>
+  </main>
+  <script src="js/guild.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

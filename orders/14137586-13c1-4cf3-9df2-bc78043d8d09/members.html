@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Brasswell members area for EIP-6963 wallet connection, Sepolia balances, signed workshop promises, and WETH wrapping.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Members | Brasswell Periscope Makers Guild</title>
+  <link rel="stylesheet" href="css/brasswell.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <h1>Brasswell Periscope Makers Guild</h1>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="scopes.html">Scopes</a>
+      <a href="alignment.html">Alignment</a>
+      <a href="members.html" aria-current="page">Members</a>
+      <a href="workshop.html">Workshop</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="panel">
+      <h2>Wallet connection</h2>
+      <p>Connect an EIP-6963 wallet, or use window.ethereum when no provider is announced. Sepolia reads use the public RPC with retry.</p>
+      <div id="provider-list" class="grid" aria-live="polite"></div>
+      <div class="grid grid-2">
+        <button type="button" id="connect-wallet">Connect wallet</button>
+        <button type="button" id="disconnect-wallet" class="secondary">Disconnect</button>
+      </div>
+      <p>Account: <span id="account-address">Not connected</span></p>
+      <p>Chain ID: <span id="chain-id">Unknown</span></p>
+      <p>Sepolia ETH balance: <span id="eth-balance">0</span></p>
+      <button type="button" id="switch-chain" class="secondary">Switch to Sepolia</button>
+      <button type="button" id="retry-rpc" class="secondary">Retry RPC</button>
+    </section>
+    <section class="panel" id="wallet-preview">
+      <h2>Without a wallet</h2>
+      <p>Preview the workshop promise and WETH wrapping actions. The rest of the guild remains usable without a wallet.</p>
+      <p>Promise preview: I will handle every mirror with clean gloves — 0x0000000000000000000000000000000000000000 — 2026-01-01</p>
+      <p>WETH preview: wrap 0.0001 ETH into 0xfFf9976782d46CC05630D1f6eBAb18b2324d6B14</p>
+    </section>
+    <section class="panel">
+      <h2>Sign workshop promise</h2>
+      <label for="promise-text">Promise text</label>
+      <textarea id="promise-text" rows="3">I will handle every mirror with clean gloves</textarea>
+      <button type="button" id="sign-promise">Sign promise</button>
+      <p>Signature: <span id="signature-output">None</span></p>
+      <button type="button" id="copy-signature" class="secondary">Copy signature</button>
+    </section>
+    <section class="panel">
+      <h2>Wrap Sepolia ETH into WETH</h2>
+      <label for="weth-amount">Amount (ETH)</label>
+      <input id="weth-amount" type="number" min="0.0001" step="0.0001" value="0.0001">
+      <p>WETH balance: <span id="weth-balance">0</span></p>
+      <button type="button" id="review-deposit">Review deposit</button>
+      <button type="button" id="send-deposit">Send deposit</button>
+      <p id="deposit-receipt">No transaction submitted.</p>
+    </section>
+    <div role="status" aria-live="polite" class="status" id="status">Ready.</div>
+  </main>
+  <script src="js/guild.js"></script>
+  <script src="app.js"></script>
+  <script src="js/members.js"></script>
+</body>
+</html>

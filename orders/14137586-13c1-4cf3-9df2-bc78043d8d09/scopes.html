@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Brasswell periscope catalog with seven sample scopes, material filtering, additions, image-offset calculation, and local saving.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Scopes | Brasswell Periscope Makers Guild</title>
+  <link rel="stylesheet" href="css/brasswell.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <h1>Brasswell Periscope Makers Guild</h1>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="scopes.html" aria-current="page">Scopes</a>
+      <a href="alignment.html">Alignment</a>
+      <a href="members.html">Members</a>
+      <a href="workshop.html">Workshop</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="panel">
+      <h2>Periscope catalog</h2>
+      <p>Seven sample periscopes are loaded on first visit. Add new scopes, search by name, and filter by tube material.</p>
+      <div class="grid grid-2">
+        <div>
+          <label for="scope-search">Search scopes</label>
+          <input id="scope-search" type="search" placeholder="Search by name">
+        </div>
+        <div>
+          <label for="material-filter">Filter by material</label>
+          <select id="material-filter">
+            <option value="all">All materials</option>
+            <option value="oak">Oak</option>
+            <option value="bamboo">Bamboo</option>
+            <option value="brass">Brass</option>
+          </select>
+        </div>
+      </div>
+      <form id="add-scope-form" class="grid grid-2" novalidate>
+        <div>
+          <label for="scope-name">Name</label>
+          <input id="scope-name" name="name" required>
+        </div>
+        <div>
+          <label for="scope-height">Height (inches)</label>
+          <input id="scope-height" name="height" type="number" min="1" step="1" required>
+        </div>
+        <div>
+          <label for="scope-material">Tube material</label>
+          <select id="scope-material" name="material">
+            <option value="oak">Oak</option>
+            <option value="bamboo">Bamboo</option>
+            <option value="brass">Brass</option>
+          </select>
+        </div>
+        <div>
+          <label for="scope-angle">Mirror angle (degrees)</label>
+          <input id="scope-angle" name="mirrorAngle" type="number" min="0" max="90" step="0.5" value="45" required>
+        </div>
+        <div>
+          <button type="submit" id="add-scope">Add periscope</button>
+        </div>
+      </form>
+      <div id="scope-list" class="grid" aria-live="polite"></div>
+      <div id="scope-empty" class="empty-state" hidden>No periscopes match the current search or filter.</div>
+    </section>
+    <section class="panel">
+      <h2>Image offset calculator</h2>
+      <p>Enter the distance between two parallel mirrors. The drawing shows light reflected at 45 degrees.</p>
+      <label for="mirror-distance">Mirror distance</label>
+      <input id="mirror-distance" type="number" min="0" step="0.1" value="12">
+      <p id="offset-result">Offset: 0</p>
+      <div class="periscope-diagram">
+        <svg viewBox="0 0 260 180" role="img" aria-labelledby="offset-title">
+          <title id="offset-title">Light reflected by mirrors at 45 degrees</title>
+          <line x1="30" y1="30" x2="230" y2="30" class="mirror"></line>
+          <line x1="30" y1="150" x2="230" y2="150" class="mirror"></line>
+          <line x1="130" y1="10" x2="130" y2="30" class="light-ray"></line>
+          <line x1="130" y1="30" x2="30" y2="150" class="light-ray"></line>
+          <line x1="30" y1="150" x2="130" y2="170" class="light-ray"></line>
+        </svg>
+      </div>
+      <button type="button" id="save-scopes">Save catalog locally</button>
+    </section>
+    <div role="status" aria-live="polite" class="status" id="status">Ready.</div>
+  </main>
+  <script src="js/guild.js"></script>
+  <script src="app.js"></script>
+  <script src="js/scopes.js"></script>
+</body>
+</html>

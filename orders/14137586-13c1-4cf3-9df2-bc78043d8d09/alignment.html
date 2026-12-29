@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Brasswell alignment sessions record upper and lower mirror errors, status, history, and deletion for selected periscopes.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Alignment | Brasswell Periscope Makers Guild</title>
+  <link rel="stylesheet" href="css/brasswell.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <h1>Brasswell Periscope Makers Guild</h1>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="scopes.html">Scopes</a>
+      <a href="alignment.html" aria-current="page">Alignment</a>
+      <a href="members.html">Members</a>
+      <a href="workshop.html">Workshop</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="panel">
+      <h2>Record an alignment session</h2>
+      <p>Select a periscope, enter mirror errors from -5 to +5 degrees, and save the session date.</p>
+      <form id="alignment-form" class="grid grid-2" novalidate>
+        <div>
+          <label for="alignment-scope">Periscope</label>
+          <select id="alignment-scope" name="scope" required></select>
+        </div>
+        <div>
+          <label for="alignment-date">Date</label>
+          <input id="alignment-date" name="date" type="date" required>
+        </div>
+        <div>
+          <label for="upper-error">Upper mirror error (degrees)</label>
+          <input id="upper-error" name="upperError" type="number" min="-5" max="5" step="0.1" required>
+        </div>
+        <div>
+          <label for="lower-error">Lower mirror error (degrees)</label>
+          <input id="lower-error" name="lowerError" type="number" min="-5" max="5" step="0.1" required>
+        </div>
+        <div>
+          <button type="submit" id="save-alignment">Save alignment session</button>
+        </div>
+      </form>
+      <div id="latest-status" class="status" role="status" aria-live="polite">No alignment session recorded yet.</div>
+    </section>
+    <section class="panel">
+      <h2>Alignment history</h2>
+      <div class="periscope-diagram">
+        <svg id="alignment-chart" viewBox="0 0 320 180" role="img" aria-labelledby="alignment-chart-title">
+          <title id="alignment-chart-title">Alignment error history chart</title>
+          <line x1="20" y1="90" x2="300" y2="90" class="mirror"></line>
+        </svg>
+      </div>
+      <div id="alignment-list" class="grid" aria-live="polite"></div>
+      <div id="alignment-empty" class="empty-state" hidden>No alignment sessions recorded.</div>
+    </section>
+    <div role="status" aria-live="polite" class="status" id="status">Ready.</div>
+  </main>
+  <script src="js/guild.js"></script>
+  <script src="app.js"></script>
+  <script src="js/alignment.js"></script>
+</body>
+</html>
