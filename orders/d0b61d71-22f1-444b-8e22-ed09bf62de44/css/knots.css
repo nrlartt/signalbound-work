@@ -1,0 +1,158 @@
+:root {
+  --bg: #16352B;
+  --panel: #1f4a3d;
+  --cream: #FFF8E7;
+  --gold: #FCD58A;
+  --orange: #FDBA74;
+  --text: #FFF8E7;
+  --muted: #d9e7df;
+  --focus: #FDBA74;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+header h1 {
+  color: var(--gold);
+  margin-bottom: 0.25rem;
+}
+
+header p {
+  color: var(--muted);
+  margin-top: 0;
+}
+
+section {
+  background: var(--panel);
+  border: 2px solid var(--gold);
+  border-radius: 1rem;
+  padding: 1rem;
+  margin: 1rem 0;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+h2 {
+  color: var(--gold);
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  margin: 0.75rem 0 0.25rem;
+  color: var(--cream);
+  font-weight: 600;
+}
+
+input,
+select {
+  width: 100%;
+  max-width: 320px;
+  padding: 0.65rem;
+  border: 2px solid var(--gold);
+  border-radius: 0.5rem;
+  background: var(--cream);
+  color: #16352B;
+  font-size: 1rem;
+}
+
+button {
+  margin: 0.75rem 0.5rem 0 0;
+  padding: 0.7rem 1rem;
+  border: 2px solid var(--gold);
+  border-radius: 0.5rem;
+  background: var(--gold);
+  color: #16352B;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--orange);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+}
+
+dt {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+dd {
+  margin: 0;
+  color: var(--cream);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+svg {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+#timerDisplay {
+  font-size: 2rem;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+#savedBatches {
+  padding-left: 1.25rem;
+}
+
+#savedBatches li {
+  margin: 0.5rem 0;
+}
+
+#status {
+  color: var(--cream);
+  min-height: 1.5rem;
+}
+
+@media (max-width: 640px) {
+  main {
+    padding: 1rem;
+  }
+
+  section {
+    padding: 0.85rem;
+  }
+
+  input,
+  select,
+  button {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  dl {
+    grid-template-columns: 1fr;
+  }
+}

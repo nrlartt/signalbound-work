@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Offline pretzel bath calculator for scaling dough, bath solution, toppings, bake timer, and saved batch recipes.">
+  <title>Knot & Salt Pretzel Bath Calculator</title>
+  <link rel="stylesheet" href="css/knots.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Knot & Salt Pretzel Bath Calculator</h1>
+      <p>Offline baker's tool for lye and baking-soda pretzel baths. No wallet or network required.</p>
+    </header>
+
+    <section aria-labelledby="recipe-heading">
+      <h2 id="recipe-heading">Batch recipe</h2>
+      <form id="batch-form">
+        <label for="pretzelCount">Number of pretzels</label>
+        <input id="pretzelCount" name="pretzelCount" type="number" min="1" max="36" value="8" required>
+
+        <label for="doughWeight">Dough weight per pretzel (g)</label>
+        <input id="doughWeight" name="doughWeight" type="number" min="40" max="200" value="100" required>
+
+        <label for="bathType">Bath type</label>
+        <select id="bathType" name="bathType">
+          <option value="baking-soda" selected>Baking-soda bath (60 g/L)</option>
+          <option value="lye">Food-grade lye bath (30 g/L)</option>
+        </select>
+
+        <label for="toppings">Toppings</label>
+        <select id="toppings" name="toppings">
+          <option value="plain" selected>Plain</option>
+          <option value="coarse-salt">Coarse salt</option>
+          <option value="sesame">Sesame</option>
+          <option value="poppy">Poppy</option>
+        </select>
+
+        <label for="bakeMinutes">Bake time (minutes)</label>
+        <input id="bakeMinutes" name="bakeMinutes" type="number" min="8" max="20" value="12" required>
+
+        <button id="calculate" type="submit">Calculate</button>
+        <button id="reset" type="button">Reset</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="results-heading">
+      <h2 id="results-heading">Calculated quantities</h2>
+      <dl>
+        <dt>Total dough (g)</dt><dd id="totalDough">0</dd>
+        <dt>Flour (g)</dt><dd id="flour">0</dd>
+        <dt>Water (g)</dt><dd id="water">0</dd>
+        <dt>Salt (g)</dt><dd id="salt">0</dd>
+        <dt>Butter (g)</dt><dd id="butter">0</dd>
+        <dt>Yeast (g)</dt><dd id="yeast">0</dd>
+        <dt>Bath water (L)</dt><dd id="bathWaterLitres">0</dd>
+        <dt>Bath solute (g)</dt><dd id="bathSoluteGrams">0</dd>
+      </dl>
+    </section>
+
+    <section aria-labelledby="safety-heading">
+      <h2 id="safety-heading">Safety note</h2>
+      <p>For lye baths, wear gloves and eye protection, add lye to water, and keep children and pets away. Baking soda is the safer default.</p>
+    </section>
+
+    <section aria-labelledby="pretzel-heading">
+      <h2 id="pretzel-heading">Pretzel preview</h2>
+      <svg id="pretzelSvg" viewBox="0 0 200 120" role="img" aria-label="Pretzel with topping dots">
+        <path d="M45 95 C20 70, 20 40, 55 35 C90 30, 100 55, 100 60 C100 65, 110 90, 145 85 C180 80, 180 50, 155 35 C130 20, 115 45, 100 60" fill="none" stroke="#FCD58A" stroke-width="12" stroke-linecap="round"></path>
+        <g id="saltDots"></g>
+      </svg>
+    </section>
+
+    <section aria-labelledby="timer-heading">
+      <h2 id="timer-heading">Bake timer</h2>
+      <p id="timerDisplay" aria-live="polite">00:00</p>
+      <button id="timerStart" type="button">Start</button>
+      <button id="timerPause" type="button">Pause</button>
+      <button id="timerResume" type="button">Resume</button>
+      <button id="timerCancel" type="button">Cancel</button>
+    </section>
+
+    <section aria-labelledby="batches-heading">
+      <h2 id="batches-heading">Saved batches</h2>
+      <label for="batchName">Batch name</label>
+      <input id="batchName" name="batchName" type="text">
+      <button id="saveBatch" type="button">Save batch</button>
+      <ul id="savedBatches"></ul>
+    </section>
+
+    <div id="status" role="status" aria-live="polite"></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
