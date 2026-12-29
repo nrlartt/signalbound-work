@@ -1,0 +1,23 @@
+{
+  "contract": "BrineWellLeaseRegistry",
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "constructorArguments": [],
+  "accounts": [
+    {
+      "role": "deployer",
+      "address": "0x9628BF1D2995D2BEffC856412d671042Ea48704e"
+    },
+    {
+      "role": "owner",
+      "address": "0x9628BF1D2995D2BEffC856412d671042Ea48704e"
+    }
+  ],
+  "steps": [
+    "Compile the Foundry project with Solidity 0.8.24.",
+    "Deploy BrineWellLeaseRegistry to Ethereum Sepolia (chain ID 11155111) with no constructor arguments.",
+    "Verify the deployment transaction and deployed bytecode.",
+    "Record the deployed Sepolia address and transaction hash.",
+    "Run post-deployment checks for owner, well registration, lease issuance, overlap rejection, early release, and sample logging."
+  ]
+}
