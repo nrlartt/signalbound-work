@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Record conservation sessions for silver-plated daguerreotypes and review minutes by cleaning method.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Conservation | Silverplate Daguerreotype Guild</title>
+  <link rel="stylesheet" href="css/silverplate.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <nav class="site-nav" id="site-nav" aria-label="Primary navigation"></nav>
+  </header>
+  <main id="main">
+    <section aria-labelledby="conservation-title">
+      <h1 id="conservation-title">Conservation sessions</h1>
+      <p>Record cleaning work for a catalogued plate, including method, minutes, date, and notes.</p>
+      <form id="session-form" class="controls" novalidate>
+        <label for="plate-select">Plate
+          <select id="plate-select" name="plate-select" required></select>
+        </label>
+        <label for="method">Cleaning method
+          <select id="method" name="method" required>
+            <option value="air bulb">Air bulb</option>
+            <option value="dry brush">Dry brush</option>
+            <option value="specialist referral">Specialist referral</option>
+          </select>
+        </label>
+        <label for="minutes">Minutes (5–180)
+          <input id="minutes" name="minutes" type="number" min="5" max="180" step="1" required>
+        </label>
+        <label for="session-date">Date
+          <input id="session-date" name="session-date" type="date" required>
+        </label>
+        <label for="notes">Notes
+          <textarea id="notes" name="notes" rows="3" placeholder="Observed tarnish, handling notes, or referral details"></textarea>
+        </label>
+        <button type="submit" id="save-session">Save session</button>
+      </form>
+      <p class="status" role="status" aria-live="polite" id="conservation-status">Loading conservation records.</p>
+      <div id="warning" class="status error" role="alert" hidden></div>
+    </section>
+    <section aria-labelledby="chart-title">
+      <h2 id="chart-title">Total minutes by method</h2>
+      <div id="method-chart" class="bar-chart" aria-live="polite"></div>
+    </section>
+    <section aria-labelledby="sessions-title">
+      <h2 id="sessions-title">Recorded sessions</h2>
+      <div id="session-list" class="grid" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Sepolia testnet only. Conservation records are stored locally in this browser.</p>
+  </footer>
+  <script src="js/guild-data.js"></script>
+  <script src="app.js"></script>
+  <script src="js/conservation.js"></script>
+</body>
+</html>

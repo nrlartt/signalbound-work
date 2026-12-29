@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Print, export, and import the combined Silverplate Daguerreotype Guild inventory of plates and conservation sessions.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Archive | Silverplate Daguerreotype Guild</title>
+  <link rel="stylesheet" href="css/silverplate.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <nav class="site-nav" id="site-nav" aria-label="Primary navigation"></nav>
+  </header>
+  <main id="main">
+    <section aria-labelledby="archive-title">
+      <h1 id="archive-title">Printable archive</h1>
+      <p>Combined inventory of catalogued plates and recorded conservation sessions.</p>
+      <div class="controls">
+        <button type="button" id="print-inventory">Print inventory</button>
+        <button type="button" id="export-state" class="secondary">Export JSON</button>
+        <label for="import-file">Import JSON
+          <input id="import-file" name="import-file" type="file" accept="application/json,.json">
+        </label>
+      </div>
+      <p class="status" role="status" aria-live="polite" id="archive-status">Loading archive.</p>
+    </section>
+    <section aria-labelledby="plates-archive-title">
+      <h2 id="plates-archive-title">Catalogued plates</h2>
+      <div id="archive-plates" class="table-wrap" aria-live="polite"></div>
+    </section>
+    <section aria-labelledby="sessions-archive-title">
+      <h2 id="sessions-archive-title">Conservation sessions</h2>
+      <div id="archive-sessions" class="table-wrap" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Sepolia testnet only. Archive data is stored locally in this browser.</p>
+  </footer>
+  <script src="js/guild-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

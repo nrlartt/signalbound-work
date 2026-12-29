@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Connect a Sepolia wallet, sign a silver-plate preservation pledge, and wrap test ETH into WETH.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Membership | Silverplate Daguerreotype Guild</title>
+  <link rel="stylesheet" href="css/silverplate.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <nav class="site-nav" id="site-nav" aria-label="Primary navigation"></nav>
+  </header>
+  <main id="main">
+    <section aria-labelledby="membership-title">
+      <h1 id="membership-title">Membership and wallet</h1>
+      <p>Sign a preservation pledge or wrap Sepolia test ETH. This page uses Sepolia only; no mainnet funds are involved.</p>
+      <p class="status" role="status" aria-live="polite" id="wallet-status">Checking wallet availability.</p>
+      <div class="controls">
+        <label for="provider-select">Wallet provider
+          <select id="provider-select" name="provider-select"></select>
+        </label>
+        <button type="button" id="connect-wallet">Connect wallet</button>
+        <button type="button" id="disconnect-wallet" class="secondary">Disconnect locally</button>
+      </div>
+      <div class="wallet-box" aria-live="polite">
+        <p><strong>Account:</strong> <code id="account">Not connected</code></p>
+        <p><strong>Network:</strong> <span id="network">Unknown</span></p>
+        <p><strong>Sepolia ETH:</strong> <span id="eth-balance">—</span></p>
+        <p><strong>WETH:</strong> <span id="weth-balance">—</span></p>
+      </div>
+    </section>
+
+    <section aria-labelledby="pledge-title">
+      <h2 id="pledge-title">Preservation pledge</h2>
+      <p id="pledge-text">I will protect silver plates from light and damp — not connected — today</p>
+      <div class="controls">
+        <button type="button" id="sign-pledge">Sign pledge</button>
+      </div>
+      <p class="status" role="status" aria-live="polite" id="pledge-status">Connect a wallet to sign.</p>
+      <div class="copy-row">
+        <code id="signature">No signature yet</code>
+        <button type="button" id="copy-signature" class="secondary">Copy signature</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="wrap-title">
+      <h2 id="wrap-title">Wrap ETH</h2>
+      <p>Enter 0.0001 ETH through your available ETH minus 0.001 ETH. A review appears before the wallet opens.</p>
+      <div class="controls">
+        <label for="wrap-amount">ETH amount
+          <input id="wrap-amount" name="wrap-amount" type="text" inputmode="decimal" placeholder="0.001">
+        </label>
+        <button type="button" id="review-wrap">Review wrap</button>
+      </div>
+      <div id="wrap-review" class="review" hidden>
+        <p><strong>Review:</strong> wrap <span id="review-amount">0</span> ETH into WETH at <code>0xfFf9976782d46CC05630D1f6eBAb18b2324d6B14</code>.</p>
+        <button type="button" id="confirm-wrap">Confirm in wallet</button>
+      </div>
+      <p class="status" role="status" aria-live="polite" id="wrap-status">No wrap submitted.</p>
+    </section>
+
+    <section aria-labelledby="preview-title" id="no-wallet-preview">
+      <h2 id="preview-title">Without a wallet</h2>
+      <p>Visitors without a wallet can still browse the collection, read the pledge text, and see a simulated wrapping preview.</p>
+      <p class="empty">Simulated preview: 0.0010 ETH would become 0.0010 WETH after a successful deposit transaction.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Sepolia testnet only. Wallet actions require an EIP-1193 provider.</p>
+  </footer>
+  <script src="js/guild-data.js"></script>
+  <script src="app.js"></script>
+  <script src="js/membership.js"></script>
+</body>
+</html>

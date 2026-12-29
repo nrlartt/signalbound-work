@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Silverplate Daguerreotype Guild catalogue, conservation records, membership pledges, and Sepolia wallet tools.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Silverplate Daguerreotype Guild</title>
+  <link rel="stylesheet" href="css/silverplate.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <nav class="site-nav" id="site-nav" aria-label="Primary navigation"></nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="guild-title">
+      <div>
+        <h1 id="guild-title">Silverplate Daguerreotype Guild</h1>
+        <p>A working guild for cataloguing silver-plated daguerreotypes, recording conservation sessions, and preserving portraits from light and damp.</p>
+        <p class="status" role="status" aria-live="polite" id="guild-status">Guild hall ready.</p>
+        <div class="controls">
+          <a class="button" href="plates.html">Catalogue plates</a>
+          <a class="button secondary" href="conservation.html">Record conservation</a>
+          <a class="button secondary" href="membership.html">Membership and wallet</a>
+          <a class="button secondary" href="archive.html">Printable archive</a>
+        </div>
+      </div>
+      <svg viewBox="0 0 320 220" role="img" aria-labelledby="case-title case-desc">
+        <title id="case-title">Open daguerreotype case</title>
+        <desc id="case-desc">A brass case opened to reveal a silver plate portrait.</desc>
+        <rect x="24" y="34" width="272" height="152" rx="18" fill="#4C0519" stroke="#A16207" stroke-width="8"></rect>
+        <rect x="42" y="52" width="118" height="116" rx="10" fill="#18181B"></rect>
+        <rect x="172" y="52" width="106" height="116" rx="10" fill="#E5E7EB"></rect>
+        <circle cx="225" cy="110" r="34" fill="#FFFBEB" stroke="#A16207" stroke-width="4"></circle>
+        <circle cx="225" cy="110" r="18" fill="#A16207"></circle>
+        <path d="M42 52 L160 34 L160 168 L42 168 Z" fill="#7F1D1D" opacity=".35"></path>
+        <rect x="148" y="40" width="24" height="140" rx="6" fill="#A16207"></rect>
+      </svg>
+    </section>
+    <section aria-labelledby="stats-title">
+      <h2 id="stats-title">Guild statistics</h2>
+      <div class="stats">
+        <div class="stat"><strong>7</strong><span>Catalogued plates</span></div>
+        <div class="stat"><strong>3</strong><span>Plate sizes</span></div>
+        <div class="stat"><strong>3</strong><span>Conservation methods</span></div>
+      </div>
+    </section>
+    <section aria-labelledby="pages-title">
+      <h2 id="pages-title">Guild pages</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Plates</h3>
+          <p>Filter by size, sort by year, and adjust tarnish from 0 to 5.</p>
+          <a href="plates.html">Open plates</a>
+        </article>
+        <article class="card">
+          <h3>Conservation</h3>
+          <p>Record sessions and review minutes by cleaning method.</p>
+          <a href="conservation.html">Open conservation</a>
+        </article>
+        <article class="card">
+          <h3>Membership</h3>
+          <p>Sign a preservation pledge or wrap Sepolia test ETH.</p>
+          <a href="membership.html">Open membership</a>
+        </article>
+        <article class="card">
+          <h3>Archive</h3>
+          <p>Print, export, and import the combined guild inventory.</p>
+          <a href="archive.html">Open archive</a>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Sepolia testnet only. No real funds or mainnet transactions are used.</p>
+  </footer>
+  <script src="js/guild-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

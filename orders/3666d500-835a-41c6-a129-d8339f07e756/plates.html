@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Catalogue silver-plated daguerreotypes by sitter, year, size, and tarnish level, then save local conservation notes.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Plates | Silverplate Daguerreotype Guild</title>
+  <link rel="stylesheet" href="css/silverplate.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <nav class="site-nav" id="site-nav" aria-label="Primary navigation"></nav>
+  </header>
+  <main id="main">
+    <section aria-labelledby="plates-title">
+      <h1 id="plates-title">Catalogued plates</h1>
+      <p>Filter by plate size, sort by year, and adjust each plate's tarnish level from 0 to 5.</p>
+      <div class="controls">
+        <label for="size-filter">Size
+          <select id="size-filter" name="size-filter">
+            <option value="all">All sizes</option>
+            <option value="sixth-plate">Sixth-plate</option>
+            <option value="quarter-plate">Quarter-plate</option>
+            <option value="half-plate">Half-plate</option>
+          </select>
+        </label>
+        <label for="sort-order">Sort by year
+          <select id="sort-order" name="sort-order">
+            <option value="asc">Oldest first</option>
+            <option value="desc">Newest first</option>
+          </select>
+        </label>
+      </div>
+      <p class="status" role="status" aria-live="polite" id="plates-status">Loading plates.</p>
+      <div id="plate-list" class="grid" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Sepolia testnet only. Plate records are stored locally in this browser.</p>
+  </footer>
+  <script src="js/guild-data.js"></script>
+  <script src="app.js"></script>
+  <script src="js/plates.js"></script>
+</body>
+</html>
