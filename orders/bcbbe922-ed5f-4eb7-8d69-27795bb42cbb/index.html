@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Iridescence Tak Dragonfly Conservatory: a five-page wetland Tak game with swap, bridge, notes, and wallet tools.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Iridescence Tak Dragonfly Conservatory</title>
+  <link rel="stylesheet" href="css/iridescence.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="home-title">
+      <div>
+        <h1 id="home-title">Iridescence Tak Dragonfly Conservatory</h1>
+        <p>A quiet wetland conservatory for two-player Tak, adaptive Sepolia swaps, Codex bridge transfers, and dragonfly field notes.</p>
+        <div class="controls">
+          <button type="button" id="home-open-board" data-nav="board.html">Open Tak board</button>
+          <button type="button" id="home-open-swap" class="secondary" data-nav="swap.html">Swap preview</button>
+          <button type="button" id="home-open-bridge" class="secondary" data-nav="bridge.html">Bridge preview</button>
+        </div>
+      </div>
+      <div class="card" aria-label="Dragonfly illustration">
+        <svg viewBox="0 0 240 180" role="img" aria-label="Dragonfly over a pond">
+          <rect x="0" y="120" width="240" height="60" fill="#123f3a"></rect>
+          <ellipse cx="120" cy="90" rx="18" ry="52" fill="#d9f99d"></ellipse>
+          <circle cx="120" cy="42" r="16" fill="#f8faf5"></circle>
+          <ellipse cx="82" cy="82" rx="42" ry="16" fill="#a5f3fc" opacity="0.75"></ellipse>
+          <ellipse cx="158" cy="82" rx="42" ry="16" fill="#a5f3fc" opacity="0.75"></ellipse>
+          <line x1="120" y1="132" x2="120" y2="170" stroke="#a5f3fc" stroke-width="4"></line>
+        </svg>
+      </div>
+    </section>
+    <section class="grid" aria-label="Conservatory pages">
+      <article class="card">
+        <h2>Tak board</h2>
+        <p>Play 5x5 Tak with local players or a capped-search computer opponent.</p>
+        <a href="board.html">Enter board</a>
+      </article>
+      <article class="card">
+        <h2>Swap</h2>
+        <p>Preview Sepolia ETH to USDC quotes by block occupancy.</p>
+        <a href="swap.html">Open swap</a>
+      </article>
+      <article class="card">
+        <h2>Bridge</h2>
+        <p>Preview Sepolia ETH transfers to Codex Testnet.</p>
+        <a href="bridge.html">Open bridge</a>
+      </article>
+      <article class="card">
+        <h2>Notes</h2>
+        <p>Learn flats, walls, capstones, roads, and contract addresses.</p>
+        <a href="notes.html">Read notes</a>
+      </article>
+    </section>
+    <section class="card" aria-labelledby="record-title">
+      <h2 id="record-title">Current record</h2>
+      <p id="current-record" role="status" aria-live="polite">White 0, Black 0, Draws 0</p>
+    </section>
+  </main>
+  <footer>
+    <p>Sepolia testnet only. Visitors without a wallet can use previews.</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

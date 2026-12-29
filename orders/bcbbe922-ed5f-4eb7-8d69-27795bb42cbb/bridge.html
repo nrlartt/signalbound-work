@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review and send Sepolia ETH transfers to Codex Testnet with source and destination balances on the Iridescence conservatory.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Bridge | Iridescence Tak Dragonfly Conservatory</title>
+  <link rel="stylesheet" href="css/iridescence.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <main id="main">
+    <section class="card" aria-labelledby="bridge-title">
+      <h1 id="bridge-title">Sepolia ETH to Codex Testnet bridge</h1>
+      <p class="status" role="status" aria-live="polite" id="bridge-status">Connect a wallet or use a preview transfer.</p>
+      <p id="bridge-network" role="status" aria-live="polite">Source: Sepolia testnet | Destination: Codex Testnet</p>
+      <div class="grid">
+        <div class="card">
+          <h2>Source balance</h2>
+          <p id="bridge-source-balance">ETH unavailable</p>
+        </div>
+        <div class="card">
+          <h2>Destination balance</h2>
+          <p id="bridge-destination-balance">ETH unavailable</p>
+        </div>
+      </div>
+      <div class="form-row">
+        <label for="bridge-amount">ETH amount</label>
+        <input id="bridge-amount" type="text" inputmode="decimal" min="0.0001" placeholder="0.01">
+      </div>
+      <div class="controls">
+        <button id="bridge-review" type="button">Review transfer</button>
+        <button id="bridge-send" type="button" disabled>Send transfer</button>
+        <button id="bridge-retry" type="button" class="secondary">Retry balances</button>
+        <button id="bridge-add-codex" type="button" class="secondary">Add Codex Testnet</button>
+      </div>
+      <div class="review" id="bridge-review-panel" hidden>
+        <h2>Review</h2>
+        <p id="bridge-review-summary">No transfer prepared.</p>
+        <p id="bridge-contract">Contract: 0xCf4df2bDB14C8FDB25FdacCEC10Ce5C4bAEDB3De</p>
+        <p id="bridge-value">Value: 0 ETH</p>
+        <p id="bridge-min-gas">Minimum gas limit: 200000</p>
+        <p id="bridge-extra-data">Extra data: 0x</p>
+        <p id="bridge-recipient">Recipient: not connected</p>
+        <details>
+          <summary>Expand calldata</summary>
+          <pre id="bridge-calldata">0x</pre>
+        </details>
+      </div>
+      <h2>Transaction result</h2>
+      <p id="bridge-tx-hash" role="status" aria-live="polite">No transaction submitted.</p>
+      <div class="controls">
+        <button id="bridge-copy-hash" type="button" class="secondary">Copy hash</button>
+      </div>
+      <h2>Saved history</h2>
+      <ul class="history-list" id="bridge-history" aria-label="Bridge transaction history"></ul>
+    </section>
+  </main>
+  <footer>
+    <p>Sepolia testnet only. Signing requires a connected wallet.</p>
+  </footer>
+  <script src="app.js"></script>
+  <script src="js/bridge.js"></script>
+</body>
+</html>

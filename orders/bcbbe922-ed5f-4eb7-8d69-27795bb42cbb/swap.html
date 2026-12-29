@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Preview and review Sepolia ETH to USDC swaps using block-occupancy adaptive slippage on the Iridescence conservatory.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Swap | Iridescence Tak Dragonfly Conservatory</title>
+  <link rel="stylesheet" href="css/iridescence.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <main id="main">
+    <section class="card" aria-labelledby="swap-title">
+      <h1 id="swap-title">Sepolia ETH to USDC swap</h1>
+      <p class="status" role="status" aria-live="polite" id="swap-status">Connect a wallet or use a preview quote.</p>
+      <p id="swap-network" role="status" aria-live="polite">Network: Sepolia testnet</p>
+      <div class="form-row">
+        <label for="swap-amount">ETH amount</label>
+        <input id="swap-amount" type="text" inputmode="decimal" min="0.0001" placeholder="0.01">
+      </div>
+      <div class="form-row">
+        <label for="swap-max-occupancy">Maximum block occupancy (%)</label>
+        <input id="swap-max-occupancy" type="number" min="10" max="100" value="90">
+      </div>
+      <div class="controls">
+        <button id="swap-quote" type="button">Quote by block occupancy</button>
+        <button id="swap-review" type="button" class="secondary">Review swap</button>
+        <button id="swap-send" type="button" disabled>Send swap</button>
+        <button id="swap-retry" type="button" class="secondary">Retry</button>
+      </div>
+      <div class="review" id="swap-review-panel" hidden>
+        <h2>Review</h2>
+        <p id="swap-review-summary">No quote yet.</p>
+        <details>
+          <summary>Expand calldata</summary>
+          <pre id="swap-calldata">0x</pre>
+        </details>
+        <p id="swap-contract">Contract: 0x3bFA4769FB09eefC5a80d6E87c3B9C650f7Ae48E</p>
+        <p id="swap-value">Value: 0 ETH</p>
+        <p id="swap-amount-out-minimum">Minimum output: 0</p>
+      </div>
+      <h2>Recent blocks</h2>
+      <div class="chart" id="swap-chart" aria-label="Recent block occupancy chart"></div>
+      <h2>Transaction result</h2>
+      <p id="swap-tx-hash" role="status" aria-live="polite">No transaction submitted.</p>
+      <div class="controls">
+        <button id="swap-copy-hash" type="button" class="secondary">Copy hash</button>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>Sepolia testnet only. Signing requires a connected wallet.</p>
+  </footer>
+  <script src="app.js"></script>
+  <script src="js/swap.js"></script>
+</body>
+</html>

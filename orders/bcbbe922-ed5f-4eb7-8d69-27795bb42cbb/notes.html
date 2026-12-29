@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Notes for Iridescence Tak Dragonfly Conservatory: flat stones, walls, capstones, roads, and Sepolia contract addresses.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Notes | Iridescence Tak Dragonfly Conservatory</title>
+  <link rel="stylesheet" href="css/iridescence.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <main id="main">
+    <section class="card" aria-labelledby="notes-title">
+      <h1 id="notes-title">Conservatory notes</h1>
+      <p class="status" role="status" aria-live="polite" id="notes-status">Notes loaded.</p>
+      <h2>Pieces</h2>
+      <div class="grid" aria-label="Tak piece examples">
+        <article class="card">
+          <h3>Flat stone</h3>
+          <svg viewBox="0 0 120 120" role="img" aria-label="Flat stone"><circle cx="60" cy="60" r="34" class="piece-white"></circle></svg>
+          <p>Counts toward a flat win and can become part of a road.</p>
+        </article>
+        <article class="card">
+          <h3>Wall</h3>
+          <svg viewBox="0 0 120 120" role="img" aria-label="Wall stone"><circle cx="60" cy="60" r="34" class="piece-wall"></circle></svg>
+          <p>Blocks movement and cannot be covered, except by a finishing capstone.</p>
+        </article>
+        <article class="card">
+          <h3>Capstone</h3>
+          <svg viewBox="0 0 120 120" role="img" aria-label="Capstone"><circle cx="60" cy="60" r="34" class="piece-cap"></circle></svg>
+          <p>Can flatten a wall when it finishes a move and counts in a road.</p>
+        </article>
+      </div>
+      <h2>Road</h2>
+      <p>A road is an orthogonally connected path of your flat stones and capstones linking opposite edges. Only top stones count.</p>
+      <svg viewBox="0 0 220 120" role="img" aria-label="Example road from left edge to right edge">
+        <rect x="10" y="10" width="200" height="100" class="square"></rect>
+        <circle cx="35" cy="60" r="14" class="piece-white"></circle>
+        <circle cx="85" cy="60" r="14" class="piece-white"></circle>
+        <circle cx="135" cy="60" r="14" class="piece-white"></circle>
+        <circle cx="185" cy="60" r="14" class="piece-white"></circle>
+      </svg>
+      <h2>Contract addresses</h2>
+      <ul class="reserve-list" aria-label="Sepolia contract addresses">
+        <li><span>WETH</span><span>0xfFf9976782d46CC05630D1f6eBAb18b2324d6B14</span></li>
+        <li><span>USDC</span><span>0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238</span></li>
+        <li><span>QuoterV2</span><span>0xEd1f6473345F45b75F8179591dd5bA1888cf2FB3</span></li>
+        <li><span>SwapRouter02</span><span>0x3bFA4769FB09eefC5a80d6E87c3B9C650f7Ae48E</span></li>
+        <li><span>L1StandardBridge</span><span>0xCf4df2bDB14C8FDB25FdacCEC10Ce5C4bAEDB3De</span></li>
+      </ul>
+      <p>Network labels are honest: Sepolia testnet for swaps and bridge source, Codex Testnet for bridge destination.</p>
+    </section>
+  </main>
+  <footer>
+    <p>Sepolia testnet only. Visitors without a wallet can still read notes and use previews.</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

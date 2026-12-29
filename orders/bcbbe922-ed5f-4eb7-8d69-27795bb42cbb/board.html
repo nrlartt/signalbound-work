@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Play 5x5 Tak on the Iridescence Dragonfly Conservatory board with local players or a computer opponent.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Tak Board | Iridescence Tak Dragonfly Conservatory</title>
+  <link rel="stylesheet" href="css/iridescence.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <main id="main">
+    <section class="card" aria-labelledby="board-title">
+      <h1 id="board-title">Tak board</h1>
+      <p class="status" role="status" aria-live="polite" id="tak-status">White to move</p>
+      <div class="board-wrap">
+        <div class="board" id="tak-board" aria-label="5 by 5 Tak board"></div>
+        <aside class="card" aria-label="Tak controls">
+          <h2>Controls</h2>
+          <div class="controls">
+            <button id="tak-new-game" type="button">New game</button>
+            <button id="tak-undo" type="button" class="secondary">Undo</button>
+            <button id="tak-cancel" type="button" class="secondary">Cancel move</button>
+          </div>
+          <h3>Mode</h3>
+          <div class="form-row">
+            <label for="tak-mode">Opponent</label>
+            <select id="tak-mode">
+              <option value="local">Two local players</option>
+              <option value="computer">Computer opponent</option>
+            </select>
+          </div>
+          <h3>Reserves</h3>
+          <ul class="reserve-list" id="tak-reserves">
+            <li><span>White flats</span><span id="reserve-white-flat">21</span></li>
+            <li><span>White capstone</span><span id="reserve-white-cap">1</span></li>
+            <li><span>Black flats</span><span id="reserve-black-flat">21</span></li>
+            <li><span>Black capstone</span><span id="reserve-black-cap">1</span></li>
+          </ul>
+          <h3>Scoreboard</h3>
+          <ul class="reserve-list" id="tak-scoreboard">
+            <li><span>White wins</span><span id="score-white">0</span></li>
+            <li><span>Black wins</span><span id="score-black">0</span></li>
+            <li><span>Draws</span><span id="score-draw">0</span></li>
+          </ul>
+          <h3>Stack move builder</h3>
+          <div class="form-row">
+            <label for="tak-count">Stones to lift</label>
+            <input id="tak-count" type="number" min="1" max="5" value="1">
+          </div>
+          <div class="form-row">
+            <label for="tak-drop">Stones to drop</label>
+            <input id="tak-drop" type="number" min="1" max="5" value="1">
+          </div>
+          <div class="controls">
+            <button id="tak-start-stack" type="button" class="secondary">Start stack move</button>
+            <button id="tak-apply-step" type="button" class="secondary">Apply step</button>
+          </div>
+          <h3>Piece selection</h3>
+          <div class="controls">
+            <button id="piece-flat" type="button" class="secondary" data-piece="flat">Flat</button>
+            <button id="piece-wall" type="button" class="secondary" data-piece="wall">Wall</button>
+            <button id="piece-cap" type="button" class="secondary" data-piece="cap">Capstone</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>Sepolia testnet only. Visitors without a wallet can still play.</p>
+  </footer>
+  <script src="app.js"></script>
+  <script src="js/tak.js"></script>
+</body>
+</html>
