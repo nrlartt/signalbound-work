@@ -1,0 +1,13 @@
+:root{--red:#DC2626;--cream:#FEF3C7;--gold:#CA8A04;--blue:#1E3A8A;--saw:#D6C7A1;--ink:#0F172A}
+body{margin:0;font-family:Georgia,serif;background:var(--cream);color:var(--ink)}
+main{max-width:900px;margin:0 auto;padding:1rem}
+header{background:var(--red);color:#fff;padding:1rem}
+header nav a{color:#fff;margin-right:.75rem}
+header nav a[aria-current="page"]{font-weight:bold;text-decoration:underline}
+.night body,.night{background:#111;color:#fef3c7}
+.night header{background:#330000}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (max-width:400px){main{padding:.5rem}header nav a{display:block;margin:.25rem 0}}
+.card{border:1px solid var(--ink);padding:.75rem;margin:.5rem 0;background:#fff}
+.badge{background:var(--red);color:#fff;padding:.1rem .35rem;border-radius:.25rem}
+.overdue{background:#7f1d1d;color:#fff}

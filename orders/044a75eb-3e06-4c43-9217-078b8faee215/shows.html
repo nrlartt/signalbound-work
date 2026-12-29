@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Performance schedule and booking for the Ringlight Circus.">
+<title>Performance Schedule</title>
+<link rel="stylesheet" href="css/ringlight.css">
+</head>
+<body>
+<main>
+<h1>Performance Schedule</h1>
+<form id="book-form">
+<label for="book-title">Title</label><input id="book-title" type="text" required>
+<label for="book-date">Date</label><input id="book-date" type="date" required>
+<label for="book-ring">Ring</label><select id="book-ring"></select>
+<label for="book-acts">Act count</label><input id="book-acts" type="number" min="1" max="8" required>
+<button type="submit">Book show</button>
+</form>
+<p id="book-status" role="status" aria-live="polite"></p>
+<ul id="show-list"></ul>
+</main>
+<script src="js/circus-data.js"></script>
+<script src="app.js"></script>
+<script src="js/shows.js"></script>
+</body>
+</html>

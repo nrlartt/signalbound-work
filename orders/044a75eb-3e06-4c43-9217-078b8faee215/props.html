@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Prop loans and overdue tracking for the circus.">
+<title>Props</title>
+<link rel="stylesheet" href="css/ringlight.css">
+</head>
+<body>
+<main>
+<h1>Props</h1>
+<form id="prop-form">
+<label for="prop-borrower">Borrower</label><input id="prop-borrower" type="text" required>
+<label for="prop-name">Prop</label><input id="prop-name" type="text" required>
+<label for="prop-due">Due date</label><input id="prop-due" type="date" required>
+<button type="submit">Lend prop</button>
+</form>
+<p id="prop-status" role="status" aria-live="polite"></p>
+<ul id="prop-list"></ul>
+</main>
+<script src="js/circus-data.js"></script>
+<script src="app.js"></script>
+<script src="js/props.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ring cards and show assignment for the Ringlight Circus.">
+<title>Rings</title>
+<link rel="stylesheet" href="css/ringlight.css">
+</head>
+<body>
+<main>
+<h1>Rings</h1>
+<ul id="ring-list"></ul>
+<h2>Assign show</h2>
+<form id="assign-form">
+<label for="assign-show">Show</label><select id="assign-show"></select>
+<label for="assign-ring">Ring</label><select id="assign-ring"></select>
+<label for="assign-time">Time</label><input id="assign-time" type="text" required>
+<button type="submit">Assign show</button>
+</form>
+<p id="assign-status" role="status" aria-live="polite"></p>
+</main>
+<script src="js/circus-data.js"></script>
+<script src="app.js"></script>
+<script src="js/rings.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ringlight Circus Ring & Performance Log tracks acts, rings, performances, rigging checks, and props for a small circus.">
+<title>Ringlight Circus Dashboard</title>
+<link rel="stylesheet" href="css/ringlight.css">
+</head>
+<body>
+<main>
+<h1>Dashboard</h1>
+<section aria-labelledby="ready-title"><h2 id="ready-title">Acts ready</h2><p id="acts-ready">0</p></section>
+<section aria-labelledby="rigging-title"><h2 id="rigging-title">Open rigging checks</h2><p id="open-rigging">0</p></section>
+<section aria-labelledby="shows-title"><h2 id="shows-title">Shows this week</h2><p id="shows-week">0</p></section>
+<section aria-labelledby="ring-title"><h2 id="ring-title">Circus ring</h2>
+<svg viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Circus ring">
+<circle cx="100" cy="100" r="80" fill="none" stroke="#CA8A04" stroke-width="12"></circle>
+<circle cx="100" cy="100" r="55" fill="#D6C7A1"></circle>
+</svg>
+</section>
+</main>
+<script src="js/circus-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Rigging checks for circus acts.">
+<title>Rigging Checks</title>
+<link rel="stylesheet" href="css/ringlight.css">
+</head>
+<body>
+<main>
+<h1>Rigging Checks</h1>
+<form id="rigging-form">
+<label for="rigging-act">Act</label><select id="rigging-act"></select>
+<label for="rigging-result">Result</label><select id="rigging-result"><option>Pass</option><option>Adjust</option><option>Fail</option></select>
+<label for="rigging-date">Date</label><input id="rigging-date" type="date" required>
+<button type="submit">Log check</button>
+</form>
+<p id="rigging-status" role="status" aria-live="polite"></p>
+<ul id="rigging-list"></ul>
+</main>
+<script src="js/circus-data.js"></script>
+<script src="app.js"></script>
+<script src="js/rigging.js"></script>
+</body>
+</html>

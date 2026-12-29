@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Combined circus data export and CSV download.">
+<title>Data Export</title>
+<link rel="stylesheet" href="css/ringlight.css">
+</head>
+<body>
+<main>
+<h1>Data Export</h1>
+<label for="export-filter">Type</label>
+<select id="export-filter"><option value="all">All</option><option value="show">Shows</option><option value="rigging">Rigging</option><option value="prop">Props</option></select>
+<table><thead><tr><th>Type</th><th>Detail</th><th>Date</th></tr></thead><tbody id="export-body"></tbody></table>
+<button id="export-csv">Export CSV</button>
+</main>
+<script src="js/circus-data.js"></script>
+<script src="app.js"></script>
+<script src="js/export.js"></script>
+</body>
+</html>

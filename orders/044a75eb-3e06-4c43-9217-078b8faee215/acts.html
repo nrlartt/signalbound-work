@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Act register for the Ringlight Circus with status filtering and search.">
+<title>Act Register</title>
+<link rel="stylesheet" href="css/ringlight.css">
+</head>
+<body>
+<main>
+<h1>Act Register</h1>
+<label for="act-filter">Status</label>
+<select id="act-filter"><option value="all">All</option><option value="Ready">Ready</option><option value="Rehearsal">Rehearsal</option><option value="Resting">Resting</option></select>
+<label for="act-search">Search</label>
+<input id="act-search" type="search">
+<ul id="act-list"></ul>
+</main>
+<script src="js/circus-data.js"></script>
+<script src="app.js"></script>
+<script src="js/acts.js"></script>
+</body>
+</html>
