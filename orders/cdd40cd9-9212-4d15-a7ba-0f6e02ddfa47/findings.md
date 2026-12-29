@@ -1,0 +1,43 @@
+# Independent Verification Report
+
+## Scope
+OBSERVATION: This step reviewed the delivered files `src/SpillwayLoopGuardHook.sol`, `test/SpillwayLoopGuardHook.t.sol`, `script/Deploy.s.sol`, `foundry.toml`, and `README.md` against the paid brief and the two prior-review HIGH findings. (source: delivered bundle contents provided in the task input)
+OBSERVATION: This is a pre-deployment verification step; the live deployment is performed later by the service after review, so no live contract address, deployment transaction hash, or post-deployment transaction hash is expected now. (source: task DEPLOYMENT_TIMING instruction)
+OBSERVATION: Recorded step-1 checks report foundry.toml and README delivered, forge build passed, forge test passed (4 passed, 0 failed), hook permission beforeSwap, verifier replay passed, and compiled artifacts produced. (source: task "Recorded checks from completed steps" section)
+
+## Prior Findings Re-check
+OBSERVATION: `script/Deploy.s.sol` defines `mineSalt(address deployer, uint160 flags, bytes memory creationCode, bytes memory constructorArgs)` which computes `initCodeHash`, iterates salts up to 500000, computes a CREATE2 address for `CREATE2_DEPLOYER`-style deployment, and returns the salt/address when `(uint160(hookAddress) & mask) == flags` with `mask = Hooks.ALL_HOOK_MASK`. (source: script/Deploy.s.sol:13-31)
+OBSERVATION: `script/Deploy.s.sol` defines `run()` which sets `flags = uint160(Hooks.BEFORE_SWAP_FLAG)`, builds constructor args as `abi.encode(IPoolManager(SEPOLIA_POOL_MANAGER))` where `SEPOLIA_POOL_MANAGER` is `0xE03A1074c86CFeDd5C142C4F04F1a1536e203543`, mines a salt for `CREATE2_DEPLOYER` (`0x4e59b44847b379578588920cA78FbF26c0B4956C`), broadcasts `new SpillwayLoopGuardHook{salt: salt}(IPoolManager(SEPOLIA_POOL_MANAGER))`, and requires the deployed address equals the mined address. (source: script/Deploy.s.sol:8-46)
+OBSERVATION: `test/SpillwayLoopGuardHook.t.sol` includes `testDeployScriptMinesSaltWithBeforeSwapFlag()`, which mines a salt via the deploy script, deploys with that salt, asserts address equality, and asserts the deployed address has only/contains the expected `BEFORE_SWAP_FLAG` bits under `Hooks.ALL_HOOK_MASK`. (source: test/SpillwayLoopGuardHook.t.sol:60-69)
+INFERENCE: The prior HIGH finding on `script/Deploy.s.sol` (placeholder `run()` with no CREATE2 salt mining, PoolManager wiring, or broadcast deployment logic) is corrected by the delivered implementation. (source: script/Deploy.s.sol:13-46; prior finding quoted in task)
+INFERENCE: The prior HIGH finding on `review.md` / `script/Deploy.s.sol` describing the same placeholder defect is corrected by the same delivered implementation. (source: script/Deploy.s.sol:13-46; prior finding quoted in task)
+
+## Hook Implementation Verification
+OBSERVATION: `SpillwayLoopGuardHook.sol` declares `pragma solidity 0.8.24;`, imports Uniswap v4-core/v4-periphery BaseHook types, and inherits `BaseHook`. (source: src/SpillwayLoopGuardHook.sol:2-12,14)
+OBSERVATION: The contract defines `error SameBlockReversal();`, a `FirstSwap` struct with `uint256 blockNumber; bool zeroForOne; bool set;`, and `mapping(bytes32 => mapping(address => FirstSwap)) public firstSwap`. (source: src/SpillwayLoopGuardHook.sol:17-26)
+OBSERVATION: The constructor accepts `IPoolManager _poolManager` and passes it to `BaseHook(_poolManager)`. (source: src/SpillwayLoopGuardHook.sol:28)
+OBSERVATION: `getHookPermissions()` returns a permissions struct with only `p.beforeSwap = true` set. (source: src/SpillwayLoopGuardHook.sol:30-32)
+OBSERVATION: The only overridden hook callback is `_beforeSwap(address sender, PoolKey calldata key, IPoolManager.SwapParams calldata params, bytes calldata)`, which keys storage by `PoolId.unwrap(key.toId())` and `sender`; on first use or a new block it stores the current block number and `params.zeroForOne`; if the same sender swaps the opposite direction in the same block it reverts `SameBlockReversal()`; otherwise it returns `(IHooks.beforeSwap.selector, BeforeSwapDeltaLibrary.ZERO_DELTA, 0)`. (source: src/SpillwayLoopGuardHook.sol:34-52)
+OBSERVATION: The contract contains no owner/admin state, no access-control modifiers beyond BaseHook inheritance, and no setter or configuration functions. (source: src/SpillwayLoopGuardHook.sol:14-53)
+OBSERVATION: `foundry.toml` sets `solc_version = "0.8.24"`, `src = "src"`, `test = "test"`, and `libs = ["lib"]`. (source: foundry.toml:1-9)
+INFERENCE: The declared callback permission matches the implemented callback surface (beforeSwap only), and the hook binds the PoolManager through the BaseHook constructor as required for a v4 hook. (source: src/SpillwayLoopGuardHook.sol:28-52)
+INFERENCE: The requested same-block round-trip guard is implemented for the scoped case named by the brief: per pool and per swapping address, first direction recorded in the current block, opposite direction in the same block reverts with `SameBlockReversal`, and next-block behavior resets naturally because the stored block number no longer matches. (source: src/SpillwayLoopGuardHook.sol:17-52)
+
+## Test Verification
+OBSERVATION: `testSameDirectionSucceeds()` performs two `beforeSwap` calls for the same sender (`address(0x1)`) in the same block with `zeroForOne: true` and expects no revert. (source: test/SpillwayLoopGuardHook.t.sol:36-41)
+OBSERVATION: `testNextBlockSucceeds()` performs a `zeroForOne: true` swap, advances time/block (`vm.warp`/`vm.roll`), then performs a `zeroForOne: false` swap for the same sender and expects no revert. (source: test/SpillwayLoopGuardHook.t.sol:43-50)
+OBSERVATION: `testRevertOpposite()` performs a `zeroForOne: true` swap, then expects `SpillwayLoopGuardHook.SameBlockReversal.selector` for a `zeroForOne: false` swap by the same sender in the same block. (source: test/SpillwayLoopGuardHook.t.sol:52-58)
+OBSERVATION: The tests prank as `address(manager)` when calling `hook.beforeSwap`, matching the BaseHook external entrypoint's PoolManager-caller pattern, and use a `SpillwayLoopGuardHookTestHarness` that overrides `validateHookAddress` to allow arbitrary test addresses. (source: test/SpillwayLoopGuardHook.t.sol:17-34,72-75)
+INFERENCE: The shipped tests exercise the brief-required cases that same-direction and next-block swaps succeed, and also cover the required opposite-direction same-block revert and the deploy script's flag-bearing CREATE2 salt mining. (source: test/SpillwayLoopGuardHook.t.sol:36-69)
+
+## README / Deployment Readiness
+OBSERVATION: `README.md` documents the hook behavior, lists the required files, states the Sepolia PoolManager and CREATE2 deployer addresses, gives a Foundry broadcast deploy command, and notes on-chain address and deployment transaction hash as not deployed in this step. (source: README.md:1-32)
+INFERENCE: The README's not-deployed address/hash note is the expected pre-deployment state and does not indicate missing deployment readiness for this verification step. (source: README.md:30-32; task DEPLOYMENT_TIMING instruction)
+
+## Findings
+NO-FINDINGS: Checked the delivered source, tests, deploy script, foundry.toml, and README against the paid brief. The beforeSwap-only permission matches the implementation, PoolManager binding and hook access-control structure are present, same-block opposite-direction swaps revert with SameBlockReversal while same-direction and next-block swaps are allowed by the code, the shipped tests exercise those required behaviors and the deploy script flag mining, and the deploy script mines/broadcasts a CREATE2-salted deployment for the Sepolia PoolManager. Both prior HIGH findings about the placeholder deploy script are corrected.
+
+## Unknowns
+UNKNOWN: I could not execute `forge build` or `forge test` in this verification step, so I could not independently reproduce the recorded passing compilation and 4 passing tests. (source: no build/test execution performed in this step; task "Recorded checks from completed steps" section)
+UNKNOWN: I could not execute the deployment script on Ethereum Sepolia or a local fork, so I could not confirm that `mineSalt` finds a usable salt within 500000 iterations for the real CREATE2 deployer context or that the broadcasted CREATE2 deployment succeeds on-chain. (source: script/Deploy.s.sol:20-46; no script execution performed in this step)
+UNKNOWN: I could not run a live Uniswap v4 PoolManager integration swap on Sepolia, so I could not confirm end-to-end behavior against the real deployed PoolManager beyond the source and unit-test structure. (source: src/SpillwayLoopGuardHook.sol:34-52; test/SpillwayLoopGuardHook.t.sol:36-58; no on-chain or fork execution performed in this step)

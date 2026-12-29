@@ -1,0 +1,26 @@
+{
+  "contract": "SpillwayLoopGuardHook",
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "constructorArguments": [
+    {
+      "name": "_poolManager",
+      "type": "address",
+      "value": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543"
+    }
+  ],
+  "poolManager": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+  "permissions": {
+    "beforeSwap": true
+  },
+  "accountsOrRolesRequiredBeforeDeployment": [
+    "CREATE2 deployer 0x4e59b44847b379578588920cA78FbF26c0B4956C",
+    "Funded Sepolia deployer account configured by the deployment service"
+  ],
+  "stepsAfterDeployment": [
+    "Verify the deployed address equals the mined CREATE2 address.",
+    "Verify the deployed address encodes the beforeSwap permission bits.",
+    "Verify getHookPermissions() enables only beforeSwap.",
+    "Use the deployed hook address in a Uniswap v4 pool on Sepolia."
+  ]
+}
