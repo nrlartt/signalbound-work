@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Notes for Oscilla Gonnect Theremin Workshop explaining Gonnect liberties, captures, ko, and Sepolia contract addresses.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Notes — Oscilla Gonnect Theremin Workshop</title>
+<link rel="stylesheet" href="css/oscilla.css">
+</head>
+<body>
+<main>
+<section class="card">
+<h1>Gonnect notes</h1>
+<p>Gonnect is played on an 11 by 11 grid of intersections. Black moves first. Stones are placed on empty points, then orthogonally connected opposing groups with no liberties are removed. A move that leaves the mover's own group without liberties is rejected as suicide. Simple ko prevents recreating the position from immediately before the opponent's previous move. There are no voluntary passes; a player unable to move loses. A connected group joining either pair of opposite edges wins, and corners count for both adjacent edges.</p>
+<p role="status" aria-live="polite" id="notes-status">Notes loaded.</p>
+</section>
+<section class="card">
+<h2>Liberty example</h2>
+<svg viewBox="0 0 260 260" role="img" aria-label="Gonnect board showing a white group with one liberty and a black stone that can capture it">
+<rect x="10" y="10" width="240" height="240" fill="#070a1d" stroke="#6EE7B7"/>
+<g stroke="rgba(110,231,183,.35)" stroke-width="1">
+<line x1="30" y1="30" x2="230" y2="30"/><line x1="30" y1="70" x2="230" y2="70"/><line x1="30" y1="110" x2="230" y2="110"/><line x1="30" y1="150" x2="230" y2="150"/><line x1="30" y1="190" x2="230" y2="190"/><line x1="30" y1="230" x2="230" y2="230"/>
+<line x1="30" y1="30" x2="30" y2="230"/><line x1="70" y1="30" x2="70" y2="230"/><line x1="110" y1="30" x2="110" y2="230"/><line x1="150" y1="30" x2="150" y2="230"/><line x1="190" y1="30" x2="190" y2="230"/><line x1="230" y1="30" x2="230" y2="230"/>
+</g>
+<circle cx="110" cy="110" r="16" class="stone-white"/><circle cx="150" cy="110" r="16" class="stone-white"/>
+<circle cx="110" cy="150" r="16" class="stone-white"/><circle cx="150" cy="150" r="16" class="stone-white"/>
+<circle cx="70" cy="110" r="16" class="stone-black"/><circle cx="190" cy="110" r="16" class="stone-black"/>
+<circle cx="110" cy="70" r="16" class="stone-black"/><circle cx="150" cy="70" r="16" class="stone-black"/>
+<circle cx="110" cy="190" r="16" class="stone-black"/><circle cx="150" cy="190" r="16" class="stone-black"/>
+<circle cx="130" cy="130" r="10" fill="none" stroke="#FCD34D" stroke-width="3"/>
+<text x="130" y="250" text-anchor="middle" fill="#F1F5F9" font-size="12">The marked point is the white group's only liberty.</text>
+</svg>
+</section>
+<section class="card">
+<h2>Sepolia addresses</h2>
+<ul class="tx-list">
+<li><strong>WETH:</strong> 0xfFf9976782d46CC05630D1f6eBAb18b2324d6B14</li>
+<li><strong>USDC:</strong> 0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238</li>
+<li><strong>QuoterV2:</strong> 0xEd1f6473345F45b75F8179591dd5bA1888cf2FB3</li>
+<li><strong>SwapRouter02:</strong> 0x3bFA4769FB09eefC5a80d6E87c3B9C650f7Ae48E</li>
+<li><strong>World Chain L1StandardBridge:</strong> 0xd7DF54b3989855eb66497301a4aAEc33Dbb3F8DE</li>
+</ul>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

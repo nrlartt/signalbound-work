@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Oscilla Gonnect Theremin Workshop builds theremins and hosts an 11 by 11 Gonnect game.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Oscilla Gonnect Theremin Workshop</title>
+<link rel="stylesheet" href="css/oscilla.css">
+</head>
+<body>
+<main>
+<section class="hero card">
+<div>
+<h1>Oscilla Gonnect Theremin Workshop</h1>
+<p>Hand-built theremins, oscilloscope-inspired controls, and a local Gonnect board game.</p>
+<p role="status" aria-live="polite" id="home-status">Loading workshop status…</p>
+</div>
+<svg viewBox="0 0 320 220" role="img" aria-label="Theremin with antenna and oscilloscope trace">
+<rect x="10" y="10" width="300" height="200" rx="14" fill="#070a1d" stroke="#6EE7B7"/>
+<line x1="40" y1="110" x2="280" y2="110" stroke="#6EE7B7" stroke-width="2"/>
+<path d="M40 110 C70 40,100 180,130 110 S190 40,220 110 S280 180,280 110" fill="none" stroke="#FCD34D" stroke-width="3"/>
+<rect x="135" y="150" width="50" height="35" rx="6" fill="#1d2255" stroke="#F1F5F9"/>
+<line x1="160" y1="150" x2="160" y2="70" stroke="#F1F5F9" stroke-width="3"/>
+<circle cx="160" cy="62" r="8" fill="#6EE7B7"/>
+</svg>
+</section>
+<section class="card">
+<h2>Recent results</h2>
+<p>Stored locally in this browser. Preview mode remains usable without a wallet.</p>
+<ul id="recent-results" class="tx-list" role="list"></ul>
+<p id="recent-empty" role="status" aria-live="polite">No recent results yet.</p>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

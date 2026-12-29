@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="All-in ETH budget swap on Sepolia Uniswap V3 with a gas-aware budget split.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Swap — Oscilla Gonnect Theremin Workshop</title>
+<link rel="stylesheet" href="css/oscilla.css">
+</head>
+<body>
+<main>
+<section class="card">
+<h1>ETH budget swap</h1>
+<p>Split one total ETH budget into trade input and gas allowance, then submit an exactInputSingle swap on Sepolia.</p>
+<p id="swap-status" role="status" aria-live="polite">Enter a budget and split it.</p>
+</section>
+<section class="card">
+<h2>Budget</h2>
+<div class="form-row">
+<div>
+<label for="budget-input">Total budget (ETH)</label>
+<input id="budget-input" type="text" inputmode="decimal" placeholder="0.0010" aria-describedby="budget-help">
+<p id="budget-help">Between 0.0002 ETH and spendable balance (balance minus 0.002 ETH).</p>
+</div>
+<div>
+<label for="slippage-input">Slippage (bps)</label>
+<input id="slippage-input" type="number" min="0" max="500" value="50">
+</div>
+</div>
+<div class="form-row">
+<button type="button" id="quote-btn">Split my budget</button>
+<button type="button" id="submit-swap-btn" disabled>Review and submit swap</button>
+</div>
+<p id="quote-status" role="status" aria-live="polite"></p>
+</section>
+<section class="card">
+<h2>Budget split</h2>
+<div id="split-bar" class="split-bar" role="img" aria-label="Trade input and gas allowance split">
+<div class="trade-part" id="trade-part">Trade</div>
+<div class="gas-part" id="gas-part">Gas</div>
+</div>
+<p id="split-arithmetic"></p>
+</section>
+<section class="card">
+<h2>Review</h2>
+<details id="review-details">
+<summary>Swap details</summary>
+<dl>
+<dt>Token in</dt><dd>WETH 0xfFf9976782d46CC05630D1f6eBAb18b2324d6B14</dd>
+<dt>Token out</dt><dd>USDC 0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238</dd>
+<dt>Fee tier</dt><dd>3000</dd>
+<dt>Trade input T</dt><dd id="review-trade">—</dd>
+<dt>Gas allowance F</dt><dd id="review-gas">—</dd>
+<dt>Amount out minimum</dt><dd id="review-minimum">—</dd>
+<dt>Recipient</dt><dd id="review-recipient">—</dd>
+</dl>
+</details>
+<details id="calldata-details">
+<summary>Calldata</summary>
+<pre id="calldata-output"></pre>
+<button type="button" id="copy-calldata-btn" class="secondary">Copy calldata</button>
+</details>
+<p id="submit-status" role="status" aria-live="polite"></p>
+</section>
+<section class="card">
+<h2>Recent swaps</h2>
+<ul id="recent-swaps" class="tx-list" role="list"></ul>
+<p id="recent-swaps-empty" role="status" aria-live="polite">No recent swaps yet.</p>
+</section>
+</main>
+<script src="app.js"></script>
+<script src="js/swap.js"></script>
+</body>
+</html>

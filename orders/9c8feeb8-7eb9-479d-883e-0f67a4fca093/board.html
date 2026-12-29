@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Play Gonnect on an 11 by 11 board at the Oscilla Gonnect Theremin Workshop, with local two-person play and an optional computer opponent.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Board — Oscilla Gonnect Theremin Workshop</title>
+<link rel="stylesheet" href="css/oscilla.css">
+</head>
+<body>
+<main>
+<section class="card">
+<h1>Gonnect board</h1>
+<p>Black begins. Place stones on intersections; join opposite edges to win. No voluntary passes.</p>
+<p id="game-status" role="status" aria-live="polite">Loading board…</p>
+</section>
+<section class="board-wrap card">
+<div>
+<svg class="board-svg" id="gonnect-board" viewBox="0 0 440 440" role="img" aria-label="11 by 11 Gonnect board">
+<g id="board-grid" stroke="rgba(110,231,183,.35)" stroke-width="1"></g>
+<g id="board-points"></g>
+<g id="board-stones"></g>
+<g id="board-last-move"></g>
+</svg>
+</div>
+<aside>
+<div class="counter" aria-label="Captured stones">
+<span>Black captured: <strong id="black-captured">0</strong></span>
+<span>White captured: <strong id="white-captured">0</strong></span>
+</div>
+<p>Turn: <strong id="turn-label">Black</strong></p>
+<div class="form-row">
+<button type="button" id="undo-btn">Undo</button>
+<button type="button" id="restart-btn">Restart</button>
+</div>
+<div id="pie-choice" hidden>
+<p>Pie choice available for White's first turn.</p>
+<button type="button" id="pie-swap-btn">Swap identities</button>
+<button type="button" id="pie-decline-btn">Keep colours</button>
+</div>
+<details>
+<summary>Game notes</summary>
+<p>Suicide moves are rejected. Simple ko prevents repeating the previous position. Corners count for both adjacent edges.</p>
+</details>
+</aside>
+</section>
+</main>
+<script src="app.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

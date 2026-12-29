@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Bridge ETH from Sepolia to World Chain Sepolia through the L1StandardBridge with reviewable calldata and receipt tracking.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Bridge — Oscilla Gonnect Theremin Workshop</title>
+<link rel="stylesheet" href="css/oscilla.css">
+</head>
+<body>
+<main>
+<section class="card">
+<h1>Sepolia to World Chain Sepolia bridge</h1>
+<p>Deposit ETH through the L1StandardBridge on Sepolia. Review the transaction before the wallet opens.</p>
+<p id="bridge-status" role="status" aria-live="polite">Enter an amount and recipient.</p>
+</section>
+<section class="card">
+<h2>Balances</h2>
+<div class="form-row">
+<div>
+<p>Sepolia balance: <strong id="sepolia-balance">Loading…</strong></p>
+</div>
+<div>
+<p>World Chain Sepolia balance: <strong id="destination-balance">Unavailable</strong></p>
+</div>
+</div>
+<p id="l2-status" role="status" aria-live="polite">Destination RPC may be unavailable.</p>
+<button type="button" id="add-network-btn" class="secondary">Add World Chain Sepolia</button>
+</section>
+<section class="card">
+<h2>Deposit</h2>
+<div class="form-row">
+<div>
+<label for="bridge-amount">Amount (ETH)</label>
+<input id="bridge-amount" type="text" inputmode="decimal" placeholder="0.0001" aria-describedby="bridge-amount-help">
+<p id="bridge-amount-help">From 0.0001 ETH to balance minus 0.002 ETH.</p>
+</div>
+<div>
+<label for="bridge-recipient">Recipient</label>
+<input id="bridge-recipient" type="text" placeholder="0x…" aria-describedby="bridge-recipient-help">
+<p id="bridge-recipient-help">Defaults to the connected wallet; otherwise enter 0x plus 40 hex digits.</p>
+</div>
+</div>
+<div class="form-row">
+<button type="button" id="quote-deposit-btn">Quote deposit</button>
+<button type="button" id="submit-deposit-btn" disabled>Review and submit deposit</button>
+</div>
+<p id="quote-status" role="status" aria-live="polite"></p>
+</section>
+<section class="card">
+<h2>Review</h2>
+<details id="review-details">
+<summary>Deposit details</summary>
+<dl>
+<dt>Bridge contract</dt><dd>0xd7DF54b3989855eb66497301a4aAEc33Dbb3F8DE</dd>
+<dt>Function</dt><dd>depositETHTo(address,uint32,bytes)</dd>
+<dt>Recipient</dt><dd id="review-recipient">—</dd>
+<dt>Amount</dt><dd id="review-amount">—</dd>
+<dt>Minimum gas limit</dt><dd>200000</dd>
+<dt>Extra data</dt><dd>empty</dd>
+</dl>
+</details>
+<details id="calldata-details">
+<summary>Calldata</summary>
+<pre id="calldata-output"></pre>
+<button type="button" id="copy-calldata-btn" class="secondary">Copy calldata</button>
+</details>
+<p id="submit-status" role="status" aria-live="polite"></p>
+</section>
+<section class="card">
+<h2>Recent deposits</h2>
+<ul id="recent-deposits" class="tx-list" role="list"></ul>
+<p id="recent-deposits-empty" role="status" aria-live="polite">No recent deposits yet.</p>
+</section>
+</main>
+<script src="app.js"></script>
+<script src="js/bridge.js"></script>
+</body>
+</html>
