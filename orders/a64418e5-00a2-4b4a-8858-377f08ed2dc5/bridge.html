@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Review and send Sepolia ETH to Mode Testnet through the Mode L1StandardBridge with wallet and balance checks.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Bridge | Barwood Abande Marimba Workshop</title>
+<link rel="stylesheet" href="css/barwood.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">Barwood Abande Marimba Workshop</a>
+  <nav aria-label="Primary navigation">
+    <a href="index.html">Home</a>
+    <a href="board.html">Board</a>
+    <a href="swap.html">Swap</a>
+    <a href="bridge.html" aria-current="page">Bridge</a>
+    <a href="notes.html">Notes</a>
+  </nav>
+  <button type="button" id="connect-btn" data-testid="connect-btn">Connect wallet</button>
+</header>
+<main>
+  <section class="bridge" aria-labelledby="bridge-title">
+    <h1 id="bridge-title">Sepolia ETH to Mode Testnet bridge</h1>
+    <p>Deposits use the Mode L1StandardBridge on Sepolia and are credited to the connected sender only.</p>
+    <div class="wallet-summary" aria-label="Wallet status">
+      <p>Account: <span id="wallet-account">Not connected</span></p>
+      <p>Network: <span id="wallet-chain">Preview</span></p>
+      <p>ETH: <span id="wallet-eth">Preview only</span></p>
+    </div>
+    <div class="balance-grid" aria-label="Network balances">
+      <p>Sepolia balance: <span id="l1-balance">Unavailable</span></p>
+      <p>Mode Testnet balance: <span id="l2-balance">Unavailable</span></p>
+    </div>
+    <form id="bridge-form" novalidate>
+      <label for="bridge-amount">ETH amount</label>
+      <input id="bridge-amount" name="bridge-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.01">
+      <div class="button-row">
+        <button type="button" id="refresh-balances-btn" data-action="refresh-balances">Refresh balances</button>
+        <button type="button" id="add-mode-network-btn" data-action="add-mode-network">Add Mode Testnet</button>
+      </div>
+    </form>
+    <details id="review-details">
+      <summary>Pre-send review</summary>
+      <p id="review-summary">No transaction prepared.</p>
+      <pre id="calldata" aria-label="Transaction calldata"></pre>
+    </details>
+    <div class="button-row">
+      <button type="button" id="review-btn" data-action="review">Prepare review</button>
+      <button type="button" id="send-bridge-btn" data-action="send-bridge" disabled>Send deposit</button>
+      <button type="button" id="copy-hash-btn" data-action="copy-hash" disabled>Copy hash</button>
+    </div>
+    <p id="bridge-status" role="status" aria-live="polite">Preview mode uses simulated deposits when no wallet is connected.</p>
+  </section>
+  <div id="status" role="status" aria-live="polite"></div>
+</main>
+<script src="app.js"></script>
+<script src="js/bridge.js"></script>
+</body>
+</html>

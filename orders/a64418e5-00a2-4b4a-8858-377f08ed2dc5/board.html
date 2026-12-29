@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Play Abande on a 37-cell hexagonal board with stackable discs, scoring, undo, restart, and saved results.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Abande Board | Barwood Abande Marimba Workshop</title>
+<link rel="stylesheet" href="css/barwood.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">Barwood Abande Marimba Workshop</a>
+  <nav aria-label="Primary navigation">
+    <a href="index.html">Home</a>
+    <a href="board.html" aria-current="page">Board</a>
+    <a href="swap.html">Swap</a>
+    <a href="bridge.html">Bridge</a>
+    <a href="notes.html">Notes</a>
+  </nav>
+  <button type="button" id="connect-btn" data-testid="connect-btn">Connect wallet</button>
+</header>
+<main>
+  <section class="game" aria-labelledby="game-title">
+    <h1 id="game-title">Abande board</h1>
+    <div class="game-layout">
+      <div class="board-panel">
+        <svg id="board" viewBox="0 0 420 420" role="img" aria-label="Abande hexagonal board with 37 cells" focusable="true"></svg>
+        <p id="turn-indicator" aria-live="polite">Crimson to move</p>
+      </div>
+      <aside class="game-controls" aria-labelledby="controls-title">
+        <h2 id="controls-title">Controls</h2>
+        <label for="opponent-mode">Opponent</label>
+        <select id="opponent-mode" name="opponent-mode">
+          <option value="local">Two local players</option>
+          <option value="computer">Computer</option>
+        </select>
+        <div class="button-row">
+          <button type="button" id="undo-btn" data-action="undo">Undo</button>
+          <button type="button" id="restart-btn" data-action="restart">Restart</button>
+          <button type="button" id="pass-btn" data-action="pass">Pass</button>
+        </div>
+        <div class="scoreboard" aria-label="Game scores">
+          <p>Crimson hand: <span id="crimson-hand">18</span></p>
+          <p>Teal hand: <span id="teal-hand">18</span></p>
+          <p>Crimson score: <span id="crimson-score">0</span></p>
+          <p>Teal score: <span id="teal-score">0</span></p>
+        </div>
+        <p id="legal-targets">Legal targets will appear here.</p>
+      </aside>
+    </div>
+  </section>
+  <section class="rules" aria-labelledby="rules-title">
+    <h2 id="rules-title">Rules</h2>
+    <ol>
+      <li>Crimson places the first disc anywhere on the 37-cell board.</li>
+      <li>Later turns place a new disc from hand onto an empty cell touching the existing group, or capture by moving one controlled stack onto an adjacent enemy stack.</li>
+      <li>The top disc controls a stack, captures move the whole stack, and combined height cannot exceed 3.</li>
+      <li>Every move must keep the board as one connected group.</li>
+      <li>The first three plies are placements; capturing begins on the fourth ply.</li>
+      <li>A player with no discs may pass; two consecutive passes end the game.</li>
+      <li>Only stacks adjacent to an enemy-controlled stack score, with points equal to height.</li>
+    </ol>
+  </section>
+  <div id="status" role="status" aria-live="polite"></div>
+</main>
+<script src="app.js"></script>
+<script src="js/abande.js"></script>
+</body>
+</html>

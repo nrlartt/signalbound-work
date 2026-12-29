@@ -1,0 +1,171 @@
+:root {
+  --bg-from: #FFE4D6;
+  --bg-to: #FEF9C3;
+  --rosewood: #8A5A2B;
+  --crimson: #9F1239;
+  --teal: #115E59;
+  --text: #1F2937;
+  --surface: #FFFFFF;
+  --border: #D6C7A8;
+  --focus: #115E59;
+  --radius: 12px;
+  --shadow: 0 8px 24px rgba(31, 41, 55, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  line-height: 1.5;
+  background: linear-gradient(180deg, var(--bg-from), var(--bg-to));
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem clamp(1rem, 4vw, 2rem);
+  background: rgba(255, 255, 255, 0.78);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+
+.brand {
+  color: var(--rosewood);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+nav a,
+.card,
+button {
+  border-radius: 999px;
+  padding: 0.6rem 1rem;
+  text-decoration: none;
+  font: inherit;
+}
+
+nav a {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--border);
+}
+
+nav a:hover,
+nav a:focus-visible {
+  background: var(--teal);
+  color: #FFFFFF;
+}
+
+button {
+  border: 1px solid var(--rosewood);
+  background: var(--rosewood);
+  color: #FFFFFF;
+  cursor: pointer;
+}
+
+button:hover,
+button:focus-visible {
+  background: var(--crimson);
+  border-color: var(--crimson);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+main {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+}
+
+.hero,
+section {
+  margin-bottom: 1.5rem;
+  padding: 1.25rem;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+h1,
+h2,
+h3 {
+  color: var(--rosewood);
+  line-height: 1.2;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.card:hover,
+.card:focus-visible {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+#status,
+[role="status"] {
+  min-height: 1.5rem;
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  background: rgba(17, 94, 89, 0.08);
+  color: var(--text);
+}
+
+@media (max-width: 400px) {
+  .site-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  nav {
+    flex-direction: column;
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stack,
+  .column {
+    flex-direction: column;
+  }
+}

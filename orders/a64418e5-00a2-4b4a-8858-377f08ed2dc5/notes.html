@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Illustrated Abande scoring rules and contract references for the Barwood workshop swap and bridge pages.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Notes | Barwood Abande Marimba Workshop</title>
+<link rel="stylesheet" href="css/barwood.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">Barwood Abande Marimba Workshop</a>
+  <nav aria-label="Primary navigation">
+    <a href="index.html">Home</a>
+    <a href="board.html">Board</a>
+    <a href="swap.html">Swap</a>
+    <a href="bridge.html">Bridge</a>
+    <a href="notes.html" aria-current="page">Notes</a>
+  </nav>
+  <button type="button" id="connect-btn" data-testid="connect-btn">Connect wallet</button>
+</header>
+<main>
+  <section aria-labelledby="scoring-title">
+    <h1 id="scoring-title">Abande scoring notes</h1>
+    <p>Only stacks with at least one adjacent enemy-controlled stack score. Each scoring stack gives its controller points equal to its height: 1, 2, or 3.</p>
+    <svg viewBox="0 0 360 180" role="img" aria-label="Scoring example with crimson and teal stacks">
+      <polygon points="60,30 100,50 100,90 60,110 20,90 20,50" fill="#9F1239" stroke="#8A5A2B" stroke-width="2"></polygon>
+      <text x="60" y="75" text-anchor="middle" fill="#FFFFFF" font-size="18">2</text>
+      <polygon points="150,40 190,60 190,100 150,120 110,100 110,60" fill="#115E59" stroke="#8A5A2B" stroke-width="2"></polygon>
+      <text x="150" y="85" text-anchor="middle" fill="#FFFFFF" font-size="18">1</text>
+      <polygon points="240,20 280,40 280,80 240,100 200,80 200,40" fill="#9F1239" stroke="#8A5A2B" stroke-width="2"></polygon>
+      <text x="240" y="65" text-anchor="middle" fill="#FFFFFF" font-size="18">3</text>
+      <polygon points="300,90 340,110 340,150 300,170 260,150 260,110" fill="#FFFFFF" stroke="#8A5A2B" stroke-width="2"></polygon>
+      <text x="300" y="135" text-anchor="middle" fill="#1F2937" font-size="14">0</text>
+    </svg>
+    <p>In the illustration, the crimson stack of height 2 scores 2, the teal stack of height 1 scores 1, and the crimson stack of height 3 scores 3. The empty cell scores nothing.</p>
+  </section>
+  <section aria-labelledby="contract-title">
+    <h2 id="contract-title">Contract and network reference</h2>
+    <ul>
+      <li>Sepolia chain ID: 0xaa36a7</li>
+      <li>Mode Testnet chain ID: 0x397</li>
+      <li>Sepolia RPC: https://ethereum-sepolia-rpc.publicnode.com</li>
+      <li>Mode Testnet RPC: https://sepolia.mode.network</li>
+      <li>WETH: 0xfFf9976782d46CC05630D1f6eBAb18b2324d6B14</li>
+      <li>USDC: 0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238 (6 decimals)</li>
+      <li>QuoterV2: 0xEd1f6473345F45b75F8179591dd5bA1888cf2FB3, selector 0xc6a5026a</li>
+      <li>SwapRouter02: 0x3bFA4769FB09eefC5a80d6E87c3B9C650f7Ae48E, selector 0x04e45aaf</li>
+      <li>Mode L1StandardBridge: 0xbC5C679879B2965296756CD959C3C739769995E2, selector 0xb1a1a882</li>
+      <li>Bridge deposit parameters: minGasLimit 200000, extraData 0x</li>
+    </ul>
+  </section>
+  <section aria-labelledby="storage-title">
+    <h2 id="storage-title">Stored results</h2>
+    <p>Game results are stored under <code>barwood.abande.results</code>. Swap and bridge activity are stored under <code>barwood.swap.last</code> and <code>barwood.bridge.last</code>.</p>
+  </section>
+  <div id="status" role="status" aria-live="polite"></div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

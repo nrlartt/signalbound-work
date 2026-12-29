@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Barwood Abande Marimba Workshop home page with navigation, marimba illustration, and game tally.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Barwood Abande Marimba Workshop</title>
+<link rel="stylesheet" href="css/barwood.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">Barwood Abande Marimba Workshop</a>
+  <nav aria-label="Primary navigation">
+    <a href="index.html">Home</a>
+    <a href="board.html">Board</a>
+    <a href="swap.html">Swap</a>
+    <a href="bridge.html">Bridge</a>
+    <a href="notes.html">Notes</a>
+  </nav>
+  <button type="button" id="connect-btn" data-testid="connect-btn">Connect wallet</button>
+</header>
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <h1 id="hero-title">Barwood Abande Marimba Workshop</h1>
+    <p>Build marimbas, study Abande strategy, and use Sepolia wallet tools from one workshop site.</p>
+  </section>
+  <section class="marimba" aria-labelledby="marimba-title">
+    <h2 id="marimba-title">Workshop marimba</h2>
+    <svg viewBox="0 0 320 180" role="img" aria-label="Marimba with resonators">
+      <rect x="20" y="30" width="280" height="18" rx="9" fill="#8A5A2B"></rect>
+      <rect x="40" y="60" width="24" height="90" rx="6" fill="#FEF9C3"></rect>
+      <rect x="80" y="60" width="24" height="105" rx="6" fill="#FFE4D6"></rect>
+      <rect x="120" y="60" width="24" height="80" rx="6" fill="#FEF9C3"></rect>
+      <rect x="160" y="60" width="24" height="115" rx="6" fill="#FFE4D6"></rect>
+      <rect x="200" y="60" width="24" height="95" rx="6" fill="#FEF9C3"></rect>
+      <rect x="240" y="60" width="24" height="70" rx="6" fill="#FFE4D6"></rect>
+      <circle cx="52" cy="165" r="12" fill="#9F1239"></circle>
+      <circle cx="92" cy="175" r="12" fill="#115E59"></circle>
+      <circle cx="132" cy="155" r="12" fill="#9F1239"></circle>
+      <circle cx="172" cy="185" r="12" fill="#115E59"></circle>
+      <circle cx="212" cy="170" r="12" fill="#9F1239"></circle>
+      <circle cx="252" cy="150" r="12" fill="#115E59"></circle>
+    </svg>
+  </section>
+  <section class="cards" aria-labelledby="pages-title">
+    <h2 id="pages-title">Workshop pages</h2>
+    <div class="card-grid">
+      <a class="card" href="board.html"><h3>Abande board</h3><p>Play the hexagonal stacking game.</p></a>
+      <a class="card" href="swap.html"><h3>Swap</h3><p>Quote and review Sepolia ETH to USDC swaps.</p></a>
+      <a class="card" href="bridge.html"><h3>Bridge</h3><p>Send Sepolia ETH to Mode Testnet.</p></a>
+      <a class="card" href="notes.html"><h3>Notes</h3><p>Scoring rules and contract references.</p></a>
+    </div>
+  </section>
+  <section class="tally" aria-labelledby="tally-title">
+    <h2 id="tally-title">Game tally</h2>
+    <p>Crimson wins: <span id="crimson-wins">0</span></p>
+    <p>Teal wins: <span id="teal-wins">0</span></p>
+    <p>Draws: <span id="draws">0</span></p>
+  </section>
+  <div id="status" role="status" aria-live="polite"></div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

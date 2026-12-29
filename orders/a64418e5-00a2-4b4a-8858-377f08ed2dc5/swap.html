@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Quote, snapshot, review, and send Sepolia ETH to USDC swaps with wallet nonce protection.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Swap | Barwood Abande Marimba Workshop</title>
+<link rel="stylesheet" href="css/barwood.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">Barwood Abande Marimba Workshop</a>
+  <nav aria-label="Primary navigation">
+    <a href="index.html">Home</a>
+    <a href="board.html">Board</a>
+    <a href="swap.html" aria-current="page">Swap</a>
+    <a href="bridge.html">Bridge</a>
+    <a href="notes.html">Notes</a>
+  </nav>
+  <button type="button" id="connect-btn" data-testid="connect-btn">Connect wallet</button>
+</header>
+<main>
+  <section class="swap" aria-labelledby="swap-title">
+    <h1 id="swap-title">Sepolia ETH to USDC swap</h1>
+    <p>Quotes use Sepolia QuoterV2. Transactions are sent only after an unchanged wallet nonce snapshot.</p>
+    <div class="wallet-summary" aria-label="Wallet status">
+      <p>Account: <span id="wallet-account">Not connected</span></p>
+      <p>Network: <span id="wallet-chain">Preview</span></p>
+      <p>ETH: <span id="wallet-eth">Preview only</span></p>
+    </div>
+    <form id="swap-form" novalidate>
+      <label for="eth-amount">ETH amount</label>
+      <input id="eth-amount" name="eth-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.01">
+      <label for="slippage-bps">Slippage (bps)</label>
+      <input id="slippage-bps" name="slippage-bps" type="number" min="0" max="500" value="50">
+      <div class="button-row">
+        <button type="button" id="quote-snapshot-btn" data-action="quote-snapshot">Take quote snapshot</button>
+        <button type="button" id="refresh-quote-btn" data-action="refresh-quote">Refresh quote</button>
+      </div>
+    </form>
+    <div class="quote-panel" aria-live="polite">
+      <p>Quote: <span id="quote-output">No quote yet</span></p>
+      <p>Snapshot account: <span id="snapshot-account">None</span></p>
+      <p>Snapshot chain: <span id="snapshot-chain">None</span></p>
+      <p>Recorded nonce: <span id="snapshot-nonce">None</span></p>
+      <p>Current nonce: <span id="current-nonce">None</span></p>
+      <svg id="nonce-comparison" viewBox="0 0 240 90" role="img" aria-label="Recorded and current nonce comparison"></svg>
+    </div>
+    <details id="review-details">
+      <summary>Pre-send review</summary>
+      <p id="review-summary">No transaction prepared.</p>
+      <pre id="calldata" aria-label="Transaction calldata"></pre>
+    </details>
+    <div class="button-row">
+      <button type="button" id="review-btn" data-action="review">Prepare review</button>
+      <button type="button" id="send-swap-btn" data-action="send-swap" disabled>Send swap</button>
+      <button type="button" id="copy-hash-btn" data-action="copy-hash" disabled>Copy hash</button>
+    </div>
+    <p id="swap-status" role="status" aria-live="polite">Preview mode uses simulated snapshots when no wallet is connected.</p>
+  </section>
+  <div id="status" role="status" aria-live="polite"></div>
+</main>
+<script src="app.js"></script>
+<script src="js/swap.js"></script>
+</body>
+</html>
