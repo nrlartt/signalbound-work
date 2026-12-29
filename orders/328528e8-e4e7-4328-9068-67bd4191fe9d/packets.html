@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seedlot Seed-Bank Packet & Germination Desk</title>
+  <meta name="description" content="Browse seed packets, filter by crop, search by name, and update packet status in browser storage.">
+  <link rel="stylesheet" href="css/seedlot.css">
+</head>
+<body data-page="packets">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <h1 class="site-title">Seedlot Seed-Bank Packet & Germination Desk</h1>
+    <p class="site-subtitle">Offline community seed bank records for packets, tests, and grower loans.</p>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html">Bank overview</a>
+      <a href="packets.html" aria-current="page">Seed packets</a>
+      <a href="tests.html">Germination tests</a>
+      <a href="loans.html">Grower loans</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section aria-labelledby="packets-heading">
+      <h2 id="packets-heading">Seed packets</h2>
+      <div class="toolbar">
+        <div class="field">
+          <label for="packet-search">Search by name</label>
+          <input id="packet-search" type="search" placeholder="Black Turtle Bean" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="crop-filter">Crop filter</label>
+          <select id="crop-filter">
+            <option value="all">All crops</option>
+            <option value="Bean">Bean</option>
+            <option value="Wheat">Wheat</option>
+            <option value="Tomato">Tomato</option>
+            <option value="Herb">Herb</option>
+          </select>
+        </div>
+      </div>
+      <div id="packet-status" class="status-region" role="status" aria-live="polite">Loading packets...</div>
+      <div id="packet-list" class="card-grid" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Seedlot Seed-Bank Packet & Germination Desk. Offline browser storage only.</p>
+  </footer>
+  <script src="js/seed-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seedlot Seed-Bank Packet & Germination Desk</title>
+  <meta name="description" content="Record germination tests, calculate germination percent, and flag low germination results in browser storage.">
+  <link rel="stylesheet" href="css/seedlot.css">
+</head>
+<body data-page="tests">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <h1 class="site-title">Seedlot Seed-Bank Packet & Germination Desk</h1>
+    <p class="site-subtitle">Offline community seed bank records for packets, tests, and grower loans.</p>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html">Bank overview</a>
+      <a href="packets.html">Seed packets</a>
+      <a href="tests.html" aria-current="page">Germination tests</a>
+      <a href="loans.html">Grower loans</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section aria-labelledby="record-test-heading">
+      <h2 id="record-test-heading">Record test</h2>
+      <form id="test-form" class="card" novalidate>
+        <div class="toolbar">
+          <div class="field">
+            <label for="test-packet">Packet</label>
+            <select id="test-packet" name="packetId" required></select>
+          </div>
+          <div class="field">
+            <label for="test-sown">Seeds sown (5 to 100)</label>
+            <input id="test-sown" name="sown" type="number" min="5" max="100" step="1" required>
+          </div>
+          <div class="field">
+            <label for="test-germinated">Seeds germinated</label>
+            <input id="test-germinated" name="germinated" type="number" min="0" max="100" step="1" required>
+          </div>
+          <div class="field">
+            <label for="test-date">Test date</label>
+            <input id="test-date" name="date" type="date" required>
+          </div>
+        </div>
+        <button type="submit" id="record-test">Record test</button>
+      </form>
+    </section>
+    <section aria-labelledby="test-results-heading">
+      <h2 id="test-results-heading">Germination tests</h2>
+      <div id="test-status" class="status-region" role="status" aria-live="polite">Loading germination tests...</div>
+      <div class="table-wrap">
+        <table id="test-table">
+          <thead>
+            <tr>
+              <th scope="col">Test</th>
+              <th scope="col">Packet</th>
+              <th scope="col">Germinated / sown</th>
+              <th scope="col">Percent</th>
+              <th scope="col">Date</th>
+              <th scope="col">Result</th>
+            </tr>
+          </thead>
+          <tbody id="test-list"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Seedlot Seed-Bank Packet & Germination Desk. Offline browser storage only.</p>
+  </footer>
+  <script src="js/seed-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seedlot Seed-Bank Packet & Germination Desk</title>
+  <meta name="description" content="Lend seed packets to growers, track due dates and overdue loans, and view loans by crop in browser storage.">
+  <link rel="stylesheet" href="css/seedlot.css">
+</head>
+<body data-page="loans">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <h1 class="site-title">Seedlot Seed-Bank Packet & Germination Desk</h1>
+    <p class="site-subtitle">Offline community seed bank records for packets, tests, and grower loans.</p>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html">Bank overview</a>
+      <a href="packets.html">Seed packets</a>
+      <a href="tests.html">Germination tests</a>
+      <a href="loans.html" aria-current="page">Grower loans</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section aria-labelledby="lend-heading">
+      <h2 id="lend-heading">Lend packet</h2>
+      <form id="loan-form" class="card" novalidate>
+        <div class="toolbar">
+          <div class="field">
+            <label for="loan-grower">Grower (2 to 40 characters)</label>
+            <input id="loan-grower" name="grower" type="text" minlength="2" maxlength="40" required autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="loan-packet">Packet</label>
+            <select id="loan-packet" name="packetId" required></select>
+          </div>
+          <div class="field">
+            <label for="loan-due">Due date</label>
+            <input id="loan-due" name="dueDate" type="date" required>
+          </div>
+        </div>
+        <button type="submit" id="lend-packet">Lend packet</button>
+      </form>
+    </section>
+    <section aria-labelledby="loans-heading">
+      <h2 id="loans-heading">Grower loans</h2>
+      <div id="loan-status" class="status-region" role="status" aria-live="polite">Loading loans...</div>
+      <div class="table-wrap">
+        <table id="loan-table">
+          <thead>
+            <tr>
+              <th scope="col">Loan</th>
+              <th scope="col">Packet</th>
+              <th scope="col">Grower</th>
+              <th scope="col">Due date</th>
+              <th scope="col">Status</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody id="loan-list"></tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="loan-chart-heading">
+      <h2 id="loan-chart-heading">Loans per crop</h2>
+      <svg id="loan-chart" class="chart" viewBox="0 0 520 260" role="img" aria-label="Bar chart of loans per crop">
+        <line class="chart-axis" x1="40" y1="220" x2="480" y2="220"></line>
+        <text class="chart-label" x="260" y="245" text-anchor="middle">Crop</text>
+      </svg>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Seedlot Seed-Bank Packet & Germination Desk. Offline browser storage only.</p>
+  </footer>
+  <script src="js/seed-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
