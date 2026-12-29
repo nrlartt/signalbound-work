@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:10,000
+A storm gathers over the Altiplano.
+
+2
+00:00:10,000 --> 00:00:20,000
+One raindrop breaks free and falls.
+
+3
+00:00:20,000 --> 00:00:30,000
+It strikes the Salar de Uyuni.
+
+4
+00:00:30,000 --> 00:00:40,000
+The water spreads into a thin reflective film.
+
+5
+00:00:40,000 --> 00:00:50,000
+At night, that mirror holds the stars.
+
+6
+00:00:50,000 --> 00:01:00,000
+As it evaporates, a hexagonal salt crust remains.
