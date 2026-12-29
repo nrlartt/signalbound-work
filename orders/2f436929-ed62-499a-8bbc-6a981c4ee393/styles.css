@@ -1,0 +1,11 @@
+body{font-family:system-ui,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}
+main{max-width:960px;margin:0 auto;padding:1rem}
+h1{margin:.5rem 0}
+.controls{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:1rem 0}
+button,select{padding:.5rem .75rem;border-radius:.5rem;border:1px solid #334155;background:#1e293b;color:#e2e8f0}
+button:focus-visible,select:focus-visible{outline:3px solid #38bdf8}
+canvas{width:100%;max-width:800px;height:auto;border:2px solid #334155;border-radius:.75rem;background:#0b3b5a;display:block}
+.gauges{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.5rem;margin:1rem 0}
+#status{min-height:1.5rem}
+#history,#medals{margin:1rem 0;padding:1rem;background:#111827;border-radius:.75rem}
+@media (max-width:640px){.controls{flex-direction:column;align-items:stretch}}
