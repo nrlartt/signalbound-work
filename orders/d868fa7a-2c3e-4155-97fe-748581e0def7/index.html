@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SeedVaultAccessions dashboard for reading botanical seed accessions and germination status from Sepolia.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>SeedVaultAccessions Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>SeedVaultAccessions</h1>
+      <p>Botanical seed accession dashboard for the Sepolia deployment.</p>
+    </header>
+
+    <section aria-labelledby="wallet-heading">
+      <h2 id="wallet-heading">Wallet</h2>
+      <button id="connect-wallet" type="button">Connect Wallet</button>
+      <p id="wallet-account" aria-live="polite">Not connected</p>
+    </section>
+
+    <section aria-labelledby="contract-heading">
+      <h2 id="contract-heading">Contract</h2>
+      <dl>
+        <dt>Address</dt>
+        <dd id="contract-address">0xD172441b9BCdFD44B16318756422cE7918b14Bae</dd>
+        <dt>Network</dt>
+        <dd id="network-label">Ethereum Sepolia (chain 11155111)</dd>
+        <dt>Accession count</dt>
+        <dd id="accession-count">Loading…</dd>
+        <dt>Curator</dt>
+        <dd id="curator-address">Loading…</dd>
+      </dl>
+    </section>
+
+    <section aria-labelledby="accessions-heading">
+      <h2 id="accessions-heading">Accessions</h2>
+      <div class="toolbar">
+        <label for="sort-accessions">Sort</label>
+        <select id="sort-accessions" name="sort-accessions">
+          <option value="flagged-first">Flagged first</option>
+          <option value="code">Code</option>
+          <option value="crop">Crop</option>
+          <option value="seeds">Seed count</option>
+        </select>
+        <label for="filter-accessions">Filter</label>
+        <select id="filter-accessions" name="filter-accessions">
+          <option value="all">All accessions</option>
+          <option value="flagged">Needs regeneration</option>
+          <option value="healthy">Healthy</option>
+        </select>
+        <button id="refresh-accessions" type="button">Refresh</button>
+      </div>
+
+      <p id="status" role="status" aria-live="polite">Loading accessions…</p>
+      <p id="empty-state" hidden>No accessions registered yet.</p>
+
+      <table id="accessions-table">
+        <thead>
+          <tr>
+            <th scope="col">Code</th>
+            <th scope="col">Crop</th>
+            <th scope="col">Seeds remaining</th>
+            <th scope="col">Last germination</th>
+            <th scope="col">Needs regeneration</th>
+          </tr>
+        </thead>
+        <tbody id="accessions-body"></tbody>
+      </table>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
