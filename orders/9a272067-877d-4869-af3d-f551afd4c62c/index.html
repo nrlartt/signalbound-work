@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="View archived Argo float temperature and salinity profiles from the FloatProfileRegistry contract on Ethereum Sepolia.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>FloatProfileRegistry — Argo Profile Archive</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to profile data</a>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="brand-block">
+        <p class="eyebrow">Argo ocean observations / Sepolia testnet</p>
+        <div class="brand-title-row">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="32" height="32" focusable="false">
+              <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M6 16h20M16 3c-4 4-6 8.5-6 13s2 9 6 13c4-4 6-8.5 6-13s-2-9-6-13z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M8 10c2.5 1 5.2 1.5 8 1.5s5.5-.5 8-1.5M8 22c2.5-1 5.2-1.5 8-1.5s5.5.5 8 1.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
+            </svg>
+          </span>
+          <div>
+            <h1>FloatProfileRegistry</h1>
+            <p class="tagline">An on-chain archive of selected Argo float profile summaries.</p>
+          </div>
+        </div>
+      </div>
+      <div class="wallet-block">
+        <p class="wallet-label">Wallet connection</p>
+        <p id="account-display" class="account-display">Not connected</p>
+        <button id="connect-wallet" type="button" class="button button-primary">Connect Wallet</button>
+        <p class="wallet-note">Connection is optional. Profile data is read from Sepolia public RPC.</p>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="panel panel-registry" aria-labelledby="registry-heading">
+        <div class="panel-header">
+          <div>
+            <p class="panel-kicker">Deployed contract</p>
+            <h2 id="registry-heading">Registry status</h2>
+          </div>
+          <p class="network-badge" aria-label="Network: Ethereum Sepolia testnet">
+            <span class="network-dot" aria-hidden="true"></span>
+            Ethereum Sepolia
+          </p>
+        </div>
+        <div class="registry-grid">
+          <div class="registry-item">
+            <p class="registry-label">Contract address</p>
+            <p id="contract-address" class="registry-value mono">0xa9ffD1BABd652cBB8a2fBa0646C4A06D8e64C6E0</p>
+          </div>
+          <div class="registry-item">
+            <p class="registry-label">Float coordinator</p>
+            <p id="coordinator-value" class="registry-value mono">—</p>
+          </div>
+          <div class="registry-item">
+            <p class="registry-label">Archived profiles</p>
+            <p id="profile-count" class="registry-value">—</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel panel-profiles" aria-labelledby="profiles-heading">
+        <div class="panel-header panel-header-profiles">
+          <div>
+            <p class="panel-kicker">Profile records</p>
+            <h2 id="profiles-heading">Float measurements</h2>
+            <p class="panel-lead">Each record stores a float identifier, cycle number, pressure (dbar), temperature (hundredths °C), and salinity (hundredths PSU).</p>
+          </div>
+          <div class="filter-block">
+            <label class="filter-label" for="float-filter">Filter by float identifier</label>
+            <select id="float-filter" class="filter-select">
+              <option value="all">All floats</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="status-row">
+          <p id="status" class="status-message" role="status" aria-live="polite">Loading profiles from Sepolia…</p>
+          <button id="retry-button" type="button" class="button button-secondary" hidden>Retry</button>
+        </div>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <p class="empty-title">No profiles archived yet</p>
+          <p class="empty-body">When operators submit float profiles to this registry, they will appear here with their measurements and chart position.</p>
+        </div>
+
+        <div class="table-wrap" aria-label="Archived float profiles" tabindex="0">
+          <table class="profiles-table">
+            <thead>
+              <tr>
+                <th scope="col">Index</th>
+                <th scope="col">Float ID</th>
+                <th scope="col">Cycle</th>
+                <th scope="col">Pressure (dbar)</th>
+                <th scope="col">Temperature (°C)</th>
+                <th scope="col">Salinity (PSU)</th>
+                <th scope="col">Submitter</th>
+              </tr>
+            </thead>
+            <tbody id="profiles-body">
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel panel-chart" aria-labelledby="chart-heading">
+        <div class="panel-header">
+          <div>
+            <p class="panel-kicker">Temperature–pressure view</p>
+            <h2 id="chart-heading">Profile chart</h2>
+            <p class="panel-lead">Temperature is shown on the horizontal axis. Pressure increases downward, matching how ocean depth increases below the surface.</p>
+          </div>
+        </div>
+        <div id="chart-area" class="chart-area" aria-label="Temperature versus pressure chart" role="img">
+          <p class="chart-placeholder">Chart will appear when profile data loads.</p>
+        </div>
+        <div class="chart-legend" aria-label="Chart legend">
+          <span class="legend-item"><span class="legend-swatch legend-swatch-temp" aria-hidden="true"></span>Profile point (temperature, pressure)</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>FloatProfileRegistry reads public data from Ethereum Sepolia contract <span class="mono">0xa9ffD1BABd652cBB8a2fBa0646C4A06D8e64C6E0</span>. No private keys are collected or stored.</p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
