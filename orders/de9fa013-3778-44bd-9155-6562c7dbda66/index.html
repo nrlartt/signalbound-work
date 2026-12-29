@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore the Salar de Uyuni salt flat through a mirror-season simulator and a 60-second hexagon hopping mini-game.">
+<title>Salar de Uyuni Mirror Lab</title>
+<style>
+:root{--bg:#0b1220;--panel:#111a2b;--accent:#7dd3fc;--text:#e5eef7;--muted:#9fb0c8;--focus:#facc15}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:linear-gradient(180deg,#07101d,#10203a);color:var(--text);line-height:1.5}
+.topbar{display:flex;gap:.5rem;padding:1rem;position:sticky;top:0;background:rgba(7,16,29,.94);backdrop-filter:blur(8px);z-index:2;border-bottom:1px solid #1f2d44}
+.topbar button{background:#1e293b;color:var(--text);border:1px solid #334155;border-radius:.75rem;padding:.7rem 1rem;cursor:pointer;font-size:1rem}
+.topbar button.active{background:var(--accent);color:#082032;font-weight:700}
+main{max-width:1180px;margin:0 auto;padding:1rem}
+section{display:none}
+section.active{display:block}
+.lead{color:var(--muted);max-width:70ch}
+.panel{background:var(--panel);border:1px solid #24324a;border-radius:1rem;padding:1rem;margin-bottom:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;align-items:start}
+label{display:block;margin:.6rem 0 .25rem;color:var(--muted)}
+input[type=range]{width:100%}
+svg{width:100%;height:auto;border-radius:1rem;background:linear-gradient(180deg,#0f1b33 0%,#1a2f52 45%,#dbeafe 45%,#f8fafc 100%);display:block}
+.hex{fill:#f8fafc;stroke:#cbd5e1;stroke-width:1.2}
+.water{fill:rgba(125,211,252,.45);opacity:0;transition:opacity .4s}
+.stars circle{fill:#fff;opacity:.9}
+.clouds rect{fill:rgba(255,255,255,.72)}
+.game-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.4rem;margin:1rem 0}
+.cell{aspect-ratio:1;border-radius:.75rem;background:#e2e8f0;color:#0f172a;display:grid;place-items:center;font-weight:700;position:relative;min-height:2.5rem}
+.cell.flooded{background:#38bdf8;color:#fff}
+.cell.marker::after{content:"📍";position:absolute;top:.1rem;right:.2rem;font-size:.9rem}
+.rover{outline:3px solid #facc15;outline-offset:-2px;background:#fef9c3}
+.controls{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}
+.controls button,.topbar button{min-height:44px}
+.controls button{background:#1e3a5f;color:var(--text);border:1px solid #3b5f8a;border-radius:.75rem;padding:.6rem 1rem;cursor:pointer}
+.controls button:hover,.topbar button:hover{filter:brightness(1.1)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.status{min-height:1.5rem;color:#c7d7ea;margin:.5rem 0}
+.stats{display:flex;flex-wrap:wrap;gap:1rem;color:var(--muted)}
+.stats strong{color:var(--text)}
+.note{color:var(--muted);font-size:.95rem}
+@media(max-width:700px){.topbar{flex-direction:column}.game-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="topbar" role="navigation" aria-label="Experience selector">
+  <button id="modeSimulator" class="active" data-mode="simulator" type="button">Mirror-Season Simulator</button>
+  <button id="modeGame" data-mode="game" type="button">60-Second Hexagon Hopper</button>
+</header>
+<main>
+  <section id="simulator" class="active" aria-labelledby="simTitle">
+    <h1 id="simTitle">Mirror-Season Simulator</h1>
+    <p class="lead">Salar de Uyuni, on Bolivia's high Altiplano, becomes a vast sky mirror when a thin rainy-season film of water spreads over its salt hexagons. Adjust the conditions to see how rain, frost, wind, and clouds shape the reflection.</p>
+    <div class="panel grid">
+      <div>
+        <label for="rain">Rainfall (mm): seasonal water input</label>
+        <input id="rain" type="range" min="0" max="120" value="35">
+        <label for="frost">Night frost: helps hold a thin film</label>
+        <input id="frost" type="range" min="0" max="100" value="40">
+        <label for="wind">Wind speed (km/h): breaks the mirror</label>
+        <input id="wind" type="range" min="0" max="60" value="18">
+        <label for="cloud">Cloud cover (%): hides stars, softens reflections</label>
+        <input id="cloud" type="range" min="0" max="100" value="45">
+        <div class="controls">
+          <button id="audioToggle" type="button">Enable wind audio</button>
+          <button id="resetSim" type="button">Reset</button>
+        </div>
+        <p id="simStatus" class="status" role="status" aria-live="polite">Adjust the sliders to watch the mirror film change.</p>
+        <p class="note">Audio uses the Web Audio API and only starts after you press the button. If unavailable, the simulator still works.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 900 420" role="img" aria-label="SVG panorama of Salar de Uyuni salt hexagons with sky reflection">
+          <defs>
+            <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stop-color="#0b1f4a"/>
+              <stop offset="100%" stop-color="#7fb7ff"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="900" height="220" fill="url(#sky)"/>
+          <rect x="0" y="220" width="900" height="200" fill="#eef6ff"/>
+          <g class="stars" id="stars"></g>
+          <g class="clouds" id="clouds"></g>
+          <g id="hexes">
+            <polygon class="hex" points="120,250 180,220 240,250 240,310 180,340 120,310"/>
+            <polygon class="hex" points="240,250 300,220 360,250 360,310 300,340 240,310"/>
+            <polygon class="hex" points="360,250 420,220 480,250 480,310 420,340 360,310"/>
+            <polygon class="hex" points="480,250 540,220 600,250 600,310 540,340 480,310"/>
+            <polygon class="hex" points="600,250 660,220 720,250 720,310 660,340 600,310"/>
+            <polygon class="hex" points="180,320 240,290 300,320 300,380 240,410 180,380"/>
+            <polygon class="hex" points="300,320 360,290 420,320 420,380 360,410 300,380"/>
+            <polygon class="hex" points="420,320 480,290 540,320 540,380 480,410 420,380"/>
+            <polygon class="hex" points="540,320 600,290 660,320 660,380 600,410 540,380"/>
+          </g>
+          <rect class="water" id="waterFilm" x="90" y="220" width="720" height="180" rx="18"/>
+          <text x="450" y="405" text-anchor="middle" fill="#5b6f86" font-size="16" font-family="system-ui, sans-serif">Hexagonal salt crust on the Bolivian Altiplano</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="game" aria-labelledby="gameTitle">
+    <h1 id="gameTitle">60-Second Hexagon Hopper</h1>
+    <p class="lead">Guide a survey rover across cracking salt hexagons. Plant GPS markers before the mirror film floods the route. You have 60 seconds.</p>
+    <div class="panel">
+      <p>Controls: use arrow keys or WASD to move, Space to plant a GPS marker. On touch screens, use the buttons below.</p>
+      <div class="controls" aria-label="Game controls">
+        <button id="startGame" type="button">Start</button>
+        <button id="restartGame" type="button">Restart</button>
+        <button id="up" type="button" aria-label="Move up">Up</button>
+        <button id="down" type="button" aria-label="Move down">Down</button>
+        <button id="left" type="button" aria-label="Move left">Left</button>
+        <button id="right" type="button" aria-label="Move right">Right</button>
+        <button id="plant" type="button">Plant marker</button>
+      </div>
+      <div id="gameStatus" class="status" role="status" aria-live="polite">Press Start to begin.</div>
+      <div id="gameGrid" class="game-grid" aria-label="Salt hexagon grid" role="grid"></div>
+      <div class="stats">
+        <span>Score: <strong id="score">0</strong></span>
+        <span>Time: <strong id="time">60</strong>s</span>
+        <span>High score: <strong id="highScore">0</strong></span>
+      </div>
+      <p class="note">High score is saved locally in this browser when storage is available.</p>
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+const app={mode:'simulator',audio:null,osc:null,game:{running:false,timer:null,time:60,score:0,rover:17,markers:new Set(),flooded:new Set(),grid:35}};
+function $(id){return document.getElementById(id);}
+function storeGet(key){try{return localStorage.getItem(key);}catch(e){return null;}}
+function storeSet(key,val){try{localStorage.setItem(key,val);}catch(e){}}
+function setMode(mode){app.mode=mode;document.querySelectorAll('section').forEach(s=>{const active=s.id===mode;s.classList.toggle('active',active);s.hidden=!active;});document.querySelectorAll('[data-mode]').forEach(b=>{const active=b.dataset.mode===mode;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active?'true':'false');});}
+function updateSim(){
+const rainEl=$('#'.slice(0,0)+'rain'),frostEl=$('frost'),windEl=$('wind'),cloudEl=$('cloud');
+if(!rainEl||!frostEl||!windEl||!cloudEl)return;
+const rain=+rainEl.value, frost=+frostEl.value, wind=+windEl.value, cloud=+cloudEl.value;
+const water=Math.min(1,rain/100 + frost/240 - wind/180);
+const film=$('waterFilm'); if(film) film.style.opacity=water.toFixed(2);
+const stars=$('stars'); if(stars){stars.innerHTML='';
+if(cloud<60){for(let i=0;i<18;i++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',String(120+i*42));c.setAttribute('cy',String(40+(i%3)*18));c.setAttribute('r','1.5');stars.appendChild(c);}}}
+const clouds=$('clouds'); if(clouds){clouds.innerHTML='';
+if(cloud>20){for(let i=0;i<6;i++){const r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('x',String(80+i*120));r.setAttribute('y',String(30+(i%2)*20));r.setAttribute('width','90');r.setAttribute('height','24');r.setAttribute('rx','12');clouds.appendChild(r);}}}
+const status=$('simStatus'); if(status) status.textContent='Water film '+Math.round(water*100)+'%, wind '+wind+' km/h, cloud cover '+cloud+'%.';
+}
+function toggleAudio(){
+try{
+if(!app.audio){const Ctx=window.AudioContext||window.webkitAudioContext; if(!Ctx) throw new Error('no audio'); app.audio=new Ctx();}
+if(app.osc){app.osc.stop();app.osc=null;const btn=$('audioToggle'); if(btn) btn.textContent='Enable wind audio';return;}
+app.osc=app.audio.createOscillator();const g=app.audio.createGain();g.gain.value=0.02;const windEl=$('wind'); app.osc.frequency.value=180+ +(windEl?windEl.value:18)*2;app.osc.type='sawtooth';app.osc.connect(g);g.connect(app.audio.destination);app.osc.start();const btn=$('audioToggle'); if(btn) btn.textContent='Disable wind audio';
+}catch(e){const status=$('simStatus'); if(status) status.textContent='Web Audio is unavailable in this browser. The simulator still works.';}
+}
+function renderGame(){
+const grid=$('gameGrid'); if(!grid) return;
+grid.innerHTML='';
+for(let i=0;i<app.game.grid;i++){
+const cell=document.createElement('div');cell.className='cell';
+if(i===app.game.rover)cell.classList.add('rover');
+if(app.game.flooded.has(i))cell.classList.add('flooded');
+if(app.game.markers.has(i))cell.classList.add('marker');
+cell.textContent=app.game.flooded.has(i)?'~':(i===app.game.rover?'R':'');
+cell.setAttribute('aria-label',(i===app.game.rover?'Rover ':'')+(app.game.markers.has(i)?'Marker ':'')+(app.game.flooded.has(i)?'Flooded hexagon':'Salt hexagon'));
+grid.appendChild(cell);
+}
+const score=$('score'); if(score) score.textContent=String(app.game.score);
+const time=$('time'); if(time) time.textContent=String(app.game.time);
+const high=$('highScore'); if(high) high.textContent=String(storeGet('salarUyuniHighScore')||0);
+}
+function move(dx,dy){if(!app.game.running)return;const cols=7;const i=app.game.rover;const r=Math.floor(i/cols),c=i%cols;const nr=r+dy,nc=c+dx;if(nr<0||nr>=5||nc<0||nc>=cols)return;const ni=nr*cols+nc;if(app.game.flooded.has(ni))return;app.game.rover=ni;renderGame();}
+function plant(){if(!app.game.running)return;if(app.game.flooded.has(app.game.rover))return;if(!app.game.markers.has(app.game.rover)){app.game.markers.add(app.game.rover);app.game.score+=10;renderGame();}}
+function flood(){if(!app.game.running)return;const choices=[];for(let i=0;i<app.game.grid;i++){if(i!==app.game.rover&&!app.game.markers.has(i)&&!app.game.flooded.has(i))choices.push(i);}if(choices.length){app.game.flooded.add(choices[Math.floor(Math.random()*choices.length)]);}
+if(app.game.flooded.has(app.game.rover)){app.game.running=false;clearInterval(app.game.timer);app.game.timer=null;const s=$('gameStatus'); if(s) s.textContent='Flooded! Final score '+app.game.score+'. Press Restart to try again.';saveScore();}}
+function saveScore(){const best=+(storeGet('salarUyuniHighScore')||0);if(app.game.score>best)storeSet('salarUyuniHighScore',String(app.game.score));renderGame();}
+function startGame(){app.game.running=true;app.game.time=60;app.game.score=0;app.game.rover=17;app.game.markers.clear();app.game.flooded.clear();clearInterval(app.game.timer);const status=$('gameStatus'); if(status) status.textContent='Plant markers before the film floods your hexagon.';app.game.timer=setInterval(function(){if(!app.game.running){clearInterval(app.game.timer);app.game.timer=null;return;}app.game.time--;if(app.game.time<=0){app.game.time=0;app.game.running=false;clearInterval(app.game.timer);app.game.timer=null;const s=$('gameStatus'); if(s) s.textContent='Time up! Final score '+app.game.score+'. Press Restart for a fresh run.';saveScore();}else{if(Math.random()<0.35)flood();const s=$('gameStatus'); if(s && app.game.running) s.textContent='Plant markers before the film floods your hexagon.';}renderGame();},1000);renderGame();}
+function restartGame(){clearInterval(app.game.timer);app.game.timer=null;startGame();}
+function bind(id,event,fn){const el=$(id); if(el) el.addEventListener(event,fn);}
+function init(){
+setMode('simulator');
+['rain','frost','wind','cloud'].forEach(function(id){bind(id,'input',updateSim);});
+bind('audioToggle','click',toggleAudio);
+bind('resetSim','click',function(){const r=$('rain'),f=$('frost'),w=$('wind'),c=$('cloud'); if(r)r.value='35'; if(f)f.value='40'; if(w)w.value='18'; if(c)c.value='45'; updateSim();});
+bind('modeSimulator','click',function(){setMode('simulator');});
+bind('modeGame','click',function(){setMode('game');});
+bind('startGame','click',startGame);
+bind('restartGame','click',restartGame);
+bind('up','click',function(){move(0,-1);});
+bind('down','click',function(){move(0,1);});
+bind('left','click',function(){move(-1,0);});
+bind('right','click',function(){move(1,0);});
+bind('plant','click',plant);
+document.addEventListener('keydown',function(e){if(app.mode!=='game')return;const k=e.key;if(k==='ArrowUp'||k==='w'||k==='W'){e.preventDefault();move(0,-1);}if(k==='ArrowDown'||k==='s'||k==='S'){e.preventDefault();move(0,1);}if(k==='ArrowLeft'||k==='a'||k==='A'){e.preventDefault();move(-1,0);}if(k==='ArrowRight'||k==='d'||k==='D'){e.preventDefault();move(1,0);}if(k===' '||k==='Spacebar'){e.preventDefault();plant();}});
+renderGame();
+updateSim();
+}
+window.SalarUyuniApp={init:init,setMode:setMode,simulator:{update:updateSim,toggleAudio:toggleAudio},game:{start:startGame,restart:restartGame,move:move,plant:plant}};
+init();
+})();
+</script>
+</body>
+</html>
