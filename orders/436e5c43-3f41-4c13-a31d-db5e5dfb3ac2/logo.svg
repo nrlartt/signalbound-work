@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Monsoon Step logo showing three descending sandstone steps above a blue water line">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6E7C8"/>
+      <stop offset="100%" stop-color="#E8D3A3"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="32" fill="url(#sky)"/>
+  <g fill="#C9A46A" stroke="#A67C45" stroke-width="2">
+    <rect x="48" y="72" width="160" height="28" rx="2"/>
+    <rect x="68" y="104" width="120" height="28" rx="2"/>
+    <rect x="88" y="136" width="80" height="28" rx="2"/>
+  </g>
+  <g stroke="#A67C45" stroke-width="2" stroke-linecap="round">
+    <line x1="48" y1="100" x2="208" y2="100"/>
+    <line x1="68" y1="132" x2="188" y2="132"/>
+    <line x1="88" y1="164" x2="168" y2="164"/>
+  </g>
+  <path d="M32 182 C56 176, 80 188, 104 182 C128 176, 152 188, 176 182 C200 176, 216 184, 224 182 L224 220 L32 220 Z" fill="#5BA7C9" opacity="0.9"/>
+  <path d="M32 182 C56 176, 80 188, 104 182 C128 176, 152 188, 176 182 C200 176, 216 184, 224 182" fill="none" stroke="#2E86AB" stroke-width="3" stroke-linecap="round"/>
+  <g fill="none" stroke="#D7EEF7" stroke-width="1.5" stroke-linecap="round" opacity="0.8">
+    <path d="M70 198 C78 195, 86 195, 94 198"/>
+    <path d="M120 206 C128 203, 136 203, 144 206"/>
+    <path d="M160 196 C168 193, 176 193, 184 196"/>
+  </g>
+</svg>
