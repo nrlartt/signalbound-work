@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voyage - Cutty Sark Companion</title>
+<meta name="description" content="Tea-trade route timeline from China to London with yearly passage notes for the Cutty Sark.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="topnav" aria-label="Primary">
+  <a href="index.html">Home</a>
+  <a href="rigging.html">Rigging</a>
+  <a href="voyage.html">Voyage</a>
+  <a href="speed.html">Speed</a>
+</nav>
+<main>
+  <h1>Tea-Trade Route</h1>
+  <p>From China to London, racing the new season's tea.</p>
+  <div class="year-buttons" role="group" aria-label="Highlight year">
+    <button type="button" data-year="1870">1870</button>
+    <button type="button" data-year="1871">1871</button>
+    <button type="button" data-year="1872">1872</button>
+  </div>
+  <ol class="timeline" id="timeline">
+    <li data-year="1870"><strong>1870</strong> — First tea voyage; passage of 107 days.</li>
+    <li data-year="1871"><strong>1871</strong> — Second voyage; improved rigging.</li>
+    <li data-year="1872"><strong>1872</strong> — Race with Thermopylae; close finish.</li>
+  </ol>
+  <p id="year-note" role="status" aria-live="polite">Select a year to highlight.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

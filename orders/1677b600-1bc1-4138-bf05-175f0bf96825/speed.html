@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speed - Cutty Sark Companion</title>
+<meta name="description" content="Passage estimator for the Cutty Sark: enter distance and speed to compute days at sea.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="topnav" aria-label="Primary">
+  <a href="index.html">Home</a>
+  <a href="rigging.html">Rigging</a>
+  <a href="voyage.html">Voyage</a>
+  <a href="speed.html">Speed</a>
+</nav>
+<main>
+  <h1>Passage Estimator</h1>
+  <form id="passage-form">
+    <label for="distance">Distance (nautical miles, 100-16000)</label>
+    <input id="distance" type="number" min="100" max="16000" step="1" required>
+    <label for="speed">Average speed (knots, 2-17)</label>
+    <input id="speed" type="number" min="2" max="17" step="0.1" required>
+    <button type="submit">Calculate</button>
+  </form>
+  <p id="result" role="status" aria-live="polite"></p>
+  <p class="ref">Reference passage: 107 days.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

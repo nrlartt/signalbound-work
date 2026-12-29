@@ -1,0 +1,21 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,serif;background:#F3EFE4;color:#1E2124}
+.topnav{display:flex;gap:1rem;padding:1rem;background:#1E2124}
+.topnav a{color:#F3EFE4;text-decoration:none}
+.topnav a:focus-visible{outline:2px solid #B06A3C}
+main{max-width:900px;margin:0 auto;padding:1.5rem}
+h1{color:#9E2B2B}
+.facts{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}
+.fact{background:#fff;padding:.75rem 1rem;border-left:4px solid #B06A3C}
+.ship-svg{width:100%;max-width:500px;height:auto}
+.glossary dt{font-weight:bold;color:#9E2B2B}
+.glossary dd{margin:0 0 .5rem 1rem}
+.year-buttons button{margin:.25rem;padding:.5rem 1rem;cursor:pointer}
+.year-buttons button.active{background:#9E2B2B;color:#F3EFE4}
+.timeline li.highlight{background:#B06A3C;color:#F3EFE4}
+form{display:grid;gap:.5rem;max-width:400px}
+input{padding:.5rem}
+button[type=submit]{background:#9E2B2B;color:#F3EFE4;border:none;padding:.5rem 1rem;cursor:pointer}
+button:focus-visible{outline:2px solid #B06A3C}
+#result{font-weight:bold}
+@media(max-width:600px){.facts{flex-direction:column}.topnav{flex-wrap:wrap}}
