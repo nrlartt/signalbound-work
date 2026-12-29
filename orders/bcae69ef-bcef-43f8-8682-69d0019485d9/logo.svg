@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Salar de Uyuni Mirror Credit logo showing a hexagon salt tile above a horizon line with a mirrored star below">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d9f1ff"/>
+      <stop offset="100%" stop-color="#f4fbff"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8f6ff"/>
+      <stop offset="100%" stop-color="#cfe9f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="#f7fcff"/>
+  <rect x="0" y="0" width="512" height="280" fill="url(#sky)"/>
+  <rect x="0" y="280" width="512" height="232" fill="url(#water)"/>
+
+  <!-- Horizon line -->
+  <line x1="48" y1="280" x2="464" y2="280" stroke="#7fa9c4" stroke-width="3"/>
+
+  <!-- Hexagon salt tile -->
+  <polygon points="256,88 334,133 334,223 256,268 178,223 178,133" fill="#ffffff" stroke="#5f8fb3" stroke-width="5"/>
+  <polygon points="256,128 304,156 304,212 256,240 208,212 208,156" fill="none" stroke="#9bc2da" stroke-width="2.5"/>
+  <line x1="256" y1="88" x2="256" y2="268" stroke="#c7dfea" stroke-width="2"/>
+  <line x1="178" y1="133" x2="334" y2="223" stroke="#c7dfea" stroke-width="2"/>
+  <line x1="334" y1="133" x2="178" y2="223" stroke="#c7dfea" stroke-width="2"/>
+  <line x1="178" y1="178" x2="334" y2="178" stroke="#d6e8f2" stroke-width="1.5"/>
+  <line x1="217" y1="110" x2="295" y2="246" stroke="#d6e8f2" stroke-width="1.5"/>
+  <line x1="295" y1="110" x2="217" y2="246" stroke="#d6e8f2" stroke-width="1.5"/>
+
+  <!-- Small crystal accents -->
+  <polygon points="256,108 270,133 256,158 242,133" fill="#eef8fd" stroke="#b7d5e6" stroke-width="1.5"/>
+  <polygon points="212,178 226,163 240,178 226,193" fill="#eef8fd" stroke="#b7d5e6" stroke-width="1.5"/>
+  <polygon points="300,178 286,163 272,178 286,193" fill="#eef8fd" stroke="#b7d5e6" stroke-width="1.5"/>
+  <polygon points="256,198 270,223 256,248 242,223" fill="#eef8fd" stroke="#b7d5e6" stroke-width="1.5"/>
+
+  <!-- Mirrored star beneath horizon line -->
+  <polygon points="256,430 271,392 314,392 279,368 292,330 256,353 220,330 233,368 198,392 241,392" fill="#f3d96f" stroke="#d2b24a" stroke-width="2.5"/>
+  <polygon points="256,410 266,387 293,387 271,372 279,349 256,363 233,349 241,372 219,387 246,387" fill="#fff3a8" stroke="none"/>
+
+  <!-- Mirror guide lines -->
+  <line x1="256" y1="280" x2="256" y2="442" stroke="#b9d7e8" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <line x1="198" y1="392" x2="314" y2="392" stroke="#c9deea" stroke-width="1"/>
+</svg>
