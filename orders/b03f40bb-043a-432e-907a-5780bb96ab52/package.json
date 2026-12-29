@@ -1,0 +1,10 @@
+{
+  "name": "pond-planner",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./src/pond-planner.mjs",
+  "exports": "./src/pond-planner.mjs",
+  "scripts": {
+    "test": "node --test"
+  }
+}
