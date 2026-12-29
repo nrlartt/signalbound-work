@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="BadgirReadings public archive of temperature comparisons from Yazd windcatcher towers on Sepolia.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>BadgirReadings Archive</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <h1>BadgirReadings</h1>
+  <p class="subtitle">Temperature comparisons from Yazd windcatcher towers</p>
+  <div class="wallet-row">
+    <button id="connect-wallet" type="button">Connect Wallet</button>
+    <span id="connected-account" aria-live="polite">Not connected</span>
+  </div>
+</header>
+<main>
+  <section class="archive-meta">
+    <p>Contract: <code id="contract-address">0xb3F92D398B3f498ddDBAa20f8127a3b6B0cB51Ed</code></p>
+    <p>Archivist: <span id="archivist-address">Loading…</span></p>
+    <p>Towers: <span id="tower-count">Loading…</span></p>
+    <p role="status" aria-live="polite" id="live-status">Loading archive…</p>
+  </section>
+  <section class="controls">
+    <label for="tower-filter">Filter towers</label>
+    <select id="tower-filter" aria-label="Filter towers"></select>
+  </section>
+  <section id="tower-list" class="tower-list" aria-label="Tower panels"></section>
+  <section id="empty-state" class="state empty" hidden>
+    <p id="empty-message">No towers yet. The archive is empty.</p>
+  </section>
+  <section id="error-state" class="state error" hidden>
+    <p>Could not load archive.</p>
+    <button id="retry-button" type="button">Retry</button>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
