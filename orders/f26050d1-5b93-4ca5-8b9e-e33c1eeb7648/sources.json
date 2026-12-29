@@ -1,0 +1,44 @@
+{
+  "fetchedAt": "2026-12-29T07:32:14.815Z",
+  "requested": 3,
+  "ok": 3,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/LIGO",
+      "finalUrl": "https://en.wikipedia.org/wiki/LIGO",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 797672,
+      "sha256": "13a8aa23a24b8cab3dbe0fc6255d0d4fd48d42daa3f30ccdcd12ab64791f28a6",
+      "title": "LIGO - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Virgo_interferometer",
+      "finalUrl": "https://en.wikipedia.org/wiki/Virgo_interferometer",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 774213,
+      "sha256": "67f8370186c31e0808bce6e33ef099c712f79dbec8eea70373ecf3e8c587784c",
+      "title": "Virgo interferometer - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/KAGRA",
+      "finalUrl": "https://en.wikipedia.org/wiki/KAGRA",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 197420,
+      "sha256": "984a03eb08a2e19dafe51c9cf246a158ecf077676dbc4d9a6591f48198960ef7",
+      "title": "Kamioka Gravitational Wave Detector - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
