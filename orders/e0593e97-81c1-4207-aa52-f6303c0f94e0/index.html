@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Snowlet Snow Globe Refill Bench calculates globe capacity, water and glycerin volumes, glitter quantity, and saves finished refill recipes locally.">
+  <title>Snowlet Snow Globe Refill Bench</title>
+  <link rel="stylesheet" href="css/snowlet.css">
+</head>
+<body>
+  <header>
+    <h1>Snowlet Snow Globe Refill Bench</h1>
+    <p>Calculate a glass globe refill, choose glitter, and keep finished recipes.</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="calculator-heading">
+      <h2 id="calculator-heading">Refill calculator</h2>
+
+      <label for="diameter">Sphere diameter (cm)</label>
+      <input id="diameter" name="diameter" type="number" min="5" max="30" step="0.1" value="12">
+      <p id="diameterError" role="alert" aria-live="assertive"></p>
+
+      <label for="comfort">Purified water to glycerin ratio</label>
+      <input id="comfort" name="comfort" type="range" min="0" max="2" step="1" value="0" list="comfortOptions">
+      <datalist id="comfortOptions">
+        <option value="0" label="9:1"></option>
+        <option value="1" label="4:1"></option>
+        <option value="2" label="3:1"></option>
+      </datalist>
+
+      <label for="glitter">Glitter type</label>
+      <select id="glitter" name="glitter">
+        <option value="fine">Fine flakes</option>
+        <option value="stars">Stars</option>
+        <option value="mixed">Mixed iridescent</option>
+      </select>
+
+      <div id="recipe" aria-live="polite"></div>
+
+      <svg viewBox="0 0 220 220" role="img" aria-label="Snow globe preview">
+        <circle id="globeSphere" cx="110" cy="110" r="55" fill="#E0F2FE" stroke="#172554" stroke-width="4"></circle>
+        <ellipse cx="110" cy="178" rx="72" ry="16" fill="#166534"></ellipse>
+      </svg>
+    </section>
+
+    <section aria-labelledby="keep-heading">
+      <h2 id="keep-heading">Keep this globe</h2>
+      <form id="keepGlobeForm" novalidate>
+        <label for="sceneName">Scene name</label>
+        <input id="sceneName" name="sceneName" type="text" minlength="2" maxlength="36" required>
+        <button id="saveGlobe" type="submit">Save globe</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="saved-heading">
+      <h2 id="saved-heading">Saved globes</h2>
+      <label for="searchGlobes">Search saved globes</label>
+      <input id="searchGlobes" name="searchGlobes" type="search">
+      <ul id="globeList"></ul>
+      <button id="removeGlobe" type="button" hidden>Remove globe</button>
+    </section>
+
+    <div id="status" role="status" aria-live="polite"></div>
+  </main>
+
+  <footer>
+    <p>Snowlet runs locally in your browser. No account, wallet, or network connection is required.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
