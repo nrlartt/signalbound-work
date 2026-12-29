@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unichain Sepolia Bridge - Gather Tantrix Glassblowing Studio</title>
+  <meta name="description" content="Bridge Sepolia ETH to Unichain Sepolia with a recipient address, amount, review panel, and receipt tracking.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <link rel="stylesheet" href="css/gather.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Primary">
+      <a class="brand" href="index.html">Gather Tantrix</a>
+      <a href="index.html">Studio</a>
+      <a href="board.html">Board</a>
+      <a href="swap.html">Swap</a>
+      <a href="bridge.html" aria-current="page">Bridge</a>
+      <a href="notes.html">Notes</a>
+    </nav>
+    <section class="wallet-panel" aria-labelledby="wallet-heading">
+      <h2 id="wallet-heading">Wallet</h2>
+      <button id="connect-btn" data-testid="connect-btn" type="button">Connect wallet</button>
+      <p id="account" data-testid="account" hidden></p>
+      <p id="chain-name" hidden></p>
+      <p id="sep-balance" hidden></p>
+      <button id="switch-sepolia" type="button" hidden>Switch to Sepolia</button>
+      <button id="disconnect-wallet" type="button" hidden>Disconnect</button>
+      <p id="wallet-status" role="status" aria-live="polite"></p>
+      <button id="retry-rpc" type="button" hidden>Retry</button>
+    </section>
+  </header>
+  <main>
+    <section class="panel" aria-labelledby="bridge-title">
+      <h1 id="bridge-title">Unichain Sepolia bridge</h1>
+      <p id="bridge-status" role="status" aria-live="polite">Enter a recipient and amount.</p>
+      <label for="recipient-address">Recipient address</label>
+      <input id="recipient-address" type="text" value="" placeholder="0x...">
+      <label for="bridge-amount">ETH amount</label>
+      <input id="bridge-amount" type="text" inputmode="decimal" value="0.001">
+      <div class="grid two-col">
+        <button id="bridge-btn" type="button">Bridge to Unichain Sepolia</button>
+        <button id="add-unichain" type="button">Add Unichain Sepolia to wallet</button>
+      </div>
+      <p id="sepolia-balance">Sepolia ETH: -</p>
+      <p id="unichain-balance">Unichain Sepolia ETH: -</p>
+      <p id="bridge-hash" role="status" aria-live="polite">Transaction hash: -</p>
+      <button id="copy-hash" type="button">Copy</button>
+      <details>
+        <summary>Review</summary>
+        <div id="write-summary" data-testid="write-summary"></div>
+      </details>
+    </section>
+  </main>
+  <script src="app.js"></script>
+  <script src="js/bridge.js"></script>
+</body>
+</html>

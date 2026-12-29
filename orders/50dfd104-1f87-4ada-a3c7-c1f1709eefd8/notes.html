@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio Notes - Gather Tantrix Glassblowing Studio</title>
+  <meta name="description" content="Notes for Gather Tantrix Glassblowing Studio: tile rules, forced spaces, scoring, and Sepolia contract addresses.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <link rel="stylesheet" href="css/gather.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Primary">
+      <a class="brand" href="index.html">Gather Tantrix</a>
+      <a href="index.html">Studio</a>
+      <a href="board.html">Board</a>
+      <a href="swap.html">Swap</a>
+      <a href="bridge.html">Bridge</a>
+      <a href="notes.html" aria-current="page">Notes</a>
+    </nav>
+    <section class="wallet-panel" aria-labelledby="wallet-heading">
+      <h2 id="wallet-heading">Wallet</h2>
+      <button id="connect-btn" data-testid="connect-btn" type="button">Connect wallet</button>
+      <p id="account" data-testid="account" hidden></p>
+      <p id="chain-name" hidden></p>
+      <p id="sep-balance" hidden></p>
+      <button id="switch-sepolia" type="button" hidden>Switch to Sepolia</button>
+      <button id="disconnect-wallet" type="button" hidden>Disconnect</button>
+      <p id="wallet-status" role="status" aria-live="polite"></p>
+      <button id="retry-rpc" type="button" hidden>Retry</button>
+    </section>
+  </header>
+  <main>
+    <section class="panel" aria-labelledby="notes-title">
+      <h1 id="notes-title">Studio notes</h1>
+      <p>These notes describe the Tantrix rules and the Sepolia contracts used by the swap and bridge pages.</p>
+    </section>
+    <section class="panel" aria-labelledby="tiles-title">
+      <h2 id="tiles-title">Hexagonal tiles and a forced space</h2>
+      <svg viewBox="0 0 260 180" width="260" height="180" role="img" aria-label="Three hexagonal tiles surrounding one empty forced space">
+        <polygon points="70,20 105,40 105,80 70,100 35,80 35,40" fill="#FEF3C7" stroke="#7C4A2D" stroke-width="3" />
+        <polygon points="190,20 225,40 225,80 190,100 155,80 155,40" fill="#FEF3C7" stroke="#7C4A2D" stroke-width="3" />
+        <polygon points="130,100 165,120 165,160 130,180 95,160 95,120" fill="#FEF3C7" stroke="#7C4A2D" stroke-width="3" />
+        <text x="130" y="92" text-anchor="middle" font-size="14" fill="#1C1917">forced space</text>
+      </svg>
+      <p>A forced space is an empty space touched by three played tiles. Its three touching sides must match in colour before a tile can fill it.</p>
+    </section>
+    <section class="panel" aria-labelledby="scoring-title">
+      <h2 id="scoring-title">Scoring rule</h2>
+      <p>Each tile in a player's longest line of their chosen colour counts as one point. A closed loop of that colour counts double. Only the best line or loop counts. The higher score wins; equal scores are a draw.</p>
+    </section>
+    <section class="panel" aria-labelledby="contracts-title">
+      <h2 id="contracts-title">Contract table</h2>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Address or endpoint</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>WETH</td><td>0xfFf9976782d46CC05630D1f6eBAb18b2324d6B14</td></tr>
+          <tr><td>USDC</td><td>0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238</td></tr>
+          <tr><td>QuoterV2</td><td>0xEd1f6473345F45b75F8179591dd5bA1888cf2FB3</td></tr>
+          <tr><td>SwapRouter02</td><td>0x3bFA4769FB09eefC5a80d6E87c3B9C650f7Ae48E</td></tr>
+          <tr><td>WETH/USDC 3000 pool</td><td>0x6cE0896eAE6D4BD668fDe41BB784548fb8F59b50</td></tr>
+          <tr><td>Unichain Sepolia L1StandardBridge</td><td>0xea58fca6849d79ead1f26608855c2d6407d54ce2</td></tr>
+          <tr><td>Sepolia RPC</td><td>https://ethereum-sepolia-rpc.publicnode.com</td></tr>
+          <tr><td>Unichain Sepolia RPC</td><td>https://sepolia.unichain.org</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

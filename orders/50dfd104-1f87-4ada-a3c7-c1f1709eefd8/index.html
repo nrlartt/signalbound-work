@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gather Tantrix Glassblowing Studio</title>
+  <meta name="description" content="Gather Tantrix Glassblowing Studio is a browser home for the two-player Tantrix tile game, Sepolia wallet tools, and studio notes.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <link rel="stylesheet" href="css/gather.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Primary">
+      <a class="brand" href="index.html">Gather Tantrix</a>
+      <a href="index.html">Studio</a>
+      <a href="board.html">Board</a>
+      <a href="swap.html">Swap</a>
+      <a href="bridge.html">Bridge</a>
+      <a href="notes.html">Notes</a>
+    </nav>
+    <section class="wallet-panel" aria-labelledby="wallet-heading">
+      <h2 id="wallet-heading">Wallet</h2>
+      <button id="connect-btn" data-testid="connect-btn" type="button">Connect wallet</button>
+      <p id="account" data-testid="account" hidden></p>
+      <p id="chain-name" hidden></p>
+      <p id="sep-balance" hidden></p>
+      <button id="switch-sepolia" type="button" hidden>Switch to Sepolia</button>
+      <button id="disconnect-wallet" type="button" hidden>Disconnect</button>
+      <p id="wallet-status" role="status" aria-live="polite"></p>
+      <button id="retry-rpc" type="button" hidden>Retry</button>
+    </section>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="studio-title">
+      <h1 id="studio-title">Gather Tantrix Glassblowing Studio</h1>
+      <p>Molten glass, hexagonal tiles, and Sepolia wallet tools in one static studio site.</p>
+    </section>
+    <section class="page-cards" aria-labelledby="pages-title">
+      <h2 id="pages-title">Pages</h2>
+      <ul>
+        <li><a href="board.html">Board: play Tantrix</a></li>
+        <li><a href="swap.html">Swap: ETH to USDC with a pool share cap</a></li>
+        <li><a href="bridge.html">Bridge: Sepolia ETH to Unichain Sepolia</a></li>
+        <li><a href="notes.html">Notes: rules and contract table</a></li>
+      </ul>
+    </section>
+    <section class="results" aria-labelledby="results-title">
+      <h2 id="results-title">Tantrix results</h2>
+      <div id="tantrix-results" role="status" aria-live="polite">No saved results yet.</div>
+    </section>
+    <section class="saved-cap" aria-labelledby="cap-title">
+      <h2 id="cap-title">Saved pool USDC share cap</h2>
+      <div id="saved-share-cap" role="status" aria-live="polite">No saved cap yet.</div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

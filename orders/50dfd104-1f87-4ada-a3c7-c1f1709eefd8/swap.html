@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pool USDC Share Cap Swap - Gather Tantrix Glassblowing Studio</title>
+  <meta name="description" content="Swap Sepolia ETH for USDC through a Uniswap V3 pool while enforcing a visitor-set USDC share cap.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <link rel="stylesheet" href="css/gather.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Primary">
+      <a class="brand" href="index.html">Gather Tantrix</a>
+      <a href="index.html">Studio</a>
+      <a href="board.html">Board</a>
+      <a href="swap.html" aria-current="page">Swap</a>
+      <a href="bridge.html">Bridge</a>
+      <a href="notes.html">Notes</a>
+    </nav>
+    <section class="wallet-panel" aria-labelledby="wallet-heading">
+      <h2 id="wallet-heading">Wallet</h2>
+      <button id="connect-btn" data-testid="connect-btn" type="button">Connect wallet</button>
+      <p id="account" data-testid="account" hidden></p>
+      <p id="chain-name" hidden></p>
+      <p id="sep-balance" hidden></p>
+      <button id="switch-sepolia" type="button" hidden>Switch to Sepolia</button>
+      <button id="disconnect-wallet" type="button" hidden>Disconnect</button>
+      <p id="wallet-status" role="status" aria-live="polite"></p>
+      <button id="retry-rpc" type="button" hidden>Retry</button>
+    </section>
+  </header>
+  <main>
+    <section class="panel" aria-labelledby="swap-title">
+      <h1 id="swap-title">Pool USDC share cap swap</h1>
+      <p id="swap-status" role="status" aria-live="polite">Enter an amount and check the share.</p>
+      <label for="eth-amount">ETH amount</label>
+      <input id="eth-amount" type="text" inputmode="decimal" value="0.001">
+      <label for="slippage-bps">Slippage (basis points)</label>
+      <input id="slippage-bps" type="number" min="0" max="10000" value="50">
+      <label for="cap-bps">Most of the pool's USDC this quote may take (basis points)</label>
+      <input id="cap-bps" type="number" min="1" max="2000" value="100">
+      <div class="grid two-col">
+        <button id="check-share" type="button">Check share</button>
+        <button id="swap-btn" type="button" disabled>Swap</button>
+      </div>
+      <p id="quoted-usdc">Quoted USDC: -</p>
+      <p id="pool-usdc">Pool USDC balance: -</p>
+      <p id="share-bps">Share: -</p>
+      <p id="cap-display">Cap: -</p>
+      <div class="bar" aria-hidden="true"><span id="share-bar" style="width:0%"></span></div>
+      <div class="marker" aria-hidden="true"><span id="cap-marker" style="left:0%"></span></div>
+      <details>
+        <summary>Review</summary>
+        <div id="write-summary" data-testid="write-summary"></div>
+      </details>
+      <p id="swap-hash" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+  <script src="js/swap.js"></script>
+</body>
+</html>
