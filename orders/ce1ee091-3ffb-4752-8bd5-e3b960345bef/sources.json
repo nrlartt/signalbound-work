@@ -1,0 +1,44 @@
+{
+  "fetchedAt": "2026-12-29T18:13:04.346Z",
+  "requested": 3,
+  "ok": 3,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Dinorwig_Power_Station",
+      "finalUrl": "https://en.wikipedia.org/wiki/Dinorwig_Power_Station",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 207183,
+      "sha256": "cbd27fe513e2c410059cb0e73316a4a3142d1827e040130c938d1e03b80ac0a0",
+      "title": "Dinorwig Power Station - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Goldisthal_Pumped_Storage_Station",
+      "finalUrl": "https://en.wikipedia.org/wiki/Goldisthal_Pumped_Storage_Station",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 109316,
+      "sha256": "15e8eb4f5601f801829aef136a5a5fa715a3d18e5c999352a07e472f67da1b9a",
+      "title": "Goldisthal Pumped Storage Station - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Bath_County_Pumped_Storage_Station",
+      "finalUrl": "https://en.wikipedia.org/wiki/Bath_County_Pumped_Storage_Station",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 162952,
+      "sha256": "5def15c14f11bc13af64daa40315c44dd14a25259c32a4d999e8143bf98af7a6",
+      "title": "Bath County Pumped Storage Station - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
