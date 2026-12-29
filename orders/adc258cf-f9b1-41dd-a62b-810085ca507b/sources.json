@@ -1,0 +1,44 @@
+{
+  "fetchedAt": "2026-12-29T02:15:36.206Z",
+  "requested": 3,
+  "ok": 3,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Cutty_Sark",
+      "finalUrl": "https://en.wikipedia.org/wiki/Cutty_Sark",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 704834,
+      "sha256": "80b559680d5a1980d6447036fa0c3198f19f415fb996ee124ee398e21a78398f",
+      "title": "Cutty Sark - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Mary_Rose",
+      "finalUrl": "https://en.wikipedia.org/wiki/Mary_Rose",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 1064460,
+      "sha256": "e357838710a6bbe5d690f904b10d0cafe4ca06032ad9cd8844008a0be1f56215",
+      "title": "Mary Rose - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/SS_Great_Britain",
+      "finalUrl": "https://en.wikipedia.org/wiki/SS_Great_Britain",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 770755,
+      "sha256": "74d15c135b590043efb783c79e2e98285f6478af9274df5e7516a3cd9ec6224d",
+      "title": "SS Great Britain - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
