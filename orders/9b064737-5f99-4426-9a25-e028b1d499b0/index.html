@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mewsline Falconry Weight & Flight Log</title>
+  <meta name="description" content="Check a bird of prey's flying weight, estimate its daily food portion, and keep a local flight log for falconry mews records.">
+  <link rel="stylesheet" href="css/mewsline.css">
+</head>
+<body>
+  <header class="mewsline">
+    <h1>Mewsline Falconry Weight & Flight Log</h1>
+    <p>Offline weight, feeding, and flight records for a falconry mews.</p>
+  </header>
+  <main class="mewsline">
+    <section class="weight-check" aria-labelledby="weight-heading">
+      <h2 id="weight-heading">Weight check</h2>
+      <label for="currentWeight">Current weight (grams)</label>
+      <input id="currentWeight" name="currentWeight" type="number" min="80" max="2000" value="650" inputmode="numeric">
+      <label for="targetWeight">Target flying weight (grams)</label>
+      <input id="targetWeight" name="targetWeight" type="number" min="80" max="2000" value="640" inputmode="numeric">
+      <p id="weightStatus" role="status" aria-live="polite">Enter weights to check flying condition.</p>
+      <svg class="falcon-perch" viewBox="0 0 240 120" role="img" aria-label="Falcon on a perch">
+        <line x1="40" y1="95" x2="200" y2="95" stroke="#7C4A2D" stroke-width="8" stroke-linecap="round"></line>
+        <path d="M112 95 C108 78 118 62 132 58 C145 55 156 64 154 78 C152 90 140 95 128 95 Z" fill="#A16207"></path>
+        <circle cx="145" cy="66" r="7" fill="#1C1917"></circle>
+        <path d="M150 70 L168 68 L152 76 Z" fill="#B91C1C"></path>
+      </svg>
+    </section>
+    <section class="food-portion" aria-labelledby="food-heading">
+      <h2 id="food-heading">Food portion</h2>
+      <p>Daily estimate: <span id="foodPortion">0.0 g</span></p>
+    </section>
+    <section class="flight-log" aria-labelledby="log-heading">
+      <h2 id="log-heading">Flight log</h2>
+      <label for="birdName">Bird name</label>
+      <input id="birdName" name="birdName" type="text" minlength="2" maxlength="40" placeholder="Enter bird name">
+      <button id="saveFlight" type="button">Save flight</button>
+      <button id="sortDate" type="button">Sort by date</button>
+      <p>Total flights logged: <span id="flightCount">0</span></p>
+      <div id="flightLog" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

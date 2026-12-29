@@ -1,0 +1,149 @@
+/* Mewsline Falconry Weight & Flight Log */
+:root {
+  --feather-brown: #7C4A2D;
+  --hood-leather: #A16207;
+  --sky: #BAE6FD;
+  --mews-stone: #D6D3D1;
+  --jess-red: #B91C1C;
+  --ink: #1C1917;
+  --paper: #F8F5F0;
+  --line: #B7B0A8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  background: var(--sky);
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+  padding: 1rem;
+  background: linear-gradient(180deg, var(--sky) 0%, var(--mews-stone) 100%);
+}
+
+.mewsline {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+header.mewsline,
+main.mewsline section {
+  background: var(--paper);
+  border: 2px solid var(--feather-brown);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+h1,
+h2 {
+  color: var(--feather-brown);
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  font-weight: 700;
+  margin: 0.75rem 0 0.25rem;
+}
+
+input,
+button {
+  font: inherit;
+  padding: 0.6rem 0.75rem;
+  border: 2px solid var(--feather-brown);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+}
+
+button {
+  background: var(--hood-leather);
+  color: #fff;
+  cursor: pointer;
+  margin-right: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+button:hover {
+  background: var(--feather-brown);
+}
+
+.focus-ring:focus-visible,
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--jess-red);
+  outline-offset: 3px;
+}
+
+.weight-check,
+.food-portion,
+.flight-log {
+  scroll-margin-top: 1rem;
+}
+
+#weightStatus,
+#flightLog {
+  min-height: 1.5rem;
+  margin-top: 0.75rem;
+  padding: 0.5rem;
+  border-left: 4px solid var(--hood-leather);
+  background: #fff;
+}
+
+.falcon-perch {
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  display: block;
+  margin-top: 1rem;
+}
+
+.flight-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.flight-row button {
+  margin-left: auto;
+  background: var(--jess-red);
+}
+
+@media (max-width: 399px) {
+  body {
+    padding: 0.5rem;
+  }
+
+  .mewsline {
+    max-width: 100%;
+  }
+
+  header.mewsline,
+  main.mewsline section {
+    padding: 0.75rem;
+  }
+
+  input,
+  button {
+    width: 100%;
+  }
+
+  .flight-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .flight-row button {
+    margin-left: 0;
+  }
+}
