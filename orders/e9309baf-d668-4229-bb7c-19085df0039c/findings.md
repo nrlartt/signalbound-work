@@ -1,0 +1,9 @@
+# Independent Verification Findings
+
+NO-FINDINGS: Checked the delivered `src/CrewRoll.sol`, `src/ShiftBook.sol`, `test/CrewRoll.t.sol`, `test/ShiftBook.t.sol`, `foundry.toml`, and `README.md` against the paid brief; the required two-contract structure, 64-member cap, two-sponsor joining, immutable roll reference, one open claim per crew, co-signed completion, deadline takeover, leave-forfeiture, no funds/tokens/override key, and unit plus fuzz/property tests around sponsorship, takeover, and co-signing are present.
+
+OBSERVATION: `src/CrewRoll.sol` seeds three initial members in its constructor and enforces sponsorship by two distinct existing members, a 64-member cap, and voluntary leaving (source: src/CrewRoll.sol:45-95).
+OBSERVATION: `src/ShiftBook.sol` stores `crewRoll` as `immutable`, enforces one open claim per crew, requires a different member to co-sign completion, allows takeover only after the deadline, and forfeits an open claim when the crew has left (source: src/ShiftBook.sol:95-185).
+OBSERVATION: `test/CrewRoll.t.sol` contains unit tests plus `testFuzz_*` sponsorship property tests (source: test/CrewRoll.t.sol:45-115).
+OBSERVATION: `test/ShiftBook.t.sol` contains unit tests plus `testFuzz_*` co-signing and takeover property tests (source: test/ShiftBook.t.sol:45-150).
+UNKNOWN: A source-only reading could not execute `forge build` or `forge test`, so runtime compilation, test execution, fuzz seed behavior, and bytecode-level checks could not be independently established from the supplied files (source: supplied source files only; no command execution was available).
