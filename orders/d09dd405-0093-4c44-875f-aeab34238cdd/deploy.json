@@ -1,0 +1,24 @@
+{
+  "contract": "LandingLimitHook",
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "constructorArguments": [
+    {
+      "name": "_poolManager",
+      "type": "address",
+      "value": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543"
+    }
+  ],
+  "poolManager": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+  "permissions": {
+    "beforeSwap": true
+  },
+  "requiredAccountsOrRoles": [
+    "service configured deployer"
+  ],
+  "stepsAfterDeployment": [
+    "Verify the deployed address encodes the beforeSwap permission bit",
+    "Verify the deployed bytecode matches the compiled LandingLimitHook artifact",
+    "Verify the constructor-bound PoolManager is 0xE03A1074c86CFeDd5C142C4F04F1a1536e203543"
+  ]
+}
