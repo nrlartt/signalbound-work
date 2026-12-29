@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "chainId": 11155111,
+  "address": "0x719e22e3d4b690e5d96ccb40619180b5427f14ae",
+  "startBlock": 12430000,
+  "events": [
+    "event AnswerUpdated(int256 indexed current, uint256 indexed roundId, uint256 updatedAt)",
+    "event NewRound(uint256 indexed roundId, address indexed startedBy, uint256 startedAt)"
+  ],
+  "exampleQuery": {
+    "event": "AnswerUpdated",
+    "limit": 10
+  }
+}
