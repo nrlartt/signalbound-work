@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An interactive guide to the historic stepwells of Gujarat and Rajasthan, with a scrolling SVG cross-section, water-level simulation, and quiz.">
+<title>Descending the Stepwell</title>
+<style>
+:root{
+  --sun:#c96f2d;--sand:#e8c98a;--shade:#1f4f6b;--deep:#0f2740;--ink:#1d1a16;--paper:#f7f1e6;--focus:#ffdd57;
+  --bg:var(--sun);--fg:var(--ink);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,"Times New Roman",serif;background:var(--bg);color:var(--fg);transition:background 400ms ease,color 400ms ease;line-height:1.6}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:0;background:#000;color:#fff;padding:.5rem 1rem;z-index:10}
+.skip:focus{left:1rem;top:1rem}
+header{padding:2rem 1.25rem 1rem;max-width:1100px;margin:0 auto}
+h1{font-size:clamp(2rem,5vw,3.5rem);margin:.2rem 0}
+nav a{color:inherit;margin-right:1rem;font-weight:700}
+main{max-width:1100px;margin:0 auto;padding:0 1.25rem 3rem}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;margin-bottom:2rem}
+.hero p{font-size:1.15rem}
+.cross-section-wrap{position:sticky;top:1rem;height:70vh;overflow:hidden;border:3px solid rgba(0,0,0,.25);border-radius:1rem;background:linear-gradient(180deg,rgba(255,255,255,.25),rgba(0,0,0,.15));margin-bottom:2rem}
+.cross-section{width:100%;height:100%;display:block;transition:transform 120ms linear}
+.level-panel{padding:1.5rem;margin:2rem 0;border-left:6px solid currentColor;background:rgba(255,255,255,.35);border-radius:.75rem}
+.level-panel h2{margin-top:0}
+.controls{padding:1.5rem;border-radius:1rem;background:rgba(255,255,255,.35);margin:2rem 0}
+label{display:block;font-weight:700;margin-bottom:.5rem}
+input[type=range]{width:100%}
+.quiz{padding:1.5rem;border-radius:1rem;background:rgba(255,255,255,.35);margin:2rem 0}
+.question{margin:1.25rem 0;padding:1rem;border-radius:.75rem;background:rgba(255,255,255,.45)}
+.options button{margin:.35rem .35rem .35rem 0;padding:.5rem .8rem;border:1px solid currentColor;border-radius:.5rem;background:transparent;color:inherit;cursor:pointer}
+.feedback{min-height:1.5rem;font-weight:700}
+.status{padding:.75rem;border-radius:.75rem;background:rgba(0,0,0,.12);margin-top:1rem}
+button.primary{padding:.7rem 1rem;border:0;border-radius:.6rem;background:#1d1a16;color:#f7f1e6;cursor:pointer;font-weight:700}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.cross-section-wrap{height:50vh}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+  <h1>Descending the Stepwell</h1>
+  <p>A scroll-driven guide to the stepwells (vavs and baoris) of Gujarat and Rajasthan.</p>
+  <nav aria-label="Page sections">
+    <a href="#water">Water storage</a>
+    <a href="#pillars">Pillared pavilions</a>
+    <a href="#steps">Seasonal steps</a>
+    <a href="#social">Social spaces</a>
+    <a href="#quiz">Quiz</a>
+  </nav>
+</header>
+<main id="main" tabindex="-1">
+  <section class="hero">
+    <div>
+      <h2>Move downward through shade and stone</h2>
+      <p>Stepwells are vertical architecture: as you descend, sunlight narrows, air cools, and the water table becomes visible. This page is an educational simulation, not a historical site survey.</p>
+    </div>
+    <div class="cross-section-wrap" aria-label="Animated stepwell cross-section">
+      <svg class="cross-section" id="crossSection" viewBox="0 0 420 700" role="img" aria-labelledby="svgTitle svgDesc">
+        <title id="svgTitle">Stepwell cross-section</title>
+        <desc id="svgDesc">A side view of a stepwell with descending levels, pillars, steps, and water.</desc>
+        <rect x="0" y="0" width="420" height="700" fill="rgba(255,255,255,.12)"/>
+        <path d="M60 40 L360 40 L360 660 L60 660 Z" fill="none" stroke="currentColor" stroke-width="6"/>
+        <g id="levels">
+          <rect x="90" y="80" width="240" height="90" fill="rgba(255,255,255,.18)" stroke="currentColor"/>
+          <rect x="90" y="200" width="240" height="90" fill="rgba(255,255,255,.18)" stroke="currentColor"/>
+          <rect x="90" y="320" width="240" height="90" fill="rgba(255,255,255,.18)" stroke="currentColor"/>
+          <rect x="90" y="440" width="240" height="90" fill="rgba(255,255,255,.18)" stroke="currentColor"/>
+          <rect x="90" y="560" width="240" height="90" fill="rgba(255,255,255,.18)" stroke="currentColor"/>
+        </g>
+        <g id="pillars" stroke="currentColor" stroke-width="8">
+          <line x1="130" y1="80" x2="130" y2="650"/>
+          <line x1="210" y1="80" x2="210" y2="650"/>
+          <line x1="290" y1="80" x2="290" y2="650"/>
+        </g>
+        <g id="steps" fill="currentColor">
+          <rect x="90" y="150" width="50" height="12"/>
+          <rect x="90" y="270" width="50" height="12"/>
+          <rect x="90" y="390" width="50" height="12"/>
+          <rect x="90" y="510" width="50" height="12"/>
+          <rect x="90" y="630" width="50" height="12"/>
+        </g>
+        <rect id="water" x="90" y="560" width="240" height="90" fill="rgba(40,120,180,.45)"/>
+      </svg>
+    </div>
+  </section>
+
+  <section id="water" class="level-panel">
+    <h2>Why water was stored underground</h2>
+    <p>Stepwells reached groundwater and reduced evaporation in hot, dry climates. Their depth helped keep water cooler and more stable through seasonal change.</p>
+  </section>
+  <section id="pillars" class="level-panel">
+    <h2>How pillared pavilions brace the walls</h2>
+    <p>Rows of pillars and pavilions are not only decorative. They distribute loads, frame circulation, and help stabilize the vertical shaft as it descends.</p>
+  </section>
+  <section id="steps" class="level-panel">
+    <h2>How steps follow the seasonal water line</h2>
+    <p>Long staircases let people reach water whether the level was high after monsoon rains or low in dry months. The architecture adapts to changing water levels.</p>
+  </section>
+  <section id="social" class="level-panel">
+    <h2>How these places served as social gathering spots</h2>
+    <p>Shaded landings, pavilions, and cool air made stepwells places for rest, conversation, ritual, and community life, not only water collection.</p>
+  </section>
+
+  <section class="controls" aria-labelledby="simTitle">
+    <h2 id="simTitle">Water-level simulation</h2>
+    <p>This is an illustrative simulation, not a measurement of any real stepwell.</p>
+    <label for="waterSlider">Illustrative water level</label>
+    <input id="waterSlider" type="range" min="0" max="5" value="1" step="1" aria-describedby="waterStatus">
+    <p id="waterStatus" role="status" aria-live="polite" class="status">1 of 5 levels submerged; 4 levels stay dry.</p>
+  </section>
+
+  <section id="quiz" class="quiz" aria-labelledby="quizTitle">
+    <h2 id="quizTitle">Stepwell quiz</h2>
+    <div id="quizContainer"></div>
+    <p id="quizScore" role="status" aria-live="polite" class="status">Score: 0 / 5</p>
+    <button id="restartQuiz" class="primary" type="button">Restart quiz</button>
+  </section>
+</main>
+<script>
+(function(){
+  const crossSection=document.getElementById('crossSection');
+  const water=document.getElementById('water');
+  const slider=document.getElementById('waterSlider');
+  const waterStatus=document.getElementById('waterStatus');
+  const quizContainer=document.getElementById('quizContainer');
+  const quizScore=document.getElementById('quizScore');
+  const restartButton=document.getElementById('restartQuiz');
+
+  const questions=[
+    {q:'What environmental problem did stepwells mainly address?',options:['Wind erosion','Water storage and evaporation','Soil salinity','Flood control'],answer:1},
+    {q:'Which feature helps brace a deep stepwell shaft?',options:['Pillared pavilions','Glass windows',' Wooden roofs','Steel cables'],answer:0},
+    {q:'Why are stepwell staircases so long?',options:['For decoration only','To follow changing water levels','To block sunlight completely','To store grain'],answer:1},
+    {q:'What social role did stepwells often have?',options:['Military barracks',' Gathering and rest spaces',' Factories',' Prisons'],answer:1},
+    {q:'Which regions are especially associated with vavs and baoris?',options:['Gujarat and Rajasthan','Kerala and Tamil Nadu','Punjab and Haryana','Assam and Bengal'],answer:0}
+  ];
+
+  let answers=new Array(questions.length).fill(null);
+
+  function updateWater(){
+    const level=Number(slider.value);
+    const y=560-(level*120);
+    water.setAttribute('y',String(Math.max(80,y)));
+    water.setAttribute('height',String(Math.min(560,level*120)));
+    const dry=5-level;
+    waterStatus.textContent=level+' of 5 levels submerged; '+dry+' levels stay dry.';
+  }
+
+  function renderQuiz(){
+    quizContainer.innerHTML='';
+    questions.forEach(function(item,index){
+      const block=document.createElement('div');
+      block.className='question';
+      const title=document.createElement('p');
+      title.textContent=(index+1)+'. '+item.q;
+      block.appendChild(title);
+      const options=document.createElement('div');
+      options.className='options';
+      item.options.forEach(function(option,optionIndex){
+        const button=document.createElement('button');
+        button.type='button';
+        button.textContent=option;
+        button.addEventListener('click',function(){
+          answers[index]=optionIndex;
+          const correct=optionIndex===item.answer;
+          options.querySelectorAll('button').forEach(function(btn){btn.disabled=true;});
+          button.style.fontWeight='700';
+          const feedback=document.createElement('p');
+          feedback.className='feedback';
+          feedback.textContent=correct?'Correct.':'Not quite. The best answer is: '+item.options[item.answer]+'.';
+          block.appendChild(feedback);
+          updateScore();
+        });
+        options.appendChild(button);
+      });
+      block.appendChild(options);
+      quizContainer.appendChild(block);
+    });
+    updateScore();
+  }
+
+  function updateScore(){
+    const score=answers.reduce(function(total,answer,index){
+      return total+(answer===questions[index].answer?1:0);
+    },0);
+    const answered=answers.filter(function(answer){return answer!==null;}).length;
+    quizScore.textContent='Score: '+score+' / 5 ('+answered+' answered)';
+  }
+
+  function restartQuiz(){
+    answers=new Array(questions.length).fill(null);
+    renderQuiz();
+  }
+
+  function updateScroll(){
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    const progress=max>0?window.scrollY/max:0;
+    const shift=progress*260;
+    crossSection.style.transform='translateY('+shift+'px)';
+    const r=Math.round(201-120*progress);
+    const g=Math.round(111-40*progress);
+    const b=Math.round(45+90*progress);
+    document.body.style.background='rgb('+r+','+g+','+b+')';
+    document.body.style.color=progress>.55?'#f7f1e6':'#1d1a16';
+  }
+
+  slider.addEventListener('input',updateWater);
+  restartButton.addEventListener('click',restartQuiz);
+  window.addEventListener('scroll',updateScroll,{passive:true});
+  updateWater();
+  renderQuiz();
+  updateScroll();
+})();
+</script>
+</body>
+</html>
