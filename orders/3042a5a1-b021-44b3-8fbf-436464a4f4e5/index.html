@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Offline puffin burrow watch counter for volunteers recording arrivals, departures, and weather conditions.">
+<title>Pufflet Burrow Watch Counts</title>
+<link rel="stylesheet" href="css/pufflet.css">
+</head>
+<body>
+<main class="pufflet-app" id="app">
+  <header>
+    <h1>Pufflet Burrow Watch Counts</h1>
+    <p>Count puffins returning to seaside burrows without a wallet or network connection.</p>
+  </header>
+
+  <section aria-labelledby="session-heading">
+    <h2 id="session-heading">Observation session</h2>
+    <p id="session-timer" aria-live="polite">00:00</p>
+    <div class="button-row">
+      <button id="start-watch" type="button">Start watch</button>
+      <button id="stop-watch" type="button">Stop watch</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="counts-heading">
+    <h2 id="counts-heading">Counts</h2>
+    <div id="counts">
+      <article class="count-card">
+        <h3>Landed with fish</h3>
+        <p data-count="fish">0</p>
+        <div class="button-row">
+          <button class="count-btn" data-category="fish" data-action="increment" type="button">+</button>
+          <button class="count-btn" data-category="fish" data-action="decrement" type="button">-</button>
+        </div>
+      </article>
+      <article class="count-card">
+        <h3>Landed without fish</h3>
+        <p data-count="noFish">0</p>
+        <div class="button-row">
+          <button class="count-btn" data-category="noFish" data-action="increment" type="button">+</button>
+          <button class="count-btn" data-category="noFish" data-action="decrement" type="button">-</button>
+        </div>
+      </article>
+      <article class="count-card">
+        <h3>Took off</h3>
+        <p data-count="tookOff">0</p>
+        <div class="button-row">
+          <button class="count-btn" data-category="tookOff" data-action="increment" type="button">+</button>
+          <button class="count-btn" data-category="tookOff" data-action="decrement" type="button">-</button>
+        </div>
+      </article>
+      <article class="count-card">
+        <h3>Entered burrow</h3>
+        <p data-count="enteredBurrow">0</p>
+        <div class="button-row">
+          <button class="count-btn" data-category="enteredBurrow" data-action="increment" type="button">+</button>
+          <button class="count-btn" data-category="enteredBurrow" data-action="decrement" type="button">-</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="weather-heading">
+    <h2 id="weather-heading">Weather</h2>
+    <label for="weather">Current weather</label>
+    <select id="weather">
+      <option value="clear">Clear</option>
+      <option value="cloudy">Cloudy</option>
+      <option value="fog">Fog</option>
+      <option value="rain">Rain</option>
+    </select>
+  </section>
+
+  <section aria-labelledby="puffin-heading">
+    <h2 id="puffin-heading">Puffin and delivery rate</h2>
+    <div class="puffin-row">
+      <svg id="puffin-svg" viewBox="0 0 120 120" role="img" aria-label="Puffin illustration" width="120" height="120">
+        <circle cx="60" cy="60" r="42" fill="#E2E8F0"></circle>
+        <ellipse cx="60" cy="78" rx="22" ry="18" fill="#FFFFFF" stroke="#172033" stroke-width="2"></ellipse>
+        <ellipse cx="60" cy="52" rx="18" ry="20" fill="#172033"></ellipse>
+        <circle cx="53" cy="48" r="4" fill="#FFFFFF"></circle>
+        <circle cx="67" cy="48" r="4" fill="#FFFFFF"></circle>
+        <circle cx="54" cy="49" r="2" fill="#172033"></circle>
+        <circle cx="68" cy="49" r="2" fill="#172033"></circle>
+        <path d="M52 60 L68 60 L60 72 Z" fill="#C2410C"></path>
+        <path d="M45 88 Q60 100 75 88" fill="#C2410C"></path>
+        <ellipse cx="48" cy="92" rx="7" ry="3" fill="#C2410C"></ellipse>
+        <ellipse cx="72" cy="92" rx="7" ry="3" fill="#C2410C"></ellipse>
+      </svg>
+      <p class="rate-text">Fish delivery rate: <span id="delivery-rate">-</span> per 10 minutes</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="finish-heading">
+    <h2 id="finish-heading">Finish watch</h2>
+    <form id="finish-form" novalidate>
+      <label for="observation-point">Observation point</label>
+      <input id="observation-point" name="observationPoint" type="text" minlength="2" maxlength="30" required>
+      <button id="finish-watch" type="submit">Finish watch</button>
+    </form>
+    <p id="finish-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section aria-labelledby="watches-heading">
+    <h2 id="watches-heading">Saved watches</h2>
+    <label for="weather-filter">Filter by weather</label>
+    <select id="weather-filter">
+      <option value="all">All weather</option>
+      <option value="clear">Clear</option>
+      <option value="cloudy">Cloudy</option>
+      <option value="fog">Fog</option>
+      <option value="rain">Rain</option>
+    </select>
+    <div id="totals" aria-live="polite"></div>
+    <div class="table-wrap">
+      <table class="watch-table">
+        <thead>
+          <tr>
+            <th>Observation point</th>
+            <th>Weather</th>
+            <th>Duration</th>
+            <th>Fish</th>
+            <th>No fish</th>
+            <th>Took off</th>
+            <th>Entered burrow</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="watches-table"></tbody>
+      </table>
+    </div>
+    <p id="empty-state" class="empty-state">No saved watches yet.</p>
+    <div class="button-row">
+      <button id="csv-download" type="button">Download CSV</button>
+    </div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
