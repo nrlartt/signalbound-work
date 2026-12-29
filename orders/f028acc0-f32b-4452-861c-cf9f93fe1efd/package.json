@@ -1,0 +1,17 @@
+{
+  "name": "uyuni-grant-usdc-indexer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Read-only CLI indexer for Ethereum Sepolia USDC Transfer events (Salar de Uyuni research grant desk).",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/cli.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "viem": "2.57.16"
+  }
+}
