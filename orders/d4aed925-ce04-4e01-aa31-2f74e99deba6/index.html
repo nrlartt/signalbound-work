@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blowline Whale Watch &amp; Sighting Log</title>
+  <meta name="description" content="Record whale sightings, estimate distance from the gap between blows, and summarise species counts in an offline coastal watch log.">
+  <link rel="stylesheet" href="css/blowline.css">
+</head>
+<body>
+  <header>
+    <h1>Blowline Whale Watch &amp; Sighting Log</h1>
+    <p>A small offline log for a coastal watch: estimate distance from blow gaps and record whale sightings.</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="distance-heading">
+      <h2 id="distance-heading">Distance estimate</h2>
+      <p>Enter the seconds between blows to get a rough distance estimate.</p>
+      <form id="distance-form">
+        <label for="blow-seconds">Seconds between blows</label>
+        <input id="blow-seconds" name="seconds" type="number" min="2" max="60" value="12" inputmode="numeric">
+        <button type="submit" id="estimate-distance">Estimate distance</button>
+      </form>
+      <p id="distance-result" role="status" aria-live="polite">Enter 2 to 60 seconds.</p>
+      <figure>
+        <svg viewBox="0 0 240 120" role="img" aria-label="A whale blowing at the surface">
+          <path d="M35 78 C55 58, 95 58, 115 78 C135 98, 175 98, 195 78" fill="none" stroke="#334155" stroke-width="8" stroke-linecap="round" />
+          <circle cx="165" cy="62" r="6" fill="#EA580C" />
+          <path d="M165 56 C155 40, 170 32, 160 18" fill="none" stroke="#1E3A8A" stroke-width="4" stroke-linecap="round" />
+          <path d="M175 54 C185 38, 170 30, 180 16" fill="none" stroke="#1E3A8A" stroke-width="4" stroke-linecap="round" />
+        </svg>
+        <figcaption>Whale blowing, shown as a rough visual guide.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="log-heading">
+      <h2 id="log-heading">Sighting log</h2>
+      <form id="sighting-form">
+        <label for="species">Species</label>
+        <select id="species" name="species">
+          <option value="Minke">Minke</option>
+          <option value="Humpback">Humpback</option>
+          <option value="Fin">Fin</option>
+          <option value="Unknown">Unknown</option>
+        </select>
+
+        <label for="whale-count">Count</label>
+        <input id="whale-count" name="count" type="number" min="1" max="20" value="1" inputmode="numeric">
+
+        <label for="sea-state">Sea state</label>
+        <select id="sea-state" name="seaState">
+          <option value="Calm">Calm</option>
+          <option value="Moderate">Moderate</option>
+          <option value="Rough">Rough</option>
+        </select>
+
+        <label for="sighting-date">Date</label>
+        <input id="sighting-date" name="date" type="date">
+
+        <button type="submit" id="log-sighting">Log sighting</button>
+      </form>
+      <p id="sighting-status" role="status" aria-live="polite"></p>
+
+      <div class="toolbar">
+        <label for="filter-species">Filter by species</label>
+        <select id="filter-species" name="filterSpecies">
+          <option value="All">All</option>
+          <option value="Minke">Minke</option>
+          <option value="Humpback">Humpback</option>
+          <option value="Fin">Fin</option>
+          <option value="Unknown">Unknown</option>
+        </select>
+      </div>
+
+      <div id="sighting-list" aria-live="polite"></div>
+    </section>
+
+    <section aria-labelledby="totals-heading">
+      <h2 id="totals-heading">Totals</h2>
+      <dl>
+        <dt>Sightings</dt>
+        <dd id="total-sightings">0</dd>
+        <dt>Whales counted</dt>
+        <dd id="total-whales">0</dd>
+      </dl>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+:root {
+  --sea: #1E3A8A;
+  --foam: #E0F2FE;
+  --cliff: #57534E;
+  --slate: #334155;
+  --marker: #EA580C;
+  --ink: #1C1917;
+  --paper: #F8FAFC;
+  --line: #CBD5E1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  background: var(--foam);
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+  padding: 1.25rem;
+  max-width: 720px;
+  margin-inline: auto;
+  background: var(--paper);
+}
+
+header {
+  border-bottom: 3px solid var(--sea);
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+h1,
+h2 {
+  color: var(--sea);
+  line-height: 1.2;
+  margin: 0 0 .75rem;
+}
+
+h1 {
+  font-size: 1.8rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+section {
+  margin-bottom: 2rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: #ffffff;
+}
+
+form,
+.toolbar {
+  display: grid;
+  gap: .75rem;
+  margin-bottom: 1rem;
+}
+
+label {
+  font-weight: 700;
+  color: var(--cliff);
+}
+
+input,
+select,
+button {
+  font: inherit;
+  padding: .65rem .75rem;
+  border: 1px solid var(--cliff);
+  border-radius: .5rem;
+  background: #ffffff;
+  color: var(--ink);
+}
+
+button {
+  background: var(--sea);
+  color: #ffffff;
+  border-color: var(--sea);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+button:hover {
+  background: #162d6b;
+}
+
+:focus-visible {
+  outline: 3px solid var(--marker);
+  outline-offset: 2px;
+}
+
+#distance-result,
+#sighting-status {
+  min-height: 1.5rem;
+  padding: .75rem;
+  border-radius: .5rem;
+  background: var(--foam);
+  color: var(--sea);
+  font-weight: 700;
+}
+
+figure {
+  margin: 1rem 0 0;
+  text-align: center;
+}
+
+svg {
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+}
+
+figcaption {
+  color: var(--cliff);
+  font-size: .9rem;
+}
+
+.toolbar {
+  grid-template-columns: 1fr;
+}
+
+#sighting-list {
+  display: grid;
+  gap: .75rem;
+}
+
+.sighting-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .75rem;
+  align-items: center;
+  padding: .75rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  background: var(--foam);
+}
+
+.sighting-row button {
+  background: var(--marker);
+  border-color: var(--marker);
+  padding: .45rem .65rem;
+}
+
+.sighting-row button:hover {
+  background: #c2410c;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .5rem 1rem;
+  margin: 0;
+}
+
+dt {
+  font-weight: 700;
+  color: var(--cliff);
+}
+
+dd {
+  margin: 0;
+  font-weight: 700;
+  color: var(--sea);
+}
+
+@media (max-width: 399px) {
+  body {
+    padding: .75rem;
+  }
+
+  form,
+  .toolbar,
+  .sighting-row,
+  dl {
+    grid-template-columns: 1fr;
+  }
+
+  button {
+    width: 100%;
+  }
+}
