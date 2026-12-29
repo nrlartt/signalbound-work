@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="List wax stock by colour, add restocks, flag low supplies, view an inventory chart, and back up or restore studio data.">
+  <title>Supplies | Sealpress Wax Seal Correspondence Studio</title>
+  <link rel="stylesheet" href="css/sealpress.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <h1>Sealpress Wax Seal Correspondence Studio</h1>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="designer.html">Designer</a>
+      <a href="orders.html">Orders</a>
+      <a href="supplies.html">Supplies</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section aria-labelledby="supplies-heading">
+      <h2 id="supplies-heading">Wax supplies</h2>
+      <p>Stock is tracked in grams per colour. Colours below 20 g are flagged for restocking.</p>
+      <div id="supplies-list" class="grid" aria-live="polite"></div>
+      <p class="empty-state" id="supplies-empty">No supply records available.</p>
+    </section>
+    <section aria-labelledby="restock-heading">
+      <h2 id="restock-heading">Add restock</h2>
+      <form id="restock-form" aria-labelledby="restock-heading">
+        <div class="field">
+          <label for="restock-colour">Colour</label>
+          <select id="restock-colour" name="colour" required></select>
+        </div>
+        <div class="field">
+          <label for="restock-amount">Grams added</label>
+          <input id="restock-amount" name="amount" type="number" min="1" step="1" required>
+        </div>
+        <div class="actions">
+          <button id="add-restock-btn" type="submit">Add restock</button>
+          <button id="reset-restock-btn" type="button" class="ghost">Reset</button>
+        </div>
+      </form>
+      <p class="status-region" role="status" id="supplies-status" aria-live="polite">Supplies are ready.</p>
+    </section>
+    <section aria-labelledby="chart-heading">
+      <h2 id="chart-heading">Inventory chart</h2>
+      <div class="inventory-chart" aria-label="SVG inventory chart">
+        <svg id="inventory-chart" viewBox="0 0 320 180" role="img" aria-labelledby="inventory-chart-title">
+          <title id="inventory-chart-title">Wax stock by colour</title>
+        </svg>
+      </div>
+    </section>
+    <section aria-labelledby="movements-heading">
+      <h2 id="movements-heading">Stock movement history</h2>
+      <div id="movements-list" class="grid" aria-live="polite"></div>
+      <p class="empty-state" id="movements-empty">No stock movements yet.</p>
+    </section>
+    <section aria-labelledby="backup-heading">
+      <h2 id="backup-heading">Backup and restore</h2>
+      <div class="actions">
+        <button id="backup-btn" type="button">Download JSON backup</button>
+      </div>
+      <form id="restore-form" aria-labelledby="backup-heading">
+        <div class="field">
+          <label for="restore-file">Restore JSON backup</label>
+          <input id="restore-file" name="restoreFile" type="file" accept="application/json,.json" required>
+        </div>
+        <div class="actions">
+          <button id="restore-btn" type="submit">Restore backup</button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <script src="js/studio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

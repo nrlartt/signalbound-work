@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Add letter orders, calculate wax and price, seal orders when stock allows, and filter orders by status.">
+  <title>Orders | Sealpress Wax Seal Correspondence Studio</title>
+  <link rel="stylesheet" href="css/sealpress.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <h1>Sealpress Wax Seal Correspondence Studio</h1>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="designer.html">Designer</a>
+      <a href="orders.html">Orders</a>
+      <a href="supplies.html">Supplies</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section aria-labelledby="orders-heading">
+      <h2 id="orders-heading">Letter orders</h2>
+      <p>Add an order with a saved design, quantity, and date. Wax is calculated from the design diameter.</p>
+      <form id="order-form" aria-labelledby="orders-heading">
+        <div class="field">
+          <label for="recipient-name">Recipient name</label>
+          <input id="recipient-name" name="recipient" type="text" required maxlength="80">
+        </div>
+        <div class="field">
+          <label for="design-select">Saved design</label>
+          <select id="design-select" name="design" required></select>
+        </div>
+        <div class="field">
+          <label for="quantity-input">Quantity (1-50)</label>
+          <input id="quantity-input" name="quantity" type="number" min="1" max="50" required>
+        </div>
+        <div class="field">
+          <label for="order-date">Date</label>
+          <input id="order-date" name="date" type="date" required>
+        </div>
+        <div class="actions">
+          <button id="add-order-btn" type="submit">Add order</button>
+          <button id="reset-order-btn" type="button" class="ghost">Reset</button>
+        </div>
+      </form>
+      <p class="status-region" role="status" id="orders-status" aria-live="polite">No orders yet.</p>
+    </section>
+    <section aria-labelledby="order-list-heading">
+      <h2 id="order-list-heading">Order list</h2>
+      <div class="field">
+        <label for="status-filter">Filter by status</label>
+        <select id="status-filter" name="statusFilter">
+          <option value="all">All</option>
+          <option value="pending">Pending</option>
+          <option value="sealed">Sealed</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+      </div>
+      <div id="orders-list" class="grid" aria-live="polite"></div>
+      <p class="empty-state" id="orders-empty">No orders match this filter.</p>
+    </section>
+  </main>
+  <script src="js/studio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sealpress Wax Seal Correspondence Studio creates wax seals for letters, with designers, orders, and supplies managed offline.">
+  <title>Sealpress Wax Seal Correspondence Studio</title>
+  <link rel="stylesheet" href="css/sealpress.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <h1>Sealpress Wax Seal Correspondence Studio</h1>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="designer.html">Designer</a>
+      <a href="orders.html">Orders</a>
+      <a href="supplies.html">Supplies</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section aria-labelledby="studio-heading">
+      <h2 id="studio-heading">Sealed correspondence, made by hand</h2>
+      <p>Design wax seals, track letter orders, and manage wax stock without a wallet, account, or network connection.</p>
+      <div class="envelope-preview" aria-label="Illustrated sealed envelope">
+        <svg viewBox="0 0 320 200" role="img" aria-labelledby="envelope-title">
+          <title id="envelope-title">A sealed envelope with a wax seal</title>
+          <rect x="20" y="45" width="280" height="120" rx="8" fill="#FFF7E6" stroke="#A16207" stroke-width="3" />
+          <path d="M20 45 L160 115 L300 45" fill="none" stroke="#A16207" stroke-width="3" />
+          <circle cx="160" cy="105" r="24" fill="#881337" />
+          <circle cx="160" cy="105" r="15" fill="#FEF3C7" />
+          <text x="160" y="111" text-anchor="middle" font-size="16" fill="#881337">S</text>
+        </svg>
+      </div>
+    </section>
+    <section aria-labelledby="status-heading">
+      <h2 id="status-heading">Studio status</h2>
+      <div class="grid">
+        <article class="supply-card">
+          <h3>Pending orders</h3>
+          <p id="pending-orders-count" aria-live="polite">0</p>
+        </article>
+        <article class="supply-card">
+          <h3>Low supplies</h3>
+          <p id="low-supplies-count" aria-live="polite">0</p>
+        </article>
+      </div>
+      <p class="status-region" role="status" id="home-status" aria-live="polite">Studio data is ready.</p>
+    </section>
+  </main>
+  <script src="js/studio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

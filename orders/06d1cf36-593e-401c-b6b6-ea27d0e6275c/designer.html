@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Design wax seals by choosing colour, motif, diameter, and initials, then save and manage up to twelve named designs.">
+  <title>Seal Designer | Sealpress Wax Seal Correspondence Studio</title>
+  <link rel="stylesheet" href="css/sealpress.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <h1>Sealpress Wax Seal Correspondence Studio</h1>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="designer.html">Designer</a>
+      <a href="orders.html">Orders</a>
+      <a href="supplies.html">Supplies</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section aria-labelledby="designer-heading">
+      <h2 id="designer-heading">Seal designer</h2>
+      <p>Choose a wax colour, stamp motif, diameter, and up to three initials. The preview updates as you work.</p>
+      <div class="grid">
+        <form id="design-form" aria-labelledby="designer-heading">
+          <div class="field">
+            <label for="design-name">Design name</label>
+            <input id="design-name" name="designName" type="text" maxlength="40" placeholder="Evening correspondence">
+          </div>
+          <div class="field">
+            <label for="colour-select">Wax colour</label>
+            <select id="colour-select" name="colour"></select>
+          </div>
+          <div class="field">
+            <label for="motif-select">Stamp motif</label>
+            <select id="motif-select" name="motif"></select>
+          </div>
+          <div class="field">
+            <label for="diameter-select">Diameter</label>
+            <select id="diameter-select" name="diameter">
+              <option value="20">20 mm</option>
+              <option value="25">25 mm</option>
+              <option value="30">30 mm</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="initials-input">Initials (up to three)</label>
+            <input id="initials-input" name="initials" type="text" maxlength="3" placeholder="ABC">
+          </div>
+          <div class="actions">
+            <button id="save-design-btn" type="submit">Save design</button>
+            <button id="reset-design-btn" type="button" class="ghost">Reset</button>
+          </div>
+        </form>
+        <div class="seal-preview" aria-label="Seal preview">
+          <div id="seal-preview"></div>
+        </div>
+      </div>
+      <p class="status-region" role="status" id="designer-status" aria-live="polite">Choose options to preview a seal.</p>
+    </section>
+    <section aria-labelledby="saved-designs-heading">
+      <h2 id="saved-designs-heading">Saved designs</h2>
+      <div id="designs-list" class="grid" aria-live="polite"></div>
+      <p class="empty-state" id="designs-empty">No saved designs yet.</p>
+    </section>
+  </main>
+  <script src="js/studio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

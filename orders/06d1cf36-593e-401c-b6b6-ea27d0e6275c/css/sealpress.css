@@ -1,0 +1,176 @@
+/* Sealpress Wax Seal Correspondence Studio */
+:root {
+  --burgundy: #881337;
+  --parchment: #FEF3C7;
+  --forest: #14532D;
+  --gold: #A16207;
+  --ink: #292524;
+  --surface: #FFF7E6;
+  --muted: #57534E;
+  --danger: #991B1B;
+  --radius: 0.75rem;
+  --shadow: 0 0.5rem 1.5rem rgba(41, 37, 36, 0.16);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  background: var(--parchment);
+  line-height: 1.5;
+}
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--burgundy);
+  color: #FFFFFF;
+  padding: 0.75rem 1rem;
+  z-index: 1000;
+}
+.skip-link:focus { left: 0; }
+.site-header {
+  background: var(--burgundy);
+  color: #FFFFFF;
+  padding: 1rem clamp(1rem, 4vw, 2rem);
+  box-shadow: var(--shadow);
+}
+.site-header h1 { margin: 0; font-size: clamp(1.5rem, 4vw, 2.25rem); }
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+.site-nav a {
+  color: #FFFFFF;
+  text-decoration: none;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+}
+.site-nav a:hover,
+.site-nav a:focus-visible { background: rgba(255, 255, 255, 0.18); }
+main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 2rem);
+}
+section,
+article,
+aside {
+  background: var(--surface);
+  border: 1px solid rgba(161, 98, 7, 0.28);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 0.25rem 0.75rem rgba(41, 37, 36, 0.08);
+}
+h2, h3 { color: var(--burgundy); margin-top: 0; }
+p, li, label, td, th { color: var(--ink); }
+.muted { color: var(--muted); }
+.status-region {
+  min-height: 1.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  background: #F5E6C8;
+  color: var(--ink);
+}
+.status-region.error { background: #FEE2E2; color: var(--danger); }
+.status-region.success { background: #DCFCE7; color: var(--forest); }
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: var(--ink);
+}
+button {
+  background: var(--burgundy);
+  color: #FFFFFF;
+  border: 0;
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  cursor: pointer;
+}
+button.secondary { background: var(--forest); }
+button.ghost { background: transparent; color: var(--burgundy); border: 1px solid var(--burgundy); }
+button.danger { background: var(--danger); }
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--gold);
+  border-radius: 0.5rem;
+  background: #FFFFFF;
+}
+label { display: block; font-weight: 700; margin-bottom: 0.35rem; }
+.field { margin-bottom: 1rem; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+}
+.table-wrap { overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #FFFFFF;
+}
+th, td {
+  padding: 0.65rem;
+  border-bottom: 1px solid rgba(161, 98, 7, 0.25);
+  text-align: left;
+}
+th { background: var(--burgundy); color: #FFFFFF; }
+svg { max-width: 100%; height: auto; display: block; }
+.envelope-preview,
+.seal-preview,
+.inventory-chart {
+  min-height: 12rem;
+  border: 1px dashed var(--gold);
+  border-radius: var(--radius);
+  padding: 1rem;
+  background: #FFFFFF;
+}
+.design-card,
+.order-card,
+.supply-card {
+  border: 1px solid rgba(161, 98, 7, 0.35);
+  border-radius: var(--radius);
+  padding: 0.85rem;
+  background: #FFFFFF;
+}
+.low-stock { border-color: var(--danger); background: #FEF2F2; }
+.empty-state,
+.error-state,
+.loading-state {
+  padding: 1rem;
+  border-radius: var(--radius);
+  text-align: center;
+}
+.loading-state { background: #F5E6C8; }
+.empty-state { background: #F0FDF4; color: var(--forest); }
+.error-state { background: #FEE2E2; color: var(--danger); }
+.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+@media (max-width: 640px) {
+  .site-nav { flex-direction: column; }
+  .grid { grid-template-columns: 1fr; }
+  main { padding: 1rem; }
+  table { font-size: 0.9rem; }
+  .actions button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
