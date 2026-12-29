@@ -1,0 +1,135 @@
+:root {
+  --plum: #581C87;
+  --rose: #FCE7F3;
+  --gold: #854D0E;
+  --ivory: #FFFDF7;
+  --ink: #27172E;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.6;
+}
+
+body {
+  margin: 0;
+  padding: 1.5rem 1rem;
+  background: var(--ivory);
+  color: var(--ink);
+}
+
+.card {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  background: var(--rose);
+  border: 2px solid var(--plum);
+  border-radius: 1rem;
+  box-shadow: 0 0.5rem 1.5rem rgba(39, 23, 46, 0.12);
+}
+
+.card-header,
+.card-footer {
+  text-align: center;
+}
+
+.fan {
+  width: 100%;
+  max-width: 18rem;
+  height: auto;
+  display: block;
+  margin: 0 auto 1rem;
+}
+
+h1,
+h2 {
+  color: var(--plum);
+  margin-top: 0;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 0.25rem;
+}
+
+.tagline {
+  color: var(--gold);
+  font-style: italic;
+  margin-top: 0;
+}
+
+section {
+  margin: 1.5rem 0;
+}
+
+ul,
+dl {
+  padding-left: 1.25rem;
+}
+
+dt {
+  font-weight: bold;
+  color: var(--plum);
+  margin-top: 0.75rem;
+}
+
+dd {
+  margin: 0.25rem 0 0 0;
+}
+
+.card-footer p {
+  margin: 0.25rem 0;
+  color: var(--gold);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (max-width: 320px) {
+  body {
+    padding: 0.75rem 0.5rem;
+  }
+
+  .card {
+    padding: 1.25rem 1rem;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  .fan {
+    max-width: 100%;
+  }
+}
+
+@media print {
+  body {
+    background: var(--ivory);
+    padding: 0;
+  }
+
+  .card {
+    max-width: none;
+    margin: 0;
+    border: 1px solid var(--plum);
+    box-shadow: none;
+    background: var(--ivory);
+  }
+
+  section,
+  header,
+  footer {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
