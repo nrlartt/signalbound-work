@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Read and inspect Qanat shaft survey reports on Sepolia from the QanatShaftArchive contract.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Qanat Shaft Archive — Sepolia Inspection Records</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-bg">
+    <header class="site-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10 24V14l4 6 4-8 4 8 4-6v10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8 26h20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <p class="eyebrow">Field survey ledger</p>
+          <p class="site-name">Qanat Shaft Archive</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <p class="network-badge" title="Read-only network">
+          <span class="network-dot" aria-hidden="true"></span>
+          <span class="network-label">Ethereum Sepolia</span>
+        </p>
+        <button type="button" id="connect-btn" class="btn btn-primary">Connect Wallet</button>
+      </div>
+    </header>
+
+    <main id="main" class="main" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="hero-kicker">Underground water, recorded in the open</p>
+        <h1 id="hero-title" class="hero-title">Shaft inspections, kept as a tamper-evident history.</h1>
+        <p class="hero-lead">This page reads inspection reports filed by authorized surveyors to the QanatShaftArchive contract on Ethereum Sepolia. Each record captures a qanat code, shaft number, depth, flow, and condition grade so communities can trace how their channels change over time.</p>
+        <div class="hero-meta">
+          <div class="meta-card">
+            <p class="meta-label">Connected account</p>
+            <p id="account-display" class="meta-value mono">Not connected</p>
+          </div>
+          <div class="meta-card">
+            <p class="meta-label">Contract (Sepolia)</p>
+            <p id="contract-address" class="meta-value mono">0x03D9Fb60425be642af2F6234e74D044543415aC8</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel status-panel" aria-labelledby="status-title">
+        <div class="panel-header">
+          <div>
+            <p class="panel-eyebrow">Live chain read</p>
+            <h2 id="status-title" class="panel-title">Archive status</h2>
+          </div>
+          <button type="button" id="refresh-btn" class="btn btn-secondary">Refresh</button>
+        </div>
+        <p id="status" class="status-line" role="status" aria-live="polite">Loading archive data from Sepolia…</p>
+        <div id="error-box" class="error-box" hidden>
+          <p class="error-title">Could not read the archive</p>
+          <p id="error-message" class="error-message">A network error occurred while reading contract data.</p>
+          <button type="button" id="retry-btn" class="btn btn-secondary btn-small">Retry</button>
+        </div>
+        <div class="stats-grid" aria-label="Contract summary">
+          <div class="stat-card">
+            <p class="stat-label">Chief surveyor</p>
+            <p id="chief-surveyor" class="stat-value mono">—</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Reports on record</p>
+            <p id="report-count" class="stat-value">—</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel diagram-panel" aria-labelledby="diagram-title">
+        <div class="panel-header">
+          <div>
+            <p class="panel-eyebrow">Side-view diagram</p>
+            <h2 id="diagram-title" class="panel-title">Recent shaft inspections</h2>
+            <p class="panel-lead">Each shaft is drawn to its reported depth. Colour shows condition grade.</p>
+          </div>
+        </div>
+        <div class="legend" aria-label="Condition grade legend">
+          <span class="legend-item"><span class="swatch swatch-1" aria-hidden="true"></span><span class="legend-text"><strong>1</strong> Sound</span></span>
+          <span class="legend-item"><span class="swatch swatch-2" aria-hidden="true"></span><span class="legend-text"><strong>2</strong> Fair</span></span>
+          <span class="legend-item"><span class="swatch swatch-3" aria-hidden="true"></span><span class="legend-text"><strong>3</strong> Poor</span></span>
+          <span class="legend-item"><span class="swatch swatch-4" aria-hidden="true"></span><span class="legend-text"><strong>4</strong> Collapsed</span></span>
+        </div>
+        <div class="diagram-wrap">
+          <svg id="diagram" class="diagram" viewBox="0 0 800 360" role="img" aria-labelledby="diagram-title diagram-desc" preserveAspectRatio="xMidYMid meet">
+            <title id="diagram-desc">Side-view diagram of reported qanat shafts, scaled by depth and coloured by condition grade.</title>
+            <rect x="0" y="0" width="800" height="360" fill="transparent"></rect>
+            <line x1="40" y1="60" x2="760" y2="60" class="ground-line"></line>
+            <text x="44" y="48" class="diagram-label">Ground level</text>
+            <text x="400" y="200" text-anchor="middle" class="diagram-empty-text">No inspection data loaded yet.</text>
+          </svg>
+        </div>
+        <div id="empty-state" class="empty-state" hidden>
+          <p class="empty-title">No reports on record</p>
+          <p class="empty-text">This archive has no filed inspections yet. When surveyors file reports, they will appear here as a side-view diagram and a record list.</p>
+        </div>
+      </section>
+
+      <section class="panel records-panel" aria-labelledby="records-title">
+        <div class="panel-header">
+          <div>
+            <p class="panel-eyebrow">Chronological record</p>
+            <h2 id="records-title" class="panel-title">Filed inspection reports</h2>
+            <p class="panel-lead">Reports are read directly from the contract in the order they were filed.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="records-table">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Qanat code</th>
+                <th scope="col">Shaft</th>
+                <th scope="col">Depth (m)</th>
+                <th scope="col">Flow (L/s)</th>
+                <th scope="col">Grade</th>
+                <th scope="col">Reporter</th>
+                <th scope="col">Timestamp</th>
+              </tr>
+            </thead>
+            <tbody id="report-list">
+              <tr class="placeholder-row">
+                <td colspan="8" class="placeholder-cell">Loading reports…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel lookup-panel" aria-labelledby="lookup-title">
+        <div class="panel-header">
+          <div>
+            <p class="panel-eyebrow">On-chain lookup</p>
+            <h2 id="lookup-title" class="panel-title">Find the latest report for a shaft</h2>
+            <p class="panel-lead">Enter a qanat code and shaft number to read the latest stored report for that shaft from the contract.</p>
+          </div>
+        </div>
+        <form id="lookup-form" class="lookup-form" novalidate>
+          <div class="field">
+            <label for="lookup-code" class="field-label">Qanat code</label>
+            <input id="lookup-code" name="lookup-code" class="field-input" type="text" maxlength="8" autocomplete="off" placeholder="e.g. QNT1" inputmode="text" aria-describedby="lookup-code-help">
+            <p id="lookup-code-help" class="field-help">Up to 8 ASCII characters (bytes8).</p>
+          </div>
+          <div class="field">
+            <label for="lookup-shaft" class="field-label">Shaft number</label>
+            <input id="lookup-shaft" name="lookup-shaft" class="field-input" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 1" aria-describedby="lookup-shaft-help">
+            <p id="lookup-shaft-help" class="field-help">Non-negative whole number.</p>
+          </div>
+          <div class="field field-action">
+            <button type="submit" id="lookup-btn" class="btn btn-primary">Look up latest report</button>
+          </div>
+        </form>
+        <div id="lookup-result" class="lookup-result" aria-live="polite">
+          <p class="lookup-placeholder">Enter a code and shaft number, then run a lookup.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-text">Qanat Shaft Archive reads public data from Ethereum Sepolia via JSON-RPC. Connecting a wallet only reveals your account address in this page; no keys are stored.</p>
+      <p class="footer-text mono footer-contract">Contract: <span class="footer-address">0x03D9Fb60425be642af2F6234e74D044543415aC8</span></p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
