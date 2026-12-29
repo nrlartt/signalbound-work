@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Inspect the five Sepolia galleries and their live status, notes, and update times.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Gallery Inspection Board</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+<h1>Gallery Inspection Board</h1>
+<p>Live state for five Sepolia galleries.</p>
+</header>
+<main>
+<section aria-labelledby="wallet-heading">
+<h2 id="wallet-heading">Wallet</h2>
+<button id="connect-wallet" type="button">Connect Wallet</button>
+<p id="account">Not connected</p>
+</section>
+<section aria-labelledby="summary-heading">
+<h2 id="summary-heading">Summary</h2>
+<p>Open galleries: <span id="open-count">-</span></p>
+<button id="refresh" type="button">Refresh</button>
+</section>
+<section aria-labelledby="galleries-heading">
+<h2 id="galleries-heading">Galleries</h2>
+<p id="status" role="status" aria-live="polite">Loading gallery state...</p>
+<div id="galleries"></div>
+<p id="empty-state" hidden>No galleries to display.</p>
+<div id="error-state" hidden>
+<p id="error-message">Unable to load gallery state.</p>
+<button id="retry" type="button">Retry</button>
+</div>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

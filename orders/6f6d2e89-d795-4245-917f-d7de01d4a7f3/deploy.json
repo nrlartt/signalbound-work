@@ -1,0 +1,31 @@
+{
+  "contract": "GalleryInspectionBoard",
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "constructorArguments": [
+    {
+      "name": "inspector_",
+      "type": "address",
+      "value": "0x9628BF1D2995D2BEffC856412d671042Ea48704e"
+    }
+  ],
+  "accounts": [
+    {
+      "role": "deployer",
+      "description": "Service-configured deployer that sends the deployment transaction"
+    },
+    {
+      "role": "inspector",
+      "address": "0x9628BF1D2995D2BEffC856412d671042Ea48704e",
+      "description": "Verified order payer and initial inspector"
+    }
+  ],
+  "steps": [
+    "Deploy GalleryInspectionBoard to Ethereum Sepolia with the constructor arguments above.",
+    "Record and verify the deployment transaction receipt and deployed address.",
+    "Verify inspector() returns 0x9628BF1D2995D2BEffC856412d671042Ea48704e.",
+    "Verify galleries 1 through 5 are initially Open with empty notes and updatedAt 0.",
+    "Verify openCount() returns 5.",
+    "Bind the website to the verified deployed address."
+  ]
+}
