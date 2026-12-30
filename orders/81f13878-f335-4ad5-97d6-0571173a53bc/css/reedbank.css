@@ -1,0 +1,248 @@
+:root {
+  --brass: #A16207;
+  --silver: #E5E7EB;
+  --case-blue: #1E3A8A;
+  --felt-red: #991B1B;
+  --ink: #111827;
+  --paper: #F8FAFC;
+  --muted: #4B5563;
+  --focus: #F59E0B;
+  --radius: 0.75rem;
+  --gap: 1rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+  padding: 1.25rem;
+  max-width: 960px;
+  margin-inline: auto;
+}
+
+.site-header {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--case-blue), var(--brass));
+  color: #FFFFFF;
+}
+
+.site-header h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.75rem;
+}
+
+.site-header p {
+  margin: 0;
+  color: #F3F4F6;
+}
+
+main {
+  display: grid;
+  gap: 1.25rem;
+}
+
+section {
+  background: #FFFFFF;
+  border: 1px solid var(--silver);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: 0 1px 3px rgba(17, 24, 39, 0.08);
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+  color: var(--case-blue);
+  font-size: 1.25rem;
+}
+
+label {
+  display: block;
+  margin: 0.75rem 0 0.25rem;
+  font-weight: 600;
+}
+
+input,
+select,
+button {
+  font: inherit;
+  min-height: 2.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid #9CA3AF;
+  padding: 0.5rem 0.75rem;
+}
+
+input,
+select {
+  width: 100%;
+  background: #FFFFFF;
+  color: var(--ink);
+}
+
+button {
+  cursor: pointer;
+  background: var(--brass);
+  color: #FFFFFF;
+  border-color: var(--brass);
+  font-weight: 600;
+}
+
+button:hover {
+  background: #854D0E;
+  border-color: #854D0E;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+#holes-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: var(--silver);
+  border-radius: 0.5rem;
+}
+
+.hole {
+  fill: var(--case-blue);
+  stroke: var(--ink);
+  stroke-width: 2;
+  cursor: pointer;
+}
+
+.hole-label {
+  fill: #FFFFFF;
+  font-size: 14px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+}
+
+.hole-notes {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.hole-note {
+  border: 1px solid var(--silver);
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  background: #FFFFFF;
+}
+
+.hole-note strong {
+  display: block;
+  color: var(--case-blue);
+}
+
+.hole-note button {
+  margin-top: 0.35rem;
+  width: 100%;
+  background: var(--felt-red);
+  border-color: var(--felt-red);
+}
+
+.hole-note button:last-child {
+  background: var(--brass);
+  border-color: var(--brass);
+}
+
+#care-form {
+  display: grid;
+  gap: 0.25rem;
+}
+
+#care-form button[type="submit"] {
+  margin-top: 0.75rem;
+  background: var(--felt-red);
+  border-color: var(--felt-red);
+}
+
+#care-form button[type="reset"] {
+  background: var(--muted);
+  border-color: var(--muted);
+}
+
+#clear-filter {
+  margin-top: 0.5rem;
+  background: var(--case-blue);
+  border-color: var(--case-blue);
+}
+
+.hole-counts {
+  margin: 0.75rem 0;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  background: var(--silver);
+  color: var(--ink);
+}
+
+.care-log {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.care-log li {
+  border: 1px solid var(--silver);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  background: #FFFFFF;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.care-log button {
+  background: var(--felt-red);
+  border-color: var(--felt-red);
+  white-space: nowrap;
+}
+
+#status {
+  margin: 0;
+  padding: 0.75rem;
+  border-radius: var(--radius);
+  background: var(--silver);
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 0.75rem;
+  }
+
+  .hole-notes {
+    grid-template-columns: 1fr;
+  }
+
+  .care-log li {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .care-log button {
+    width: 100%;
+  }
+}

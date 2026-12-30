@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An offline harmonica reed bench for choosing a key, playing blow and draw notes, and logging reed care by hole.">
+  <title>Reedbank Harmonica Reed Bench</title>
+  <link rel="stylesheet" href="css/reedbank.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Reedbank Harmonica Reed Bench</h1>
+    <p>Offline tools for playing, maintaining, and tracking diatonic harmonica reeds.</p>
+  </header>
+  <main>
+    <section aria-labelledby="key-heading">
+      <h2 id="key-heading">Harmonica key</h2>
+      <label for="key-select">Key</label>
+      <select id="key-select" name="key">
+        <option value="C">C</option>
+        <option value="D">D</option>
+        <option value="E">E</option>
+        <option value="F">F</option>
+        <option value="G">G</option>
+        <option value="A">A</option>
+        <option value="Bb">B-flat</option>
+      </select>
+    </section>
+
+    <section aria-labelledby="holes-heading">
+      <h2 id="holes-heading">Ten holes</h2>
+      <svg id="holes-svg" viewBox="0 0 520 120" role="img" aria-label="Diatonic harmonica holes" xmlns="http://www.w3.org/2000/svg">
+        <g id="hole-group"></g>
+      </svg>
+      <div id="hole-notes" class="hole-notes"></div>
+    </section>
+
+    <section aria-labelledby="care-heading">
+      <h2 id="care-heading">Reed care log</h2>
+      <form id="care-form" novalidate>
+        <label for="harmonica-name">Harmonica name</label>
+        <input id="harmonica-name" name="harmonicaName" type="text" minlength="2" maxlength="40" required>
+
+        <label for="hole-number">Hole number</label>
+        <input id="hole-number" name="holeNumber" type="number" min="1" max="10" required>
+
+        <label for="reed-type">Reed</label>
+        <select id="reed-type" name="reedType" required>
+          <option value="blow">Blow</option>
+          <option value="draw">Draw</option>
+        </select>
+
+        <label for="action-taken">Action</label>
+        <select id="action-taken" name="action" required>
+          <option value="cleaned">Cleaned</option>
+          <option value="adjusted">Adjusted</option>
+          <option value="replaced">Replaced</option>
+        </select>
+
+        <button type="submit" id="save-entry">Save entry</button>
+        <button type="reset" id="reset-form">Reset</button>
+      </form>
+
+      <label for="care-filter">Filter by harmonica</label>
+      <input id="care-filter" name="careFilter" type="text">
+      <button type="button" id="clear-filter">Clear filter</button>
+
+      <div id="hole-counts" class="hole-counts" aria-live="polite"></div>
+      <ul id="care-log" class="care-log"></ul>
+    </section>
+
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
