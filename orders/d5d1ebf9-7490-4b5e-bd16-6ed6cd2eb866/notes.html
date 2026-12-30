@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Notes page with an SVG Shobu push diagram and a table of Sepolia contract addresses used by the millinery site.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Notes | Brimwell Shobu Millinery</title>
+<link rel="stylesheet" href="css/brimwell.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+<h1>Brimwell Shobu Millinery</h1>
+<nav id="site-nav" class="site-nav" data-nav aria-label="Primary navigation"></nav>
+<div class="wallet-bar">
+<button id="wallet-connect" type="button">Connect Wallet</button>
+<span id="wallet-status" role="status" aria-live="polite">Preview mode: connect a wallet to send transactions.</span>
+</div>
+</header>
+<main id="main">
+<section class="card" aria-labelledby="push-title">
+<h2 id="push-title">Shobu Push Diagram</h2>
+<p>A passive move on a home board is followed by an aggressive move on a board of opposite wood colour, using the same direction and distance.</p>
+<svg viewBox="0 0 520 260" role="img" aria-label="Diagram showing a passive stone move and an aggressive push on a different board">
+<rect x="20" y="20" width="220" height="220" rx="12" fill="#6B3F2A" stroke="#4A1942" stroke-width="4"></rect>
+<rect x="280" y="20" width="220" height="220" rx="12" fill="#D8B88A" stroke="#4A1942" stroke-width="4"></rect>
+<text x="130" y="14" text-anchor="middle" fill="#271D26" font-size="14">Passive board</text>
+<text x="390" y="14" text-anchor="middle" fill="#271D26" font-size="14">Aggressive board</text>
+<circle cx="70" cy="70" r="16" fill="#FCE7F3" stroke="#4A1942" stroke-width="3"></circle>
+<circle cx="120" cy="120" r="16" fill="#FCE7F3" stroke="#4A1942" stroke-width="3"></circle>
+<line x1="70" y1="70" x2="120" y2="120" stroke="#831843" stroke-width="4" marker-end="url(#arrow)"></line>
+<circle cx="330" cy="70" r="16" fill="#FCE7F3" stroke="#4A1942" stroke-width="3"></circle>
+<circle cx="380" cy="120" r="16" fill="#271D26" stroke="#FCE7F3" stroke-width="3"></circle>
+<circle cx="430" cy="170" r="16" fill="#FCE7F3" stroke="#4A1942" stroke-width="3"></circle>
+<line x1="330" y1="70" x2="430" y2="170" stroke="#831843" stroke-width="4" marker-end="url(#arrow)"></line>
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+<path d="M0,0 L0,6 L9,3 z" fill="#831843"></path>
+</marker>
+</defs>
+</svg>
+<p>The aggressive move may enter empty squares or push one opposing stone along the same direction; pushing it beyond the board removes it.</p>
+</section>
+<section class="card" aria-labelledby="contracts-title">
+<h2 id="contracts-title">Contract Table</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Contract</th><th>Address</th><th>Use</th></tr>
+</thead>
+<tbody>
+<tr><td>WETH</td><td>0xfFf9976782d46CC05630D1f6eBAb18b2324d6B14</td><td>Sepolia wrapped ETH, 18 decimals</td></tr>
+<tr><td>USDC</td><td>0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238</td><td>Sepolia USDC, 6 decimals</td></tr>
+<tr><td>QuoterV2</td><td>0xEd1f6473345F45b75F8179591dd5bA1888cf2FB3</td><td>quoteExactInputSingle</td></tr>
+<tr><td>SwapRouter02</td><td>0x3bFA4769FB09eefC5a80d6E87c3B9C650f7Ae48E</td><td>exactInputSingle</td></tr>
+<tr><td>L1StandardBridge</td><td>0xe9A531a5d7253c9823c74Af155d22fe14568b610</td><td>Sepolia to RISE depositETHTo</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

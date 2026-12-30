@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Bridge Sepolia ETH to RISE Testnet with recipient, amount, balances, review, and transaction history.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Bridge | Brimwell Shobu Millinery</title>
+<link rel="stylesheet" href="css/brimwell.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+<h1>Brimwell Shobu Millinery</h1>
+<nav id="site-nav" class="site-nav" data-nav aria-label="Primary navigation"></nav>
+<div class="wallet-bar">
+<button id="wallet-connect" type="button">Connect Wallet</button>
+<span id="wallet-status" role="status" aria-live="polite">Preview mode: connect a wallet to send transactions.</span>
+</div>
+</header>
+<main id="main">
+<section class="card" aria-labelledby="bridge-title">
+<h2 id="bridge-title">Bridge Sepolia ETH to RISE Testnet</h2>
+<p>Deposit Sepolia ETH through the L1 standard bridge to a recipient on RISE Testnet.</p>
+<div class="status" id="bridge-status" role="status" aria-live="polite">Connect a wallet to begin.</div>
+<div class="preview-notice" id="bridge-preview">Preview mode: wallet required for sending.</div>
+</section>
+<section class="card" aria-labelledby="balances-title">
+<h2 id="balances-title">Balances</h2>
+<div class="grid grid-2">
+<div class="status" id="bridge-balance-sepolia" role="status" aria-live="polite">Sepolia ETH: loading</div>
+<div class="status" id="bridge-balance-rise" role="status" aria-live="polite">RISE ETH: loading</div>
+</div>
+<button id="bridge-retry" type="button" class="secondary">Retry Balance Read</button>
+<button id="bridge-add-network" type="button" class="secondary">Add RISE Testnet</button>
+</section>
+<section class="card" aria-labelledby="bridge-recipient-title">
+<h2 id="bridge-recipient-title">Recipient</h2>
+<label for="bridge-recipient">Recipient address</label>
+<input id="bridge-recipient" type="text" placeholder="0x...">
+<label for="bridge-amount">Amount (ETH)</label>
+<input id="bridge-amount" type="text" inputmode="decimal" value="0.0001">
+<p>Minimum gas limit: 200000. Extra data: empty.</p>
+<div class="grid grid-2">
+<button id="bridge-review-open" type="button">Open Review</button>
+<button id="bridge-cancel-review" type="button" class="secondary">Cancel Review</button>
+</div>
+</section>
+<section class="card" aria-labelledby="bridge-review-title">
+<h2 id="bridge-review-title">Review</h2>
+<div id="bridge-review" class="empty">No transaction under review.</div>
+<details class="details" id="bridge-calldata-details">
+<summary>Manually ABI-encoded calldata</summary>
+<code id="bridge-calldata">0x</code>
+</details>
+<div class="grid grid-2">
+<button id="bridge-send" type="button">Send Transaction</button>
+<button id="bridge-copy-hash" type="button" class="secondary">Copy Transaction Hash</button>
+</div>
+</section>
+<section class="card" aria-labelledby="bridge-history-title">
+<h2 id="bridge-history-title">Transaction History</h2>
+<div id="bridge-history" class="history empty">No transactions yet.</div>
+</section>
+</main>
+<script src="app.js"></script>
+<script src="js/bridge.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Play Brimwell Shobu on four 4x4 boards with local two-player and timed computer modes.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Shobu | Brimwell Shobu Millinery</title>
+<link rel="stylesheet" href="css/brimwell.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+<h1>Brimwell Shobu Millinery</h1>
+<nav id="site-nav" class="site-nav" data-nav aria-label="Primary navigation"></nav>
+<div class="wallet-bar">
+<button id="wallet-connect" type="button">Connect Wallet</button>
+<span id="wallet-status" role="status" aria-live="polite">Preview mode: connect a wallet to send transactions.</span>
+</div>
+</header>
+<main id="main">
+<section class="card" aria-labelledby="shobu-title">
+<h2 id="shobu-title">Shobu</h2>
+<p>White home boards are the top pair; Black home boards are the bottom pair. Left boards are dark wood and right boards are light wood.</p>
+<div class="grid grid-2">
+<label for="game-mode">Mode</label>
+<select id="game-mode" aria-label="Game mode">
+<option value="two-player">Two-player local</option>
+<option value="computer">Time-limited computer</option>
+</select>
+<div class="status" id="shobu-status" role="status" aria-live="polite">Choose a move to begin.</div>
+</div>
+<div id="shobu-board" class="board-grid" aria-label="Shobu boards"></div>
+<div class="rope" aria-hidden="true"></div>
+<div class="grid grid-3">
+<button id="shobu-cancel" type="button" class="secondary">Cancel Passive Move</button>
+<button id="shobu-undo" type="button" class="secondary">Undo Full Turn</button>
+<button id="shobu-restart" type="button">Restart Game</button>
+</div>
+</section>
+<section class="card" aria-labelledby="scores-title">
+<h2 id="scores-title">Saved Scores</h2>
+<div id="shobu-scores" class="empty">No saved scores yet.</div>
+</section>
+</main>
+<script src="app.js"></script>
+<script src="js/shobu.js"></script>
+</body>
+</html>

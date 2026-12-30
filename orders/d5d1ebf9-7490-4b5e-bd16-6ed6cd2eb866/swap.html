@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Round-robin swap page converting Sepolia ETH to USDC and rotating delivery among saved recipients.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Swap | Brimwell Shobu Millinery</title>
+<link rel="stylesheet" href="css/brimwell.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+<h1>Brimwell Shobu Millinery</h1>
+<nav id="site-nav" class="site-nav" data-nav aria-label="Primary navigation"></nav>
+<div class="wallet-bar">
+<button id="wallet-connect" type="button">Connect Wallet</button>
+<span id="wallet-status" role="status" aria-live="polite">Preview mode: connect a wallet to send transactions.</span>
+</div>
+</header>
+<main id="main">
+<section class="card" aria-labelledby="swap-title">
+<h2 id="swap-title">Round-Robin Recipient Swap</h2>
+<p>Convert Sepolia ETH into USDC and send each confirmed delivery to the next recipient in the saved list.</p>
+<div class="status" id="swap-status" role="status" aria-live="polite">Connect a wallet to begin.</div>
+<div class="preview-notice" id="swap-preview">Preview mode: wallet required for sending.</div>
+</section>
+<section class="card" aria-labelledby="recipient-title">
+<h2 id="recipient-title">Recipients</h2>
+<div class="grid grid-2">
+<label for="recipient-label">Label</label>
+<input id="recipient-label" type="text" maxlength="24" placeholder="Ribbon buyer">
+<label for="recipient-address">Address</label>
+<input id="recipient-address" type="text" placeholder="0x..."></div>
+<div class="grid grid-3">
+<button id="recipient-add" type="button">Add Recipient</button>
+<button id="recipient-add-wallet" type="button" class="secondary">Add Connected Wallet</button>
+<button id="recipient-clear" type="button" class="secondary">Clear List</button>
+</div>
+<div id="recipient-list" class="empty">No recipients saved.</div>
+<svg class="ring" id="rotation-ring" viewBox="0 0 220 220" role="img" aria-label="Recipient rotation ring"></svg>
+</section>
+<section class="card" aria-labelledby="quote-title">
+<h2 id="quote-title">Swap Amount</h2>
+<div class="grid grid-2">
+<label for="swap-amount">ETH amount</label>
+<input id="swap-amount" type="text" inputmode="decimal" value="0.0001">
+<label for="swap-slippage">Slippage (bps)</label>
+<input id="swap-slippage" type="number" min="0" max="500" value="50">
+</div>
+<div class="grid grid-2">
+<button id="swap-quote" type="button">Quote Swap</button>
+<button id="swap-review-open" type="button" class="secondary">Open Review</button>
+</div>
+<div id="swap-quote-result" class="status" role="status" aria-live="polite">No quote yet.</div>
+</section>
+<section class="card" aria-labelledby="review-title">
+<h2 id="review-title">Review</h2>
+<div id="swap-review" class="empty">No transaction under review.</div>
+<details class="details" id="swap-calldata-details">
+<summary>Manually ABI-encoded calldata</summary>
+<code id="swap-calldata">0x</code>
+</details>
+<div class="grid grid-2">
+<button id="swap-send" type="button">Send Transaction</button>
+<button id="swap-cancel-review" type="button" class="secondary">Cancel Review</button>
+</div>
+</section>
+<section class="card" aria-labelledby="deliveries-title">
+<h2 id="deliveries-title">Cumulative Deliveries</h2>
+<div id="swap-deliveries" class="empty">No confirmed deliveries yet.</div>
+</section>
+<section class="card" aria-labelledby="history-title">
+<h2 id="history-title">Transaction History</h2>
+<div id="swap-history" class="history empty">No transactions yet.</div>
+</section>
+</main>
+<script src="app.js"></script>
+<script src="js/swap.js"></script>
+</body>
+</html>

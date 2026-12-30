@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Brimwell Shobu Millinery home page with a felt hat on a stand, game record, and links to the millinery pages.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Brimwell Shobu Millinery</title>
+<link rel="stylesheet" href="css/brimwell.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+<h1>Brimwell Shobu Millinery</h1>
+<nav id="site-nav" class="site-nav" data-nav aria-label="Primary navigation"></nav>
+<div class="wallet-bar">
+<button id="wallet-connect" type="button">Connect Wallet</button>
+<span id="wallet-status" role="status" aria-live="polite">Preview mode: connect a wallet to send transactions.</span>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<section class="card hat-stand" aria-labelledby="hat-title">
+<h2 id="hat-title">Felt Hat on a Stand</h2>
+<svg viewBox="0 0 320 220" role="img" aria-label="A blocked felt hat resting on a wooden stand">
+<ellipse cx="160" cy="190" rx="95" ry="18" fill="#831843"></ellipse>
+<rect x="150" y="95" width="20" height="95" fill="#4A1942"></rect>
+<ellipse cx="160" cy="95" rx="78" ry="24" fill="#FCE7F3" stroke="#4A1942" stroke-width="4"></ellipse>
+<ellipse cx="160" cy="78" rx="46" ry="34" fill="#FCE7F3" stroke="#4A1942" stroke-width="4"></ellipse>
+<path d="M118 74 Q160 34 202 74" fill="none" stroke="#831843" stroke-width="8" stroke-linecap="round"></path>
+<rect x="132" y="108" width="56" height="8" fill="#831843"></rect>
+</svg>
+<p>Hand-blocked felt hats trimmed with ribbon, made in the millinery workshop.</p>
+</section>
+<section class="card" aria-labelledby="record-title">
+<h2 id="record-title">Game Record</h2>
+<p>Shobu boards, round-robin swaps, and Sepolia bridge history are saved in this browser under the keys listed in README.md.</p>
+<div class="grid grid-2">
+<a class="button" href="board.html">Play Shobu</a>
+<a class="button secondary" href="swap.html">Open Swap</a>
+<a class="button secondary" href="bridge.html">Open Bridge</a>
+<a class="button ghost" href="notes.html">Read Notes</a>
+</div>
+</section>
+<section class="card" aria-labelledby="links-title">
+<h2 id="links-title">Pages</h2>
+<ul>
+<li><a href="board.html">Shobu board game</a></li>
+<li><a href="swap.html">Round-robin recipient swap</a></li>
+<li><a href="bridge.html">Sepolia to RISE bridge</a></li>
+<li><a href="notes.html">Shobu push diagram and contract table</a></li>
+</ul>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
