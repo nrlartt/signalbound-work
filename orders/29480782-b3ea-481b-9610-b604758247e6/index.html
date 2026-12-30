@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RadiocarbonLabBook dashboard for reading immutable Sepolia radiocarbon dating samples and plotting their current ages with uncertainty ranges.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>RadiocarbonLabBook</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>RadiocarbonLabBook</h1>
+    <p class="subtitle">Immutable radiocarbon dating results on Ethereum Sepolia</p>
+  </header>
+  <main>
+    <section class="wallet-panel" aria-labelledby="wallet-heading">
+      <h2 id="wallet-heading">Wallet</h2>
+      <button id="connect-wallet" type="button">Connect Wallet</button>
+      <p id="wallet-account" class="wallet-account" aria-live="polite">Not connected</p>
+    </section>
+
+    <section class="contract-panel" aria-labelledby="contract-heading">
+      <h2 id="contract-heading">Contract</h2>
+      <dl>
+        <dt>Address</dt>
+        <dd id="contract-address">0x505f03DCa230d38B442291A5987B030186989E45</dd>
+        <dt>Lab director</dt>
+        <dd id="lab-director">Loading...</dd>
+        <dt>Sample count</dt>
+        <dd id="sample-count">Loading...</dd>
+      </dl>
+    </section>
+
+    <section class="samples-panel" aria-labelledby="samples-heading">
+      <h2 id="samples-heading">Samples</h2>
+      <div class="toolbar">
+        <label for="material-filter">Material</label>
+        <select id="material-filter" name="material-filter">
+          <option value="all">All materials</option>
+        </select>
+        <button id="reload-samples" type="button">Reload</button>
+      </div>
+      <p id="status" role="status" aria-live="polite">Loading samples...</p>
+      <div id="empty-state" class="empty-state" hidden>No samples yet.</div>
+      <div id="error-state" class="error-state" hidden>
+        <p id="error-message">Unable to load samples.</p>
+        <button id="retry-load" type="button">Retry</button>
+      </div>
+      <ul id="sample-list" class="sample-list"></ul>
+    </section>
+
+    <section class="timeline-panel" aria-labelledby="timeline-heading">
+      <h2 id="timeline-heading">Age timeline</h2>
+      <svg id="timeline" viewBox="0 0 900 320" role="img" aria-label="Current radiocarbon ages with uncertainty ranges"></svg>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

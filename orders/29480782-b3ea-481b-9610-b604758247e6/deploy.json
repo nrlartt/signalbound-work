@@ -1,0 +1,21 @@
+{
+  "contract": "RadiocarbonLabBook",
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "constructorArguments": [],
+  "accounts": [
+    {
+      "role": "labDirector",
+      "address": "0x9628BF1D2995D2BEffC856412d671042Ea48704e",
+      "requirement": "Must be the deployment transaction sender because the constructor sets labDirector = msg.sender."
+    }
+  ],
+  "steps": [
+    "Deploy RadiocarbonLabBook to Ethereum Sepolia.",
+    "Record the deployed address and verified deployment receipt.",
+    "Verify labDirector() equals the deployer address.",
+    "Verify sampleCount() is 0.",
+    "Exercise registration, pretreatment, rejection, analyst authorisation and result submission according to the verified tests.",
+    "Bind the dashboard to the deployed address."
+  ]
+}
