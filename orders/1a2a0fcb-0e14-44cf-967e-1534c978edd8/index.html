@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dronewell Bagpipe Tuning Companion helps a bagpiper set drone pitch, play reference tones, and log practice sessions offline.">
+  <title>Dronewell Bagpipe Tuning Companion</title>
+  <link rel="stylesheet" href="css/dronewell.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Dronewell Bagpipe Tuning Companion</h1>
+    <p>Offline helper for drone tuning and practice logging.</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="tuning-heading">
+      <h2 id="tuning-heading">Drone tuning</h2>
+      <label for="pitch-input">Bass drone pitch (A)</label>
+      <input id="pitch-input" type="number" min="440" max="480" step="1" value="466" inputmode="numeric">
+      <p id="pitch-value" aria-live="polite">466 Hz</p>
+      <div class="tone-controls">
+        <button id="start-bass" type="button" data-action="start-bass">Start bass drone</button>
+        <button id="start-tenor" type="button" data-action="start-tenor">Start tenor drones</button>
+        <button id="stop-all" type="button" data-action="stop-all">Stop all tones</button>
+      </div>
+      <label for="volume-input">Volume</label>
+      <input id="volume-input" type="range" min="0" max="100" value="70" aria-label="Drone volume">
+      <div class="drone-toggles">
+        <label><input id="toggle-bass" type="checkbox" checked> Bass</label>
+        <label><input id="toggle-tenor-left" type="checkbox" checked> Tenor left</label>
+        <label><input id="toggle-tenor-right" type="checkbox" checked> Tenor right</label>
+      </div>
+      <svg id="bagpipe-svg" viewBox="0 0 240 120" role="img" aria-label="Bagpipe drone diagram">
+        <rect x="10" y="45" width="90" height="30" rx="8" fill="#14532D"></rect>
+        <rect x="110" y="20" width="18" height="80" rx="4" fill="#172554" id="bass-drone"></rect>
+        <rect x="145" y="10" width="14" height="95" rx="4" fill="#172554" id="tenor-left"></rect>
+        <rect x="175" y="10" width="14" height="95" rx="4" fill="#172554" id="tenor-right"></rect>
+      </svg>
+    </section>
+
+    <section class="panel" aria-labelledby="log-heading">
+      <h2 id="log-heading">Practice log</h2>
+      <form id="session-form">
+        <label for="tune-input">Tune name</label>
+        <input id="tune-input" name="tune" type="text" minlength="2" maxlength="50" required>
+        <label for="minutes-input">Minutes played</label>
+        <input id="minutes-input" name="minutes" type="number" min="1" max="180" required>
+        <label for="comfort-input">Comfort rating</label>
+        <select id="comfort-input" name="comfort" required>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3" selected>3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+        </select>
+        <button id="save-session" type="submit" data-action="save-session">Save session</button>
+      </form>
+      <div class="log-tools">
+        <label for="week-filter">Filter by tune</label>
+        <input id="week-filter" type="text" placeholder="All tunes">
+        <p id="week-total">Total this week: 0 minutes</p>
+      </div>
+      <ul id="session-list" aria-label="Practice sessions"></ul>
+      <p id="empty-state" class="empty-state">No practice sessions saved yet.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="status-heading">
+      <h2 id="status-heading">Status</h2>
+      <p id="status-message" role="status" aria-live="polite">Ready.</p>
+      <button id="retry-load" type="button" data-action="retry-load">Retry loading sessions</button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
