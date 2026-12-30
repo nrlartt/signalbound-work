@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Connect a Sepolia wallet, sign the Steamhollow pledge, and wrap ETH into WETH for guild membership.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Membership — Steamhollow Hot Spring Visitor Guild</title>
+  <link rel="stylesheet" href="css/steamhollow.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Steamhollow Hot Spring Visitor Guild</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="pools.html">Pools</a>
+      <a href="checks.html">Checks</a>
+      <a href="membership.html" aria-current="page">Membership</a>
+      <a href="guide.html">Guide</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="card" aria-labelledby="membership-title">
+      <h1 id="membership-title">Membership</h1>
+      <p>Connect a Sepolia wallet to sign the guild pledge and wrap ETH into WETH. Wallet actions are disabled when no wallet is available.</p>
+      <div id="wallet-status" class="status" role="status" aria-live="polite">Checking for wallets…</div>
+      <div class="controls">
+        <button id="connect-wallet" type="button">Connect wallet</button>
+        <button id="disconnect-wallet" type="button" class="secondary" disabled>Disconnect</button>
+        <button id="switch-sepolia" type="button" class="secondary" disabled>Switch to Sepolia</button>
+      </div>
+      <dl class="grid">
+        <div class="card stat"><dt>Account</dt><dd id="wallet-account">Not connected</dd></div>
+        <div class="card stat"><dt>Network</dt><dd id="wallet-network">Unknown</dd></div>
+        <div class="card stat"><dt>Sepolia ETH</dt><dd id="sepolia-balance">0</dd></div>
+        <div class="card stat"><dt>WETH</dt><dd id="weth-balance">0</dd></div>
+      </dl>
+      <div id="wallet-list" class="pool-list" aria-live="polite"></div>
+    </section>
+
+    <section class="card" aria-labelledby="pledge-title">
+      <h2 id="pledge-title">Guild pledge</h2>
+      <p>Sign a hex UTF-8 message with your connected address and date.</p>
+      <div class="controls">
+        <button id="sign-pledge" type="button" disabled>Sign pledge</button>
+        <button id="copy-signature" type="button" class="secondary" disabled>Copy signature</button>
+      </div>
+      <label for="pledge-signature">Signature
+        <textarea id="pledge-signature" rows="4" readonly></textarea>
+      </label>
+      <div id="pledge-status" class="status" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card" aria-labelledby="wrap-title">
+      <h2 id="wrap-title">Wrap Sepolia ETH to WETH</h2>
+      <p>Accepts 0.0001 ETH up to your balance minus 0.001 ETH. Review before sending.</p>
+      <form id="wrap-form" novalidate>
+        <div class="controls">
+          <label for="wrap-amount">Amount in ETH
+            <input id="wrap-amount" name="amount" type="number" min="0.0001" step="0.0001" required>
+          </label>
+          <button id="review-wrap" type="submit">Review wrap</button>
+        </div>
+      </form>
+      <div id="wrap-review" class="status" role="status" aria-live="polite" hidden></div>
+      <div class="controls">
+        <button id="confirm-wrap" type="button" disabled>Confirm and send</button>
+      </div>
+      <div id="wrap-status" class="status" role="status" aria-live="polite"></div>
+      <label for="wrap-tx">Transaction hash
+        <input id="wrap-tx" type="text" readonly>
+      </label>
+      <div id="receipt-status" class="status" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card" aria-labelledby="readonly-title">
+      <h2 id="readonly-title">Read-only previews</h2>
+      <p id="readonly-preview">Wallet data is unavailable until a wallet is connected.</p>
+      <div id="readonly-status" class="status" role="status" aria-live="polite">Read-only mode</div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Steamhollow Hot Spring Visitor Guild · Sepolia testnet tools are labelled where used.</p>
+  </footer>
+  <script src="js/springs.js"></script>
+  <script src="app.js"></script>
+  <script src="js/membership.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Record Steamhollow pool temperature and pH checks, flag unsafe readings, and review them as a chart.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Checks — Steamhollow Hot Spring Visitor Guild</title>
+  <link rel="stylesheet" href="css/steamhollow.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Steamhollow Hot Spring Visitor Guild</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="pools.html">Pools</a>
+      <a href="checks.html" aria-current="page">Checks</a>
+      <a href="membership.html">Membership</a>
+      <a href="guide.html">Guide</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="card" aria-labelledby="checks-title">
+      <h1 id="checks-title">Temperature and pH checks</h1>
+      <p>Record a reading, validate it, and review each pool's history.</p>
+      <form id="check-form" novalidate>
+        <div class="controls">
+          <label for="check-pool">Pool
+            <select id="check-pool" name="pool" required></select>
+          </label>
+          <label for="check-date">Date
+            <input id="check-date" name="date" type="date" required>
+          </label>
+          <label for="check-time">Time
+            <input id="check-time" name="time" type="time" required>
+          </label>
+          <label for="check-temp">Water temperature °C
+            <input id="check-temp" name="temperature" type="number" min="0" max="60" step="0.1" required>
+          </label>
+          <label for="check-ph">pH
+            <input id="check-ph" name="ph" type="number" min="0" max="14" step="0.1" required>
+          </label>
+          <button id="add-check" type="submit">Record check</button>
+        </div>
+      </form>
+      <div id="check-status" class="status" role="status" aria-live="polite">Loading checks…</div>
+    </section>
+
+    <section class="card" aria-labelledby="chart-title">
+      <h2 id="chart-title">Reading chart</h2>
+      <label for="chart-pool">Pool
+        <select id="chart-pool" name="chartPool"></select>
+      </label>
+      <svg id="readings-chart" class="chart" viewBox="0 0 720 260" role="img" aria-label="Line chart of water temperature readings"></svg>
+      <div id="chart-status" class="status" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card" aria-labelledby="readings-title">
+      <h2 id="readings-title">Recorded readings</h2>
+      <div id="reading-list" class="reading-list" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Steamhollow Hot Spring Visitor Guild · Readings are saved in this browser.</p>
+  </footer>
+  <script src="js/springs.js"></script>
+  <script src="app.js"></script>
+  <script src="js/checks.js"></script>
+</body>
+</html>

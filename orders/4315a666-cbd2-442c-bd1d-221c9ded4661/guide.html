@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search Steamhollow bathing etiquette guidance and save a packing checklist locally.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Guide — Steamhollow Hot Spring Visitor Guild</title>
+  <link rel="stylesheet" href="css/steamhollow.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Steamhollow Hot Spring Visitor Guild</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="pools.html">Pools</a>
+      <a href="checks.html">Checks</a>
+      <a href="membership.html">Membership</a>
+      <a href="guide.html" aria-current="page">Guide</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="card" aria-labelledby="guide-title">
+      <h1 id="guide-title">Bathing etiquette guide</h1>
+      <p>Search the guide, then check off what you need to bring. Your checklist is saved in this browser.</p>
+      <label for="guide-search">Search guide
+        <input id="guide-search" type="search" placeholder="Search etiquette topics">
+      </label>
+      <div id="guide-topics" class="pool-list" aria-live="polite">
+        <article class="pool-item" data-guide-topic>
+          <h3>Rinse before entering</h3>
+          <p>Shower or rinse thoroughly before using any pool so the water stays clean for everyone.</p>
+        </article>
+        <article class="pool-item" data-guide-topic>
+          <h3>Keep voices low</h3>
+          <p>Speak softly and avoid loud music; the springs are shared quiet spaces.</p>
+        </article>
+        <article class="pool-item" data-guide-topic>
+          <h3>Respect capacity</h3>
+          <p>Do not exceed the posted pool capacity, and make room for other visitors.</p>
+        </article>
+        <article class="pool-item" data-guide-topic>
+          <h3>Watch temperature limits</h3>
+          <p>Leave the water if you feel dizzy, and follow each pool's preferred temperature range.</p>
+        </article>
+        <article class="pool-item" data-guide-topic>
+          <h3>No glass or food</h3>
+          <p>Keep glass containers and food away from the bathing areas.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="packing-title">
+      <h2 id="packing-title">Packing checklist</h2>
+      <ul id="packing-checklist" class="checklist" aria-live="polite"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="export-title">
+      <h2 id="export-title">Pool records</h2>
+      <p>Export the current pool records as JSON.</p>
+      <button id="export-pools" type="button">Export pools JSON</button>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Steamhollow Hot Spring Visitor Guild · Guide and checklist are saved in this browser.</p>
+  </footer>
+  <script src="js/springs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Steamhollow Hot Spring Visitor Guild helps visitors browse bathing pools, record temperature checks, and manage membership.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Steamhollow Hot Spring Visitor Guild</title>
+  <link rel="stylesheet" href="css/steamhollow.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-current="page">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Steamhollow Hot Spring Visitor Guild</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="pools.html">Pools</a>
+      <a href="checks.html">Checks</a>
+      <a href="membership.html">Membership</a>
+      <a href="guide.html">Guide</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="home-title">
+      <div>
+        <h1 id="home-title">Steamhollow Hot Spring Visitor Guild</h1>
+        <p>Look after a small community hot spring: browse bathing pools, record temperature checks, and manage membership.</p>
+        <div class="card stat" aria-live="polite">
+          <span>Open pools</span>
+          <strong id="open-pool-count">0</strong>
+        </div>
+      </div>
+      <svg class="illustration" viewBox="0 0 420 260" role="img" aria-label="Steaming stone pools in a mineral landscape">
+        <rect width="420" height="260" fill="#e7f2f0"></rect>
+        <ellipse cx="120" cy="170" rx="95" ry="42" fill="#0F766E"></ellipse>
+        <ellipse cx="290" cy="150" rx="85" ry="38" fill="#292524"></ellipse>
+        <ellipse cx="210" cy="205" rx="115" ry="34" fill="#9A3412"></ellipse>
+        <path d="M95 120 C105 90 125 95 135 65" stroke="#F5F5F4" stroke-width="8" fill="none" stroke-linecap="round"></path>
+        <path d="M275 105 C285 75 305 80 315 50" stroke="#F5F5F4" stroke-width="8" fill="none" stroke-linecap="round"></path>
+        <path d="M195 165 C205 135 225 140 235 110" stroke="#FEF08A" stroke-width="6" fill="none" stroke-linecap="round"></path>
+      </svg>
+    </section>
+    <section class="card" aria-labelledby="latest-readings-title">
+      <h2 id="latest-readings-title">Latest readings</h2>
+      <div id="latest-readings" class="reading-list" role="status" aria-live="polite">Loading latest readings…</div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Steamhollow Hot Spring Visitor Guild · Sepolia testnet tools are labelled where used.</p>
+  </footer>
+  <script src="js/springs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

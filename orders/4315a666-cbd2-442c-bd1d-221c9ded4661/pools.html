@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse, filter, add, and open or close Steamhollow bathing pools, with changes saved locally.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Pools — Steamhollow Hot Spring Visitor Guild</title>
+  <link rel="stylesheet" href="css/steamhollow.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Steamhollow Hot Spring Visitor Guild</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="pools.html" aria-current="page">Pools</a>
+      <a href="checks.html">Checks</a>
+      <a href="membership.html">Membership</a>
+      <a href="guide.html">Guide</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="card" aria-labelledby="pools-title">
+      <h1 id="pools-title">Bathing pools</h1>
+      <p>Filter by setting, add a new pool, and switch any pool between open and closed.</p>
+      <div class="controls">
+        <label for="pool-filter">Setting
+          <select id="pool-filter" name="setting">
+            <option value="all">All settings</option>
+            <option value="forest">Forest</option>
+            <option value="rock">Rock</option>
+            <option value="indoor">Indoor</option>
+          </select>
+        </label>
+      </div>
+      <div id="pool-status" class="status" role="status" aria-live="polite">Loading pools…</div>
+      <div id="pool-list" class="pool-list" aria-live="polite"></div>
+    </section>
+
+    <section class="card" aria-labelledby="add-pool-title">
+      <h2 id="add-pool-title">Add a pool</h2>
+      <form id="add-pool-form" novalidate>
+        <div class="controls">
+          <label for="pool-name">Name
+            <input id="pool-name" name="name" type="text" required>
+          </label>
+          <label for="pool-min">Minimum °C
+            <input id="pool-min" name="minTemp" type="number" min="0" max="60" step="1" required>
+          </label>
+          <label for="pool-max">Maximum °C
+            <input id="pool-max" name="maxTemp" type="number" min="0" max="60" step="1" required>
+          </label>
+          <label for="pool-capacity">Capacity
+            <input id="pool-capacity" name="capacity" type="number" min="1" step="1" required>
+          </label>
+          <label for="pool-setting">Setting
+            <select id="pool-setting" name="setting" required>
+              <option value="forest">Forest</option>
+              <option value="rock">Rock</option>
+              <option value="indoor">Indoor</option>
+            </select>
+          </label>
+          <button id="add-pool-button" type="submit">Add pool</button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Steamhollow Hot Spring Visitor Guild · Pool changes are saved in this browser.</p>
+  </footer>
+  <script src="js/springs.js"></script>
+  <script src="app.js"></script>
+  <script src="js/pools.js"></script>
+</body>
+</html>
