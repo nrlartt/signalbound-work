@@ -1,0 +1,44 @@
+{
+  "fetchedAt": "2026-12-30T12:19:48.931Z",
+  "requested": 3,
+  "ok": 3,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Vostok_Station",
+      "finalUrl": "https://en.wikipedia.org/wiki/Vostok_Station",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 507730,
+      "sha256": "9eaa3fdc3b5ee9a5c219de17b392aaf0536a6f2a3a2812f9acc4e450641ed2c6",
+      "title": "Vostok Station - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/European_Project_for_Ice_Coring_in_Antarctica",
+      "finalUrl": "https://en.wikipedia.org/wiki/European_Project_for_Ice_Coring_in_Antarctica",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 120750,
+      "sha256": "7e32414b327abb45597a47ca1725f2cbfbf593e130e85558a5135f66f2f50a33",
+      "title": "European Project for Ice Coring in Antarctica - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Greenland_Ice_Core_Project",
+      "finalUrl": "https://en.wikipedia.org/wiki/Greenland_Ice_Core_Project",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 204523,
+      "sha256": "278e7e9320afee992b30ff3826028aafe88e11e6024ef199851e5d1b8f97ce08",
+      "title": "Greenland ice core project - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
