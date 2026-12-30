@@ -1,0 +1,26 @@
+# Findings
+
+MODE: source-reading only
+
+OBSERVATION: halfDegree uses Math.round(c) / 2. (source: supplied source text)
+OBSERVATION: The comment for halfDegree promises rounding to the nearest half degree. (source: supplied source text)
+INFERENCE: halfDegree rounds to an integer and then halves, so 1.4 becomes 0.5 instead of 1.5. (source: halfDegree uses Math.round(c) / 2; comment promises nearest half degree)
+OBSERVATION: toCm returns metres * 10. (source: supplied source text)
+OBSERVATION: The comment for toCm promises conversion from metres to centimetres. (source: supplied source text)
+INFERENCE: toCm multiplies by 10 instead of 100, so 1 metre becomes 10 instead of 100. (source: toCm returns metres * 10; comment promises metres to centimetres)
+OBSERVATION: average starts its summation loop at index 1. (source: supplied source text)
+OBSERVATION: The comment for average promises the average of all numeric readings. (source: supplied source text)
+INFERENCE: average omits the first reading, so [1, 2, 3] yields 5/3 instead of 2. (source: average starts loop at index 1; comment promises average of all readings)
+OBSERVATION: poolsInRange filters with d >= minCm || d <= maxCm. (source: supplied source text)
+OBSERVATION: The comment for poolsInRange promises depths within the inclusive range [minCm, maxCm]. (source: supplied source text)
+INFERENCE: poolsInRange uses OR instead of AND, so a depth outside one bound can still be counted. (source: poolsInRange uses OR; comment promises inclusive range)
+OBSERVATION: byLength calls routes.sort before mapping names. (source: supplied source text)
+OBSERVATION: The comment for byLength promises not to change the input. (source: supplied source text)
+INFERENCE: byLength mutates the caller's array because Array.prototype.sort sorts in place. (source: byLength calls routes.sort; comment promises unchanged input)
+OBSERVATION: minutesUntilLastEntry returns toMin(open) - toMin(lastEntry). (source: supplied source text)
+OBSERVATION: The comment for minutesUntilLastEntry promises minutes from opening until the last entry slot. (source: supplied source text)
+INFERENCE: minutesUntilLastEntry subtracts in the wrong order, so 09:00 to 10:00 yields -60 instead of 60. (source: minutesUntilLastEntry returns open minus lastEntry; comment promises opening until last entry)
+OBSERVATION: isTerraceCode tests /[A-Z]\d{2}/ against code. (source: supplied source text)
+OBSERVATION: The comment for isTerraceCode promises one capital letter followed by exactly two digits. (source: supplied source text)
+INFERENCE: isTerraceCode is unanchored, so strings with extra characters such as A123 can match. (source: isTerraceCode uses unanchored regex; comment promises exactly two digits)
+UNKNOWN: The source does not specify behaviour for non-array, null, or malformed inputs. (source: supplied source text; no validation or error handling is shown)
