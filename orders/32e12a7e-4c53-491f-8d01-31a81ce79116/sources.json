@@ -1,0 +1,44 @@
+{
+  "fetchedAt": "2026-12-30T11:18:46.179Z",
+  "requested": 3,
+  "ok": 3,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/G%C3%B6reme",
+      "finalUrl": "https://en.wikipedia.org/wiki/G%C3%B6reme",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 194001,
+      "sha256": "e21dea96c7655f512b20b1c4299a9dca749b5f5740780463bfc99885e48acf54",
+      "title": "Göreme - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Derinkuyu_underground_city",
+      "finalUrl": "https://en.wikipedia.org/wiki/Derinkuyu_underground_city",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 237268,
+      "sha256": "c302c539e274accb74f70255965ee7221552eae686ba588d0b09a3d7e742582f",
+      "title": "Derinkuyu underground city - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/U%C3%A7hisar",
+      "finalUrl": "https://en.wikipedia.org/wiki/U%C3%A7hisar",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 136432,
+      "sha256": "b5d4679cc8125361403c7b917ab1b2ca3db95694c3bb7c6827ef8407c36f90d3",
+      "title": "Uçhisar - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
