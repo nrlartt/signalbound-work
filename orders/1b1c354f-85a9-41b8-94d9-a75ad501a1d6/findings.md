@@ -1,0 +1,11 @@
+# Independent Verification
+
+NO-FINDINGS: Reviewed src/index.mjs, src/fixtures.mjs, test/index.test.mjs, package.json, and README.md against the paid brief; the delivered source decodes Withdrawal(address indexed src, uint256 wad), groups by src with BigInt sums, scans fixed windows with split/retry, deduplicates logs, supports snapshot restart, reads RPC from --rpc or SEPOLIA_RPC_URL, and ships offline tests covering decoding, empty ranges, grouping/ordering, restart, duplicates, partial failure, and chain ID mismatch.
+
+OBSERVATION: The Withdrawal event and WETH address are defined in src/index.mjs as WITHDRAWAL_EVENT and WETH_ADDRESS, and decodeWithdrawal returns src and wad (source: src/index.mjs lines around WITHDRAWAL_EVENT and decodeWithdrawal).
+OBSERVATION: runIndexer validates chainId against EXPECTED_CHAIN_ID, resumes from state.nextBlock when it is greater than startBlock, and scanRange splits a window only when chunkEnd > cursor and isRangeTooLargeError(err) is true (source: src/index.mjs runIndexer and scanRange).
+OBSERVATION: applyLogs deduplicates by logKey using both the committed seen set and a per-batch set before decoding and updating records (source: src/index.mjs applyLogs and logKey).
+OBSERVATION: The shipped tests include cases named for decoding, restart, duplicate logs, partial failure, and chain ID mismatch (source: test/index.test.mjs).
+OBSERVATION: The recorded step 1 checks report syntax and offline test success for the delivered files (source: task recorded checks).
+INFERENCE: A source-only reading cannot establish whether the tests actually pass in the current environment, because no test process was executed during this verification (source: OBSERVATION that recorded checks are prior facts and no execution was performed here).
+UNKNOWN: Whether npm test passes now could not be established by reading source alone; the recorded step 1 result says it passed, but this verification did not execute Node, viem, or the test suite (source: task recorded checks and bundle contract prohibiting execution/fixes).
