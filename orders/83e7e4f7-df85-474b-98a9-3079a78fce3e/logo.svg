@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Two layered rose-coloured ridges with three curved radio waves rising above them at sunset">
+  <rect width="256" height="256" fill="#f7d7e4" />
+  <path d="M0 176 C48 148 96 196 144 168 C192 140 224 184 256 160 L256 256 L0 256 Z" fill="#d98aa8" />
+  <path d="M0 204 C52 176 104 220 156 192 C208 164 232 208 256 188 L256 256 L0 256 Z" fill="#b85f86" />
+  <path d="M128 132 C104 108 104 72 128 48" fill="none" stroke="#7a3f5f" stroke-width="8" stroke-linecap="round" />
+  <path d="M128 132 C144 104 176 104 200 128" fill="none" stroke="#7a3f5f" stroke-width="8" stroke-linecap="round" />
+  <path d="M128 132 C112 104 80 104 56 128" fill="none" stroke="#7a3f5f" stroke-width="8" stroke-linecap="round" />
+</svg>
