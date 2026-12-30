@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="View particle track observations recorded from student cloud chamber sessions on Sepolia.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>CloudChamberLog</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>CloudChamberLog</h1>
+      <p>Particle track observations from student cloud chamber sessions.</p>
+    </header>
+
+    <section aria-labelledby="wallet-heading">
+      <h2 id="wallet-heading">Wallet</h2>
+      <button id="wallet-button" type="button">Connect Wallet</button>
+      <p id="wallet-account">Not connected</p>
+    </section>
+
+    <section aria-labelledby="status-heading">
+      <h2 id="status-heading">Status</h2>
+      <p id="status" role="status" aria-live="polite">Loading observations...</p>
+      <button id="retry-button" type="button">Retry</button>
+    </section>
+
+    <section aria-labelledby="filters-heading">
+      <h2 id="filters-heading">Filters</h2>
+      <label for="session-filter">Session</label>
+      <select id="session-filter" name="session-filter">
+        <option value="all">All sessions</option>
+      </select>
+
+      <label for="particle-filter">Particle type</label>
+      <select id="particle-filter" name="particle-filter">
+        <option value="all">All particles</option>
+        <option value="1">Alpha</option>
+        <option value="2">Beta</option>
+        <option value="3">Muon</option>
+        <option value="4">Cosmic shower</option>
+      </select>
+    </section>
+
+    <section aria-labelledby="observations-heading">
+      <h2 id="observations-heading">Observations</h2>
+      <div id="observations" aria-live="polite"></div>
+      <canvas id="track-canvas" width="640" height="320" aria-label="Particle track drawing"></canvas>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
