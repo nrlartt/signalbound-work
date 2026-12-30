@@ -1,0 +1,136 @@
+:root {
+  --violet: #581C87;
+  --teal: #115E59;
+  --amber: #92400E;
+  --pale-blue: #E0F2FE;
+  --ivory: #FFFDF7;
+  --ink: #1F2937;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  background: var(--ivory);
+  line-height: 1.6;
+}
+
+header,
+main,
+footer {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+header {
+  border-bottom: 3px solid var(--violet);
+}
+
+h1 {
+  color: var(--violet);
+  font-size: 2rem;
+  line-height: 1.2;
+  margin: 0 0 0.5rem;
+}
+
+h2 {
+  color: var(--teal);
+  margin-top: 0;
+}
+
+.minerals {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.mineral {
+  background: var(--pale-blue);
+  border: 2px solid var(--teal);
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
+
+.mineral svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.mineral p {
+  margin: 0;
+  color: var(--ink);
+}
+
+.cabinet-details table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--ivory);
+}
+
+.cabinet-details th,
+.cabinet-details td {
+  border: 1px solid var(--ink);
+  padding: 0.75rem;
+  text-align: left;
+}
+
+.cabinet-details thead th {
+  background: var(--violet);
+  color: var(--ivory);
+}
+
+.cabinet-details tbody th {
+  background: var(--pale-blue);
+  color: var(--ink);
+}
+
+footer {
+  border-top: 3px solid var(--amber);
+  color: var(--ink);
+}
+
+footer p {
+  margin: 0;
+  font-weight: 700;
+}
+
+@media (min-width: 700px) {
+  .minerals {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  header,
+  main,
+  footer {
+    max-width: none;
+    padding: 0;
+  }
+
+  .mineral {
+    break-inside: avoid;
+    border-color: #000000;
+    background: #ffffff;
+  }
+
+  .cabinet-details thead th {
+    background: #ffffff;
+    color: #000000;
+  }
+}
+
+:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
