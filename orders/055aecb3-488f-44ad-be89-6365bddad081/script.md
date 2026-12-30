@@ -1,0 +1,11 @@
+# The Castle Made of Cotton
+Runtime: 120 seconds
+
+## Barefoot on White Terraces
+You walk barefoot up bright white terraces. The stone feels warm and smooth beneath your feet. Thin sheets of water move over the surface, catching the light. Each step is slow, careful, and quiet. The air is gentle. The world seems to soften around you. You do not need to hurry here. Let the water set the pace. The white surface glows softly in the sun. Your breath slows to match the flowing water. Small pools shimmer at every level. The mineral feels cool in the shade and warm in the light. You notice tiny ripples crossing each pool. The terraces stretch out like a frozen waterfall. Everything here invites you to linger. You feel the ground breathing beneath you.
+
+## How the Terraces Grow
+Warm spring water rises from deep below. As it flows and cools, it leaves calcite behind. Layer by layer, the mineral builds these pale terraces. The water keeps moving, and the stone keeps growing. Nothing here is rushed. The terraces hold the memory of every drop. They are patient, and they are bright. Every pool is a small, shining mirror. Over time, the deposits thicken and harden. New layers form on top of old ones. The water carries minerals from far underground. Each drop adds a little more to the shape. The process is slow and steady. It has been happening for a very long time. The result is a landscape that looks like cotton. You can see the history written in the stone.
+
+## The Ruined Spa Town Above
+At the top, you pause and look toward the ridge. There, a ruined spa town stands in the distance. Its stones remember baths, voices, and long afternoons. The terraces below still shine like cotton. The story is not finished. It is still being written by water, one quiet layer at a time. You stand between the living water and the old stones. The wind moves gently across the ridge. The ruins hold their silence with dignity. People once came here to rest and heal. Now the water continues its patient work. You feel small beside the ancient terraces. The view stretches out in every direction. You carry this quiet moment with you.
