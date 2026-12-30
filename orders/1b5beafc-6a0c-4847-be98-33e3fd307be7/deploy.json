@@ -1,0 +1,22 @@
+{
+  "contract": "SunshineRecordLedger",
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "constructorArguments": [],
+  "accounts": [
+    {
+      "name": "networkCoordinator",
+      "address": "0x9628BF1D2995D2BEffC856412d671042Ea48704e",
+      "role": "deployer and initial networkCoordinator"
+    }
+  ],
+  "steps": [
+    "Deploy SunshineRecordLedger to Ethereum Sepolia with no constructor arguments.",
+    "Send the deployment transaction from 0x9628BF1D2995D2BEffC856412d671042Ea48704e.",
+    "Verify the deployed bytecode and ABI against the compiled artifact.",
+    "Verify networkCoordinator() returns 0x9628BF1D2995D2BEffC856412d671042Ea48704e.",
+    "Add observers using addObserver.",
+    "Submit and review daily readings.",
+    "Bind the static reader page to the deployed contract address."
+  ]
+}

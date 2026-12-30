@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Read SunshineRecordLedger daily sunshine records from Ethereum Sepolia and plot them as an SVG bar chart.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>SunshineRecordLedger Reader</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>SunshineRecordLedger Reader</h1>
+    <p id="station-note">Merhaba 🌍 — İstanbul güneş kaydı istasyonu</p>
+    <p id="network-label">Network: Ethereum Sepolia (chain 11155111)</p>
+    <p id="contract-address">Contract: 0x42C7AA601eC0Cc1c5D8FB71536b95e3Da76de9b0</p>
+    <button id="connect-wallet" type="button">Connect Wallet</button>
+    <p id="account">Not connected</p>
+    <label for="station-select">Station</label>
+    <select id="station-select" aria-label="Station selector"></select>
+    <section id="loading-state" aria-hidden="false">Loading station readings…</section>
+    <section id="empty-state" hidden>No readings for the selected station.</section>
+    <section id="error-state" hidden>
+      <p>Failed to load station readings. Check the connection and try again.</p>
+      <button id="retry-readings" type="button">Retry</button>
+    </section>
+    <div id="sunshine-chart" role="img" aria-label="Daily sunshine hours bar chart"></div>
+    <ul id="readings-list"></ul>
+    <p id="read-status" role="status" aria-live="polite">Loading…</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
