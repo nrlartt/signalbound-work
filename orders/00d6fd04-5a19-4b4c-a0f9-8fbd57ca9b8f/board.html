@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Play Dobutsu Shogi on the Damside Beaver Workshop board page with local two-player and computer modes.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Dobutsu Shogi Board - Damside Beaver Workshop</title>
+<link rel="stylesheet" href="css/damside.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="index.html"><span class="brand-mark">D</span>Damside Beaver Workshop</a>
+    <button class="nav-toggle" type="button" data-action="toggle-nav" aria-label="Toggle navigation">Menu</button>
+    <nav aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="board.html" aria-current="page">Board</a>
+      <a href="swap.html">Swap</a>
+      <a href="bridge.html">Bridge</a>
+      <a href="notes.html">Notes</a>
+    </nav>
+    <div class="wallet-bar">
+      <button type="button" data-action="connect-wallet">Connect wallet</button>
+      <button type="button" class="secondary" data-action="disconnect-wallet">Disconnect</button>
+      <button type="button" class="secondary" data-action="switch-sepolia">Sepolia</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <div>
+      <h1>Dobutsu Shogi</h1>
+      <p>Play on a three-by-four board. Bottom moves first; capture the opposing Lion or move your Lion to the opponent's back row to win.</p>
+    </div>
+    <div class="wallet-panel" aria-label="Wallet status">
+      <div><strong>Account</strong><span id="wallet-account">Not connected</span></div>
+      <div><strong>Chain</strong><span id="wallet-chain">No chain</span></div>
+      <div><strong>ETH</strong><span id="wallet-eth-balance">-</span></div>
+      <div><strong>USDC</strong><span id="wallet-usdc-balance">-</span></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="button-row">
+      <button type="button" id="restart-game">Restart</button>
+      <button type="button" id="undo-move" class="secondary">Undo</button>
+      <button type="button" id="computer-move" class="secondary">Computer move</button>
+    </div>
+    <p id="status-region" class="status-region" role="status" aria-live="polite">Loading board...</p>
+    <div class="board-wrap">
+      <div id="dobutsu-board" aria-label="Dobutsu board"></div>
+      <div>
+        <h2>Captured pieces</h2>
+        <div id="captured-pieces" class="hand" aria-live="polite">No captured pieces.</div>
+        <h2>Move history</h2>
+        <ol id="move-history" class="history-list" aria-live="polite"></ol>
+        <h2>Saved results</h2>
+        <ul id="saved-results" class="results-list" aria-live="polite"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="toast-region" class="toast-region" aria-live="polite"></div>
+<div id="tx-review" class="tx-review" hidden>
+  <div class="panel">
+    <h2>Review transaction</h2>
+    <div data-tx-body></div>
+    <div class="button-row">
+      <button type="button" data-action="confirm-tx">Confirm</button>
+      <button type="button" class="secondary" data-action="cancel-tx">Cancel</button>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+<script src="js/dobutsu.js"></script>
+</body>
+</html>

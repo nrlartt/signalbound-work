@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Damside Beaver Workshop is a beaver-themed site with Dobutsu Shogi, a Sepolia swap tool, and a Lightlink bridge.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Damside Beaver Workshop</title>
+<link rel="stylesheet" href="css/damside.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">D</span>Damside Beaver Workshop</a>
+    <button class="nav-toggle" type="button" data-action="toggle-nav" aria-label="Toggle navigation">Menu</button>
+    <nav class="open" aria-label="Primary navigation">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="board.html">Board</a>
+      <a href="swap.html">Swap</a>
+      <a href="bridge.html">Bridge</a>
+      <a href="notes.html">Notes</a>
+    </nav>
+    <div class="wallet-bar">
+      <button type="button" data-action="connect-wallet">Connect wallet</button>
+      <button type="button" class="secondary" data-action="disconnect-wallet">Disconnect</button>
+      <button type="button" class="secondary" data-action="switch-sepolia">Sepolia</button>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">River work, careful moves</p>
+      <h1>Build like a beaver. Play like a lion.</h1>
+      <p>Welcome to the Damside Beaver Workshop, a riverside place where beaver craft meets Dobutsu Shogi. Explore how beavers shape dams and lodges, play a quick 3&times;4 animal board game, and use honest Sepolia testnet tools for quoting, swapping, and bridging ETH.</p>
+      <p id="status-region" class="status-region" role="status" aria-live="polite">Ready. Connect a Sepolia wallet for testnet tools, or head to the board to play offline.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg class="beaver-dam" viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of a beaver dam and lodge by a river">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#D9EAD3"/>
+            <stop offset="100%" stop-color="#F5E6CC"/>
+          </linearGradient>
+          <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1F6F8B"/>
+            <stop offset="100%" stop-color="#0B3040"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="720" height="420" rx="18" fill="url(#sky)"/>
+        <ellipse cx="560" cy="90" rx="52" ry="28" fill="#F5E6CC" opacity="0.9"/>
+        <ellipse cx="600" cy="100" rx="40" ry="22" fill="#FFFDF7" opacity="0.8"/>
+        <path d="M0 250 C80 230 140 270 220 250 C300 230 360 270 440 248 C520 226 600 260 720 242 L720 420 L0 420 Z" fill="url(#water)"/>
+        <path d="M0 290 C90 275 160 305 250 288 C340 271 420 305 510 286 C590 270 650 295 720 282" fill="none" stroke="#D9EAD3" stroke-width="3" opacity="0.6"/>
+        <path d="M0 330 C100 318 170 340 260 326 C350 312 430 342 520 324 C600 310 660 332 720 320" fill="none" stroke="#D9EAD3" stroke-width="2" opacity="0.45"/>
+        <g fill="#854D0E" stroke="#5C3310" stroke-width="2">
+          <rect x="120" y="210" width="18" height="150" rx="4" transform="rotate(-8 129 285)"/>
+          <rect x="170" y="200" width="18" height="165" rx="4" transform="rotate(6 179 282)"/>
+          <rect x="230" y="215" width="18" height="145" rx="4" transform="rotate(-4 239 287)"/>
+          <rect x="290" y="205" width="18" height="160" rx="4" transform="rotate(7 299 285)"/>
+          <rect x="350" y="218" width="18" height="142" rx="4" transform="rotate(-5 359 289)"/>
+          <rect x="400" y="208" width="18" height="155" rx="4" transform="rotate(5 409 285)"/>
+          <rect x="450" y="220" width="18" height="140" rx="4" transform="rotate(-6 459 290)"/>
+        </g>
+        <g fill="#A16207" stroke="#5C3310" stroke-width="1.5">
+          <rect x="90" y="255" width="420" height="16" rx="5" transform="rotate(-2 300 263)"/>
+          <rect x="100" y="285" width="400" height="16" rx="5" transform="rotate(1 300 293)"/>
+          <rect x="110" y="315" width="380" height="14" rx="5" transform="rotate(-1 300 322)"/>
+        </g>
+        <g>
+          <ellipse cx="540" cy="210" rx="95" ry="70" fill="#8B5A2B" stroke="#5C3310" stroke-width="3"/>
+          <ellipse cx="540" cy="220" rx="78" ry="55" fill="#A16207" opacity="0.35"/>
+          <path d="M500 245 Q540 270 580 245 Q575 285 540 292 Q505 285 500 245 Z" fill="#0B3040"/>
+          <path d="M470 170 L455 150 M500 158 L495 135 M540 152 L545 128 M580 158 L590 136 M610 172 L628 152" stroke="#6B4423" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <g>
+          <ellipse cx="210" cy="235" rx="28" ry="18" fill="#6B4423"/>
+          <circle cx="235" cy="228" r="13" fill="#7A4F2A"/>
+          <circle cx="239" cy="225" r="3" fill="#17252A"/>
+          <circle cx="229" cy="225" r="3" fill="#17252A"/>
+          <ellipse cx="236" cy="232" rx="4" ry="2.5" fill="#5C3310"/>
+          <path d="M182 238 Q165 228 170 245" fill="#5C3310"/>
+          <circle cx="220" cy="248" r="4" fill="#5C3310"/>
+          <circle cx="200" cy="250" r="4" fill="#5C3310"/>
+        </g>
+        <g fill="#D9EAD3" opacity="0.85">
+          <path d="M60 150 C60 120 90 105 105 130 C125 100 160 115 150 150 Z"/>
+          <path d="M620 150 C620 125 645 112 658 132 C675 108 700 122 695 150 Z"/>
+        </g>
+        <g stroke="#2F6B3F" stroke-width="4" fill="none" stroke-linecap="round">
+          <path d="M40 360 L40 300"/>
+          <path d="M40 330 L25 315"/>
+          <path d="M40 320 L58 302"/>
+          <path d="M680 360 L680 305"/>
+          <path d="M680 335 L662 318"/>
+          <path d="M680 322 L698 306"/>
+        </g>
+        <g fill="#6B8E4E">
+          <ellipse cx="40" cy="292" rx="18" ry="10"/>
+          <ellipse cx="28" cy="308" rx="14" ry="8"/>
+          <ellipse cx="56" cy="296" rx="14" ry="8"/>
+          <ellipse cx="680" cy="298" rx="18" ry="10"/>
+          <ellipse cx="664" cy="312" rx="14" ry="8"/>
+          <ellipse cx="696" cy="300" rx="14" ry="8"/>
+        </g>
+        <text x="360" y="400" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#D9EAD3">A dam holds the river. A lodge holds the family.</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="workshop-heading">
+    <h2 id="workshop-heading">The workshop</h2>
+    <p>Beavers are builders. They fell branches, pack mud, and place stones to raise a dam that slows water and creates a safe pond. Inside that pond they build a lodge: a sheltered home with underwater entrances and a dry room above the waterline. This site borrows that spirit &mdash; small, sturdy pieces joined with care.</p>
+    <div class="card-grid">
+      <a class="card" href="board.html">
+        <h3>Dobutsu Shogi board</h3>
+        <p>Play the 3&times;4 animal shogi game. Move a Lion, Giraffe, Elephant, Chick, or promoted Hen. Play locally or ask the computer for a move.</p>
+        <span class="card-link">Open the board</span>
+      </a>
+      <a class="card" href="swap.html">
+        <h3>Sepolia swap check</h3>
+        <p>Compare two independent Sepolia quote providers for an ETH-to-USDC swap, review calldata, and send only when the checks agree.</p>
+        <span class="card-link">Compare quotes</span>
+      </a>
+      <a class="card" href="bridge.html">
+        <h3>Lightlink bridge</h3>
+        <p>Bridge Sepolia ETH to Lightlink Pegasus Testnet through the L1StandardBridge with a clear review before the wallet prompt.</p>
+        <span class="card-link">Open bridge</span>
+      </a>
+      <a class="card" href="notes.html">
+        <h3>Beaver notes</h3>
+        <p>Read how each Dobutsu piece moves, learn dam and lodge basics, and find the contract addresses used by the testnet tools.</p>
+        <span class="card-link">Read notes</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="dams-lodges-heading">
+    <h2 id="dams-lodges-heading">Dams and lodges</h2>
+    <div class="balance-grid">
+      <article class="quote-card">
+        <h3>Why beavers build dams</h3>
+        <p>A dam is a water-control structure. By slowing a stream, beavers raise the water level until it forms a pond. The pond protects them from predators, keeps lodge entrances underwater in winter, and makes it easier to float branches for food and building.</p>
+      </article>
+      <article class="quote-card">
+        <h3>Inside a beaver lodge</h3>
+        <p>A lodge is the family's home. Beavers pile sticks and mud into a mound, then chew out a chamber above the waterline. Entrances stay below water, so the family can come and go safely while the living room stays dry and insulated.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="wallet-heading">
+    <h2 id="wallet-heading">Wallet and network</h2>
+    <p>The board works without a wallet. Swap and bridge actions need a connected wallet on Sepolia testnet (chain 11155111). This site uses the public Sepolia RPC for reads and shows transaction review before any wallet prompt. No live market data is used.</p>
+    <div class="wallet-panel" aria-label="Wallet status details">
+      <div><strong>Account</strong><span id="wallet-account">Not connected</span></div>
+      <div><strong>Chain</strong><span id="wallet-chain">No chain</span></div>
+      <div><strong>ETH</strong><span id="wallet-eth-balance">-</span></div>
+      <div><strong>USDC</strong><span id="wallet-usdc-balance">-</span></div>
+    </div>
+    <p class="note">Default read endpoint: <span class="mono">https://ethereum-sepolia-rpc.publicnode.com</span>. Requests time out after eight seconds and show retry controls where data is loaded.</p>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Damside Beaver Workshop</strong> &mdash; a small static site about beavers, Dobutsu Shogi, and careful Sepolia testnet tools.</p>
+  <p class="note">Testnet only. Check addresses, amounts, and calldata before confirming any wallet transaction.</p>
+</footer>
+
+<div id="toast-region" class="toast-region" aria-live="polite"></div>
+<div id="tx-review" class="tx-review" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="tx-review-title">
+    <h2 id="tx-review-title">Review transaction</h2>
+    <p>Check the details and calldata before your wallet prompt opens.</p>
+    <div data-tx-body></div>
+    <div class="button-row">
+      <button type="button" data-action="confirm-tx">Confirm</button>
+      <button type="button" class="secondary" data-action="cancel-tx">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

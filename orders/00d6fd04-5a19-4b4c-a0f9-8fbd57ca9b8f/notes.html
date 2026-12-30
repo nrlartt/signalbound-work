@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Notes on Dobutsu Shogi piece moves, beaver dams and lodges, and the Sepolia contracts used by Damside Beaver Workshop.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Notes - Damside Beaver Workshop</title>
+<link rel="stylesheet" href="css/damside.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">D</span>Damside Beaver Workshop</a>
+    <button class="nav-toggle" type="button" data-action="toggle-nav" aria-label="Toggle navigation">Menu</button>
+    <nav aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="board.html">Board</a>
+      <a href="swap.html">Swap</a>
+      <a href="bridge.html">Bridge</a>
+      <a href="notes.html" aria-current="page">Notes</a>
+    </nav>
+    <div class="wallet-bar">
+      <button type="button" data-action="connect-wallet">Connect wallet</button>
+      <button type="button" class="secondary" data-action="disconnect-wallet">Disconnect</button>
+      <button type="button" class="secondary" data-action="switch-sepolia">Sepolia</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Field notes from the riverbank</p>
+      <h1>Beaver notes and game rules</h1>
+      <p>Beavers build with patience: a stick, a stone, a patch of mud, then another. Dobutsu Shogi rewards the same care. These notes explain how each animal piece moves, how dams and lodges work, and which Sepolia testnet contracts the workshop tools use.</p>
+      <p id="status-region" class="status-region" role="status" aria-live="polite">Reference notes ready. Use the copy buttons to copy addresses and endpoints.</p>
+    </div>
+    <div class="wallet-panel" aria-label="Wallet status">
+      <div><strong>Account</strong><span id="wallet-account">Not connected</span></div>
+      <div><strong>Chain</strong><span id="wallet-chain">No chain</span></div>
+      <div><strong>ETH</strong><span id="wallet-eth-balance">-</span></div>
+      <div><strong>USDC</strong><span id="wallet-usdc-balance">-</span></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="moves-heading">
+    <h2 id="moves-heading">How the Dobutsu pieces move</h2>
+    <p>Dobutsu Shogi is played on a board 3 columns wide and 4 rows tall. Bottom moves first. Each piece moves one square. You may move onto an empty square or capture an opposing piece. Captured pieces go into your hand and can be dropped onto any empty square on a later turn. A captured Hen reverts to a Chick in hand. A Chick dropped on the far row remains a Chick.</p>
+    <p class="note">Win by capturing the opposing Lion, or by moving your Lion onto the opponent's back row when it cannot be captured on the next turn. If the Lion can be captured immediately, the capturer wins. A third repetition of the same position, hands, and player is a draw. A player with no legal move loses.</p>
+    <div class="card-grid">
+      <article class="card">
+        <h3>Lion</h3>
+        <svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Lion moves one square in any of eight directions">
+          <rect x="1" y="1" width="118" height="118" rx="8" fill="#FFFDF7" stroke="#B9A98A"/>
+          <g stroke="#B9A98A" stroke-width="1">
+            <line x1="40" y1="10" x2="40" y2="110"/><line x1="80" y1="10" x2="80" y2="110"/>
+            <line x1="10" y1="40" x2="110" y2="40"/><line x1="10" y1="80" x2="110" y2="80"/>
+          </g>
+          <g fill="#1F6F8B" opacity="0.85">
+            <circle cx="25" cy="25" r="8"/><circle cx="60" cy="25" r="8"/><circle cx="95" cy="25" r="8"/>
+            <circle cx="25" cy="60" r="8"/><circle cx="95" cy="60" r="8"/>
+            <circle cx="25" cy="95" r="8"/><circle cx="60" cy="95" r="8"/><circle cx="95" cy="95" r="8"/>
+          </g>
+          <circle cx="60" cy="60" r="18" fill="#F5E6CC" stroke="#854D0E" stroke-width="2"/>
+          <text x="60" y="66" text-anchor="middle" font-family="Georgia,serif" font-size="16" font-weight="700" fill="#0B3040">L</text>
+        </svg>
+        <p>Moves one square in any of the eight directions. The Lion is the king: protect it.</p>
+      </article>
+      <article class="card">
+        <h3>Giraffe</h3>
+        <svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Giraffe moves one square orthogonally">
+          <rect x="1" y="1" width="118" height="118" rx="8" fill="#FFFDF7" stroke="#B9A98A"/>
+          <g stroke="#B9A98A" stroke-width="1">
+            <line x1="40" y1="10" x2="40" y2="110"/><line x1="80" y1="10" x2="80" y2="110"/>
+            <line x1="10" y1="40" x2="110" y2="40"/><line x1="10" y1="80" x2="110" y2="80"/>
+          </g>
+          <g fill="#1F6F8B" opacity="0.85">
+            <circle cx="60" cy="25" r="8"/>
+            <circle cx="25" cy="60" r="8"/><circle cx="95" cy="60" r="8"/>
+            <circle cx="60" cy="95" r="8"/>
+          </g>
+          <circle cx="60" cy="60" r="18" fill="#F5E6CC" stroke="#854D0E" stroke-width="2"/>
+          <text x="60" y="66" text-anchor="middle" font-family="Georgia,serif" font-size="16" font-weight="700" fill="#0B3040">G</text>
+        </svg>
+        <p>Moves one square up, down, left, or right.</p>
+      </article>
+      <article class="card">
+        <h3>Elephant</h3>
+        <svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Elephant moves one square diagonally">
+          <rect x="1" y="1" width="118" height="118" rx="8" fill="#FFFDF7" stroke="#B9A98A"/>
+          <g stroke="#B9A98A" stroke-width="1">
+            <line x1="40" y1="10" x2="40" y2="110"/><line x1="80" y1="10" x2="80" y2="110"/>
+            <line x1="10" y1="40" x2="110" y2="40"/><line x1="10" y1="80" x2="110" y2="80"/>
+          </g>
+          <g fill="#1F6F8B" opacity="0.85">
+            <circle cx="25" cy="25" r="8"/><circle cx="95" cy="25" r="8"/>
+            <circle cx="25" cy="95" r="8"/><circle cx="95" cy="95" r="8"/>
+          </g>
+          <circle cx="60" cy="60" r="18" fill="#F5E6CC" stroke="#854D0E" stroke-width="2"/>
+          <text x="60" y="66" text-anchor="middle" font-family="Georgia,serif" font-size="16" font-weight="700" fill="#0B3040">E</text>
+        </svg>
+        <p>Moves one square diagonally in any of the four diagonal directions.</p>
+      </article>
+      <article class="card">
+        <h3>Chick</h3>
+        <svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Chick moves one square straight forward and promotes on the far row">
+          <rect x="1" y="1" width="118" height="118" rx="8" fill="#FFFDF7" stroke="#B9A98A"/>
+          <g stroke="#B9A98A" stroke-width="1">
+            <line x1="40" y1="10" x2="40" y2="110"/><line x1="80" y1="10" x2="80" y2="110"/>
+            <line x1="10" y1="40" x2="110" y2="40"/><line x1="10" y1="80" x2="110" y2="80"/>
+          </g>
+          <g fill="#1F6F8B" opacity="0.85">
+            <circle cx="60" cy="25" r="8"/>
+          </g>
+          <path d="M60 38 L60 18 M54 24 L60 18 L66 24" stroke="#854D0E" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <circle cx="60" cy="60" r="18" fill="#F5E6CC" stroke="#854D0E" stroke-width="2"/>
+          <text x="60" y="66" text-anchor="middle" font-family="Georgia,serif" font-size="16" font-weight="700" fill="#0B3040">C</text>
+        </svg>
+        <p>Moves one square straight forward only. If it moves onto the opponent's back row, it promotes to a Hen. A Chick dropped on the far row stays a Chick.</p>
+      </article>
+      <article class="card">
+        <h3>Hen</h3>
+        <svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Hen moves to any adjacent square except the two diagonal backward squares">
+          <rect x="1" y="1" width="118" height="118" rx="8" fill="#FFFDF7" stroke="#B9A98A"/>
+          <g stroke="#B9A98A" stroke-width="1">
+            <line x1="40" y1="10" x2="40" y2="110"/><line x1="80" y1="10" x2="80" y2="110"/>
+            <line x1="10" y1="40" x2="110" y2="40"/><line x1="10" y1="80" x2="110" y2="80"/>
+          </g>
+          <g fill="#1F6F8B" opacity="0.85">
+            <circle cx="25" cy="25" r="8"/><circle cx="60" cy="25" r="8"/><circle cx="95" cy="25" r="8"/>
+            <circle cx="25" cy="60" r="8"/><circle cx="95" cy="60" r="8"/>
+            <circle cx="60" cy="95" r="8"/>
+          </g>
+          <g fill="#B9A98A" opacity="0.35">
+            <circle cx="25" cy="95" r="8"/><circle cx="95" cy="95" r="8"/>
+          </g>
+          <circle cx="60" cy="60" r="18" fill="#F5E6CC" stroke="#854D0E" stroke-width="2"/>
+          <text x="60" y="66" text-anchor="middle" font-family="Georgia,serif" font-size="16" font-weight="700" fill="#0B3040">H</text>
+        </svg>
+        <p>Moves one square in any direction except the two diagonal-backward directions. A promoted Chick becomes a Hen; if captured, it returns to hand as a Chick.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="beaver-heading">
+    <h2 id="beaver-heading">Dams, lodges, and beaver craft</h2>
+    <div class="balance-grid">
+      <article class="quote-card">
+        <h3>The dam</h3>
+        <p>A beaver dam is a living piece of engineering. Beavers weave branches, drag logs, and pack mud and stones into gaps. The structure slows flowing water and raises the pond behind it. The pond gives beavers a safe route for swimming, stores food branches underwater, and keeps the lodge entrance hidden.</p>
+      </article>
+      <article class="quote-card">
+        <h3>The lodge</h3>
+        <p>A lodge is the beaver family's home. From the outside it looks like a pile of sticks, but inside it holds a dry chamber above the waterline. Entrances are underwater, which helps protect the family. Mud seals the walls and, in cold weather, freezes into a strong shell.</p>
+      </article>
+    </div>
+    <ul class="check-list">
+      <li><strong>Sticks and logs</strong> form the frame, like the board's fixed grid.</li>
+      <li><strong>Mud and stones</strong> fill gaps, like careful moves that close threats.</li>
+      <li><strong>The pond</strong> creates safety, like keeping your Lion protected.</li>
+      <li><strong>Maintenance</strong> never stops; beavers repair leaks, and good players review before they act.</li>
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="contracts-heading">
+    <h2 id="contracts-heading">Contracts and endpoints</h2>
+    <p>These are the public testnet addresses and endpoints used by the Swap and Bridge pages. They are shown for transparency. Always review transaction details and calldata in your wallet before confirming.</p>
+    <div class="quote-grid">
+      <article class="quote-card">
+        <h3>Swap contracts (Sepolia)</h3>
+        <p><strong>WETH (18 decimals)</strong></p>
+        <p class="mono" id="addr-weth">0xfFf9976782d46CC05630D1f6eBAb18b2324d6B14</p>
+        <button type="button" class="secondary" data-action="copy" data-copy="0xfFf9976782d46CC05630D1f6eBAb18b2324d6B14" aria-label="Copy WETH address">Copy</button>
+        <p><strong>USDC (6 decimals)</strong></p>
+        <p class="mono" id="addr-usdc">0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238</p>
+        <button type="button" class="secondary" data-action="copy" data-copy="0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238" aria-label="Copy USDC address">Copy</button>
+        <p><strong>QuoterV2</strong></p>
+        <p class="mono" id="addr-quoter">0xEd1f6473345F45b75F8179591dd5bA1888cf2FB3</p>
+        <button type="button" class="secondary" data-action="copy" data-copy="0xEd1f6473345F45b75F8179591dd5bA1888cf2FB3" aria-label="Copy QuoterV2 address">Copy</button>
+        <p><strong>SwapRouter02</strong></p>
+        <p class="mono" id="addr-router">0x3bFA4769FB09eefC5a80d6E87c3B9C650f7Ae48E</p>
+        <button type="button" class="secondary" data-action="copy" data-copy="0x3bFA4769FB09eefC5a80d6E87c3B9C650f7Ae48E" aria-label="Copy SwapRouter02 address">Copy</button>
+      </article>
+      <article class="quote-card">
+        <h3>Bridge and networks</h3>
+        <p><strong>Sepolia L1StandardBridge</strong></p>
+        <p class="mono" id="addr-bridge">0xc7206C8d1F5558a7C899A427bf26AfA377Ad0afA</p>
+        <button type="button" class="secondary" data-action="copy" data-copy="0xc7206C8d1F5558a7C899A427bf26AfA377Ad0afA" aria-label="Copy L1StandardBridge address">Copy</button>
+        <p><strong>Sepolia RPC (PublicNode)</strong></p>
+        <p class="mono" id="addr-sepolia-rpc">https://ethereum-sepolia-rpc.publicnode.com</p>
+        <button type="button" class="secondary" data-action="copy" data-copy="https://ethereum-sepolia-rpc.publicnode.com" aria-label="Copy Sepolia RPC URL">Copy</button>
+        <p><strong>Sepolia quote comparison RPC (ethpandaops)</strong></p>
+        <p class="mono" id="addr-panda-rpc">https://rpc.sepolia.ethpandaops.io</p>
+        <button type="button" class="secondary" data-action="copy" data-copy="https://rpc.sepolia.ethpandaops.io" aria-label="Copy ethpandaops RPC URL">Copy</button>
+        <p><strong>Lightlink Pegasus RPC (chain 1891 / 0x763)</strong></p>
+        <p class="mono" id="addr-lightlink-rpc">https://replicator.pegasus.lightlink.io/rpc/v1</p>
+        <button type="button" class="secondary" data-action="copy" data-copy="https://replicator.pegasus.lightlink.io/rpc/v1" aria-label="Copy Lightlink Pegasus RPC URL">Copy</button>
+      </article>
+    </div>
+    <details class="contract-details">
+      <summary>Swap and bridge call details</summary>
+      <dl>
+        <dt>Quote function</dt><dd class="mono">QuoterV2.quoteExactInputSingle (0xc6a5026a), fee 3000, sqrtPriceLimitX96 0</dd>
+        <dt>Swap function</dt><dd class="mono">SwapRouter02.exactInputSingle (0x04e45aaf), fee 3000, recipient = connected wallet</dd>
+        <dt>Bridge function</dt><dd class="mono">L1StandardBridge.bridgeETH (0x09fc8843), minGasLimit 200000, extraData 0x</dd>
+        <dt>Safety checks</dt><dd>Swap compares two providers, blocks on failure/block drift/disagreement, and rechecks before send. Bridge rechecks balance and review before send.</dd>
+      </dl>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Damside Beaver Workshop</strong> &mdash; notes for careful moves on the board and careful checks on testnet.</p>
+  <p class="note">Testnet only. This static site does not deploy contracts or custody funds. Verify every address and amount before signing.</p>
+</footer>
+
+<div id="toast-region" class="toast-region" aria-live="polite"></div>
+<div id="tx-review" class="tx-review" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="tx-review-title">
+    <h2 id="tx-review-title">Review transaction</h2>
+    <p>Check the details and calldata before your wallet prompt opens.</p>
+    <div data-tx-body></div>
+    <div class="button-row">
+      <button type="button" data-action="confirm-tx">Confirm</button>
+      <button type="button" class="secondary" data-action="cancel-tx">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

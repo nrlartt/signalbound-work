@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare two Sepolia quote providers and swap ETH for USDC with review, calldata inspection, and receipt tracking.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Swap ETH to USDC - Damside Beaver Workshop</title>
+<link rel="stylesheet" href="css/damside.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">D</span>Damside Beaver Workshop</a>
+    <button class="nav-toggle" type="button" data-action="toggle-nav" aria-label="Toggle navigation">Menu</button>
+    <nav aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="board.html">Board</a>
+      <a href="swap.html" aria-current="page">Swap</a>
+      <a href="bridge.html">Bridge</a>
+      <a href="notes.html">Notes</a>
+    </nav>
+    <div class="wallet-bar">
+      <button type="button" data-action="connect-wallet">Connect wallet</button>
+      <button type="button" class="secondary" data-action="disconnect-wallet">Disconnect</button>
+      <button type="button" class="secondary" data-action="switch-sepolia">Sepolia</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Sepolia testnet tool</p>
+      <h1>Swap ETH to USDC</h1>
+      <p>Compare quotes from two public Sepolia RPC providers before sending. This page uses real testnet contracts and reads chain data from the named PublicNode Sepolia RPC; sending requires a connected Sepolia wallet.</p>
+    </div>
+    <div class="wallet-panel" aria-label="Wallet status">
+      <div><strong>Account</strong><span id="wallet-account">Not connected</span></div>
+      <div><strong>Chain</strong><span id="wallet-chain">No chain</span></div>
+      <div><strong>ETH</strong><span id="wallet-eth-balance">-</span></div>
+      <div><strong>USDC</strong><span id="wallet-usdc-balance">-</span></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="swap-setup-heading">
+    <h2 id="swap-setup-heading">Quote comparison setup</h2>
+    <p>Network: <strong id="swap-network">Sepolia (11155111) via PublicNode + ethpandaops</strong>. Quotes are requested from <span class="mono">https://ethereum-sepolia-rpc.publicnode.com</span> and <span class="mono">https://rpc.sepolia.ethpandaops.io</span>. The swap is blocked if either provider fails, reports the wrong chain, differs by more than 3 blocks, or exceeds your disagreement limit.</p>
+    <div class="form-grid">
+      <label for="swap-amount">ETH amount (0.0001 to balance minus 0.002)
+        <input id="swap-amount" name="swap-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.01">
+      </label>
+      <label for="swap-slippage">Slippage (bps, 0-500)
+        <input id="swap-slippage" name="swap-slippage" type="number" min="0" max="500" step="1" value="50">
+      </label>
+      <label for="swap-max-disagreement">Max provider disagreement (bps, 0-200)
+        <input id="swap-max-disagreement" name="swap-max-disagreement" type="number" min="0" max="200" step="1" value="30">
+      </label>
+    </div>
+    <div class="button-row">
+      <button type="button" id="compare-providers">Compare providers</button>
+      <button type="button" id="review-swap" class="secondary">Review swap</button>
+      <button type="button" id="send-swap">Send swap</button>
+    </div>
+    <p id="status-region" class="status-region" role="status" aria-live="polite">Enter an amount and compare providers. Sending requires a connected Sepolia wallet.</p>
+    <p id="swap-status" class="status-region" role="status" aria-live="polite" hidden>Enter an amount and compare providers.</p>
+    <div id="swap-error" aria-live="polite"></div>
+  </section>
+
+  <section class="section" aria-labelledby="quotes-heading">
+    <h2 id="quotes-heading">Provider quotes</h2>
+    <p class="note">Both quotes must be from Sepolia chain 11155111. The minimum output is calculated from the lower quote after slippage.</p>
+    <div class="quote-grid">
+      <article class="quote-card">
+        <h3>PublicNode</h3>
+        <p><strong>Quote:</strong> <span id="quote-a">-</span></p>
+        <p><strong>Latest block:</strong> <span id="block-a">-</span></p>
+      </article>
+      <article class="quote-card">
+        <h3>ethpandaops</h3>
+        <p><strong>Quote:</strong> <span id="quote-b">-</span></p>
+        <p><strong>Latest block:</strong> <span id="block-b">-</span></p>
+      </article>
+    </div>
+    <div class="quote-summary">
+      <p><strong>Disagreement:</strong> <span id="quote-disagreement">-</span></p>
+      <p><strong>Reviewed minimum out:</strong> <span id="amount-out-min">-</span></p>
+    </div>
+    <figure class="chart-wrap">
+      <figcaption>Paired quote comparison</figcaption>
+      <svg id="quote-chart" class="chart" viewBox="0 0 520 220" role="img" aria-label="Bar chart comparing PublicNode and ethpandaops USDC quotes"></svg>
+    </figure>
+  </section>
+
+  <section class="section" aria-labelledby="review-heading">
+    <h2 id="review-heading">Review and safety checks</h2>
+    <p id="review-summary" class="review-summary">No comparison reviewed yet.</p>
+    <ul class="check-list">
+      <li>Editing amount, slippage, or disagreement clears the current comparison.</li>
+      <li>Before sending, the app repeats the paired quote check and blocks if the fresh lower quote is below the reviewed minimum.</li>
+      <li>If provider checks fail, the swap is blocked instead of using a single quote.</li>
+      <li>The transaction sends your entered ETH as value to SwapRouter02 exactInputSingle.</li>
+    </ul>
+    <details class="contract-details">
+      <summary>Contracts used on Sepolia</summary>
+      <dl>
+        <dt>WETH</dt><dd class="mono">0xfFf9976782d46CC05630D1f6eBAb18b2324d6B14</dd>
+        <dt>USDC</dt><dd class="mono">0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238</dd>
+        <dt>QuoterV2</dt><dd class="mono">0xEd1f6473345F45b75F8179591dd5bA1888cf2FB3</dd>
+        <dt>SwapRouter02</dt><dd class="mono">0x3bFA4769FB09eefC5a80d6E87c3B9C650f7Ae48E</dd>
+      </dl>
+    </details>
+  </section>
+
+  <section class="section" aria-labelledby="history-heading">
+    <h2 id="history-heading">Swap history</h2>
+    <p class="note">Local history is stored under the damside.* browser storage prefix when storage is available.</p>
+    <ul id="swap-history" class="history-list" aria-live="polite">
+      <li class="empty-state">No swap transactions yet.</li>
+    </ul>
+  </section>
+</main>
+
+<div id="toast-region" class="toast-region" aria-live="polite"></div>
+<div id="tx-review" class="tx-review" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="tx-review-title">
+    <h2 id="tx-review-title">Review transaction</h2>
+    <p>Check the details and calldata before your wallet prompt opens.</p>
+    <div data-tx-body></div>
+    <div class="button-row">
+      <button type="button" data-action="confirm-tx">Confirm</button>
+      <button type="button" class="secondary" data-action="cancel-tx">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script src="js/swap.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Bridge Sepolia ETH to Lightlink Pegasus Testnet with balance checks, transaction review, and receipt tracking.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Bridge to Lightlink - Damside Beaver Workshop</title>
+<link rel="stylesheet" href="css/damside.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">D</span>Damside Beaver Workshop</a>
+    <button class="nav-toggle" type="button" data-action="toggle-nav" aria-label="Toggle navigation">Menu</button>
+    <nav aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="board.html">Board</a>
+      <a href="swap.html">Swap</a>
+      <a href="bridge.html" aria-current="page">Bridge</a>
+      <a href="notes.html">Notes</a>
+    </nav>
+    <div class="wallet-bar">
+      <button type="button" data-action="connect-wallet">Connect wallet</button>
+      <button type="button" class="secondary" data-action="disconnect-wallet">Disconnect</button>
+      <button type="button" class="secondary" data-action="switch-sepolia">Sepolia</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Sepolia testnet bridge</p>
+      <h1>Bridge ETH to Lightlink Pegasus</h1>
+      <p>Send Sepolia ETH to the Lightlink Pegasus Testnet bridge contract. The same sender address receives ETH on Lightlink. Balances are read from Sepolia and Lightlink public RPCs; if the destination RPC is unavailable, the page still lets you review and send from Sepolia.</p>
+    </div>
+    <div class="wallet-panel" aria-label="Wallet status">
+      <div><strong>Account</strong><span id="wallet-account">Not connected</span></div>
+      <div><strong>Chain</strong><span id="wallet-chain">No chain</span></div>
+      <div><strong>ETH</strong><span id="wallet-eth-balance">-</span></div>
+      <div><strong>USDC</strong><span id="wallet-usdc-balance">-</span></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="bridge-setup-heading">
+    <h2 id="bridge-setup-heading">Bridge transfer</h2>
+    <p>Network: <strong id="bridge-network">Sepolia (11155111) to Lightlink Pegasus (1891)</strong>. Source contract: <span id="bridge-contract" class="mono">0xc7206C8d1F5558a7C899A427bf26AfA377Ad0afA</span> (L1StandardBridge). The call uses <span class="mono">bridgeETH(uint32 _minGasLimit, bytes _extraData)</span> with min gas limit 200000 and empty extra data.</p>
+    <div class="form-grid">
+      <label for="bridge-amount">ETH amount (0.0001 to balance minus 0.002)
+        <input id="bridge-amount" name="bridge-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.01">
+      </label>
+    </div>
+    <div class="button-row">
+      <button type="button" id="review-bridge">Review bridge</button>
+      <button type="button" id="send-bridge">Send bridge</button>
+      <button type="button" id="refresh-balances" class="secondary">Refresh balances</button>
+      <button type="button" id="add-lightlink" class="secondary">Add Lightlink Pegasus to wallet</button>
+    </div>
+    <p id="status-region" class="status-region" role="status" aria-live="polite">Enter an amount to bridge. Sending requires a connected Sepolia wallet.</p>
+    <p id="bridge-status" class="status-region" role="status" aria-live="polite" hidden>Enter an amount to bridge.</p>
+    <div id="bridge-error" aria-live="polite"></div>
+  </section>
+
+  <section class="section" aria-labelledby="balances-heading">
+    <h2 id="balances-heading">Balances on both chains</h2>
+    <p class="note">Sepolia balance is read from <span class="mono">https://ethereum-sepolia-rpc.publicnode.com</span>. Lightlink Pegasus balance is read from <span class="mono">https://replicator.pegasus.lightlink.io/rpc/v1</span>. Destination balance lookup is optional; a Lightlink RPC failure does not block a Sepolia send.</p>
+    <div class="balance-grid">
+      <article class="quote-card">
+        <h3>Sepolia (source)</h3>
+        <p><strong>Chain:</strong> 11155111 (0xaa36a7)</p>
+        <p><strong>Balance:</strong> <span id="sepolia-balance">Connect wallet to view</span></p>
+      </article>
+      <article class="quote-card">
+        <h3>Lightlink Pegasus (destination)</h3>
+        <p><strong>Chain:</strong> 1891 (0x763)</p>
+        <p><strong>Balance:</strong> <span id="lightlink-balance">Connect wallet to view</span></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="review-heading">
+    <h2 id="review-heading">Review and safety checks</h2>
+    <p id="bridge-review-summary" class="review-summary">No bridge transaction reviewed yet.</p>
+    <ul class="check-list">
+      <li>Editing the amount clears the current review.</li>
+      <li>Before sending, the app rechecks your Sepolia balance and requires the connected account and amount to match the review.</li>
+      <li>The transaction sends your entered ETH as value to the Sepolia L1StandardBridge and calls bridgeETH with min gas limit 200000 and empty extra data.</li>
+      <li>The sender receives ETH on Lightlink Pegasus at the same address after bridge processing.</li>
+    </ul>
+    <details class="contract-details">
+      <summary>Bridge details</summary>
+      <dl>
+        <dt>Sepolia bridge contract</dt><dd class="mono">0xc7206C8d1F5558a7C899A427bf26AfA377Ad0afA</dd>
+        <dt>Function selector</dt><dd class="mono">0x09fc8843</dd>
+        <dt>Lightlink Pegasus RPC</dt><dd class="mono">https://replicator.pegasus.lightlink.io/rpc/v1</dd>
+        <dt>Lightlink chain ID</dt><dd class="mono">1891 (0x763)</dd>
+      </dl>
+    </details>
+  </section>
+
+  <section class="section" aria-labelledby="history-heading">
+    <h2 id="history-heading">Bridge history</h2>
+    <p class="note">Local history is stored under the damside.* browser storage prefix when storage is available. Confirmation is reported for the Sepolia transaction receipt.</p>
+    <ul id="bridge-history" class="history-list" aria-live="polite">
+      <li class="empty-state">No bridge transactions yet.</li>
+    </ul>
+  </section>
+</main>
+
+<div id="toast-region" class="toast-region" aria-live="polite"></div>
+<div id="tx-review" class="tx-review" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="tx-review-title">
+    <h2 id="tx-review-title">Review transaction</h2>
+    <p>Check the details and calldata before your wallet prompt opens.</p>
+    <div data-tx-body></div>
+    <div class="button-row">
+      <button type="button" data-action="confirm-tx">Confirm</button>
+      <button type="button" class="secondary" data-action="cancel-tx">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script src="js/bridge.js"></script>
+</body>
+</html>
