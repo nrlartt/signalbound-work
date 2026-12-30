@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tours - Everclip Topiary Garden Estate</title>
+<meta name="description" content="Create guided topiary estate tours, prevent guide scheduling conflicts, and manage participants and waitlists.">
+<link rel="stylesheet" href="css/everclip.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="nav-bar"><a class="brand" href="index.html">Everclip Topiary Garden Estate</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button><nav class="site-nav" id="site-nav" aria-label="Primary"><a href="index.html">Home</a><a href="sculptures.html">Sculptures</a><a href="terraces.html">Terraces</a><a href="pruning.html">Pruning</a><a href="irrigation.html">Irrigation</a><a href="nursery.html">Nursery</a><a href="tours.html">Tours</a><a href="reports.html">Reports</a></nav></div></header>
+<main id="main">
+<h1>Tours</h1>
+<p class="status" role="status" aria-live="polite" id="status">Loading tours...</p>
+<section class="panel">
+<h2>Create guided tour</h2>
+<form id="tour-form">
+<div class="controls">
+<label>Date<input id="date" type="date" required></label>
+<label>Time<input id="time" type="time" required></label>
+<label>Duration (minutes)<input id="duration" type="number" min="15" step="15" value="60" required></label>
+<label>Guide<input id="guide" required></label>
+<label>Participant limit<input id="limit" type="number" min="1" step="1" value="10" required></label>
+</div>
+<label>Sculptures visited<select id="sculptures" multiple size="6" required></select></label>
+<div class="controls"><button type="submit">Create tour</button><button type="button" class="secondary" id="retry-btn">Retry</button></div>
+</form>
+</section>
+<section class="panel">
+<h2>Scheduled tours</h2>
+<div id="tour-list"></div>
+</section>
+</main>
+<script src="js/estate.js"></script>
+<script src="app.js"></script>
+<script>
+(function () {
+  'use strict';
+  function ready(callback) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', callback, { once: true }); else callback(); }
+  function todayIso() { return new Date().toISOString().slice(0, 10); }
+  function ensureTours(state) { if (!Array.isArray(state.tours)) state.tours = []; }
+  function toMinutes(time) { var parts = time.split(':'); return Number(parts[0]) * 60 + Number(parts[1]); }
+  function overlaps(a, b) {
+    if (a.date !== b.date || a.guide.toLowerCase() !== b.guide.toLowerCase()) return false;
+    var aStart = toMinutes(a.time);
+    var bStart = toMinutes(b.time);
+    return aStart < bStart + b.duration && bStart < aStart + a.duration;
+  }
+  function sculptureName(id) { var state = window.EverclipEstate.getState(); var item = state.sculptures.find(function (x) { return x.id === id; }); return item ? item.name : id; }
+  function fillSculptures() {
+    var state = window.EverclipEstate.getState();
+    var select = document.getElementById('sculptures');
+    select.innerHTML = '';
+    state.sculptures.filter(function (x) { return !x.archived; }).forEach(function (x) {
+      var option = document.createElement('option');
+      option.value = x.id;
+      option.textContent = x.name + ' (' + x.shape + ', ' + x.species + ')';
+      select.appendChild(option);
+    });
+  }
+  function render() {
+    try {
+      var estate = window.EverclipEstate;
+      estate.init();
+      var state = estate.getState();
+      ensureTours(state);
+      fillSculptures();
+      var list = document.getElementById('tour-list');
+      list.innerHTML = '';
+      if (!state.tours.length) {
+        var empty = document.createElement('p');
+        empty.textContent = 'No tours scheduled yet.';
+        empty.className = 'status empty';
+        list.appendChild(empty);
+        document.getElementById('status').textContent = 'No tours scheduled yet.';
+        document.getElementById('status').className = 'status empty';
+        return;
+      }
+      state.tours.slice().sort(function (a, b) { return (a.date + ' ' + a.time).localeCompare(b.date + ' ' + b.time); }).forEach(function (tour) {
+        var panel = document.createElement('article');
+        panel.className = 'panel';
+        var heading = document.createElement('h2');
+        heading.textContent = tour.date + ' at ' + tour.time + ' (' + tour.duration + ' min)';
+        panel.appendChild(heading);
+        var details = document.createElement('p');
+        details.textContent = 'Guide: ' + tour.guide + ' | Sculptures: ' + (tour.sculptureIds || []).map(sculptureName).join(', ') + ' | Participants: ' + (tour.participants || []).length + '/' + tour.limit;
+        panel.appendChild(details);
+        var participants = document.createElement('p');
+        participants.textContent = 'Participants: ' + ((tour.participants || []).length ? (tour.participants || []).join(', ') : 'none');
+        panel.appendChild(participants);
+        var waitlist = document.createElement('p');
+        waitlist.textContent = 'Waitlist: ' + ((tour.waitlist || []).length ? (tour.waitlist || []).join(', ') : 'none');
+        panel.appendChild(waitlist);
+        var form = document.createElement('form');
+        var controls = document.createElement('div');
+        controls.className = 'controls';
+        var input = document.createElement('input');
+        input.type = 'text';
+        input.placeholder = 'Visitor name';
+        input.setAttribute('aria-label', 'Visitor name for ' + tour.date + ' tour');
+        var button = document.createElement('button');
+        button.type = 'submit';
+        button.textContent = 'Add participant';
+        controls.appendChild(input);
+        controls.appendChild(button);
+        form.appendChild(controls);
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          addParticipant(tour.id, input.value.trim());
+          input.value = '';
+        });
+        panel.appendChild(form);
+        list.appendChild(panel);
+      });
+      document.getElementById('status').textContent = state.tours.length + ' tour(s) scheduled.';
+      document.getElementById('status').className = 'status';
+    } catch (error) {
+      document.getElementById('status').textContent = 'Could not load tours. Please retry.';
+      document.getElementById('status').className = 'status error';
+    }
+  }
+  function addParticipant(tourId, name) {
+    if (!name) return;
+    var estate = window.EverclipEstate;
+    var state = estate.getState();
+    ensureTours(state);
+    var tour = state.tours.find(function (x) { return x.id === tourId; });
+    if (!tour) return;
+    if ((tour.participants || []).indexOf(name) !== -1 || (tour.waitlist || []).indexOf(name) !== -1) {
+      document.getElementById('status').textContent = name + ' is already listed.';
+      document.getElementById('status').className = 'status error';
+      return;
+    }
+    if ((tour.participants || []).length < tour.limit) {
+      tour.participants.push(name);
+      document.getElementById('status').textContent = name + ' added to participants.';
+    } else {
+      tour.waitlist.push(name);
+      document.getElementById('status').textContent = name + ' added to the waitlist.';
+    }
+    estate.save();
+    render();
+  }
+  ready(function () {
+    window.EverclipEstate.init();
+    document.getElementById('date').value = todayIso();
+    document.getElementById('date').min = todayIso();
+    render();
+    document.getElementById('tour-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      var estate = window.EverclipEstate;
+      var state = estate.getState();
+      ensureTours(state);
+      var date = document.getElementById('date').value;
+      var time = document.getElementById('time').value;
+      var duration = Number(document.getElementById('duration').value);
+      var guide = document.getElementById('guide').value.trim();
+      var limit = Number(document.getElementById('limit').value);
+      var selected = Array.from(document.getElementById('sculptures').selectedOptions).map(function (option) { return option.value; });
+      if (!date || !time || !guide || !Number.isFinite(duration) || duration < 15 || !Number.isFinite(limit) || limit < 1 || !selected.length) {
+        document.getElementById('status').textContent = 'Please complete all tour fields and select at least one sculpture.';
+        document.getElementById('status').className = 'status error';
+        return;
+      }
+      var tour = { id: estate.uid(), date: date, time: time, duration: duration, guide: guide, limit: limit, sculptureIds: selected, participants: [], waitlist: [] };
+      if (state.tours.some(function (existing) { return overlaps(existing, tour); })) {
+        document.getElementById('status').textContent = 'This guide already has an overlapping tour.';
+        document.getElementById('status').className = 'status error';
+        return;
+      }
+      state.tours.push(tour);
+      estate.save();
+      document.getElementById('guide').value = '';
+      document.getElementById('sculptures').selectedIndex = -1;
+      render();
+      document.getElementById('status').textContent = 'Tour created for ' + guide + '.';
+      document.getElementById('status').className = 'status';
+    });
+    document.getElementById('retry-btn').addEventListener('click', render);
+  });
+})();
+</script>
+</body>
+</html>

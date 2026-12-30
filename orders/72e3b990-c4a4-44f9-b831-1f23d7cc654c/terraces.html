@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terraces - Everclip Topiary Garden Estate</title>
+<meta name="description" content="View each terrace&#39;s area and sculptures and move sculptures between terraces while respecting capacity limits.">
+<link rel="stylesheet" href="css/everclip.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="nav-bar"><a class="brand" href="index.html">Everclip Topiary Garden Estate</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button><nav class="site-nav" id="site-nav" aria-label="Primary"><a href="index.html">Home</a><a href="sculptures.html">Sculptures</a><a href="terraces.html">Terraces</a><a href="pruning.html">Pruning</a><a href="irrigation.html">Irrigation</a><a href="nursery.html">Nursery</a><a href="tours.html">Tours</a><a href="reports.html">Reports</a></nav></div></header>
+<main id="main">
+<h1>Terraces</h1>
+<p class="status" role="status" aria-live="polite" id="status">Loading terraces...</p>
+<section class="grid" id="terrace-grid"></section>
+</main>
+<script src="js/estate.js"></script>
+<script src="app.js"></script>
+<script>
+(function(){
+'use strict';
+function ready(cb){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',cb,{once:true}); else cb(); }
+function countOn(terraceId){ var s=window.EverclipEstate.getState(); return s.sculptures.filter(function(x){return !x.archived && x.terraceId===terraceId;}).length; }
+function render(){
+ var estate=window.EverclipEstate; var s=estate.getState(); var grid=document.getElementById('terrace-grid'); grid.innerHTML='';
+ s.terraces.forEach(function(t){
+  var panel=document.createElement('article'); panel.className='panel';
+  var h=document.createElement('h2'); h.textContent=t.name; panel.appendChild(h);
+  var info=document.createElement('p'); info.textContent='Area: '+t.area+' m2 | Sculptures: '+countOn(t.id)+' / '+t.maxSculptures; panel.appendChild(info);
+  var list=document.createElement('ul');
+  s.sculptures.filter(function(x){return !x.archived && x.terraceId===t.id;}).forEach(function(x){
+   var li=document.createElement('li'); li.textContent=x.name+' ('+x.shape+', '+x.species+', '+x.height+'m)';
+   var sel=document.createElement('select'); sel.setAttribute('aria-label','Move '+x.name+' to terrace');
+   s.terraces.forEach(function(tt){ if(tt.id===t.id) return; var o=document.createElement('option'); o.value=tt.id; o.textContent=tt.name+' ('+countOn(tt.id)+'/'+tt.maxSculptures+')'; sel.appendChild(o); });
+   var btn=document.createElement('button'); btn.type='button'; btn.className='secondary'; btn.textContent='Move'; btn.addEventListener('click',function(){
+     var target=sel.value; if(!target) return;
+     if(countOn(target)>=s.terraces.find(function(tt){return tt.id===target;}).maxSculptures){ document.getElementById('status').textContent='Target terrace is at capacity.'; document.getElementById('status').className='status error'; return; }
+     x.terraceId=target; estate.save(); render(); document.getElementById('status').textContent='Moved '+x.name+'.'; document.getElementById('status').className='status';
+   });
+   li.appendChild(sel); li.appendChild(btn); list.appendChild(li);
+  });
+  panel.appendChild(list);
+  grid.appendChild(panel);
+ });
+ document.getElementById('status').textContent='Terraces loaded.'; document.getElementById('status').className='status';
+}
+ready(function(){ window.EverclipEstate.init(); render(); });
+})();
+</script>
+</body>
+</html>

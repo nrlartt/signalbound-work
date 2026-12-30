@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nursery - Everclip Topiary Garden Estate</title>
+<meta name="description" content="Track topiary cuttings by parent sculpture, propagation date and rooting status, and plant rooted cuttings as new sculptures.">
+<link rel="stylesheet" href="css/everclip.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="nav-bar"><a class="brand" href="index.html">Everclip Topiary Garden Estate</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button><nav class="site-nav" id="site-nav" aria-label="Primary"><a href="index.html">Home</a><a href="sculptures.html">Sculptures</a><a href="terraces.html">Terraces</a><a href="pruning.html">Pruning</a><a href="irrigation.html">Irrigation</a><a href="nursery.html">Nursery</a><a href="tours.html">Tours</a><a href="reports.html">Reports</a></nav></div></header>
+<main id="main">
+<h1>Nursery</h1>
+<p class="status" role="status" aria-live="polite" id="status">Loading nursery data...</p>
+<section class="panel">
+<h2>Add cutting</h2>
+<form id="cutting-form">
+<div class="controls">
+<label>Parent sculpture<select id="parent" required></select></label>
+<label>Propagation date<input id="prop-date" type="date" required></label>
+<label>Status<select id="status-select"><option>Cutting</option><option>Rooted</option></select></label>
+</div>
+<div class="controls"><button type="submit">Add cutting</button><button type="button" class="secondary" id="retry-btn">Retry</button></div>
+</form>
+</section>
+<section class="panel">
+<h2>Cuttings</h2>
+<div class="table-wrap"><table><thead><tr><th>Parent</th><th>Propagation date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<section class="panel" id="plant-panel" hidden>
+<h2>Plant cutting</h2>
+<form id="plant-form">
+<input type="hidden" id="plant-id">
+<div class="controls">
+<label>New sculpture name<input id="plant-name" required></label>
+<label>Terrace<select id="plant-terrace" required></select></label>
+</div>
+<div class="controls"><button type="submit">Create sculpture</button><button type="button" class="secondary" id="plant-cancel">Cancel</button></div>
+</form>
+</section>
+</main>
+<script src="js/estate.js"></script>
+<script src="app.js"></script>
+<script>
+(function () {
+  'use strict';
+  function ready(callback) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', callback, { once: true }); else callback(); }
+  function todayIso() { return new Date().toISOString().slice(0, 10); }
+  function ensureCuttings(state) { if (!Array.isArray(state.cuttings)) state.cuttings = []; }
+  function sculptureName(id) { var state = window.EverclipEstate.getState(); var item = state.sculptures.find(function (x) { return x.id === id; }); return item ? item.name : id; }
+  function fillParents() {
+    var state = window.EverclipEstate.getState();
+    var select = document.getElementById('parent');
+    select.innerHTML = '';
+    state.sculptures.filter(function (x) { return !x.archived; }).forEach(function (x) {
+      var option = document.createElement('option');
+      option.value = x.id;
+      option.textContent = x.name + ' (' + x.species + ')';
+      select.appendChild(option);
+    });
+  }
+  function fillPlantTerraces() {
+    var state = window.EverclipEstate.getState();
+    var select = document.getElementById('plant-terrace');
+    select.innerHTML = '';
+    state.terraces.forEach(function (t) {
+      var option = document.createElement('option');
+      option.value = t.id;
+      option.textContent = t.name;
+      select.appendChild(option);
+    });
+  }
+  function render() {
+    try {
+      var estate = window.EverclipEstate;
+      estate.init();
+      var state = estate.getState();
+      ensureCuttings(state);
+      fillParents();
+      fillPlantTerraces();
+      var rows = document.getElementById('rows');
+      rows.innerHTML = '';
+      if (!state.cuttings.length) {
+        var tr = document.createElement('tr');
+        var td = document.createElement('td');
+        td.colSpan = 4;
+        td.textContent = 'No cuttings tracked yet.';
+        tr.appendChild(td);
+        rows.appendChild(tr);
+        document.getElementById('status').textContent = 'No cuttings tracked yet.';
+        document.getElementById('status').className = 'status empty';
+        return;
+      }
+      state.cuttings.forEach(function (cutting) {
+        var tr = document.createElement('tr');
+        [sculptureName(cutting.parentId), cutting.propagationDate, cutting.status].forEach(function (value) {
+          var td = document.createElement('td');
+          td.textContent = value;
+          tr.appendChild(td);
+        });
+        var td = document.createElement('td');
+        if (cutting.status === 'Cutting') {
+          var rooted = document.createElement('button');
+          rooted.type = 'button';
+          rooted.className = 'secondary';
+          rooted.textContent = 'Mark rooted';
+          rooted.addEventListener('click', function () { updateStatus(cutting.id, 'Rooted'); });
+          td.appendChild(rooted);
+        }
+        if (cutting.status === 'Rooted') {
+          var plant = document.createElement('button');
+          plant.type = 'button';
+          plant.textContent = 'Plant';
+          plant.addEventListener('click', function () { openPlant(cutting.id); });
+          td.appendChild(plant);
+        }
+        tr.appendChild(td);
+        rows.appendChild(tr);
+      });
+      document.getElementById('status').textContent = state.cuttings.length + ' cutting(s) tracked.';
+      document.getElementById('status').className = 'status';
+    } catch (error) {
+      document.getElementById('status').textContent = 'Could not load nursery data. Please retry.';
+      document.getElementById('status').className = 'status error';
+    }
+  }
+  function updateStatus(id, status) {
+    var estate = window.EverclipEstate;
+    var state = estate.getState();
+    ensureCuttings(state);
+    var cutting = state.cuttings.find(function (x) { return x.id === id; });
+    if (!cutting) return;
+    cutting.status = status;
+    estate.save();
+    render();
+  }
+  function openPlant(id) {
+    document.getElementById('plant-id').value = id;
+    document.getElementById('plant-name').value = '';
+    fillPlantTerraces();
+    document.getElementById('plant-panel').hidden = false;
+  }
+  ready(function () {
+    window.EverclipEstate.init();
+    document.getElementById('prop-date').value = todayIso();
+    document.getElementById('prop-date').max = todayIso();
+    render();
+    document.getElementById('cutting-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      var estate = window.EverclipEstate;
+      var state = estate.getState();
+      ensureCuttings(state);
+      var parentId = document.getElementById('parent').value;
+      var propagationDate = document.getElementById('prop-date').value;
+      var status = document.getElementById('status-select').value;
+      if (!parentId || !propagationDate) {
+        document.getElementById('status').textContent = 'Please select a parent sculpture and propagation date.';
+        document.getElementById('status').className = 'status error';
+        return;
+      }
+      if (propagationDate > todayIso()) {
+        document.getElementById('status').textContent = 'Propagation date cannot be in the future.';
+        document.getElementById('status').className = 'status error';
+        return;
+      }
+      state.cuttings.push({ id: estate.uid(), parentId: parentId, propagationDate: propagationDate, status: status });
+      estate.save();
+      document.getElementById('prop-date').value = todayIso();
+      render();
+      document.getElementById('status').textContent = 'Cutting added.';
+      document.getElementById('status').className = 'status';
+    });
+    document.getElementById('plant-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      var estate = window.EverclipEstate;
+      var state = estate.getState();
+      ensureCuttings(state);
+      var cuttingId = document.getElementById('plant-id').value;
+      var cutting = state.cuttings.find(function (x) { return x.id === cuttingId; });
+      if (!cutting) {
+        document.getElementById('status').textContent = 'Cutting was not found.';
+        document.getElementById('status').className = 'status error';
+        return;
+      }
+      var name = document.getElementById('plant-name').value.trim();
+      var terraceId = document.getElementById('plant-terrace').value;
+      if (!name || !terraceId) {
+        document.getElementById('status').textContent = 'Please enter a name and terrace.';
+        document.getElementById('status').className = 'status error';
+        return;
+      }
+      var parent = state.sculptures.find(function (x) { return x.id === cutting.parentId; });
+      state.sculptures.push({
+        id: estate.uid(),
+        name: name,
+        shape: parent ? parent.shape : 'sphere',
+        species: parent ? parent.species : 'box',
+        terraceId: terraceId,
+        height: parent ? parent.height : 1,
+        lastPruningDate: todayIso(),
+        archived: false
+      });
+      cutting.status = 'Planted';
+      estate.save();
+      document.getElementById('plant-panel').hidden = true;
+      render();
+      document.getElementById('status').textContent = name + ' planted as a new sculpture.';
+      document.getElementById('status').className = 'status';
+    });
+    document.getElementById('plant-cancel').addEventListener('click', function () {
+      document.getElementById('plant-panel').hidden = true;
+    });
+    document.getElementById('retry-btn').addEventListener('click', render);
+  });
+})();
+</script>
+</body>
+</html>

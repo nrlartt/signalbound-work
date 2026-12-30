@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Irrigation - Everclip Topiary Garden Estate</title>
+<meta name="description" content="Record rainfall and watering for each terrace, view weekly irrigation totals, and flag terraces without water for five days.">
+<link rel="stylesheet" href="css/everclip.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="nav-bar"><a class="brand" href="index.html">Everclip Topiary Garden Estate</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button><nav class="site-nav" id="site-nav" aria-label="Primary"><a href="index.html">Home</a><a href="sculptures.html">Sculptures</a><a href="terraces.html">Terraces</a><a href="pruning.html">Pruning</a><a href="irrigation.html">Irrigation</a><a href="nursery.html">Nursery</a><a href="tours.html">Tours</a><a href="reports.html">Reports</a></nav></div></header>
+<main id="main">
+<h1>Irrigation</h1>
+<p class="status" role="status" aria-live="polite" id="status">Loading irrigation data...</p>
+<section class="panel">
+<h2>Record water</h2>
+<form id="water-form">
+<div class="controls">
+<label>Terrace<select id="terrace" required></select></label>
+<label>Date<input id="date" type="date" required></label>
+<label>Rainfall (mm)<input id="rain" type="number" min="0" step="0.1" required></label>
+<label>Watering (litres)<input id="water" type="number" min="0" step="0.1" required></label>
+</div>
+<div class="controls"><button type="submit">Save record</button><button type="button" class="secondary" id="retry-btn">Retry</button></div>
+</form>
+</section>
+<section class="panel">
+<h2>Weekly totals</h2>
+<svg class="chart" id="chart" viewBox="0 0 640 260" role="img" aria-label="Weekly irrigation totals by terrace"></svg>
+</section>
+<section class="panel">
+<h2>Five-day dry terraces</h2>
+<ul id="dry-list"></ul>
+</section>
+<section class="panel">
+<h2>Records</h2>
+<div class="table-wrap"><table><thead><tr><th>Date</th><th>Terrace</th><th>Rain (mm)</th><th>Water (L)</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+</main>
+<script src="js/estate.js"></script>
+<script src="app.js"></script>
+<script>
+(function () {
+  'use strict';
+  function ready(callback) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', callback, { once: true }); else callback(); }
+  function todayIso() { return new Date().toISOString().slice(0, 10); }
+  function daysBetween(a, b) { return Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 86400000); }
+  function ensureRecords(state) { if (!Array.isArray(state.irrigationRecords)) state.irrigationRecords = []; }
+  function terraceName(id) { var state = window.EverclipEstate.getState(); var terrace = state.terraces.find(function (x) { return x.id === id; }); return terrace ? terrace.name : id; }
+  function fillTerraces() {
+    var state = window.EverclipEstate.getState();
+    var select = document.getElementById('terrace');
+    select.innerHTML = '';
+    state.terraces.forEach(function (terrace) {
+      var option = document.createElement('option');
+      option.value = terrace.id;
+      option.textContent = terrace.name;
+      select.appendChild(option);
+    });
+  }
+  function weekStart() {
+    var now = new Date();
+    var day = now.getDay();
+    var diff = day === 0 ? 6 : day - 1;
+    var start = new Date(now);
+    start.setDate(now.getDate() - diff);
+    return start.toISOString().slice(0, 10);
+  }
+  function renderChart() {
+    var state = window.EverclipEstate.getState();
+    ensureRecords(state);
+    var svg = document.getElementById('chart');
+    svg.innerHTML = '';
+    var start = weekStart();
+    var totals = {};
+    state.terraces.forEach(function (terrace) { totals[terrace.id] = { rain: 0, water: 0 }; });
+    state.irrigationRecords.forEach(function (record) {
+      if (record.date < start) return;
+      if (!totals[record.terraceId]) return;
+      totals[record.terraceId].rain += Number(record.rainfall) || 0;
+      totals[record.terraceId].water += Number(record.watering) || 0;
+    });
+    var max = 1;
+    state.terraces.forEach(function (terrace) {
+      max = Math.max(max, totals[terrace.id].rain, totals[terrace.id].water);
+    });
+    var x = 40;
+    state.terraces.forEach(function (terrace, index) {
+      var rainHeight = (totals[terrace.id].rain / max) * 150;
+      var waterHeight = (totals[terrace.id].water / max) * 150;
+      var rainRect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      rainRect.setAttribute('x', x);
+      rainRect.setAttribute('y', 200 - rainHeight);
+      rainRect.setAttribute('width', 24);
+      rainRect.setAttribute('height', rainHeight);
+      rainRect.setAttribute('fill', '#166534');
+      svg.appendChild(rainRect);
+      var waterRect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      waterRect.setAttribute('x', x + 30);
+      waterRect.setAttribute('y', 200 - waterHeight);
+      waterRect.setAttribute('width', 24);
+      waterRect.setAttribute('height', waterHeight);
+      waterRect.setAttribute('fill', '#9D174D');
+      svg.appendChild(waterRect);
+      var label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      label.setAttribute('x', x);
+      label.setAttribute('y', 225);
+      label.textContent = terrace.name.replace(' Terrace', '');
+      svg.appendChild(label);
+      x += 150;
+    });
+  }
+  function renderDry() {
+    var state = window.EverclipEstate.getState();
+    ensureRecords(state);
+    var list = document.getElementById('dry-list');
+    list.innerHTML = '';
+    var today = todayIso();
+    var dry = [];
+    state.terraces.forEach(function (terrace) {
+      var latest = '';
+      state.irrigationRecords.forEach(function (record) {
+        if (record.terraceId !== terrace.id) return;
+        if (!(Number(record.rainfall) > 0 || Number(record.watering) > 0)) return;
+        if (record.date > latest) latest = record.date;
+      });
+      if (!latest || daysBetween(latest, today) >= 5) dry.push(terrace.name);
+    });
+    if (!dry.length) {
+      var li = document.createElement('li');
+      li.textContent = 'No terrace has been dry for five days.';
+      list.appendChild(li);
+      return;
+    }
+    dry.forEach(function (name) {
+      var li = document.createElement('li');
+      li.textContent = name + ' has had no rain or watering for at least five days.';
+      list.appendChild(li);
+    });
+  }
+  function renderRows() {
+    var state = window.EverclipEstate.getState();
+    ensureRecords(state);
+    var rows = document.getElementById('rows');
+    rows.innerHTML = '';
+    if (!state.irrigationRecords.length) {
+      var tr = document.createElement('tr');
+      var td = document.createElement('td');
+      td.colSpan = 4;
+      td.textContent = 'No irrigation records yet.';
+      tr.appendChild(td);
+      rows.appendChild(tr);
+      return;
+    }
+    state.irrigationRecords.slice().sort(function (a, b) { return b.date.localeCompare(a.date); }).forEach(function (record) {
+      var tr = document.createElement('tr');
+      [record.date, terraceName(record.terraceId), Number(record.rainfall).toFixed(1), Number(record.watering).toFixed(1)].forEach(function (value) {
+        var td = document.createElement('td');
+        td.textContent = value;
+        tr.appendChild(td);
+      });
+      rows.appendChild(tr);
+    });
+  }
+  function renderAll() {
+    try {
+      var estate = window.EverclipEstate;
+      estate.init();
+      var state = estate.getState();
+      ensureRecords(state);
+      fillTerraces();
+      renderChart();
+      renderDry();
+      renderRows();
+      document.getElementById('status').textContent = state.irrigationRecords.length + ' irrigation record(s).';
+      document.getElementById('status').className = 'status';
+    } catch (error) {
+      document.getElementById('status').textContent = 'Could not load irrigation data. Please retry.';
+      document.getElementById('status').className = 'status error';
+    }
+  }
+  ready(function () {
+    window.EverclipEstate.init();
+    document.getElementById('date').value = todayIso();
+    document.getElementById('date').max = todayIso();
+    renderAll();
+    document.getElementById('water-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      var estate = window.EverclipEstate;
+      var state = estate.getState();
+      ensureRecords(state);
+      var terraceId = document.getElementById('terrace').value;
+      var date = document.getElementById('date').value;
+      var rainfall = Number(document.getElementById('rain').value);
+      var watering = Number(document.getElementById('water').value);
+      if (!terraceId || !date || !Number.isFinite(rainfall) || rainfall < 0 || !Number.isFinite(watering) || watering < 0) {
+        document.getElementById('status').textContent = 'Please complete all irrigation fields with valid values.';
+        document.getElementById('status').className = 'status error';
+        return;
+      }
+      if (date > todayIso()) {
+        document.getElementById('status').textContent = 'Irrigation date cannot be in the future.';
+        document.getElementById('status').className = 'status error';
+        return;
+      }
+      state.irrigationRecords.push({ id: estate.uid(), terraceId: terraceId, date: date, rainfall: rainfall, watering: watering });
+      estate.save();
+      document.getElementById('rain').value = '0';
+      document.getElementById('water').value = '0';
+      document.getElementById('date').value = todayIso();
+      renderAll();
+      document.getElementById('status').textContent = 'Irrigation record saved.';
+      document.getElementById('status').className = 'status';
+    });
+    document.getElementById('retry-btn').addEventListener('click', renderAll);
+  });
+})();
+</script>
+</body>
+</html>

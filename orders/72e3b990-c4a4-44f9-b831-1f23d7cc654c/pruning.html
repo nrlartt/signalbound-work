@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pruning - Everclip Topiary Garden Estate</title>
+<meta name="description" content="Schedule topiary pruning by species interval, record completed pruning with gardener and clippings, and track next due dates.">
+<link rel="stylesheet" href="css/everclip.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="nav-bar"><a class="brand" href="index.html">Everclip Topiary Garden Estate</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button><nav class="site-nav" id="site-nav" aria-label="Primary"><a href="index.html">Home</a><a href="sculptures.html">Sculptures</a><a href="terraces.html">Terraces</a><a href="pruning.html">Pruning</a><a href="irrigation.html">Irrigation</a><a href="nursery.html">Nursery</a><a href="tours.html">Tours</a><a href="reports.html">Reports</a></nav></div></header>
+<main id="main">
+<h1>Pruning</h1>
+<p class="status" role="status" aria-live="polite" id="status">Loading pruning schedule...</p>
+<section class="panel">
+<h2>Upcoming pruning</h2>
+<div class="table-wrap"><table><thead><tr><th>Sculpture</th><th>Species</th><th>Last pruning</th><th>Next due</th><th>Status</th></tr></thead><tbody id="schedule-rows"></tbody></table></div>
+</section>
+<section class="panel">
+<h2>Record completed pruning</h2>
+<form id="prune-form">
+<div class="controls">
+<label>Sculpture<select id="sculpture" required></select></label>
+<label>Completed date<input id="completed-date" type="date" required></label>
+<label>Gardener<input id="gardener" required></label>
+<label>Clippings (kg)<input id="clippings" type="number" min="0" step="0.1" required></label>
+</div>
+<div class="controls"><button type="submit">Record pruning</button><button type="button" class="secondary" id="retry-btn">Retry</button></div>
+</form>
+</section>
+<section class="panel">
+<h2>Pruning history</h2>
+<div class="table-wrap"><table><thead><tr><th>Date</th><th>Sculpture</th><th>Gardener</th><th>Clippings (kg)</th></tr></thead><tbody id="history-rows"></tbody></table></div>
+</section>
+</main>
+<script src="js/estate.js"></script>
+<script src="app.js"></script>
+<script>
+(function () {
+  'use strict';
+  var INTERVALS = { box: 42, privet: 28, yew: 84 };
+  function ready(callback) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', callback, { once: true }); else callback(); }
+  function todayIso() { return new Date().toISOString().slice(0, 10); }
+  function addDays(iso, days) { var d = new Date(iso + 'T00:00:00'); d.setDate(d.getDate() + days); return d.toISOString().slice(0, 10); }
+  function ensureRecords(state) { if (!Array.isArray(state.pruningRecords)) state.pruningRecords = []; }
+  function sculptureName(id) { var state = window.EverclipEstate.getState(); var item = state.sculptures.find(function (x) { return x.id === id; }); return item ? item.name : id; }
+  function fillSculptures() {
+    var state = window.EverclipEstate.getState();
+    var select = document.getElementById('sculpture');
+    select.innerHTML = '';
+    state.sculptures.filter(function (x) { return !x.archived; }).forEach(function (x) {
+      var option = document.createElement('option');
+      option.value = x.id;
+      option.textContent = x.name + ' (' + x.species + ')';
+      select.appendChild(option);
+    });
+  }
+  function renderSchedule() {
+    var state = window.EverclipEstate.getState();
+    var rows = document.getElementById('schedule-rows');
+    rows.innerHTML = '';
+    var active = state.sculptures.filter(function (x) { return !x.archived; }).sort(function (a, b) { return (a.lastPruningDate || '').localeCompare(b.lastPruningDate || ''); });
+    if (!active.length) {
+      var tr = document.createElement('tr'); var td = document.createElement('td'); td.colSpan = 5; td.textContent = 'No active sculptures.'; tr.appendChild(td); rows.appendChild(tr);
+      return;
+    }
+    var today = todayIso();
+    active.forEach(function (x) {
+      var due = addDays(x.lastPruningDate, INTERVALS[x.species] || 42);
+      var tr = document.createElement('tr');
+      [x.name, x.species, x.lastPruningDate, due].forEach(function (value) {
+        var td = document.createElement('td'); td.textContent = value; tr.appendChild(td);
+      });
+      var statusCell = document.createElement('td');
+      var badge = document.createElement('span'); badge.className = 'badge' + (due < today ? ' overdue' : ''); badge.textContent = due < today ? 'Overdue' : 'Scheduled'; statusCell.appendChild(badge); tr.appendChild(statusCell);
+      rows.appendChild(tr);
+    });
+  }
+  function renderHistory() {
+    var state = window.EverclipEstate.getState();
+    ensureRecords(state);
+    var rows = document.getElementById('history-rows');
+    rows.innerHTML = '';
+    if (!state.pruningRecords.length) {
+      var tr = document.createElement('tr'); var td = document.createElement('td'); td.colSpan = 4; td.textContent = 'No pruning records yet.'; tr.appendChild(td); rows.appendChild(tr);
+      document.getElementById('status').textContent = 'No pruning records yet.';
+      document.getElementById('status').className = 'status empty';
+      return;
+    }
+    state.pruningRecords.slice().sort(function (a, b) { return b.completedDate.localeCompare(a.completedDate); }).forEach(function (record) {
+      var tr = document.createElement('tr');
+      [record.completedDate, sculptureName(record.sculptureId), record.gardener, Number(record.clippings).toFixed(1)].forEach(function (value) {
+        var td = document.createElement('td'); td.textContent = value; tr.appendChild(td);
+      });
+      rows.appendChild(tr);
+    });
+    document.getElementById('status').textContent = state.pruningRecords.length + ' pruning record(s).';
+    document.getElementById('status').className = 'status';
+  }
+  function renderAll() {
+    try {
+      var estate = window.EverclipEstate;
+      estate.init();
+      var state = estate.getState();
+      ensureRecords(state);
+      fillSculptures();
+      renderSchedule();
+      renderHistory();
+    } catch (error) {
+      document.getElementById('status').textContent = 'Could not load pruning data. Please retry.';
+      document.getElementById('status').className = 'status error';
+    }
+  }
+  ready(function () {
+    window.EverclipEstate.init();
+    document.getElementById('completed-date').max = todayIso();
+    document.getElementById('completed-date').value = todayIso();
+    renderAll();
+    document.getElementById('prune-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      var estate = window.EverclipEstate;
+      var state = estate.getState();
+      ensureRecords(state);
+      var sculptureId = document.getElementById('sculpture').value;
+      var completedDate = document.getElementById('completed-date').value;
+      var gardener = document.getElementById('gardener').value.trim();
+      var clippings = Number(document.getElementById('clippings').value);
+      if (!sculptureId || !completedDate || !gardener || !Number.isFinite(clippings) || clippings < 0) {
+        document.getElementById('status').textContent = 'Please complete all pruning fields with valid values.';
+        document.getElementById('status').className = 'status error';
+        return;
+      }
+      if (completedDate > todayIso()) {
+        document.getElementById('status').textContent = 'Completion date cannot be in the future.';
+        document.getElementById('status').className = 'status error';
+        return;
+      }
+      var sculpture = state.sculptures.find(function (x) { return x.id === sculptureId; });
+      if (!sculpture) {
+        document.getElementById('status').textContent = 'Selected sculpture was not found.';
+        document.getElementById('status').className = 'status error';
+        return;
+      }
+      sculpture.lastPruningDate = completedDate;
+      state.pruningRecords.push({ id: estate.uid(), sculptureId: sculptureId, completedDate: completedDate, gardener: gardener, clippings: clippings });
+      estate.save();
+      document.getElementById('gardener').value = '';
+      document.getElementById('clippings').value = '';
+      document.getElementById('completed-date').value = todayIso();
+      renderAll();
+      document.getElementById('status').textContent = 'Pruning recorded for ' + sculpture.name + '.';
+      document.getElementById('status').className = 'status';
+    });
+    document.getElementById('retry-btn').addEventListener('click', renderAll);
+  });
+})();
+</script>
+</body>
+</html>

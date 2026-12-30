@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reports - Everclip Topiary Garden Estate</title>
+<meta name="description" content="Summarize pruning, irrigation and tour attendance by terrace and date range, export CSV, and back up or restore estate data as JSON.">
+<link rel="stylesheet" href="css/everclip.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="nav-bar"><a class="brand" href="index.html">Everclip Topiary Garden Estate</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button><nav class="site-nav" id="site-nav" aria-label="Primary"><a href="index.html">Home</a><a href="sculptures.html">Sculptures</a><a href="terraces.html">Terraces</a><a href="pruning.html">Pruning</a><a href="irrigation.html">Irrigation</a><a href="nursery.html">Nursery</a><a href="tours.html">Tours</a><a href="reports.html">Reports</a></nav></div></header>
+<main id="main">
+<h1>Reports</h1>
+<p class="status" role="status" aria-live="polite" id="status">Loading reports...</p>
+<section class="panel">
+<h2>Date range</h2>
+<div class="controls">
+<label>Start date<input id="start-date" type="date" required></label>
+<label>End date<input id="end-date" type="date" required></label>
+<button id="apply-range" type="button">Apply range</button>
+<button id="retry-btn" type="button" class="secondary">Retry</button>
+</div>
+</section>
+<section class="panel">
+<h2>Pruning summary</h2>
+<div class="table-wrap"><table><thead><tr><th>Terrace</th><th>Pruning count</th><th>Clippings (kg)</th></tr></thead><tbody id="pruning-rows"></tbody></table></div>
+</section>
+<section class="panel">
+<h2>Irrigation summary</h2>
+<div class="table-wrap"><table><thead><tr><th>Terrace</th><th>Records</th><th>Rain (mm)</th><th>Water (L)</th></tr></thead><tbody id="irrigation-rows"></tbody></table></div>
+</section>
+<section class="panel">
+<h2>Tour attendance summary</h2>
+<div class="table-wrap"><table><thead><tr><th>Terrace visited</th><th>Tours</th><th>Participants</th><th>Waitlisted</th></tr></thead><tbody id="tour-rows"></tbody></table></div>
+</section>
+<section class="panel">
+<h2>Export and backup</h2>
+<div class="controls">
+<button id="export-csv" type="button">Export CSV</button>
+<button id="export-json" type="button" class="secondary">Download JSON backup</button>
+</div>
+<label>Restore JSON backup<textarea id="backup-text" rows="8" placeholder="Paste a validated Everclip JSON backup here"></textarea></label>
+<div class="controls">
+<button id="restore-btn" type="button" class="danger">Restore backup</button>
+<input id="backup-file" type="file" accept="application/json,.json">
+</div>
+</section>
+</main>
+<script src="js/estate.js"></script>
+<script src="app.js"></script>
+<script>
+(function () {
+  'use strict';
+  function ready(callback) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', callback, { once: true }); else callback(); }
+  function todayIso() { return new Date().toISOString().slice(0, 10); }
+  function daysAgoIso(days) { var date = new Date(); date.setDate(date.getDate() - days); return date.toISOString().slice(0, 10); }
+  function inRange(date, start, end) { return !!date && date >= start && date <= end; }
+  function ensureArrays(state) {
+    if (!Array.isArray(state.pruningRecords)) state.pruningRecords = [];
+    if (!Array.isArray(state.irrigationRecords)) state.irrigationRecords = [];
+    if (!Array.isArray(state.tours)) state.tours = [];
+    if (!Array.isArray(state.cuttings)) state.cuttings = [];
+  }
+  function sculptureById(state, id) { return state.sculptures.find(function (item) { return item.id === id; }); }
+  function terraceName(state, id) { var terrace = state.terraces.find(function (item) { return item.id === id; }); return terrace ? terrace.name : id; }
+  function sculptureTerraceId(state, id) { var sculpture = sculptureById(state, id); return sculpture ? sculpture.terraceId : null; }
+  function renderEmpty(tableId, columns, message) {
+    var tbody = document.getElementById(tableId);
+    tbody.innerHTML = '';
+    var row = document.createElement('tr');
+    var cell = document.createElement('td');
+    cell.colSpan = columns;
+    cell.textContent = message;
+    row.appendChild(cell);
+    tbody.appendChild(row);
+  }
+  function getRange() {
+    var start = document.getElementById('start-date').value;
+    var end = document.getElementById('end-date').value;
+    if (!start || !end || start > end) return null;
+    return { start: start, end: end };
+  }
+  function render() {
+    try {
+      var estate = window.EverclipEstate;
+      estate.init();
+      var state = estate.getState();
+      ensureArrays(state);
+      var range = getRange();
+      if (!range) {
+        document.getElementById('status').textContent = 'Choose a valid date range.';
+        document.getElementById('status').className = 'status error';
+        return;
+      }
+      var pruningTotals = {};
+      state.terraces.forEach(function (terrace) { pruningTotals[terrace.id] = { count: 0, clippings: 0 }; });
+      state.pruningRecords.forEach(function (record) {
+        if (!inRange(record.completedDate, range.start, range.end)) return;
+        var sculpture = sculptureById(state, record.sculptureId);
+        if (!sculpture || !pruningTotals[sculpture.terraceId]) return;
+        pruningTotals[sculpture.terraceId].count += 1;
+        pruningTotals[sculpture.terraceId].clippings += Number(record.clippings) || 0;
+      });
+      var pruningBody = document.getElementById('pruning-rows');
+      pruningBody.innerHTML = '';
+      state.terraces.forEach(function (terrace) {
+        var row = document.createElement('tr');
+        [terrace.name, pruningTotals[terrace.id].count, pruningTotals[terrace.id].clippings.toFixed(1)].forEach(function (value) {
+          var cell = document.createElement('td'); cell.textContent = value; row.appendChild(cell);
+        });
+        pruningBody.appendChild(row);
+      });
+
+      var irrigationTotals = {};
+      state.terraces.forEach(function (terrace) { irrigationTotals[terrace.id] = { records: 0, rain: 0, water: 0 }; });
+      state.irrigationRecords.forEach(function (record) {
+        if (!inRange(record.date, range.start, range.end)) return;
+        if (!irrigationTotals[record.terraceId]) return;
+        irrigationTotals[record.terraceId].records += 1;
+        irrigationTotals[record.terraceId].rain += Number(record.rainfall) || 0;
+        irrigationTotals[record.terraceId].water += Number(record.watering) || 0;
+      });
+      var irrigationBody = document.getElementById('irrigation-rows');
+      irrigationBody.innerHTML = '';
+      state.terraces.forEach(function (terrace) {
+        var row = document.createElement('tr');
+        [terrace.name, irrigationTotals[terrace.id].records, irrigationTotals[terrace.id].rain.toFixed(1), irrigationTotals[terrace.id].water.toFixed(1)].forEach(function (value) {
+          var cell = document.createElement('td'); cell.textContent = value; row.appendChild(cell);
+        });
+        irrigationBody.appendChild(row);
+      });
+
+      var tourTotals = {};
+      state.terraces.forEach(function (terrace) { tourTotals[terrace.id] = { tours: 0, participants: 0, waitlisted: 0 }; });
+      state.tours.forEach(function (tour) {
+        if (!inRange(tour.date, range.start, range.end)) return;
+        var terraces = {};
+        (tour.sculptureIds || []).forEach(function (id) {
+          var terraceId = sculptureTerraceId(state, id);
+          if (terraceId) terraces[terraceId] = true;
+        });
+        Object.keys(terraces).forEach(function (terraceId) {
+          if (!tourTotals[terraceId]) return;
+          tourTotals[terraceId].tours += 1;
+          tourTotals[terraceId].participants += (tour.participants || []).length;
+          tourTotals[terraceId].waitlisted += (tour.waitlist || []).length;
+        });
+      });
+      var tourBody = document.getElementById('tour-rows');
+      tourBody.innerHTML = '';
+      state.terraces.forEach(function (terrace) {
+        var row = document.createElement('tr');
+        [terrace.name, tourTotals[terrace.id].tours, tourTotals[terrace.id].participants, tourTotals[terrace.id].waitlisted].forEach(function (value) {
+          var cell = document.createElement('td'); cell.textContent = value; row.appendChild(cell);
+        });
+        tourBody.appendChild(row);
+      });
+      document.getElementById('status').textContent = 'Reports updated for ' + range.start + ' to ' + range.end + '.';
+      document.getElementById('status').className = 'status';
+    } catch (error) {
+      document.getElementById('status').textContent = 'Could not load reports. Please retry.';
+      document.getElementById('status').className = 'status error';
+    }
+  }
+  function csvEscape(value) { return '"' + String(value).replace(/"/g, '""') + '"'; }
+  function download(filename, content, type) {
+    var blob = new Blob([content], { type: type });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  }
+  function exportCsv() {
+    var estate = window.EverclipEstate;
+    var state = estate.getState();
+    ensureArrays(state);
+    var range = getRange();
+    if (!range) { document.getElementById('status').textContent = 'Choose a valid date range before exporting.'; document.getElementById('status').className = 'status error'; return; }
+    var lines = ['section,terrace,metric,value'];
+    state.terraces.forEach(function (terrace) {
+      var pruning = state.pruningRecords.filter(function (record) { return inRange(record.completedDate, range.start, range.end) && sculptureTerraceId(state, record.sculptureId) === terrace.id; });
+      var irrigation = state.irrigationRecords.filter(function (record) { return inRange(record.date, range.start, range.end) && record.terraceId === terrace.id; });
+      var tours = state.tours.filter(function (tour) { return inRange(tour.date, range.start, range.end) && (tour.sculptureIds || []).some(function (id) { return sculptureTerraceId(state, id) === terrace.id; }); });
+      lines.push(['pruning', terrace.name, 'count', pruning.length].map(csvEscape).join(','));
+      lines.push(['pruning', terrace.name, 'clippings_kg', pruning.reduce(function (sum, record) { return sum + (Number(record.clippings) || 0); }, 0).toFixed(1)].map(csvEscape).join(','));
+      lines.push(['irrigation', terrace.name, 'records', irrigation.length].map(csvEscape).join(','));
+      lines.push(['irrigation', terrace.name, 'rain_mm', irrigation.reduce(function (sum, record) { return sum + (Number(record.rainfall) || 0); }, 0).toFixed(1)].map(csvEscape).join(','));
+      lines.push(['irrigation', terrace.name, 'water_l', irrigation.reduce(function (sum, record) { return sum + (Number(record.watering) || 0); }, 0).toFixed(1)].map(csvEscape).join(','));
+      lines.push(['tours', terrace.name, 'tours', tours.length].map(csvEscape).join(','));
+      lines.push(['tours', terrace.name, 'participants', tours.reduce(function (sum, tour) { return sum + (tour.participants || []).length; }, 0)].map(csvEscape).join(','));
+      lines.push(['tours', terrace.name, 'waitlisted', tours.reduce(function (sum, tour) { return sum + (tour.waitlist || []).length; }, 0)].map(csvEscape).join(','));
+    });
+    download('everclip-reports.csv', lines.join('\n'), 'text/csv;charset=utf-8');
+    document.getElementById('status').textContent = 'CSV exported.';
+    document.getElementById('status').className = 'status';
+  }
+  function validateBackup(value) {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return 'Backup must be a JSON object.';
+    if (!Array.isArray(value.terraces) || !Array.isArray(value.sculptures)) return 'Backup must include terraces and sculptures arrays.';
+    if (value.terraces.some(function (terrace) { return !terrace || typeof terrace.id !== 'string' || typeof terrace.name !== 'string' || typeof terrace.area !== 'number' || typeof terrace.maxSculptures !== 'number'; })) return 'Terrace records are invalid.';
+    if (value.sculptures.some(function (sculpture) { return !sculpture || typeof sculpture.id !== 'string' || typeof sculpture.name !== 'string' || typeof sculpture.shape !== 'string' || typeof sculpture.species !== 'string' || typeof sculpture.terraceId !== 'string' || typeof sculpture.height !== 'number' || typeof sculpture.lastPruningDate !== 'string' || typeof sculpture.archived !== 'boolean'; })) return 'Sculpture records are invalid.';
+    ['pruningRecords', 'irrigationRecords', 'cuttings', 'tours'].forEach(function (key) {
+      if (value[key] !== undefined && !Array.isArray(value[key])) throw new Error(key + ' must be an array when present.');
+    });
+    return '';
+  }
+  function restoreBackup() {
+    var text = document.getElementById('backup-text').value.trim();
+    var parsed;
+    try { parsed = JSON.parse(text); } catch (error) { document.getElementById('status').textContent = 'Backup JSON is invalid.'; document.getElementById('status').className = 'status error'; return; }
+    var validationError = validateBackup(parsed);
+    if (validationError) { document.getElementById('status').textContent = validationError; document.getElementById('status').className = 'status error'; return; }
+    if (!window.confirm('Replace all estate data with this backup?')) return;
+    var estate = window.EverclipEstate;
+    ensureArrays(parsed);
+    estate.setState(parsed);
+    estate.save();
+    render();
+    document.getElementById('status').textContent = 'Backup restored.';
+    document.getElementById('status').className = 'status';
+  }
+  ready(function () {
+    window.EverclipEstate.init();
+    document.getElementById('start-date').value = daysAgoIso(30);
+    document.getElementById('end-date').value = todayIso();
+    document.getElementById('apply-range').addEventListener('click', render);
+    document.getElementById('retry-btn').addEventListener('click', render);
+    document.getElementById('export-csv').addEventListener('click', exportCsv);
+    document.getElementById('export-json').addEventListener('click', function () {
+      var state = window.EverclipEstate.getState();
+      download('everclip-backup.json', JSON.stringify(state, null, 2), 'application/json;charset=utf-8');
+      document.getElementById('status').textContent = 'JSON backup downloaded.';
+      document.getElementById('status').className = 'status';
+    });
+    document.getElementById('restore-btn').addEventListener('click', restoreBackup);
+    document.getElementById('backup-file').addEventListener('change', function (event) {
+      var file = event.target.files && event.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () { document.getElementById('backup-text').value = String(reader.result || ''); };
+      reader.readAsText(file);
+    });
+    render();
+  });
+})();
+</script>
+</body>
+</html>

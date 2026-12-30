@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sculptures - Everclip Topiary Garden Estate</title>
+<meta name="description" content="Search, add, edit and archive topiary sculptures by shape, species, terrace, height and pruning date.">
+<link rel="stylesheet" href="css/everclip.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="nav-bar"><a class="brand" href="index.html">Everclip Topiary Garden Estate</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button><nav class="site-nav" id="site-nav" aria-label="Primary"><a href="index.html">Home</a><a href="sculptures.html">Sculptures</a><a href="terraces.html">Terraces</a><a href="pruning.html">Pruning</a><a href="irrigation.html">Irrigation</a><a href="nursery.html">Nursery</a><a href="tours.html">Tours</a><a href="reports.html">Reports</a></nav></div></header>
+<main id="main">
+<h1>Sculptures</h1>
+<p class="status" role="status" aria-live="polite" id="status">Loading sculptures...</p>
+<section class="panel"><div class="controls"><label>Search<input id="search" type="search"></label><label>Terrace<select id="terrace-filter"><option value="">All terraces</option></select></label><label>Species<select id="species-filter"><option value="">All species</option><option value="box">Box</option><option value="yew">Yew</option><option value="privet">Privet</option></select></label><button id="add-btn" type="button">Add sculpture</button></div></section>
+<section class="panel"><div class="table-wrap"><table><thead><tr><th>Name</th><th>Shape</th><th>Species</th><th>Terrace</th><th>Height</th><th>Last pruning</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section class="panel" id="form-panel" hidden><h2 id="form-title">Add sculpture</h2><form id="sculpture-form"><input type="hidden" id="edit-id"><div class="controls"><label>Name<input id="name" required></label><label>Shape<select id="shape"><option>sphere</option><option>cone</option><option>peacock</option><option>spiral</option></select></label><label>Species<select id="species"><option>box</option><option>yew</option><option>privet</option></select></label><label>Terrace<select id="terrace" required></label><label>Height (m)<input id="height" type="number" min="0.1" step="0.1" required></label><label>Last pruning<input id="last-pruning" type="date" required></label></div><div class="controls"><button type="submit">Save</button><button type="button" class="secondary" id="cancel-btn">Cancel</button></div></form></section>
+</main>
+<script src="js/estate.js"></script>
+<script src="app.js"></script>
+<script>
+(function(){
+'use strict';
+function ready(cb){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',cb,{once:true}); else cb(); }
+function terraceName(id){ var s=window.EverclipEstate.getState(); var t=s.terraces.find(function(x){return x.id===id;}); return t?t.name:id; }
+function fillTerraces(){ var s=window.EverclipEstate.getState(); var sel=document.getElementById('terrace'); var filter=document.getElementById('terrace-filter'); sel.innerHTML=''; filter.innerHTML='<option value="">All terraces</option>'; s.terraces.forEach(function(t){ var o=document.createElement('option'); o.value=t.id; o.textContent=t.name; sel.appendChild(o); var f=document.createElement('option'); f.value=t.id; f.textContent=t.name; filter.appendChild(f); }); }
+function render(){ var estate=window.EverclipEstate; var s=estate.getState(); var q=document.getElementById('search').value.toLowerCase(); var tf=document.getElementById('terrace-filter').value; var sf=document.getElementById('species-filter').value; var rows=document.getElementById('rows'); rows.innerHTML=''; var list=s.sculptures.filter(function(x){ if(x.archived) return false; if(tf && x.terraceId!==tf) return false; if(sf && x.species!==sf) return false; if(q && x.name.toLowerCase().indexOf(q)===-1) return false; return true; }); if(!list.length){ var tr=document.createElement('tr'); var td=document.createElement('td'); td.colSpan=7; td.textContent='No sculptures match.'; tr.appendChild(td); rows.appendChild(tr); document.getElementById('status').textContent='No sculptures found.'; return; } list.forEach(function(x){ var tr=document.createElement('tr'); [x.name,x.shape,x.species,terraceName(x.terraceId),x.height+' m',x.lastPruningDate].forEach(function(v){ var td=document.createElement('td'); td.textContent=v; tr.appendChild(td); }); var td=document.createElement('td'); var edit=document.createElement('button'); edit.type='button'; edit.className='secondary'; edit.textContent='Edit'; edit.addEventListener('click',function(){ editSculpture(x.id); }); var arch=document.createElement('button'); arch.type='button'; arch.className='danger'; arch.textContent='Archive'; arch.addEventListener('click',function(){ archiveSculpture(x.id); }); td.appendChild(edit); td.appendChild(arch); tr.appendChild(td); rows.appendChild(tr); }); document.getElementById('status').textContent=list.length+' sculpture(s) shown.'; }
+function resetForm(){ document.getElementById('edit-id').value=''; document.getElementById('name').value=''; document.getElementById('shape').value='sphere'; document.getElementById('species').value='box'; document.getElementById('height').value='1'; document.getElementById('last-pruning').value=new Date().toISOString().slice(0,10); document.getElementById('form-title').textContent='Add sculpture'; }
+function editSculpture(id){ var s=window.EverclipEstate.getState(); var x=s.sculptures.find(function(v){return v.id===id;}); if(!x) return; document.getElementById('edit-id').value=x.id; document.getElementById('name').value=x.name; document.getElementById('shape').value=x.shape; document.getElementById('species').value=x.species; document.getElementById('terrace').value=x.terraceId; document.getElementById('height').value=x.height; document.getElementById('last-pruning').value=x.lastPruningDate; document.getElementById('form-title').textContent='Edit sculpture'; document.getElementById('form-panel').hidden=false; }
+function archiveSculpture(id){ var estate=window.EverclipEstate; var s=estate.getState(); var x=s.sculptures.find(function(v){return v.id===id;}); if(!x) return; x.archived=true; estate.save(); render(); }
+ready(function(){
+ window.EverclipEstate.init();
+ fillTerraces();
+ resetForm();
+ render();
+ document.getElementById('search').addEventListener('input',render);
+ document.getElementById('terrace-filter').addEventListener('change',render);
+ document.getElementById('species-filter').addEventListener('change',render);
+ document.getElementById('add-btn').addEventListener('click',function(){ resetForm(); document.getElementById('form-panel').hidden=false; });
+ document.getElementById('cancel-btn').addEventListener('click',function(){ document.getElementById('form-panel').hidden=true; });
+ document.getElementById('sculpture-form').addEventListener('submit',function(e){ e.preventDefault(); var estate=window.EverclipEstate; var s=estate.getState(); var id=document.getElementById('edit-id').value; var data={ name:document.getElementById('name').value.trim(), shape:document.getElementById('shape').value, species:document.getElementById('species').value, terraceId:document.getElementById('terrace').value, height:Number(document.getElementById('height').value), lastPruningDate:document.getElementById('last-pruning').value, archived:false }; if(!data.name) return; if(id){ var x=s.sculptures.find(function(v){return v.id===id;}); if(x) Object.assign(x,data); } else { data.id=estate.uid(); s.sculptures.push(data); } estate.save(); document.getElementById('form-panel').hidden=true; render(); });
+});
+})();
+</script>
+</body>
+</html>
