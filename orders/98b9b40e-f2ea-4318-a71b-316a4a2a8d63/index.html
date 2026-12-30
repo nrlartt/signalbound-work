@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore the white travertine terraces of Pamukkale as an illustrated vertical scroll with quiz and theme controls.">
+<title>Cotton Castle Walk</title>
+<style>
+:root{--bg:#f6f3ee;--fg:#1f2a2e;--card:#fff;--accent:#2b6f77;--muted:#6b7280}
+[data-theme="dark"]{--bg:#1a1f24;--fg:#e6e2dc;--card:#252b31;--accent:#7fb3ba;--muted:#9aa3ad}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.5}
+main{max-width:960px;margin:0 auto;padding:1rem}
+nav{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+button{padding:.5rem .75rem;border:1px solid var(--accent);background:var(--card);color:var(--fg);border-radius:.5rem;cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+svg{width:100%;height:auto;display:block}
+#terrace-marker{transition:transform .2s ease}
+.info-card{opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s;margin:.75rem 0;padding:1rem;background:var(--card);border-radius:.75rem;border:1px solid #ccc}
+.info-card.revealed{opacity:1;transform:none}
+.quiz fieldset{margin:.75rem 0;padding:.75rem;border:1px solid #ccc;border-radius:.75rem}
+.feedback{min-height:1.25rem;color:var(--accent)}
+@media(max-width:640px){main{padding:.75rem}nav{flex-direction:column}}
+</style>
+</head>
+<body>
+<main>
+<h1>Cotton Castle Walk</h1>
+<nav aria-label="Controls">
+<button id="theme-toggle" type="button">Toggle theme</button>
+<button id="cross-toggle" type="button">Toggle cross-section</button>
+</nav>
+<section aria-labelledby="scroll-title">
+<h2 id="scroll-title">Terrace scroll</h2>
+<svg viewBox="0 0 400 600" role="img" aria-label="Pamukkale terraces illustration">
+<rect width="400" height="600" fill="#cfe8f2"/>
+<path d="M0 80 Q200 40 400 90 L400 0 L0 0 Z" fill="#8aa3ad"/>
+<g id="pools-summer">
+<rect x="60" y="120" width="280" height="24" rx="12" fill="#fff"/>
+<rect x="80" y="170" width="240" height="24" rx="12" fill="#fff"/>
+<rect x="100" y="220" width="200" height="24" rx="12" fill="#fff"/>
+<rect x="120" y="270" width="160" height="24" rx="12" fill="#fff"/>
+<rect x="140" y="320" width="120" height="24" rx="12" fill="#fff"/>
+</g>
+<g id="pools-dry" hidden>
+<rect x="60" y="132" width="280" height="12" rx="6" fill="#e8e8e8"/>
+<rect x="80" y="182" width="240" height="12" rx="6" fill="#e8e8e8"/>
+<rect x="100" y="232" width="200" height="12" rx="6" fill="#e8e8e8"/>
+<rect x="120" y="282" width="160" height="12" rx="6" fill="#e8e8e8"/>
+<rect x="140" y="332" width="120" height="12" rx="6" fill="#e8e8e8"/>
+</g>
+<circle id="terrace-marker" cx="200" cy="100" r="8" fill="#d9534f"/>
+</svg>
+<div class="info-card" data-reveal="0.1">Calcite-rich thermal water deposits travertine as carbon dioxide escapes.</div>
+<div class="info-card" data-reveal="0.3">The pools are bright white because of pure calcium carbonate.</div>
+<div class="info-card" data-reveal="0.5">Hierapolis was an ancient spa city above the terraces.</div>
+<div class="info-card" data-reveal="0.7">Rules protect the terraces: no shoes on the white surface.</div>
+<div class="info-card" data-reveal="0.9">The view stretches across the Menderes valley.</div>
+<label for="scroll-range">Scroll progress</label>
+<input id="scroll-range" type="range" min="0" max="100" value="0">
+</section>
+<section aria-labelledby="quiz-title">
+<h2 id="quiz-title">Quiz</h2>
+<form id="quiz-form">
+<div class="q">
+<fieldset><legend>1. What mineral deposits travertine?</legend>
+<label><input type="checkbox" name="q1" value="calcite"> Calcite</label>
+<label><input type="checkbox" name="q1" value="coal"> Coal</label>
+</fieldset>
+<p id="fq1" class="feedback" aria-live="polite"></p>
+</div>
+<div class="q">
+<fieldset><legend>2. Why are pools white?</legend>
+<label><input type="checkbox" name="q2" value="calcium"> Calcium carbonate</label>
+<label><input type="checkbox" name="q2" value="dye"> Dye</label>
+</fieldset>
+<p id="fq2" class="feedback" aria-live="polite"></p>
+</div>
+<div class="q">
+<fieldset><legend>3. Ancient spa city?</legend>
+<label><input type="checkbox" name="q3" value="hierapolis"> Hierapolis</label>
+<label><input type="checkbox" name="q3" value="rome"> Rome</label>
+</fieldset>
+<p id="fq3" class="feedback" aria-live="polite"></p>
+</div>
+<div class="q">
+<fieldset><legend>4. Protected rule?</legend>
+<label><input type="checkbox" name="q4" value="no-shoes"> No shoes</label>
+<label><input type="checkbox" name="q4" value="shoes"> Shoes allowed</label>
+</fieldset>
+<p id="fq4" class="feedback" aria-live="polite"></p>
+</div>
+<button type="submit">Submit quiz</button>
+</form>
+<p id="quiz-result" role="status" aria-live="polite"></p>
+</section>
+</main>
+<script>
+(function(){
+var NS='CottonCastleWalk';
+window[NS]=window[NS]||{};
+var api=window[NS];
+var theme='light';
+function setTheme(mode){theme=mode;document.documentElement.setAttribute('data-theme',mode==='dark'?'dark':'');}
+function toggleCrossSection(mode){var s=document.getElementById('pools-summer');var d=document.getElementById('pools-dry');if(mode==='dry'){s.hidden=true;d.hidden=false;}else{s.hidden=false;d.hidden=true;}}
+function updateScrollProgress(value){var v=Math.max(0,Math.min(100,Number(value)||0))/100;var m=document.getElementById('terrace-marker');if(m){m.setAttribute('cy',String(100+v*260));}document.querySelectorAll('.info-card').forEach(function(c){var t=Number(c.getAttribute('data-reveal'));if(v>=t)c.classList.add('revealed');});}
+function submitQuiz(){var answers={q1:'calcite',q2:'calcium',q3:'hierapolis',q4:'no-shoes'};var score=0;Object.keys(answers).forEach(function(k){var checked=null;document.querySelectorAll('input[name="'+k+'"]').forEach(function(inp){if(inp.checked)checked=inp;});var ok=!!checked&&checked.value===answers[k];var fb=document.getElementById('f'+k);if(fb)fb.textContent=ok?'Correct':'Try again';if(ok)score++;});var r=document.getElementById('quiz-result');if(r)r.textContent='Score: '+score+'/4';return score;}
+function init(){setTheme('light');toggleCrossSection('summer');updateScrollProgress(0);var r=document.getElementById('scroll-range');if(r){r.addEventListener('input',function(){updateScrollProgress(r.value);});}var f=document.getElementById('quiz-form');if(f){f.addEventListener('submit',function(e){e.preventDefault();submitQuiz();});}var tb=document.getElementById('theme-toggle');if(tb){tb.addEventListener('click',function(){setTheme(theme==='dark'?'light':'dark');});}var cb=document.getElementById('cross-toggle');if(cb){cb.addEventListener('click',function(){var s=document.getElementById('pools-summer');toggleCrossSection(s.hidden?'summer':'dry');});}}
+api.init=init;api.setTheme=setTheme;api.toggleCrossSection=toggleCrossSection;api.updateScrollProgress=updateScrollProgress;api.submitQuiz=submitQuiz;
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
+})();
+</script>
+</body>
+</html>
