@@ -1,0 +1,47 @@
+{
+  "contract": "TerraceWindowHook",
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "constructorArguments": [
+    {
+      "name": "manager",
+      "type": "address",
+      "value": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543"
+    }
+  ],
+  "accountsOrRolesRequiredBeforeDeployment": [
+    {
+      "name": "deployer",
+      "description": "Service-configured deployer account used to send the deployment transaction."
+    },
+    {
+      "name": "PoolManager",
+      "address": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+      "description": "Verified Sepolia PoolManager bound to the hook through its constructor."
+    }
+  ],
+  "permissions": {
+    "beforeSwap": true,
+    "afterSwap": false,
+    "beforeInitialize": false,
+    "afterInitialize": false,
+    "beforeAddLiquidity": false,
+    "afterAddLiquidity": false,
+    "beforeRemoveLiquidity": false,
+    "afterRemoveLiquidity": false,
+    "beforeDonate": false,
+    "afterDonate": false,
+    "beforeSwapReturnDelta": false,
+    "afterSwapReturnDelta": false,
+    "afterAddLiquidityReturnDelta": false,
+    "afterRemoveLiquidityReturnDelta": false
+  },
+  "poolManager": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+  "stepsAfterDeployment": [
+    "Verify the deployed bytecode matches the compiled TerraceWindowHook artifact.",
+    "Verify the hook address encodes the declared beforeSwap permission bits.",
+    "Verify getHookPermissions() returns only beforeSwap = true.",
+    "Verify the hook is bound to PoolManager 0xE03A1074c86CFeDd5C142C4F04F1a1536e203543.",
+    "Verify swap gating at timestamps 0, 1799, 1800, and 3599 seconds within an hour."
+  ]
+}
