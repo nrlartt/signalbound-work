@@ -1,0 +1,127 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  line-height: 1.5;
+  color: #1f2933;
+  background: #f4f1ea;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+header h1 {
+  margin-bottom: 0.25rem;
+}
+
+section {
+  margin: 1.25rem 0;
+  padding: 1rem;
+  background: #ffffff;
+  border: 1px solid #d8d2c6;
+  border-radius: 0.75rem;
+}
+
+button {
+  font: inherit;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid #8a7f6a;
+  border-radius: 0.5rem;
+  background: #efe7d8;
+  color: #1f2933;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #e4dac6;
+}
+
+button:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+#connected-account,
+#live-status,
+#chamber-detail {
+  min-height: 1.5rem;
+}
+
+#chamber-oval {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  height: 260px;
+  margin: 1rem auto;
+  border: 1px dashed #b8ae9a;
+  border-radius: 50%;
+  background: #faf7f0;
+}
+
+.chamber {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stage-empty { background: #d1d5db; }
+.stage-loaded { background: #facc15; }
+.stage-firing { background: #ef4444; color: #ffffff; }
+.stage-cooling { background: #3b82f6; color: #ffffff; }
+
+#stage-legend {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+#stage-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+#stage-legend span {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 0.25rem;
+  display: inline-block;
+}
+
+#error-state,
+#empty-state {
+  border-color: #c2410c;
+  background: #fff7ed;
+}
+
+@media (max-width: 640px) {
+  main {
+    padding: 1rem;
+  }
+
+  section {
+    padding: 0.85rem;
+  }
+
+  #chamber-oval {
+    height: 220px;
+    max-width: 340px;
+  }
+
+  .chamber {
+    width: 30px;
+    height: 30px;
+    font-size: 0.85rem;
+  }
+}

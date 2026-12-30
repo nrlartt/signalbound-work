@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Read the HoffmannCycleLedger Sepolia contract and display all sixteen kiln chambers by firing stage.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Hoffmann Cycle Ledger</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Hoffmann Cycle Ledger</h1>
+      <p>Continuous kiln chamber firing records on Ethereum Sepolia.</p>
+    </header>
+
+    <section aria-labelledby="wallet-heading">
+      <h2 id="wallet-heading">Wallet</h2>
+      <button id="connect-wallet" type="button">Connect Wallet</button>
+      <p id="connected-account" role="status" aria-live="polite">Not connected</p>
+    </section>
+
+    <section aria-labelledby="contract-heading">
+      <h2 id="contract-heading">Contract</h2>
+      <p>Address: <code id="contract-address">0x2173D44A8Fa115fd7ea01050E9cF4472Bf39BD61</code></p>
+      <p>Network: Ethereum Sepolia (chain 11155111)</p>
+      <p id="live-status" role="status" aria-live="polite">Loading chamber state...</p>
+      <button id="retry-read" type="button">Retry</button>
+    </section>
+
+    <section aria-labelledby="totals-heading">
+      <h2 id="totals-heading">Totals</h2>
+      <p>Total loaded bricks: <span id="total-loaded">0</span></p>
+      <p>Total usable bricks: <span id="total-usable">0</span></p>
+    </section>
+
+    <section aria-labelledby="legend-heading">
+      <h2 id="legend-heading">Legend</h2>
+      <ul id="stage-legend">
+        <li><span class="stage-empty"></span> Empty</li>
+        <li><span class="stage-loaded"></span> Loaded</li>
+        <li><span class="stage-firing"></span> Firing</li>
+        <li><span class="stage-cooling"></span> Cooling</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="chambers-heading">
+      <h2 id="chambers-heading">Chambers</h2>
+      <div id="chamber-oval" aria-label="Sixteen kiln chambers arranged as an oval"></div>
+      <div id="chamber-detail" role="status" aria-live="polite">Select a chamber to view its latest recorded values.</div>
+    </section>
+
+    <section id="empty-state" hidden>
+      <p>No chamber records are available yet.</p>
+    </section>
+
+    <section id="error-state" hidden>
+      <p id="error-message">Unable to read chamber state.</p>
+    </section>
+
+    <footer>
+      <p id="heritage-note">Merhaba 🌍, İstanbul kiln cycle record note</p>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "contract": "HoffmannCycleLedger",
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "constructorArguments": [],
+  "accounts": [
+    {
+      "name": "kilnMaster",
+      "role": "deployer and initial kiln master",
+      "address": "0x9628BF1D2995D2BEffC856412d671042Ea48704e"
+    }
+  ],
+  "steps": [
+    "Deploy HoffmannCycleLedger to Ethereum Sepolia.",
+    "Record the deployed contract address and verified receipt.",
+    "Verify kilnMaster is the deployer.",
+    "Verify all 16 chambers start in the Empty stage.",
+    "Verify totalLoaded and totalUsable are zero.",
+    "Appoint required burners if needed.",
+    "Exercise and verify a complete chamber cycle.",
+    "Bind the website to the deployed contract address."
+  ]
+}
