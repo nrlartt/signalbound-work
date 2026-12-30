@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Record mahjong game nights, track player wins, manage set loans with due dates, and export game history as CSV.">
+  <title>Games - Fourwinds Mahjong Tile Library</title>
+  <link rel="stylesheet" href="css/fourwinds.css">
+</head>
+<body data-page="games">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <h1>Fourwinds Mahjong Tile Library</h1>
+    <p>A collector's offline catalogue of mahjong sets, tiles, games, and loans.</p>
+    <nav aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="sets.html">Sets</a>
+      <a href="tiles.html">Tiles</a>
+      <a href="games.html" aria-current="page">Games</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section aria-labelledby="games-heading">
+      <h2 id="games-heading">Game nights</h2>
+      <p>Record a game night with its date, set, four players, and winner. Games are saved in this browser.</p>
+      <form id="game-form">
+        <div class="grid">
+          <div>
+            <label for="game-date">Date</label>
+            <input id="game-date" name="date" type="date" required>
+          </div>
+          <div>
+            <label for="game-set">Set</label>
+            <select id="game-set" name="set" required></select>
+          </div>
+          <div>
+            <label for="player-1">Player 1</label>
+            <input id="player-1" name="player1" type="text" required>
+          </div>
+          <div>
+            <label for="player-2">Player 2</label>
+            <input id="player-2" name="player2" type="text" required>
+          </div>
+          <div>
+            <label for="player-3">Player 3</label>
+            <input id="player-3" name="player3" type="text" required>
+          </div>
+          <div>
+            <label for="player-4">Player 4</label>
+            <input id="player-4" name="player4" type="text" required>
+          </div>
+          <div>
+            <label for="game-winner">Winner</label>
+            <select id="game-winner" name="winner" required></select>
+          </div>
+        </div>
+        <button type="submit" id="save-game">Save game</button>
+      </form>
+      <p id="games-status" class="status" role="status" aria-live="polite">Loading games...</p>
+      <h3>Saved games</h3>
+      <div id="games-list" aria-live="polite"></div>
+      <h3>Wins per player</h3>
+      <div id="wins-list" aria-live="polite"></div>
+      <button type="button" id="export-games-csv" class="secondary">Export games as CSV</button>
+    </section>
+    <section aria-labelledby="loans-heading">
+      <h2 id="loans-heading">Lending list</h2>
+      <p>Lend a complete set to a borrower with a due date. Mark a loan returned when the set comes back. Overdue loans are badged.</p>
+      <form id="loan-form">
+        <div class="grid">
+          <div>
+            <label for="loan-set">Set</label>
+            <select id="loan-set" name="set" required></select>
+          </div>
+          <div>
+            <label for="loan-borrower">Borrower</label>
+            <input id="loan-borrower" name="borrower" type="text" required>
+          </div>
+          <div>
+            <label for="loan-due-date">Due date</label>
+            <input id="loan-due-date" name="dueDate" type="date" required>
+          </div>
+        </div>
+        <button type="submit" id="lend-set">Lend set</button>
+      </form>
+      <p id="loans-status" class="status" role="status" aria-live="polite">Loading loans...</p>
+      <div id="loans-list" aria-live="polite"></div>
+    </section>
+  </main>
+  <script src="js/library-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

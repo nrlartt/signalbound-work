@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fourwinds Mahjong Tile Library catalogues mahjong sets, records tiles, plans game nights, and tracks loans offline.">
+  <title>Fourwinds Mahjong Tile Library</title>
+  <link rel="stylesheet" href="css/fourwinds.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <h1>Fourwinds Mahjong Tile Library</h1>
+    <p>A collector's offline catalogue of mahjong sets, tiles, games, and loans.</p>
+    <nav aria-label="Primary navigation">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="sets.html">Sets</a>
+      <a href="tiles.html">Tiles</a>
+      <a href="games.html">Games</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section aria-labelledby="intro-heading">
+      <h2 id="intro-heading">Welcome</h2>
+      <p>This offline library keeps a collector's mahjong sets organised without a wallet, account, or network connection. Browse six catalogued sets, compare tile counts against a full 144-tile set, record game nights, and track loans with due dates.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Complete sets</h3>
+          <p><strong id="complete-sets-count">0</strong> sets are currently complete.</p>
+        </article>
+        <article class="card">
+          <h3>Tiles on loan</h3>
+          <p><strong id="tiles-on-loan-count">0</strong> tiles are currently on loan.</p>
+        </article>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite">Loading library data...</p>
+    </section>
+    <section aria-labelledby="tile-heading">
+      <h2 id="tile-heading">Bamboo tile</h2>
+      <svg class="tile-svg" viewBox="0 0 120 160" role="img" aria-label="Mahjong tile showing bamboo stalks">
+        <rect x="8" y="8" width="104" height="144" rx="12" fill="#FFFBEB" stroke="#1C1917" stroke-width="4"></rect>
+        <rect x="24" y="28" width="12" height="96" rx="6" fill="#166534"></rect>
+        <rect x="54" y="28" width="12" height="96" rx="6" fill="#166534"></rect>
+        <rect x="84" y="28" width="12" height="96" rx="6" fill="#166534"></rect>
+        <circle cx="30" cy="48" r="8" fill="#14532D"></circle>
+        <circle cx="60" cy="76" r="8" fill="#14532D"></circle>
+        <circle cx="90" cy="104" r="8" fill="#14532D"></circle>
+      </svg>
+    </section>
+  </main>
+  <script src="js/library-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

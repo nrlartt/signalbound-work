@@ -1,0 +1,198 @@
+:root {
+  --ivory: #FFFBEB;
+  --bamboo: #166534;
+  --character: #B91C1C;
+  --lacquer: #1C1917;
+  --felt: #14532D;
+  --paper: #F7F3E8;
+  --border: #D6CFC0;
+  --muted: #57534E;
+  --shadow: 0 10px 24px rgba(28, 25, 23, 0.12);
+  --radius: 0.75rem;
+  --max: 1120px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Georgia", "Times New Roman", serif;
+  color: var(--lacquer);
+  background: linear-gradient(180deg, var(--paper), #EFE7D6);
+  line-height: 1.6;
+}
+
+img, svg { max-width: 100%; height: auto; }
+
+a { color: var(--bamboo); text-decoration-thickness: 0.08em; }
+a:hover { color: var(--character); }
+
+:focus-visible {
+  outline: 3px solid var(--character);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--lacquer);
+  color: var(--ivory);
+  padding: 0.75rem 1rem;
+  z-index: 1000;
+}
+.skip-link:focus { left: 1rem; top: 1rem; }
+
+.site-header {
+  background: var(--lacquer);
+  color: var(--ivory);
+  padding: 1rem;
+  border-bottom: 4px solid var(--bamboo);
+}
+
+.site-header h1 { margin: 0; font-size: 1.7rem; }
+.site-header p { margin: 0.25rem 0 0; color: #E7E5E4; }
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+nav a {
+  color: var(--ivory);
+  text-decoration: none;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid rgba(255, 251, 235, 0.35);
+  border-radius: 999px;
+}
+
+nav a:hover, nav a[aria-current="page"] {
+  background: var(--bamboo);
+  border-color: var(--bamboo);
+}
+
+main {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+section {
+  background: rgba(255, 251, 235, 0.82);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+h2, h3 { color: var(--bamboo); margin-top: 0; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  background: var(--ivory);
+}
+
+label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+input, select, textarea, button {
+  font: inherit;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  padding: 0.6rem 0.75rem;
+  width: 100%;
+}
+
+button {
+  background: var(--bamboo);
+  color: var(--ivory);
+  border-color: var(--bamboo);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+button:hover { background: var(--felt); }
+button.secondary { background: var(--character); border-color: var(--character); }
+button.ghost { background: transparent; color: var(--bamboo); }
+
+.status {
+  min-height: 1.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  background: #F1EFE8;
+}
+
+.status.error { background: #FEE2E2; color: #7F1D1D; }
+.status.success { background: #DCFCE7; color: #14532D; }
+
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.badge.overdue { background: #FEE2E2; color: #7F1D1D; }
+.badge.complete { background: #DCFCE7; color: #14532D; }
+.badge.missing { background: #FEF3C7; color: #78350F; }
+.badge.loan { background: #DBEAFE; color: #1E3A8A; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow-x: auto;
+  display: block;
+}
+
+th, td {
+  border-bottom: 1px solid var(--border);
+  padding: 0.65rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+th { color: var(--bamboo); }
+
+.bar-chart svg text { font-size: 0.85rem; fill: var(--lacquer); }
+
+.tile-svg {
+  width: 120px;
+  height: 160px;
+  border: 3px solid var(--lacquer);
+  border-radius: 0.75rem;
+  background: var(--ivory);
+  display: inline-block;
+}
+
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+  table { font-size: 0.9rem; }
+}
+
+@media (max-width: 400px) {
+  body { font-size: 15px; }
+  main { padding: 1rem 0.75rem 2rem; }
+  section { padding: 1rem; }
+  nav { flex-direction: column; }
+  nav a { text-align: center; }
+  .grid { grid-template-columns: 1fr; }
+  input, select, textarea, button { width: 100%; }
+}

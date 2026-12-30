@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Record tile counts by suit for a chosen mahjong set, compare them with a full 144-tile set, and view shortages as a bar chart.">
+  <title>Tiles - Fourwinds Mahjong Tile Library</title>
+  <link rel="stylesheet" href="css/fourwinds.css">
+</head>
+<body data-page="tiles">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <h1>Fourwinds Mahjong Tile Library</h1>
+    <p>A collector's offline catalogue of mahjong sets, tiles, games, and loans.</p>
+    <nav aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="sets.html">Sets</a>
+      <a href="tiles.html" aria-current="page">Tiles</a>
+      <a href="games.html">Games</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section aria-labelledby="tiles-heading">
+      <h2 id="tiles-heading">Tile counts</h2>
+      <p>Choose a set, enter how many tiles are present in each suit, then compare the totals with a full 144-tile set.</p>
+      <label for="tile-set-select">Set</label>
+      <select id="tile-set-select" name="set"></select>
+      <form id="tile-count-form">
+        <div class="grid">
+          <div><label for="characters-count">Characters</label><input id="characters-count" name="characters" type="number" min="0" max="36" value="0"></div>
+          <div><label for="dots-count">Dots</label><input id="dots-count" name="dots" type="number" min="0" max="36" value="0"></div>
+          <div><label for="bamboo-count">Bamboo</label><input id="bamboo-count" name="bamboo" type="number" min="0" max="36" value="0"></div>
+          <div><label for="winds-count">Winds</label><input id="winds-count" name="winds" type="number" min="0" max="16" value="0"></div>
+          <div><label for="dragons-count">Dragons</label><input id="dragons-count" name="dragons" type="number" min="0" max="12" value="0"></div>
+          <div><label for="flowers-count">Flowers</label><input id="flowers-count" name="flowers" type="number" min="0" max="4" value="0"></div>
+          <div><label for="seasons-count">Seasons</label><input id="seasons-count" name="seasons" type="number" min="0" max="4" value="0"></div>
+        </div>
+        <button type="submit" id="save-tile-counts">Save and compare</button>
+      </form>
+      <p id="tiles-status" class="status" role="status" aria-live="polite">Loading tile data...</p>
+      <h3>Shortages</h3>
+      <ul id="shortage-list" aria-live="polite"></ul>
+      <h3>Bar chart</h3>
+      <div id="tile-bar-chart" class="bar-chart" aria-label="Tile count bar chart"></div>
+    </section>
+  </main>
+  <script src="js/library-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

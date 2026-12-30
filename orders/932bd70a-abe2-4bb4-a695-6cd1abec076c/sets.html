@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse and filter the six mahjong sets in the Fourwinds collection, update each set status, and save changes offline.">
+  <title>Sets - Fourwinds Mahjong Tile Library</title>
+  <link rel="stylesheet" href="css/fourwinds.css">
+</head>
+<body data-page="sets">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <h1>Fourwinds Mahjong Tile Library</h1>
+    <p>A collector's offline catalogue of mahjong sets, tiles, games, and loans.</p>
+    <nav aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="sets.html" aria-current="page">Sets</a>
+      <a href="tiles.html">Tiles</a>
+      <a href="games.html">Games</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section aria-labelledby="sets-heading">
+      <h2 id="sets-heading">Mahjong sets</h2>
+      <p>Filter the collection by material or status. A set with missing tiles cannot be marked on loan.</p>
+      <div class="grid">
+        <div>
+          <label for="material-filter">Material</label>
+          <select id="material-filter" name="material">
+            <option value="all">All materials</option>
+            <option value="bone">Bone</option>
+            <option value="bamboo">Bamboo</option>
+            <option value="plastic">Plastic</option>
+            <option value="bakelite">Bakelite</option>
+          </select>
+        </div>
+        <div>
+          <label for="status-filter">Status</label>
+          <select id="status-filter" name="status">
+            <option value="all">All statuses</option>
+            <option value="complete">Complete</option>
+            <option value="missing tiles">Missing tiles</option>
+            <option value="on loan">On loan</option>
+          </select>
+        </div>
+      </div>
+      <p id="sets-status" class="status" role="status" aria-live="polite">Loading sets...</p>
+      <div id="sets-list" class="grid" aria-live="polite"></div>
+    </section>
+  </main>
+  <script src="js/library-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
