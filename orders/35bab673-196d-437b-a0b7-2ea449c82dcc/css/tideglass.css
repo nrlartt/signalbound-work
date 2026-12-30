@@ -1,0 +1,62 @@
+:root {
+  --sand: #FEF3C7;
+  --pink: #FBCFE8;
+  --teal: #0F766E;
+  --wood: #78350F;
+  --ink: #1F2937;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--sand), #fff7ed);
+}
+main { max-width: 860px; margin: 0 auto; padding: 1rem; }
+.hero h1 { color: var(--wood); }
+.panel {
+  background: #fff;
+  border: 2px solid var(--wood);
+  border-radius: 14px;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+h2 { color: var(--teal); }
+.tray-wrap { overflow: auto; }
+svg { width: 100%; height: auto; display: block; }
+.compartment { fill: var(--sand); stroke: var(--wood); stroke-width: 2; }
+.shell-mark { fill: var(--pink); stroke: var(--teal); stroke-width: 1; }
+.groups { display: grid; gap: .75rem; margin-top: 1rem; }
+.group-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: .5rem;
+  align-items: center;
+}
+.group-name { font-weight: bold; text-transform: capitalize; }
+button, input {
+  font: inherit;
+  padding: .5rem .75rem;
+  border: 2px solid var(--teal);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+}
+button { background: var(--teal); color: #fff; cursor: pointer; }
+button:focus-visible, input:focus-visible {
+  outline: 3px solid var(--wood);
+  outline-offset: 2px;
+}
+.totals { font-weight: bold; }
+.walk-card {
+  border: 1px solid var(--wood);
+  border-radius: 10px;
+  padding: .75rem;
+  margin: .75rem 0;
+  background: var(--sand);
+}
+.walk-card button { margin-top: .5rem; }
+@media (max-width: 400px) {
+  .group-row { grid-template-columns: 1fr; }
+  button { width: 100%; }
+}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sort and record beachcombing shells by group, visualize counts in a five-compartment tray, and save walks locally.">
+  <title>Tideglass Seashell Sorting Tray</title>
+  <link rel="stylesheet" href="css/tideglass.css">
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <h1>Tideglass Seashell Sorting Tray</h1>
+      <p>Count shells after a walk, keep the tray honest, and save each walk locally.</p>
+    </header>
+
+    <section class="panel tray-panel" aria-labelledby="tray-heading">
+      <h2 id="tray-heading">Current tray</h2>
+      <div class="tray-wrap">
+        <svg id="tray-svg" viewBox="0 0 500 180" role="img" aria-label="Five-compartment shell tray" focusable="false"></svg>
+      </div>
+      <div class="groups" id="groups"></div>
+      <p class="totals" id="totals" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="save-heading">
+      <h2 id="save-heading">Save walk</h2>
+      <form id="save-form">
+        <label for="beach-name">Beach name</label>
+        <input id="beach-name" name="beach" type="text" minlength="2" maxlength="40" required>
+        <label for="walk-date">Date</label>
+        <input id="walk-date" name="date" type="date" required>
+        <button type="submit">Save walk</button>
+      </form>
+      <p id="save-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="walks-heading">
+      <h2 id="walks-heading">Saved walks</h2>
+      <p id="common-group" aria-live="polite"></p>
+      <div id="walks-list" class="walks-list"></div>
+      <button type="button" id="download-csv">Download CSV</button>
+      <p id="storage-status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
