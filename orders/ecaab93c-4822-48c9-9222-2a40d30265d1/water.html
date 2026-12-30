@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinderdijk Water System</title>
+<meta name="description" content="Adjust polder and basin water levels to see which Kinderdijk mills would be pumping.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header"><nav class="site-nav" aria-label="Primary"><a href="index.html">Home</a><a href="mills.html">Mills</a><a href="water.html">Water</a><a href="calculator.html">Calculator</a><a href="visit.html">Visit</a></nav></header>
+<main>
+<h1>Interactive water system</h1>
+<div class="water-controls">
+<label for="polderLevel">Polder level <input id="polderLevel" type="range" min="0" max="100" value="70"></label>
+<label for="lowBasin">Low basin <input id="lowBasin" type="range" min="0" max="100" value="45"></label>
+<label for="highBasin">High basin <input id="highBasin" type="range" min="0" max="100" value="20"></label>
+</div>
+<svg viewBox="0 0 520 260" role="img" aria-label="Water system from polder ditches to river"><rect x="20" y="180" width="120" height="50" fill="#4F6B3A"/><text x="80" y="210" text-anchor="middle" fill="white" font-size="12">polder</text><rect x="170" y="130" width="120" height="100" fill="#2F5D73"/><text x="230" y="185" text-anchor="middle" fill="white" font-size="12">low basin</text><rect x="320" y="80" width="120" height="150" fill="#2F5D73"/><text x="380" y="160" text-anchor="middle" fill="white" font-size="12">high basin</text><rect x="470" y="40" width="40" height="190" fill="#9C3B2E"/><text x="490" y="135" text-anchor="middle" fill="white" font-size="11">river</text></svg>
+<p id="waterStatus" role="status" aria-live="polite"></p>
+<button id="waterRetry" type="button">Retry diagram</button>
+</main>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

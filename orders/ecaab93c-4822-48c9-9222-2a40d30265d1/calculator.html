@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinderdijk Pumping Calculator</title>
+<meta name="description" content="Estimate pumping hours from water volume and the number of working Kinderdijk mills.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header"><nav class="site-nav" aria-label="Primary"><a href="index.html">Home</a><a href="mills.html">Mills</a><a href="water.html">Water</a><a href="calculator.html">Calculator</a><a href="visit.html">Visit</a></nav></header>
+<main>
+<h1>Pumping estimator</h1>
+<form id="calcForm">
+<label for="volume">Water volume (cubic metres) <input id="volume" type="number" min="1000" max="500000" step="1" required></label>
+<label for="mills">Working mills <input id="mills" type="number" min="1" max="19" step="1" required></label>
+<button id="calculate" type="submit">Calculate hours</button>
+<button id="resetCalc" type="button">Reset</button>
+</form>
+<p id="calcResult" role="status" aria-live="polite"></p>
+<p id="calcError" role="status" aria-live="polite"></p>
+</main>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

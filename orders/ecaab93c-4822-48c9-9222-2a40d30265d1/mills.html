@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinderdijk Mill Types</title>
+<meta name="description" content="Compare Kinderdijk&#39;s round stone and octagonal windmills with labelled cross-sections of scoop wheels and Archimedes screws.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header"><nav class="site-nav" aria-label="Primary"><a href="index.html">Home</a><a href="mills.html">Mills</a><a href="water.html">Water</a><a href="calculator.html">Calculator</a><a href="visit.html">Visit</a></nav></header>
+<main>
+<h1>Two mill types at Kinderdijk</h1>
+<section><h2>Round stone mills</h2><p>These mills use a scoop wheel to lift water from the lowest polder level into a storage basin.</p>
+<svg viewBox="0 0 320 220" role="img" aria-label="Cross-section of a round stone mill with scoop wheel"><rect x="20" y="30" width="120" height="150" fill="#E8DFC8" stroke="#4F6B3A"/><circle cx="80" cy="150" r="34" fill="none" stroke="#2F5D73" stroke-width="6"/><text x="80" y="155" text-anchor="middle" font-size="12">scoop wheel</text><rect x="160" y="120" width="120" height="60" fill="#2F5D73"/><text x="220" y="155" text-anchor="middle" fill="white" font-size="12">basin</text></svg></section>
+<section><h2>Octagonal mills</h2><p>These later mills use an Archimedes screw to move larger volumes of water efficiently.</p>
+<svg viewBox="0 0 320 220" role="img" aria-label="Cross-section of an octagonal mill with Archimedes screw"><polygon points="60,30 180,30 210,70 210,150 180,190 60,190 30,150 30,70" fill="#E8DFC8" stroke="#4F6B3A"/><path d="M70 170 C110 130, 150 170, 190 130" fill="none" stroke="#9C3B2E" stroke-width="8"/><text x="130" y="120" text-anchor="middle" font-size="12">Archimedes screw</text><rect x="220" y="120" width="80" height="60" fill="#2F5D73"/><text x="260" y="155" text-anchor="middle" fill="white" font-size="12">basin</text></svg></section>
+<p role="status" id="status" aria-live="polite"></p>
+</main>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
