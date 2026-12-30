@@ -1,0 +1,24 @@
+{
+  "contract": "SpringTemperatureLog",
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "constructorArguments": [],
+  "accounts": [
+    {
+      "role": "deployer",
+      "description": "Network deployer account; becomes keeper because the constructor sets keeper = msg.sender."
+    },
+    {
+      "role": "payer",
+      "address": "0x9628BF1D2995D2BEffC856412d671042Ea48704e",
+      "description": "Verified order payer for deployment gas; not necessarily the keeper."
+    }
+  ],
+  "steps": [
+    "Deploy the compiled SpringTemperatureLog artifact with no constructor arguments.",
+    "Record the verified deployment address and transaction hash.",
+    "Verify that keeper() equals the deployer address.",
+    "Verify initial newestReading, newestTimestamp, and readingCount values are zero.",
+    "Verify keeper-only record behavior, above-1000 rejection, ReadingAdded emission, and ETH rejection."
+  ]
+}
