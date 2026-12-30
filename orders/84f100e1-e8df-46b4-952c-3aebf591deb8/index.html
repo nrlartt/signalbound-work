@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Play Drift Over Göreme, a side-scrolling hot air balloon game across Cappadocia with two levels, postcards, obstacles, and a printable result.">
+  <title>Drift Over Göreme</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Drift Over Göreme</h1>
+    <p>Cross Cappadocia in a hot air balloon, collect postcards, and avoid fairy chimneys.</p>
+  </header>
+  <main>
+    <section aria-labelledby="level-heading">
+      <h2 id="level-heading">Choose a flight</h2>
+      <label for="level-select">Level</label>
+      <select id="level-select" name="level">
+        <option value="daytime">Gentle Daytime</option>
+        <option value="snowy">Snowy Ascent</option>
+      </select>
+      <button id="start-button" type="button" data-action="start">Start flight</button>
+      <button id="restart-button" type="button" data-action="restart">Restart</button>
+    </section>
+    <section aria-labelledby="game-heading">
+      <h2 id="game-heading">Flight</h2>
+      <canvas id="game-canvas" width="960" height="540" aria-label="Drift Over Göreme game canvas"></canvas>
+      <div id="score-gauge" role="meter" aria-label="Score" aria-valuemin="0" aria-valuemax="300" aria-valuenow="0">Score: 0</div>
+      <div id="status" role="status" aria-live="polite">Ready to fly.</div>
+      <div class="controls">
+        <button id="rise-button" type="button" data-action="rise">Hold to rise</button>
+        <button id="pause-button" type="button" data-action="pause">Pause</button>
+      </div>
+      <p>Keyboard: Space or Arrow Up rises; P pauses; R restarts.</p>
+    </section>
+    <section aria-labelledby="postcard-heading">
+      <h2 id="postcard-heading">Result postcard</h2>
+      <article id="result-postcard">
+        <h3 id="postcard-level">No flight completed yet</h3>
+        <p id="postcard-score">Score: 0</p>
+        <p id="postcard-status">Status: ready</p>
+        <ul id="postcard-cards"></ul>
+      </article>
+      <button id="print-button" type="button" data-action="print">Print postcard</button>
+    </section>
+    <section aria-labelledby="note-heading">
+      <h2 id="note-heading">How real balloons steer</h2>
+      <p>Real hot air balloons do not steer left or right directly. Pilots rise or descend into wind layers that move in different directions, choosing altitude to change course.</p>
+    </section>
+  </main>
+  <script src="game.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

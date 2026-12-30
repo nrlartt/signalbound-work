@@ -1,0 +1,146 @@
+:root {
+  --sky: #bfe7ff;
+  --sky-deep: #7ec8f5;
+  --sand: #f4e3c8;
+  --rock: #7a5a35;
+  --accent: #d94b4b;
+  --ink: #24313d;
+  --card: #fffaf0;
+  --shadow: rgba(36, 49, 61, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--sky), var(--sand));
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+header,
+main {
+  width: min(1080px, calc(100% - 2rem));
+  margin: 0 auto;
+}
+
+header {
+  padding: 2rem 0 1rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  letter-spacing: 0.02em;
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 1.35rem;
+}
+
+section {
+  background: rgba(255, 250, 240, 0.72);
+  border: 1px solid rgba(122, 90, 53, 0.2);
+  border-radius: 18px;
+  padding: 1.25rem;
+  margin: 1rem 0;
+  box-shadow: 0 10px 30px var(--shadow);
+  backdrop-filter: blur(4px);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  max-width: 960px;
+  height: auto;
+  border-radius: 14px;
+  border: 3px solid var(--rock);
+  background: var(--sky);
+}
+
+label {
+  display: inline-block;
+  margin-right: 0.5rem;
+  font-weight: 700;
+}
+
+select,
+button {
+  font: inherit;
+  border-radius: 999px;
+  border: 2px solid var(--rock);
+  padding: 0.65rem 1rem;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+button {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+button:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid #24313d;
+  outline-offset: 3px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+#score-gauge {
+  display: inline-block;
+  margin: 0.75rem 0;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid var(--rock);
+  font-weight: 700;
+}
+
+#status {
+  min-height: 1.5rem;
+  font-weight: 700;
+}
+
+#result-postcard {
+  background: var(--card);
+  border: 2px dashed var(--rock);
+  border-radius: 16px;
+  padding: 1rem;
+}
+
+#result-postcard h3 {
+  margin-top: 0;
+}
+
+#postcard-cards {
+  padding-left: 1.25rem;
+}
+
+@media (max-width: 720px) {
+  header,
+  main {
+    width: min(100% - 1rem, 1080px);
+  }
+
+  section {
+    padding: 1rem;
+  }
+
+  .controls button {
+    flex: 1 1 100%;
+  }
+}
