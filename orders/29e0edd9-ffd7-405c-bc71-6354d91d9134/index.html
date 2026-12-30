@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Whirligig Spinning Top Workshop catalogues wooden tops, records spin tests, and supports a members bench.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Whirligig Spinning Top Workshop</title>
+  <link rel="stylesheet" href="css/whirligig.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <p class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <circle cx="16" cy="10" r="8" fill="#FDE68A"></circle>
+        <path d="M16 18 L10 28 L22 28 Z" fill="#9A3412"></path>
+      </svg>
+      Whirligig
+    </p>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="tops.html">Tops</a>
+      <a href="spins.html">Spins</a>
+      <a href="members.html">Members</a>
+      <a href="guide.html">Guide</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <h1>Whirligig Spinning Top Workshop</h1>
+    <p class="lead">A small workshop that turns wooden spinning tops, catalogues each top, and records spin tests from the bench.</p>
+    <section class="card" aria-labelledby="top-artwork">
+      <h2 id="top-artwork">Today's top</h2>
+      <svg viewBox="0 0 220 180" role="img" aria-label="A wooden spinning top with a metal tip" width="220" height="180">
+        <ellipse cx="110" cy="150" rx="58" ry="12" fill="rgba(31,41,55,0.12)"></ellipse>
+        <path d="M110 28 L162 118 L58 118 Z" fill="#FDE68A" stroke="#9A3412" stroke-width="4"></path>
+        <circle cx="110" cy="78" r="10" fill="#1D4ED8"></circle>
+        <path d="M110 118 L110 152" stroke="#1F2937" stroke-width="5" stroke-linecap="round"></path>
+      </svg>
+      <p>Maple, cherry, and walnut tops are shaped by hand and tested on table, floor, and glass surfaces.</p>
+    </section>
+    <section class="card" aria-labelledby="recent-spins-heading">
+      <h2 id="recent-spins-heading">Recent spin tests</h2>
+      <p class="status" role="status" aria-live="polite" id="recent-spins-status">Loading recent spin tests.</p>
+      <div id="recent-spins" class="grid" aria-live="polite"></div>
+      <p class="empty" id="recent-spins-empty" hidden>No spin tests have been recorded yet.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Whirligig Spinning Top Workshop. Sepolia testnet reads use the public RPC endpoint.</p>
+  </footer>
+  <script src="js/tops-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

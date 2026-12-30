@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Discover wallets, read Sepolia balances, sign a return promise, and wrap ETH into WETH on the Whirligig members bench.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Members - Whirligig Spinning Top Workshop</title>
+  <link rel="stylesheet" href="css/whirligig.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <p class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <circle cx="16" cy="10" r="8" fill="#FDE68A"></circle>
+        <path d="M16 18 L10 28 L22 28 Z" fill="#9A3412"></path>
+      </svg>
+      Whirligig
+    </p>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="tops.html">Tops</a>
+      <a href="spins.html">Spins</a>
+      <a href="members.html">Members</a>
+      <a href="guide.html">Guide</a>
+    </nav>
+  </header>
+  <main id="main">
+    <h1>Members bench</h1>
+    <p class="lead">Connect a wallet on Sepolia, read balances, sign a return promise, and wrap ETH into WETH. Without a wallet, previews remain available.</p>
+    <section class="card" aria-labelledby="wallet-heading">
+      <h2 id="wallet-heading">Wallet</h2>
+      <div class="wallet-panel">
+        <p class="status" role="status" aria-live="polite" id="members-status">No wallet connected.</p>
+        <div class="wallet-actions">
+          <button type="button" id="connect-wallet">Connect wallet</button>
+          <button type="button" id="disconnect-wallet" class="secondary">Disconnect</button>
+          <button type="button" id="retry-reads" class="secondary">Retry reads</button>
+        </div>
+        <dl>
+          <dt>Account</dt>
+          <dd id="wallet-account">Not connected</dd>
+          <dt>Chain</dt>
+          <dd id="wallet-chain">Unknown</dd>
+          <dt>Sepolia ETH balance</dt>
+          <dd id="wallet-balance">0</dd>
+          <dt>WETH balance</dt>
+          <dd id="weth-balance">0</dd>
+        </dl>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="sign-heading">
+      <h2 id="sign-heading">Sign return promise</h2>
+      <p id="promise-text">I will return each top to its shelf — &lt;address&gt; — &lt;date&gt;</p>
+      <button type="button" id="sign-promise">Sign promise</button>
+      <label>
+        Signature
+        <textarea id="signature-output" rows="4" readonly></textarea>
+      </label>
+      <button type="button" id="copy-signature" class="secondary">Copy signature</button>
+    </section>
+    <section class="card" aria-labelledby="deposit-heading">
+      <h2 id="deposit-heading">Wrap ETH into WETH</h2>
+      <form id="deposit-form">
+        <label>
+          Amount (ETH)
+          <input type="text" id="deposit-amount" inputmode="decimal" placeholder="0.001">
+        </label>
+        <button type="submit" id="review-deposit">Review deposit</button>
+      </form>
+      <div id="deposit-review" class="preview" hidden>
+        <p id="deposit-review-text">Review the deposit before sending.</p>
+        <button type="button" id="confirm-deposit">Confirm deposit</button>
+      </div>
+      <p class="status" role="status" aria-live="polite" id="deposit-status">No deposit submitted.</p>
+    </section>
+    <section class="card" aria-labelledby="preview-heading">
+      <h2 id="preview-heading">Action previews</h2>
+      <div id="wallet-preview" class="preview">
+        <p>Connect a wallet to sign the return promise and wrap Sepolia ETH into WETH.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Whirligig Spinning Top Workshop. Wallet actions use Sepolia testnet only.</p>
+  </footer>
+  <script src="js/tops-data.js"></script>
+  <script src="app.js"></script>
+  <script src="js/members.js"></script>
+</body>
+</html>

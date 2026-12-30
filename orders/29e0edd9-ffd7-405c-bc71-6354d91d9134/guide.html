@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Printable checklist for turning a wooden spinning top, with saved progress and JSON export of workshop records.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Guide - Whirligig Spinning Top Workshop</title>
+  <link rel="stylesheet" href="css/whirligig.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <p class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <circle cx="16" cy="10" r="8" fill="#FDE68A"></circle>
+        <path d="M16 18 L10 28 L22 28 Z" fill="#9A3412"></path>
+      </svg>
+      Whirligig
+    </p>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="tops.html">Tops</a>
+      <a href="spins.html">Spins</a>
+      <a href="members.html">Members</a>
+      <a href="guide.html">Guide</a>
+    </nav>
+  </header>
+  <main id="main">
+    <h1>Turning guide</h1>
+    <p class="lead">A printable checklist for turning a wooden spinning top. Checkbox progress is saved in your browser.</p>
+    <section class="card" aria-labelledby="checklist-heading">
+      <h2 id="checklist-heading">Turning checklist</h2>
+      <div class="checklist" data-checklist>
+        <label><input type="checkbox" data-check="select-wood"> Select and inspect the wood blank.</label>
+        <label><input type="checkbox" data-check="rough-shape"> Rough shape the top on the lathe.</label>
+        <label><input type="checkbox" data-check="true-center"> True the center and balance point.</label>
+        <label><input type="checkbox" data-check="cut-tip"> Cut and fit the tip.</label>
+        <label><input type="checkbox" data-check="sand-finish"> Sand and apply finish.</label>
+        <label><input type="checkbox" data-check="test-spin"> Test spin and record the result.</label>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="export-heading">
+      <h2 id="export-heading">Export records</h2>
+      <p>Download all workshop records as JSON.</p>
+      <button type="button" id="export-records">Export records</button>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Whirligig Spinning Top Workshop. Checklist state is saved in your browser.</p>
+  </footer>
+  <script src="js/tops-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
