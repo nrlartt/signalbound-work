@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Swap Sepolia ETH for USDC on Uniswap V3 with a base-fee ceiling, quote, review, and receipt tracking.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Resonant L-Game Dulcimer Workshop - Swap</title>
+<link rel="stylesheet" href="css/resonant.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<h1>Resonant L-Game Dulcimer Workshop</h1>
+<p>Swap Sepolia ETH for USDC with a base-fee ceiling.</p>
+<nav id="site-nav" data-app-nav aria-label="Primary"></nav>
+</header>
+<main id="main" class="shell">
+<section aria-labelledby="swap-title">
+<h2 id="swap-title">Base-fee ceiling swap</h2>
+<p class="lead">Enter an ETH amount, slippage, and the highest base fee you accept. Check the latest block before quoting and swapping.</p>
+<div class="controls" aria-label="Swap inputs">
+<label for="swap-amount">ETH amount
+<input id="swap-amount" name="swap-amount" type="number" min="0.0001" step="0.0001" inputmode="decimal" required></label>
+<label for="slippage-bps">Slippage (bps)
+<input id="slippage-bps" name="slippage-bps" type="number" min="0" max="500" step="1" value="50" required></label>
+<label for="base-fee-ceiling">Highest base fee (gwei)
+<input id="base-fee-ceiling" name="base-fee-ceiling" type="number" min="0.001" max="100" step="0.001" value="1" required></label>
+<button type="button" id="check-base-fee" data-action="check-base-fee">Check base fee</button>
+<button type="button" id="swap-submit" data-action="swap-submit" disabled>Swap</button>
+</div>
+<p id="swap-status" class="status" role="status" aria-live="polite">Enter values, then check the base fee.</p>
+<p id="base-fee-display" role="status" aria-live="polite">Base fee: not checked.</p>
+<svg class="gauge" viewBox="0 0 420 90" role="img" aria-labelledby="gauge-title" focusable="false">
+<title id="gauge-title">Base fee gauge</title>
+<rect x="20" y="38" width="380" height="14" rx="7" fill="#F8F1E3" stroke="#D6C7A8"></rect>
+<rect id="gauge-fill" x="20" y="38" width="0" height="14" rx="7" fill="#B45309"></rect>
+<line id="gauge-ceiling" x1="20" y1="28" x2="20" y2="62" stroke="#5B3A29" stroke-width="4"></line>
+<text x="20" y="80" font-size="12" fill="#57534E">0 gwei</text>
+<text x="385" y="80" font-size="12" fill="#57534E">100 gwei</text>
+</svg>
+</section>
+<section aria-labelledby="review-title">
+<h2 id="review-title">Transaction review</h2>
+<details class="details" id="swap-review">
+<summary>Review calldata</summary>
+<pre id="swap-calldata">No transaction prepared.</pre>
+</details>
+<p id="swap-result" role="status" aria-live="polite">No swap submitted.</p>
+</section>
+<section aria-labelledby="history-title">
+<h2 id="history-title">Recent history</h2>
+<ul id="swap-history" class="history-list" aria-live="polite"></ul>
+<p id="swap-history-empty" role="status" aria-live="polite">No recent swaps.</p>
+</section>
+<div id="wallet" data-wallet class="wallet-bar" aria-label="Wallet controls"></div>
+</main>
+<script src="app.js"></script>
+<script src="js/swap.js"></script>
+</body>
+</html>

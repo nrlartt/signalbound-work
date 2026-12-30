@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Bridge Sepolia ETH to Base Sepolia through the L1StandardBridge with review, receipt tracking, and recent history.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Resonant L-Game Dulcimer Workshop - Bridge</title>
+<link rel="stylesheet" href="css/resonant.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<h1>Resonant L-Game Dulcimer Workshop</h1>
+<p>Bridge Sepolia ETH to Base Sepolia through the L1StandardBridge.</p>
+<nav id="site-nav" data-app-nav aria-label="Primary"></nav>
+</header>
+<main id="main" class="shell">
+<section aria-labelledby="bridge-title">
+<h2 id="bridge-title">Sepolia to Base Sepolia bridge</h2>
+<p class="lead">Send Sepolia ETH to Base Sepolia. The sender receives ETH on Base Sepolia.</p>
+<div class="controls" aria-label="Bridge inputs">
+<label for="bridge-amount">ETH amount
+<input id="bridge-amount" name="bridge-amount" type="number" min="0.0001" step="0.0001" inputmode="decimal" required></label>
+<button type="button" id="add-base-sepolia" data-action="add-base-sepolia">Add Base Sepolia to wallet</button>
+<button type="button" id="bridge-submit" data-action="bridge-submit" disabled>Bridge</button>
+</div>
+<p id="bridge-status" class="status" role="status" aria-live="polite">Enter an amount, then review and bridge.</p>
+<p id="sepolia-balance" role="status" aria-live="polite">Sepolia ETH: not loaded.</p>
+<p id="base-balance" role="status" aria-live="polite">Base Sepolia ETH: not loaded.</p>
+</section>
+<section aria-labelledby="review-title">
+<h2 id="review-title">Transaction review</h2>
+<details class="details" id="bridge-review">
+<summary>Review calldata</summary>
+<pre id="bridge-calldata">No transaction prepared.</pre>
+</details>
+<p id="bridge-result" role="status" aria-live="polite">No bridge submitted.</p>
+</section>
+<section aria-labelledby="history-title">
+<h2 id="history-title">Recent history</h2>
+<ul id="bridge-history" class="history-list" aria-live="polite"></ul>
+<p id="bridge-history-empty" role="status" aria-live="polite">No recent bridges.</p>
+</section>
+<div id="wallet" data-wallet class="wallet-bar" aria-label="Wallet controls"></div>
+</main>
+<script src="app.js"></script>
+<script src="js/bridge.js"></script>
+</body>
+</html>

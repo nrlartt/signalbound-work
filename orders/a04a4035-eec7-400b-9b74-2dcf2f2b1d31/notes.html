@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Notes explaining legal L placements in the L-game and listing the Sepolia and Base Sepolia contracts used by the workshop tools.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Resonant L-Game Dulcimer Workshop - Notes</title>
+<link rel="stylesheet" href="css/resonant.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<h1>Resonant L-Game Dulcimer Workshop</h1>
+<p>Placement notes and contract references.</p>
+<nav id="site-nav" data-app-nav aria-label="Primary"></nav>
+</header>
+<main id="main" class="shell">
+<section aria-labelledby="placement-title">
+<h2 id="placement-title">L placement</h2>
+<p class="lead">An L covers four squares: a stem of three squares plus one square attached to either end of that stem. It may be rotated or flipped, but every placement must stay on the 4 by 4 board, avoid the other L and both neutral counters, and cover at least one square it did not cover before.</p>
+<svg viewBox="0 0 220 220" role="img" aria-labelledby="placement-svg-title" focusable="false">
+<title id="placement-svg-title">Example L covering A1, A2, A3 and B3</title>
+<rect x="10" y="10" width="200" height="200" fill="none" stroke="#5B3A29" stroke-width="4"></rect>
+<g stroke="#D6C7A8" stroke-width="2">
+<line x1="60" y1="10" x2="60" y2="210"></line>
+<line x1="110" y1="10" x2="110" y2="210"></line>
+<line x1="160" y1="10" x2="160" y2="210"></line>
+<line x1="10" y1="60" x2="210" y2="60"></line>
+<line x1="10" y1="110" x2="210" y2="110"></line>
+<line x1="10" y1="160" x2="210" y2="160"></line>
+</g>
+<rect x="10" y="10" width="50" height="50" fill="#B45309" opacity=".85"></rect>
+<rect x="10" y="60" width="50" height="50" fill="#B45309" opacity=".85"></rect>
+<rect x="10" y="110" width="50" height="50" fill="#B45309" opacity=".85"></rect>
+<rect x="60" y="110" width="50" height="50" fill="#B45309" opacity=".85"></rect>
+<text x="24" y="42" font-size="16" fill="#FFF7E6">A1</text>
+<text x="24" y="92" font-size="16" fill="#FFF7E6">A2</text>
+<text x="24" y="142" font-size="16" fill="#FFF7E6">A3</text>
+<text x="74" y="142" font-size="16" fill="#FFF7E6">B3</text>
+</svg>
+<p>After moving the L, the player may move one neutral counter to any empty square or leave both neutrals unchanged. A player who cannot place their L in a new legal position loses.</p>
+</section>
+<section aria-labelledby="contracts-title">
+<h2 id="contracts-title">Contracts and endpoints</h2>
+<ul>
+<li>Sepolia RPC: https://ethereum-sepolia-rpc.publicnode.com</li>
+<li>Sepolia chain ID: 0xaa36a7</li>
+<li>Base Sepolia chain ID: 0x14a34 (84532)</li>
+<li>Base Sepolia RPC: https://sepolia.base.org</li>
+<li>WETH: 0xfFf9976782d46CC05630D1f6eBAb18b2324d6B14</li>
+<li>USDC: 0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238</li>
+<li>QuoterV2: 0xEd1f6473345F45b75F8179591dd5bA1888cf2FB3</li>
+<li>SwapRouter02: 0x3bFA4769FB09eefC5a80d6E87c3B9C650f7Ae48E</li>
+<li>L1StandardBridge: 0xfd0Bf71F60660E2f608ed56e1659C450eB113120</li>
+</ul>
+<p id="saved-ceiling" role="status" aria-live="polite">Saved ceiling loads from browser storage.</p>
+</section>
+<div id="wallet" data-wallet class="wallet-bar" aria-label="Wallet controls"></div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

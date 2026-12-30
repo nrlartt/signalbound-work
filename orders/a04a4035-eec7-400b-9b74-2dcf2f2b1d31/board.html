@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Play Edward de Bono&#39;s L-game on a 4 by 4 board with two local players or a computer opponent, undo, restart, and saved results.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Resonant L-Game Dulcimer Workshop - L-Game</title>
+<link rel="stylesheet" href="css/resonant.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<h1>Resonant L-Game Dulcimer Workshop</h1>
+<p>Play Edward de Bono's L-game on a 4 by 4 board.</p>
+<nav id="site-nav" data-app-nav aria-label="Primary"></nav>
+</header>
+<main id="main" class="shell">
+<section aria-labelledby="game-title">
+<h2 id="game-title">L-Game</h2>
+<p class="lead">Blue moves first. Each turn, move your L to a new legal position, then optionally move one neutral counter.</p>
+<div class="controls" aria-label="Game controls">
+<label for="game-mode">Opponent
+<select id="game-mode" data-action="game-mode">
+<option value="two-player">Two local players</option>
+<option value="computer">Computer opponent</option>
+</select>
+</label>
+<button type="button" id="new-game" data-action="new-game">New game</button>
+<button type="button" id="restart-game" data-action="restart-game">Restart</button>
+<button type="button" id="undo-move" data-action="undo-move">Undo</button>
+<button type="button" id="rotate-l" data-action="rotate-l">Rotate L</button>
+<button type="button" id="flip-l" data-action="flip-l">Flip L</button>
+</div>
+<p id="game-status" class="status" role="status" aria-live="polite">Choose a game mode and start playing.</p>
+<div class="board-wrap">
+<div id="board" data-board aria-label="L-game board"></div>
+</div>
+</section>
+<section aria-labelledby="moves-title">
+<h2 id="moves-title">Move list</h2>
+<ol id="move-list" class="move-list" aria-live="polite"></ol>
+</section>
+<section aria-labelledby="results-title">
+<h2 id="results-title">Saved results</h2>
+<div id="saved-results" role="status" aria-live="polite">No saved results yet.</div>
+</section>
+<div id="wallet" data-wallet class="wallet-bar" aria-label="Wallet controls"></div>
+</main>
+<script src="app.js"></script>
+<script src="js/lgame.js"></script>
+</body>
+</html>
