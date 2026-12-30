@@ -1,0 +1,8 @@
+{
+  "endpoint": "https://YOUR_SEPOLIA_RPC_ENDPOINT_HERE",
+  "contractAddress": "0xYOUR_CONTRACT_ADDRESS_HERE",
+  "failureThreshold": 3,
+  "staleThreshold": 3,
+  "pollIntervalMs": 120000,
+  "requestTimeoutMs": 10000
+}

@@ -1,0 +1,14 @@
+{
+  "name": "cappadocia-sepolia-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Read-only Sepolia contract/block monitor for a fictional Cappadocia museum.",
+  "scripts": {
+    "start": "node src/monitor.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
