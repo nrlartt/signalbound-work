@@ -1,0 +1,44 @@
+{
+  "fetchedAt": "2026-12-30T21:51:51.166Z",
+  "requested": 3,
+  "ok": 3,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Pamukkale",
+      "finalUrl": "https://en.wikipedia.org/wiki/Pamukkale",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 207222,
+      "sha256": "831ddac277da2c89ae6df27edde628bb594ec284bd7a2bbc96dda427aaeff56d",
+      "title": "Pamukkale - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Hierapolis",
+      "finalUrl": "https://en.wikipedia.org/wiki/Hierapolis",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 549716,
+      "sha256": "ebb67e7f8c4791a95a91bd59774244c2879c7d5e3f237ddde7271b81c29a0afa",
+      "title": "Hierapolis - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Laodicea_on_the_Lycus",
+      "finalUrl": "https://en.wikipedia.org/wiki/Laodicea_on_the_Lycus",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 430976,
+      "sha256": "3f10ad799533ddaa916bdb4708322d73538d5597c744842c71145a1383d9ec95",
+      "title": "Laodicea on the Lycus - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
