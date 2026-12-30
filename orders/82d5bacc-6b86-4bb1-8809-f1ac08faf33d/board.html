@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Play Burrwood Camelot on a 160-square board with local two-player and computer opponents.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Burrwood Camelot Board</title>
+<link rel="stylesheet" href="css/burrwood.css">
+</head>
+<body>
+<header id="site-header" role="banner">
+  <nav aria-label="Primary navigation">
+    <a href="index.html">Home</a>
+    <a href="board.html">Camelot</a>
+    <a href="swap.html">Swap</a>
+    <a href="bridge.html">Bridge</a>
+    <a href="notes.html">Notes</a>
+  </nav>
+  <div id="wallet-control" role="status" aria-live="polite"></div>
+</header>
+<main id="main">
+  <section aria-labelledby="board-title">
+    <h1 id="board-title">Camelot</h1>
+    <p>Local two-player and computer play on the Burrwood Camelot board.</p>
+    <div id="camelot-root" aria-label="Camelot board" tabindex="0"></div>
+    <div class="controls">
+      <button id="camelot-undo" type="button">Undo</button>
+      <button id="camelot-restart" type="button">Restart</button>
+    </div>
+    <section aria-labelledby="moves-title">
+      <h2 id="moves-title">Move list</h2>
+      <ol id="camelot-moves"></ol>
+    </section>
+    <p id="camelot-status" role="status" aria-live="polite">Loading board.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+<script src="js/camelot.js"></script>
+</body>
+</html>

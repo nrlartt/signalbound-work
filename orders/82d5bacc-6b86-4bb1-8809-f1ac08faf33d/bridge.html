@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Bridge Sepolia ETH to Orderly Sepolia Testnet with recipient review, calldata and receipt tracking.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Burrwood Bridge</title>
+<link rel="stylesheet" href="css/burrwood.css">
+</head>
+<body>
+<header id="site-header" role="banner">
+  <nav aria-label="Primary navigation">
+    <a href="index.html">Home</a>
+    <a href="board.html">Camelot</a>
+    <a href="swap.html">Swap</a>
+    <a href="bridge.html">Bridge</a>
+    <a href="notes.html">Notes</a>
+  </nav>
+  <div id="wallet-control" role="status" aria-live="polite"></div>
+</header>
+<main id="main">
+  <section aria-labelledby="bridge-title">
+    <h1 id="bridge-title">Bridge Sepolia ETH to Orderly Sepolia</h1>
+    <p>Send Sepolia ETH through the Orderly L1StandardBridge contract.</p>
+    <form id="bridge-form" aria-labelledby="bridge-title">
+      <label for="bridge-amount">ETH amount
+        <input id="bridge-amount" name="amount" type="number" min="0.0001" step="0.0001" inputmode="decimal" required>
+      </label>
+      <label for="bridge-recipient">Recipient address
+        <input id="bridge-recipient" name="recipient" type="text" inputmode="text" autocomplete="off" required>
+      </label>
+      <p id="bridge-balances" aria-live="polite">Sepolia ETH: -- Orderly Sepolia ETH: --</p>
+      <div class="controls">
+        <button id="add-orderly-sepolia" type="button" data-action="add-orderly-sepolia">Add Orderly Sepolia</button>
+        <button id="bridge-button" type="button" data-action="bridge" disabled>Bridge</button>
+      </div>
+    </form>
+    <p id="bridge-status" role="status" aria-live="polite">Connect a wallet and enter an amount.</p>
+    <section id="bridge-review" aria-labelledby="bridge-review-title" hidden>
+      <h2 id="bridge-review-title">Review bridge</h2>
+      <p id="bridge-amount-review">Amount: --</p>
+      <p id="bridge-recipient-review">Recipient: --</p>
+      <details>
+        <summary>Calldata</summary>
+        <code id="bridge-calldata"></code>
+      </details>
+      <div class="controls">
+        <button id="confirm-bridge" type="button" data-action="confirm-bridge">Confirm in wallet</button>
+        <button id="cancel-bridge" type="button" data-action="cancel-bridge">Cancel</button>
+      </div>
+    </section>
+    <section aria-labelledby="bridge-receipt-title">
+      <h2 id="bridge-receipt-title">Transaction</h2>
+      <p id="bridge-tx-hash" aria-live="polite">No transaction yet.</p>
+      <button id="copy-bridge-hash" type="button" data-action="copy-bridge-hash" disabled>Copy hash</button>
+      <p id="bridge-receipt-status" role="status" aria-live="polite">No receipt yet.</p>
+    </section>
+    <section aria-labelledby="bridge-history-title">
+      <h2 id="bridge-history-title">History</h2>
+      <ol id="bridge-history"></ol>
+    </section>
+  </section>
+</main>
+<script src="app.js"></script>
+<script src="js/bridge.js"></script>
+</body>
+</html>

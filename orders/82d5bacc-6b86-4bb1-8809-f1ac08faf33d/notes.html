@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Notes on Burrwood Camelot badger setts, canter and jump moves, both castles, and the Sepolia contract addresses used by the site.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Burrwood Sett Notes</title>
+<link rel="stylesheet" href="css/burrwood.css">
+</head>
+<body>
+<header id="site-header" role="banner">
+  <nav aria-label="Primary navigation">
+    <a href="index.html">Home</a>
+    <a href="board.html">Camelot</a>
+    <a href="swap.html">Swap</a>
+    <a href="bridge.html">Bridge</a>
+    <a href="notes.html">Notes</a>
+  </nav>
+  <div id="wallet-control" role="status" aria-live="polite"></div>
+</header>
+<main id="main">
+  <section aria-labelledby="notes-title">
+    <h1 id="notes-title">Sett notes</h1>
+    <p>Camelot movement examples and the Sepolia contracts used by this site.</p>
+    <section aria-labelledby="canter-title">
+      <h2 id="canter-title">Canter</h2>
+      <p>A piece leaps over an adjacent friendly piece into the empty square beyond. Several canters may chain, changing direction after each, and the piece may not finish on its starting square.</p>
+      <svg viewBox="0 0 240 120" role="img" aria-label="Canter example" width="240" height="120">
+        <rect x="20" y="20" width="40" height="40" fill="#9CA3AF"></rect>
+        <rect x="60" y="20" width="40" height="40" fill="#F9FAFB"></rect>
+        <rect x="100" y="20" width="40" height="40" fill="#3F2A1D"></rect>
+        <text x="40" y="45" text-anchor="middle" fill="#1E293B">P</text>
+        <text x="80" y="45" text-anchor="middle" fill="#1E293B">F</text>
+        <text x="120" y="45" text-anchor="middle" fill="#F9FAFB">.</text>
+      </svg>
+    </section>
+    <section aria-labelledby="jump-title">
+      <h2 id="jump-title">Jump</h2>
+      <p>A piece leaps over an adjacent enemy piece into the empty square beyond and removes that enemy piece. If another jump is available, it must continue.</p>
+      <svg viewBox="0 0 240 120" role="img" aria-label="Jump example" width="240" height="120">
+        <rect x="20" y="20" width="40" height="40" fill="#9CA3AF"></rect>
+        <rect x="60" y="20" width="40" height="40" fill="#1E293B"></rect>
+        <rect x="100" y="20" width="40" height="40" fill="#3F2A1D"></rect>
+        <text x="40" y="45" text-anchor="middle" fill="#1E293B">P</text>
+        <text x="80" y="45" text-anchor="middle" fill="#F9FAFB">E</text>
+        <text x="120" y="45" text-anchor="middle" fill="#F9FAFB">.</text>
+      </svg>
+    </section>
+    <section aria-labelledby="castles-title">
+      <h2 id="castles-title">Both castles</h2>
+      <p>White's castle is F1 and G1. Black's castle is F16 and G16. A jump that lands in the opponent's castle ends the move.</p>
+      <svg viewBox="0 0 240 120" role="img" aria-label="Both castles" width="240" height="120">
+        <rect x="20" y="80" width="40" height="20" fill="#F9FAFB" stroke="#3F2A1D"></rect>
+        <rect x="60" y="80" width="40" height="20" fill="#F9FAFB" stroke="#3F2A1D"></rect>
+        <text x="40" y="95" text-anchor="middle" fill="#1E293B">F1</text>
+        <text x="80" y="95" text-anchor="middle" fill="#1E293B">G1</text>
+        <rect x="20" y="20" width="40" height="20" fill="#1E293B" stroke="#9CA3AF"></rect>
+        <rect x="60" y="20" width="40" height="20" fill="#1E293B" stroke="#9CA3AF"></rect>
+        <text x="40" y="35" text-anchor="middle" fill="#F9FAFB">F16</text>
+        <text x="80" y="35" text-anchor="middle" fill="#F9FAFB">G16</text>
+      </svg>
+    </section>
+    <section aria-labelledby="contracts-title">
+      <h2 id="contracts-title">Contracts</h2>
+      <ul>
+        <li>WETH: 0xfFf9976782d46CC05630D1f6eBAb18b2324d6B14</li>
+        <li>USDC: 0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238</li>
+        <li>QuoterV2: 0xEd1f6473345F45b75F8179591dd5bA1888cf2FB3</li>
+        <li>SwapRouter02: 0x3bFA4769FB09eefC5a80d6E87c3B9C650f7Ae48E</li>
+        <li>Orderly L1StandardBridge: 0x1Af0494040d6904A9F3EE21921de4b359C736333</li>
+      </ul>
+    </section>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

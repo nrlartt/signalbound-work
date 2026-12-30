@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Swap Sepolia ETH for USDC with a stale-block guard, quote review, transaction receipt tracking and history.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Burrwood Swap</title>
+<link rel="stylesheet" href="css/burrwood.css">
+</head>
+<body>
+<header id="site-header" role="banner">
+  <nav aria-label="Primary navigation">
+    <a href="index.html">Home</a>
+    <a href="board.html">Camelot</a>
+    <a href="swap.html">Swap</a>
+    <a href="bridge.html">Bridge</a>
+    <a href="notes.html">Notes</a>
+  </nav>
+  <div id="wallet-control" role="status" aria-live="polite"></div>
+</header>
+<main id="main">
+  <section aria-labelledby="swap-title">
+    <h1 id="swap-title">Swap Sepolia ETH to USDC</h1>
+    <p>Check the latest block age before quoting and sending the swap.</p>
+    <form id="swap-form" aria-labelledby="swap-title">
+      <label for="swap-amount">ETH amount
+        <input id="swap-amount" name="amount" type="number" min="0.0001" step="0.0001" inputmode="decimal" required>
+      </label>
+      <label for="swap-slippage">Slippage (bps)
+        <input id="swap-slippage" name="slippage" type="number" min="0" max="500" value="50" required>
+      </label>
+      <label for="swap-block-limit">Oldest block accepted (seconds)
+        <input id="swap-block-limit" name="blockLimit" type="number" min="12" max="180" value="36" required>
+      </label>
+      <p id="swap-balances" aria-live="polite">ETH balance: -- USDC balance: --</p>
+      <div class="controls">
+        <button id="check-block-age" type="button" data-action="check-block-age">Check block age</button>
+        <button id="swap-button" type="button" data-action="swap" disabled>Swap</button>
+      </div>
+    </form>
+    <svg id="swap-timeline" viewBox="0 0 360 80" role="img" aria-label="Block age timeline" width="360" height="80"></svg>
+    <p id="swap-status" role="status" aria-live="polite">Enter an amount and check the block age.</p>
+    <section id="swap-review" aria-labelledby="swap-review-title" hidden>
+      <h2 id="swap-review-title">Review swap</h2>
+      <p id="swap-quote">Quote: --</p>
+      <p id="swap-minimum">Minimum output: --</p>
+      <details>
+        <summary>Calldata</summary>
+        <code id="swap-calldata"></code>
+      </details>
+      <div class="controls">
+        <button id="confirm-swap" type="button" data-action="confirm-swap">Confirm in wallet</button>
+        <button id="cancel-swap" type="button" data-action="cancel-swap">Cancel</button>
+      </div>
+    </section>
+    <section aria-labelledby="swap-receipt-title">
+      <h2 id="swap-receipt-title">Transaction</h2>
+      <p id="swap-tx-hash" aria-live="polite">No transaction yet.</p>
+      <button id="copy-tx-hash" type="button" data-action="copy-tx-hash" disabled>Copy hash</button>
+      <p id="swap-receipt-status" role="status" aria-live="polite">No receipt yet.</p>
+    </section>
+    <section aria-labelledby="swap-history-title">
+      <h2 id="swap-history-title">History</h2>
+      <ol id="swap-history"></ol>
+    </section>
+  </section>
+</main>
+<script src="app.js"></script>
+<script src="js/swap.js"></script>
+</body>
+</html>
