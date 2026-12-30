@@ -1,0 +1,10 @@
+{
+  "name": "tally-visitors",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": "./src/index.mjs",
+  "scripts": {
+    "test": "node --test"
+  }
+}
