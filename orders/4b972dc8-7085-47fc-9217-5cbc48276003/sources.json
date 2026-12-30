@@ -1,0 +1,44 @@
+{
+  "fetchedAt": "2026-12-30T22:37:22.113Z",
+  "requested": 3,
+  "ok": 3,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Prague_astronomical_clock",
+      "finalUrl": "https://en.wikipedia.org/wiki/Prague_astronomical_clock",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 242690,
+      "sha256": "1d7a7474ba116938e706ce2fa64d3ee59c88335f2dfea1f76ae8e8dc1c0bffbd",
+      "title": "Prague astronomical clock - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Strasbourg_astronomical_clock",
+      "finalUrl": "https://en.wikipedia.org/wiki/Strasbourg_astronomical_clock",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 148880,
+      "sha256": "0304107baba74bbac0e2aa08227c2e119a10c6cc55df6b21d5cf99e645e0f543",
+      "title": "Strasbourg astronomical clock - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Su_Song",
+      "finalUrl": "https://en.wikipedia.org/wiki/Su_Song",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 378749,
+      "sha256": "0c048c4732ed20da05d36fe0e70ac482dd999c6fea4a6d12b9accfe2b82d1c9c",
+      "title": "Su Song - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
