@@ -1,0 +1,20 @@
+{
+  "fetchedAt": "2026-12-30T11:21:31.648Z",
+  "requested": 1,
+  "ok": 1,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/G%C3%B6reme",
+      "finalUrl": "https://en.wikipedia.org/wiki/G%C3%B6reme",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 194001,
+      "sha256": "e21dea96c7655f512b20b1c4299a9dca749b5f5740780463bfc99885e48acf54",
+      "title": "Göreme - Wikipedia",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
