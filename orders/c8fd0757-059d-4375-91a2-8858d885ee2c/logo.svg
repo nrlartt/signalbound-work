@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Three stacked white semicircular travertine basins holding turquoise water">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d9f1f0"/>
+      <stop offset="100%" stop-color="#f7f4ee"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8ee3df"/>
+      <stop offset="100%" stop-color="#3fbab7"/>
+    </linearGradient>
+    <linearGradient id="waterDeep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7fd8d4"/>
+      <stop offset="100%" stop-color="#35a9a7"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="32" fill="url(#sky)"/>
+
+  <!-- valley hills -->
+  <path d="M0 350 L90 265 L170 320 L280 230 L390 300 L512 250 L512 512 L0 512 Z" fill="#e7dfd2"/>
+  <path d="M0 395 L120 320 L210 360 L330 285 L430 340 L512 310 L512 512 L0 512 Z" fill="#ddd3c4"/>
+
+  <!-- bottom basin -->
+  <path d="M88 398 C88 322 424 322 424 398 L424 438 C424 476 88 476 88 438 Z" fill="#f6f2ea"/>
+  <path d="M110 398 C110 334 402 334 402 398 L402 426 C402 454 110 454 110 426 Z" fill="url(#waterDeep)"/>
+  <path d="M88 398 C88 322 424 322 424 398" fill="none" stroke="#ece6da" stroke-width="6"/>
+  <path d="M140 382 C180 364 332 364 372 382" fill="none" stroke="#d7f7f5" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- middle basin -->
+  <path d="M142 304 C142 244 370 244 370 304 L370 338 C370 368 142 368 142 338 Z" fill="#f8f4ee"/>
+  <path d="M162 304 C162 254 350 254 350 304 L350 328 C350 350 162 350 162 328 Z" fill="url(#water)"/>
+  <path d="M142 304 C142 244 370 244 370 304" fill="none" stroke="#ece6da" stroke-width="5"/>
+  <path d="M188 290 C214 277 298 277 324 290" fill="none" stroke="#dcf8f7" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- top basin -->
+  <path d="M196 222 C196 176 316 176 316 222 L316 250 C316 272 196 272 196 250 Z" fill="#fbf8f3"/>
+  <path d="M212 222 C212 184 300 184 300 222 L300 242 C300 260 212 260 212 242 Z" fill="url(#water)"/>
+  <path d="M196 222 C196 176 316 176 316 222" fill="none" stroke="#ece6da" stroke-width="4"/>
+  <path d="M232 208 C246 201 266 201 280 208" fill="none" stroke="#e4f9f8" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- small water drips -->
+  <path d="M256 274 C252 282 252 288 256 292 C260 288 260 282 256 274 Z" fill="#a9e8e5" opacity="0.8"/>
+  <path d="M256 370 C251 380 251 388 256 393 C261 388 261 380 256 370 Z" fill="#a2e3e0" opacity="0.8"/>
+
+  <!-- ground base -->
+  <path d="M70 456 C140 442 372 442 442 456 L442 486 C372 500 140 500 70 486 Z" fill="#efe8dc"/>
+</svg>
