@@ -1,0 +1,82 @@
+{
+  "schema": "signalbound.media-render.v1",
+  "product": "signalbound-media-agent",
+  "renderer": "media-agent",
+  "kind": "image",
+  "brief": "Surreal fantasy illustration of a moonlit floating island carried on the shell of a giant ancient tortoise, a small brass observatory built on its back, a young explorer holding a lantern beside a friendly six-eyed fox-like creature, luminous koi fish swimming through the air, hanging telescopes, cascading ivy and glowing mushrooms, distant waterfalls falling into clouds, deep indigo and emerald palette with warm gold highlights, intricate storybook detail, coherent anatomy, dramatic rim lighting, magical atmosphere\n\nThings to keep out: extra limbs, deformed faces, fused bodies, duplicate creatures, text, watermark, logo, blurry details, low resolution",
+  "requested": {
+    "width": 1024,
+    "height": 1024,
+    "aspectRatio": "1:1",
+    "durationSeconds": null,
+    "fps": null,
+    "audio": null,
+    "requireAspect": false,
+    "requireExactDimensions": false,
+    "notes": []
+  },
+  "tool": {
+    "id": "codex-image",
+    "label": "Codex GPT-6.3-Astra image generation",
+    "model": "gpt-6.3-astra",
+    "mcpTool": "generate_image"
+  },
+  "prompt": "Surreal fantasy illustration of a moonlit floating island carried on the shell of a giant ancient tortoise, a small brass observatory built on its back, a young explorer holding a lantern beside a friendly six-eyed fox-like creature, luminous koi fish swimming through the air, hanging telescopes, cascading ivy and glowing mushrooms, distant waterfalls falling into clouds, deep indigo and emerald palette with warm gold highlights, intricate storybook detail, coherent anatomy, dramatic rim lighting, magical atmosphere\n\nThings to keep out: extra limbs, deformed faces, fused bodies, duplicate creatures, text, watermark, logo, blurry details, low resolution",
+  "negativePrompt": "",
+  "arguments": {
+    "prompt": "Surreal fantasy illustration of a moonlit floating island carried on the shell of a giant ancient tortoise, a small brass observatory built on its back, a young explorer holding a lantern beside a friendly six-eyed fox-like creature, luminous koi fish swimming through the air, hanging telescopes, cascading ivy and glowing mushrooms, distant waterfalls falling into clouds, deep indigo and emerald palette with warm gold highlights, intricate storybook detail, coherent anatomy, dramatic rim lighting, magical atmosphere\n\nThings to keep out: extra limbs, deformed faces, fused bodies, duplicate creatures, text, watermark, logo, blurry details, low resolution",
+    "negativePrompt": ""
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "prompt": "Surreal fantasy illustration of a moonlit floating island carried on the shell of a giant ancient tortoise, a small brass observatory built on its back, a young explorer holding a lantern beside a friendly six-eyed fox-like creature, luminous koi fish swimming through the air, hanging telescopes, cascading ivy and glowing mushrooms, distant waterfalls falling into clouds, deep indigo and emerald palette with warm gold highlights, intricate storybook detail, coherent anatomy, dramatic rim lighting, magical atmosphere\n\nThings to keep out: extra limbs, deformed faces, fused bodies, duplicate creatures, text, watermark, logo, blurry details, low resolution",
+      "negativePrompt": "",
+      "mcpTool": "generate_image",
+      "arguments": {
+        "prompt": "Surreal fantasy illustration of a moonlit floating island carried on the shell of a giant ancient tortoise, a small brass observatory built on its back, a young explorer holding a lantern beside a friendly six-eyed fox-like creature, luminous koi fish swimming through the air, hanging telescopes, cascading ivy and glowing mushrooms, distant waterfalls falling into clouds, deep indigo and emerald palette with warm gold highlights, intricate storybook detail, coherent anatomy, dramatic rim lighting, magical atmosphere\n\nThings to keep out: extra limbs, deformed faces, fused bodies, duplicate creatures, text, watermark, logo, blurry details, low resolution",
+        "negativePrompt": ""
+      },
+      "rationale": "Deterministic first plan from the brief and requested spec.",
+      "artifact": {
+        "mimeType": "image/png",
+        "bytes": 2821771,
+        "sha256": "d0a2e867f9d57f5bc7717fde4280572369166dede02a7afdddb840ceac61f982",
+        "source": "base64"
+      },
+      "actual": {
+        "kind": "image",
+        "mimeType": "image/png",
+        "format": "png",
+        "width": 1024,
+        "height": 1024,
+        "aspectRatio": "1:1",
+        "bytes": 2821771
+      },
+      "inspection": {
+        "pass": true,
+        "issues": []
+      },
+      "review": null,
+      "issues": [],
+      "toolError": null,
+      "reviewError": null,
+      "passed": true,
+      "startedAt": "2026-12-31T16:48:30.702Z",
+      "completedAt": "2026-12-31T16:49:33.652Z"
+    }
+  ],
+  "selectedAttempt": 1,
+  "iterations": 1,
+  "delivered": {
+    "file": "image.png",
+    "mediaType": "image/png",
+    "bytes": 2821771,
+    "sha256": "d0a2e867f9d57f5bc7717fde4280572369166dede02a7afdddb840ceac61f982",
+    "width": 1024,
+    "height": 1024,
+    "aspectRatio": "1:1"
+  },
+  "startedAt": "2026-12-31T16:48:30.617Z",
+  "completedAt": "2026-12-31T16:49:33.657Z"
+}
