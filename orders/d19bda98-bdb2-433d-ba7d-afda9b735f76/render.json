@@ -1,0 +1,16 @@
+{
+  "product": "signalbound-managed-media",
+  "kind": "audio",
+  "file": "audio.wav",
+  "mediaType": "audio/wav",
+  "sha256": "eaa3bfc73e273dce7b796c369c5e9478ac4e4119ac98b273000b8fb4a198c342",
+  "bytes": 618044,
+  "model": "hexgrad/Kokoro-82M",
+  "modelRevision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+  "renderRevision": 1,
+  "seed": 2082721424,
+  "negativePromptHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "renderer": "local-media-worker",
+  "releasePath": "/api/jobs/d19bda98-bdb2-433d-ba7d-afda9b735f76/media/file",
+  "durationSeconds": 12.875
+}
