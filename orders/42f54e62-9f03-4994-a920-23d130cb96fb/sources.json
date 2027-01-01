@@ -1,0 +1,44 @@
+{
+  "fetchedAt": "2027-01-01T21:07:07.465Z",
+  "requested": 3,
+  "ok": 3,
+  "relevance": null,
+  "sources": [
+    {
+      "url": "https://docs.arbitrum.io/",
+      "finalUrl": "https://docs.arbitrum.io/",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 139754,
+      "sha256": "fcfd32842bda41fcd7e7f626697e490055ec8a797a62757951110565b493279f",
+      "title": "Arbitrum documentation",
+      "excerptChars": 1962,
+      "error": null
+    },
+    {
+      "url": "https://docs.optimism.io/",
+      "finalUrl": "https://docs.optimism.io/",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 178891,
+      "sha256": "95e87dc530c6884dd6308f491d7bac540eeb9803af908010be43a8423a4ae8bf",
+      "title": "Optimism Documentation",
+      "excerptChars": 4500,
+      "error": null
+    },
+    {
+      "url": "https://docs.base.org/",
+      "finalUrl": "https://docs.base.org/",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 189408,
+      "sha256": "25a8046410a870e3fdf45fac7836686f80bc5d2257a605c1aa6ad5c9313659e1",
+      "title": "Base - Base Documentation",
+      "excerptChars": 4500,
+      "error": null
+    }
+  ]
+}
