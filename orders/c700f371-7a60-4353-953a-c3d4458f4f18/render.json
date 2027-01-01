@@ -1,0 +1,82 @@
+{
+  "schema": "signalbound.media-render.v1",
+  "product": "signalbound-media-agent",
+  "renderer": "media-agent",
+  "kind": "image",
+  "brief": "Cross-stitch embroidery of the Meteora monasteries in Thessaly, Greece. Counted cross-stitch on natural linen: tall grey sandstone pillars rise from a green valley, and small monasteries with red-tiled roofs and ochre walls sit on the flat summits. Visible X-shaped stitches, woven linen texture, soft morning light, muted thread colours of grey, terracotta, olive and sky blue. No text.",
+  "requested": {
+    "width": 1024,
+    "height": 1024,
+    "aspectRatio": "1:1",
+    "durationSeconds": null,
+    "fps": null,
+    "audio": null,
+    "requireAspect": false,
+    "requireExactDimensions": false,
+    "notes": []
+  },
+  "tool": {
+    "id": "codex-image",
+    "label": "Codex GPT-6.3-Astra image generation",
+    "model": "gpt-6.3-astra",
+    "mcpTool": "generate_image"
+  },
+  "prompt": "Cross-stitch embroidery of the Meteora monasteries in Thessaly, Greece. Counted cross-stitch on natural linen: tall grey sandstone pillars rise from a green valley, and small monasteries with red-tiled roofs and ochre walls sit on the flat summits. Visible X-shaped stitches, woven linen texture, soft morning light, muted thread colours of grey, terracotta, olive and sky blue. No text.",
+  "negativePrompt": "",
+  "arguments": {
+    "prompt": "Cross-stitch embroidery of the Meteora monasteries in Thessaly, Greece. Counted cross-stitch on natural linen: tall grey sandstone pillars rise from a green valley, and small monasteries with red-tiled roofs and ochre walls sit on the flat summits. Visible X-shaped stitches, woven linen texture, soft morning light, muted thread colours of grey, terracotta, olive and sky blue. No text.",
+    "negativePrompt": ""
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "prompt": "Cross-stitch embroidery of the Meteora monasteries in Thessaly, Greece. Counted cross-stitch on natural linen: tall grey sandstone pillars rise from a green valley, and small monasteries with red-tiled roofs and ochre walls sit on the flat summits. Visible X-shaped stitches, woven linen texture, soft morning light, muted thread colours of grey, terracotta, olive and sky blue. No text.",
+      "negativePrompt": "",
+      "mcpTool": "generate_image",
+      "arguments": {
+        "prompt": "Cross-stitch embroidery of the Meteora monasteries in Thessaly, Greece. Counted cross-stitch on natural linen: tall grey sandstone pillars rise from a green valley, and small monasteries with red-tiled roofs and ochre walls sit on the flat summits. Visible X-shaped stitches, woven linen texture, soft morning light, muted thread colours of grey, terracotta, olive and sky blue. No text.",
+        "negativePrompt": ""
+      },
+      "rationale": "Deterministic first plan from the brief and requested spec.",
+      "artifact": {
+        "mimeType": "image/png",
+        "bytes": 2866110,
+        "sha256": "ca766e125a35edba5d9a247ef008c8f4516d267c7b49f929e109287993d6fa49",
+        "source": "base64"
+      },
+      "actual": {
+        "kind": "image",
+        "mimeType": "image/png",
+        "format": "png",
+        "width": 1024,
+        "height": 1024,
+        "aspectRatio": "1:1",
+        "bytes": 2866110
+      },
+      "inspection": {
+        "pass": true,
+        "issues": []
+      },
+      "review": null,
+      "issues": [],
+      "toolError": null,
+      "reviewError": null,
+      "passed": true,
+      "startedAt": "2027-01-01T10:05:57.346Z",
+      "completedAt": "2027-01-01T10:06:39.193Z"
+    }
+  ],
+  "selectedAttempt": 1,
+  "iterations": 1,
+  "delivered": {
+    "file": "image.png",
+    "mediaType": "image/png",
+    "bytes": 2866110,
+    "sha256": "ca766e125a35edba5d9a247ef008c8f4516d267c7b49f929e109287993d6fa49",
+    "width": 1024,
+    "height": 1024,
+    "aspectRatio": "1:1"
+  },
+  "startedAt": "2027-01-01T10:05:57.235Z",
+  "completedAt": "2027-01-01T10:06:39.199Z"
+}
