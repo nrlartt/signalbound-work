@@ -1,0 +1,82 @@
+{
+  "schema": "signalbound.media-render.v1",
+  "product": "signalbound-media-agent",
+  "renderer": "media-agent",
+  "kind": "image",
+  "brief": "Encaustic painting of a Meteora monastery perched on a towering rock pillar at sunset. Hot beeswax mixed with pigments, layered and fused, gives a luminous, slightly translucent surface with visible wax texture and subtle tool marks. Warm amber and rose sky, dark grey pillar, small stone monastery with terracotta roof and cypress trees at the base. Rich depth, handcrafted wax finish. No lettering.",
+  "requested": {
+    "width": 1024,
+    "height": 1024,
+    "aspectRatio": "1:1",
+    "durationSeconds": null,
+    "fps": null,
+    "audio": null,
+    "requireAspect": false,
+    "requireExactDimensions": false,
+    "notes": []
+  },
+  "tool": {
+    "id": "codex-image",
+    "label": "Codex GPT-6.3-Astra image generation",
+    "model": "gpt-6.3-astra",
+    "mcpTool": "generate_image"
+  },
+  "prompt": "Encaustic painting of a Meteora monastery perched on a towering rock pillar at sunset. Hot beeswax mixed with pigments, layered and fused, gives a luminous, slightly translucent surface with visible wax texture and subtle tool marks. Warm amber and rose sky, dark grey pillar, small stone monastery with terracotta roof and cypress trees at the base. Rich depth, handcrafted wax finish. No lettering.",
+  "negativePrompt": "",
+  "arguments": {
+    "prompt": "Encaustic painting of a Meteora monastery perched on a towering rock pillar at sunset. Hot beeswax mixed with pigments, layered and fused, gives a luminous, slightly translucent surface with visible wax texture and subtle tool marks. Warm amber and rose sky, dark grey pillar, small stone monastery with terracotta roof and cypress trees at the base. Rich depth, handcrafted wax finish. No lettering.",
+    "negativePrompt": ""
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "prompt": "Encaustic painting of a Meteora monastery perched on a towering rock pillar at sunset. Hot beeswax mixed with pigments, layered and fused, gives a luminous, slightly translucent surface with visible wax texture and subtle tool marks. Warm amber and rose sky, dark grey pillar, small stone monastery with terracotta roof and cypress trees at the base. Rich depth, handcrafted wax finish. No lettering.",
+      "negativePrompt": "",
+      "mcpTool": "generate_image",
+      "arguments": {
+        "prompt": "Encaustic painting of a Meteora monastery perched on a towering rock pillar at sunset. Hot beeswax mixed with pigments, layered and fused, gives a luminous, slightly translucent surface with visible wax texture and subtle tool marks. Warm amber and rose sky, dark grey pillar, small stone monastery with terracotta roof and cypress trees at the base. Rich depth, handcrafted wax finish. No lettering.",
+        "negativePrompt": ""
+      },
+      "rationale": "Deterministic first plan from the brief and requested spec.",
+      "artifact": {
+        "mimeType": "image/png",
+        "bytes": 2647162,
+        "sha256": "9f634273efe3c36af7d9baf7e5675daeb07bd1c3e3769e281b3377b9f8ce5ae3",
+        "source": "base64"
+      },
+      "actual": {
+        "kind": "image",
+        "mimeType": "image/png",
+        "format": "png",
+        "width": 1024,
+        "height": 1024,
+        "aspectRatio": "1:1",
+        "bytes": 2647162
+      },
+      "inspection": {
+        "pass": true,
+        "issues": []
+      },
+      "review": null,
+      "issues": [],
+      "toolError": null,
+      "reviewError": null,
+      "passed": true,
+      "startedAt": "2027-01-01T10:06:41.762Z",
+      "completedAt": "2027-01-01T10:07:28.798Z"
+    }
+  ],
+  "selectedAttempt": 1,
+  "iterations": 1,
+  "delivered": {
+    "file": "image.png",
+    "mediaType": "image/png",
+    "bytes": 2647162,
+    "sha256": "9f634273efe3c36af7d9baf7e5675daeb07bd1c3e3769e281b3377b9f8ce5ae3",
+    "width": 1024,
+    "height": 1024,
+    "aspectRatio": "1:1"
+  },
+  "startedAt": "2027-01-01T10:06:41.677Z",
+  "completedAt": "2027-01-01T10:07:28.803Z"
+}
