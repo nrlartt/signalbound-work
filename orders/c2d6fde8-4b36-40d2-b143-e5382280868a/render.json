@@ -1,0 +1,82 @@
+{
+  "schema": "signalbound.media-render.v1",
+  "product": "signalbound-media-agent",
+  "renderer": "media-agent",
+  "kind": "image",
+  "brief": "Rich oil and gouache fine-art painting of a luminous floating brass orrery suspended above a misty terraced stone mountain library at twilight, warm amber lantern light inside arched windows, deep indigo clouds parted by delicate gold-leaf celestial arcs, gallery-quality atmospheric brushwork, no text, no watermark.",
+  "requested": {
+    "width": 1024,
+    "height": 1024,
+    "aspectRatio": "1:1",
+    "durationSeconds": null,
+    "fps": null,
+    "audio": null,
+    "requireAspect": false,
+    "requireExactDimensions": false,
+    "notes": []
+  },
+  "tool": {
+    "id": "codex-image",
+    "label": "Codex GPT-6.3-Astra image generation",
+    "model": "gpt-6.3-astra",
+    "mcpTool": "generate_image"
+  },
+  "prompt": "Rich oil and gouache fine-art painting of a luminous floating brass orrery suspended above a misty terraced stone mountain library at twilight, warm amber lantern light inside arched windows, deep indigo clouds parted by delicate gold-leaf celestial arcs, gallery-quality atmospheric brushwork, no text, no watermark.",
+  "negativePrompt": "",
+  "arguments": {
+    "prompt": "Rich oil and gouache fine-art painting of a luminous floating brass orrery suspended above a misty terraced stone mountain library at twilight, warm amber lantern light inside arched windows, deep indigo clouds parted by delicate gold-leaf celestial arcs, gallery-quality atmospheric brushwork, no text, no watermark.",
+    "negativePrompt": ""
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "prompt": "Rich oil and gouache fine-art painting of a luminous floating brass orrery suspended above a misty terraced stone mountain library at twilight, warm amber lantern light inside arched windows, deep indigo clouds parted by delicate gold-leaf celestial arcs, gallery-quality atmospheric brushwork, no text, no watermark.",
+      "negativePrompt": "",
+      "mcpTool": "generate_image",
+      "arguments": {
+        "prompt": "Rich oil and gouache fine-art painting of a luminous floating brass orrery suspended above a misty terraced stone mountain library at twilight, warm amber lantern light inside arched windows, deep indigo clouds parted by delicate gold-leaf celestial arcs, gallery-quality atmospheric brushwork, no text, no watermark.",
+        "negativePrompt": ""
+      },
+      "rationale": "Deterministic first plan from the brief and requested spec.",
+      "artifact": {
+        "mimeType": "image/png",
+        "bytes": 2846238,
+        "sha256": "6b251c6545eedc4d835167a48b1afa55b8bc4935e5b3f49dc6138be04108b5a0",
+        "source": "base64"
+      },
+      "actual": {
+        "kind": "image",
+        "mimeType": "image/png",
+        "format": "png",
+        "width": 1024,
+        "height": 1024,
+        "aspectRatio": "1:1",
+        "bytes": 2846238
+      },
+      "inspection": {
+        "pass": true,
+        "issues": []
+      },
+      "review": null,
+      "issues": [],
+      "toolError": null,
+      "reviewError": null,
+      "passed": true,
+      "startedAt": "2027-01-01T20:40:41.357Z",
+      "completedAt": "2027-01-01T20:41:33.624Z"
+    }
+  ],
+  "selectedAttempt": 1,
+  "iterations": 1,
+  "delivered": {
+    "file": "image.png",
+    "mediaType": "image/png",
+    "bytes": 2846238,
+    "sha256": "6b251c6545eedc4d835167a48b1afa55b8bc4935e5b3f49dc6138be04108b5a0",
+    "width": 1024,
+    "height": 1024,
+    "aspectRatio": "1:1"
+  },
+  "startedAt": "2027-01-01T20:40:41.256Z",
+  "completedAt": "2027-01-01T20:41:33.630Z"
+}
