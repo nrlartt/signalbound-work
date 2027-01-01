@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="HexForge Studio is a compact Ethereum developer utility for UTF-8 hex conversion, ABI word padding, address validation, and live Sepolia block reads.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>HexForge Studio</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+<h1>HexForge Studio</h1>
+<p class="lede">A compact Ethereum developer utility. All processing runs locally except the live Sepolia block read.</p>
+
+<section aria-labelledby="convert-heading">
+<h2 id="convert-heading">UTF-8 and Hex Converter</h2>
+<label for="text-input">Text</label>
+<textarea id="text-input" rows="4" placeholder="Enter UTF-8 text"></textarea>
+<label for="hex-input">Hex</label>
+<textarea id="hex-input" rows="4" placeholder="Enter 0x-prefixed hex"></textarea>
+<div class="actions">
+<button type="button" id="encode-button">Encode text to hex</button>
+<button type="button" id="decode-button">Decode hex to text</button>
+</div>
+<p>Byte length: <span id="byte-length">0</span></p>
+<p id="convert-status" role="status" aria-live="polite"></p>
+</section>
+
+<section aria-labelledby="abi-heading">
+<h2 id="abi-heading">32-Byte ABI Word Padder</h2>
+<label for="uint-input">uint256 decimal</label>
+<input id="uint-input" type="text" inputmode="numeric" placeholder="123">
+<button type="button" id="pad-uint-button">Pad uint256</button>
+<p id="uint-word" class="mono"></p>
+<p id="uint-error" role="status" aria-live="polite"></p>
+
+<label for="address-input">Ethereum address</label>
+<input id="address-input" type="text" placeholder="0x..."></input>
+<button type="button" id="pad-address-button">Pad address</button>
+<p id="address-word" class="mono"></p>
+<p id="address-error" role="status" aria-live="polite"></p>
+</section>
+
+<section aria-labelledby="validate-heading">
+<h2 id="validate-heading">Address Validator</h2>
+<label for="validate-address-input">Address</label>
+<input id="validate-address-input" type="text" placeholder="0x..."></input>
+<button type="button" id="validate-address-button">Validate</button>
+<button type="button" id="copy-address-button">Copy address</button>
+<p id="address-validity" role="status" aria-live="polite"></p>
+</section>
+
+<section aria-labelledby="block-heading">
+<h2 id="block-heading">Sepolia Latest Block</h2>
+<p>Network: Sepolia testnet (public JSON-RPC)</p>
+<p>Latest block: <span id="block-number">Loading...</span></p>
+<p id="block-status" role="status" aria-live="polite">Loading latest block...</p>
+<button type="button" id="retry-block-button">Retry</button>
+</section>
+</main>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
