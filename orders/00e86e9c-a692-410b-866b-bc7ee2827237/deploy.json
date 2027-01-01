@@ -1,0 +1,49 @@
+{
+  "contract": "VolumeStepFeeHook",
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "constructorArguments": [
+    {
+      "name": "manager",
+      "type": "address",
+      "value": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543"
+    }
+  ],
+  "accounts": [
+    {
+      "name": "deployer",
+      "role": "service configured deployer",
+      "requiredBeforeDeployment": true
+    },
+    {
+      "name": "poolManager",
+      "role": "verified Sepolia PoolManager",
+      "address": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+      "requiredBeforeDeployment": true
+    }
+  ],
+  "permissions": {
+    "beforeInitialize": true,
+    "beforeSwap": true,
+    "afterInitialize": false,
+    "beforeAddLiquidity": false,
+    "afterAddLiquidity": false,
+    "beforeRemoveLiquidity": false,
+    "afterRemoveLiquidity": false,
+    "beforeSwapReturnDelta": false,
+    "afterSwap": false,
+    "afterSwapReturnDelta": false,
+    "beforeDonate": false,
+    "afterDonate": false,
+    "afterAddLiquidityReturnDelta": false,
+    "afterRemoveLiquidityReturnDelta": false
+  },
+  "poolManager": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+  "steps": [
+    "Deploy VolumeStepFeeHook with the verified Sepolia PoolManager constructor argument.",
+    "Ensure the deployed hook address satisfies the permission bitmap 0x2080.",
+    "Verify poolManager() returns the verified Sepolia PoolManager.",
+    "Verify getHookPermissions() enables only beforeInitialize and beforeSwap.",
+    "Do not claim deployment until the transaction is confirmed onchain."
+  ]
+}
