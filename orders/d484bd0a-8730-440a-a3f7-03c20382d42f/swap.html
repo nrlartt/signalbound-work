@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Burin Arimaa Bookplate Studio swap page guards Sepolia ETH to USDC quotes with a finality lag check and transaction review.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Swap — Burin Arimaa Bookplate Studio</title>
+  <link rel="stylesheet" href="css/burin.css">
+</head>
+<body data-page="swap">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">BA</span><span>Burin Arimaa Bookplate Studio</span></a>
+      <nav id="site-nav" aria-label="Primary navigation"></nav>
+      <div id="wallet" aria-label="Wallet controls"></div>
+    </div>
+  </header>
+  <main id="main">
+    <h1 class="page-title">Finality-lag guarded swap</h1>
+    <p class="page-lede">Quote Sepolia WETH to USDC, check the finality lag, review the transaction, and track the receipt.</p>
+    <section class="panel" aria-labelledby="swap-inputs-title">
+      <h2 id="swap-inputs-title">Swap inputs</h2>
+      <div class="field-row">
+        <label for="swap-amount">ETH amount
+          <input id="swap-amount" name="swap-amount" type="text" inputmode="decimal" placeholder="0.01" autocomplete="off">
+        </label>
+        <label for="slippage">Slippage bps
+          <input id="slippage" name="slippage" type="number" min="0" max="500" value="50">
+        </label>
+        <label for="lag-limit">Largest finality lag I accept
+          <input id="lag-limit" name="lag-limit" type="number" min="32" max="200" value="96">
+        </label>
+      </div>
+      <div class="setup-controls">
+        <button id="check-finality" type="button">Check finality</button>
+        <button id="swap-action" type="button" disabled>Swap</button>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="finality-title">
+      <h2 id="finality-title">Finality</h2>
+      <div class="review-grid">
+        <div><span>Latest block</span><span id="latest-block">—</span></div>
+        <div><span>Finalized block</span><span id="finalized-block">—</span></div>
+        <div><span>Finality lag</span><span id="finality-lag">—</span></div>
+      </div>
+      <div id="lag-chart" class="lag-chart" role="img" aria-label="Finality lag chart"></div>
+      <p id="swap-status" role="status" aria-live="polite">Enter an amount and check finality.</p>
+    </section>
+    <section class="panel" aria-labelledby="quote-title">
+      <h2 id="quote-title">Quote</h2>
+      <div class="review-grid">
+        <div><span>Quoted USDC</span><span id="quote">—</span></div>
+        <div><span>Minimum output</span><span id="minimum-output">—</span></div>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="review-title">
+      <h2 id="review-title">Transaction review</h2>
+      <div id="swap-review" role="region" aria-label="Swap transaction review"></div>
+    </section>
+    <section class="panel" aria-labelledby="receipt-title">
+      <h2 id="receipt-title">Receipt</h2>
+      <div id="swap-receipt" role="status" aria-live="polite">No transaction submitted.</div>
+    </section>
+    <section class="panel" aria-labelledby="activity-title">
+      <h2 id="activity-title">Recent activity</h2>
+      <div id="swap-activity" role="region" aria-label="Swap activity"></div>
+    </section>
+  </main>
+  <footer class="site-footer">Burin Arimaa Bookplate Studio. Sepolia testnet only.</footer>
+  <script src="app.js"></script>
+  <script src="js/swap.js"></script>
+</body>
+</html>

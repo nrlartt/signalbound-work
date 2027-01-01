@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Notes for Burin Arimaa Bookplate Studio explain Arimaa pushes and pulls with SVG diagrams and list supplied testnet contracts.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Notes — Burin Arimaa Bookplate Studio</title>
+  <link rel="stylesheet" href="css/burin.css">
+</head>
+<body data-page="notes">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">BA</span><span>Burin Arimaa Bookplate Studio</span></a>
+      <nav id="site-nav" aria-label="Primary navigation"></nav>
+      <div id="wallet" aria-label="Wallet controls"></div>
+    </div>
+  </header>
+  <main id="main">
+    <h1 class="page-title">Push and pull notes</h1>
+    <p class="page-lede">A push or pull is a two-step compound action. The stronger piece must be orthogonally adjacent to the weaker enemy, and the move must finish in the same turn.</p>
+    <section class="panel" aria-labelledby="push-title">
+      <h2 id="push-title">Push sequence</h2>
+      <svg class="diagram" viewBox="0 0 320 120" role="img" aria-label="Push sequence: enemy moves to an empty square, then the stronger piece moves into the vacated square">
+        <rect x="20" y="20" width="80" height="80" fill="#F3E7D3" stroke="#D6C7A8" />
+        <rect x="120" y="20" width="80" height="80" fill="#F3E7D3" stroke="#D6C7A8" />
+        <rect x="220" y="20" width="80" height="80" fill="#F3E7D3" stroke="#D6C7A8" />
+        <circle cx="60" cy="60" r="24" fill="#C9D3DD" stroke="#1F2937" />
+        <text x="60" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#1F2937">enemy</text>
+        <circle cx="160" cy="60" r="24" fill="#E8B56A" stroke="#1F2937" />
+        <text x="160" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#1F2937">stronger</text>
+        <path d="M84 60 L116 60" stroke="#9A4D2E" stroke-width="3" marker-end="url(#arrow)" />
+        <path d="M184 60 L216 60" stroke="#9A4D2E" stroke-width="3" marker-end="url(#arrow)" />
+        <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#9A4D2E" /></marker></defs>
+        <text x="60" y="112" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">1. enemy moves</text>
+        <text x="260" y="112" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">2. stronger follows</text>
+      </svg>
+      <p>The enemy moves first onto an empty square. The stronger piece then moves into the square the enemy left. Rabbits may be pushed backward, and a piece that completes a push cannot also pull with that step.</p>
+    </section>
+    <section class="panel" aria-labelledby="pull-title">
+      <h2 id="pull-title">Pull sequence</h2>
+      <svg class="diagram" viewBox="0 0 320 120" role="img" aria-label="Pull sequence: stronger piece steps to an empty square, then the weaker enemy moves into the vacated square">
+        <rect x="20" y="20" width="80" height="80" fill="#F3E7D3" stroke="#D6C7A8" />
+        <rect x="120" y="20" width="80" height="80" fill="#F3E7D3" stroke="#D6C7A8" />
+        <rect x="220" y="20" width="80" height="80" fill="#F3E7D3" stroke="#D6C7A8" />
+        <circle cx="60" cy="60" r="24" fill="#E8B56A" stroke="#1F2937" />
+        <text x="60" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#1F2937">stronger</text>
+        <circle cx="160" cy="60" r="24" fill="#C9D3DD" stroke="#1F2937" />
+        <text x="160" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#1F2937">enemy</text>
+        <path d="M84 60 L116 60" stroke="#9A4D2E" stroke-width="3" marker-end="url(#arrow2)" />
+        <path d="M136 60 L104 60" stroke="#9A4D2E" stroke-width="3" marker-end="url(#arrow2)" />
+        <defs><marker id="arrow2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#9A4D2E" /></marker></defs>
+        <text x="60" y="112" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">1. stronger steps</text>
+        <text x="260" y="112" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#475569">2. enemy follows</text>
+      </svg>
+      <p>The stronger piece steps first to an adjacent empty square. The weaker enemy then moves into the square just left. A pulling piece may land on a trap and be removed because the action is simultaneous.</p>
+    </section>
+    <section class="panel" aria-labelledby="rules-title">
+      <h2 id="rules-title">Game notes</h2>
+      <ul>
+        <li>Gold places first on ranks 1 and 2; Silver places on ranks 7 and 8. Gold moves first.</li>
+        <li>Each turn uses one to four steps. A rabbit may not step backward on its own.</li>
+        <li>A piece adjacent to a stronger enemy is frozen unless a friendly piece is also adjacent.</li>
+        <li>After every step, a piece on c3, f3, c6, or f6 is removed unless a friendly piece is adjacent to that trap.</li>
+        <li>Gold wins when a gold rabbit ends a turn on rank 8; Silver wins when a silver rabbit ends a turn on rank 1.</li>
+        <li>A side with no rabbits loses, and a player who cannot make a legal turn loses.</li>
+        <li>Recreating a position already seen three times with the same side to move is illegal.</li>
+      </ul>
+    </section>
+    <section class="panel" aria-labelledby="contracts-title">
+      <h2 id="contracts-title">Supplied contracts and endpoints</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>WETH</td><td class="code">0xfFf9976782d46CC05630D1f6eBAb18b2324d6B14</td></tr>
+            <tr><td>USDC</td><td class="code">0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238</td></tr>
+            <tr><td>QuoterV2</td><td class="code">0xEd1f6473345F45b75F8179591dd5bA1888cf2FB3</td></tr>
+            <tr><td>SwapRouter02</td><td class="code">0x3bFA4769FB09eefC5a80d6E87c3B9C650f7Ae48E</td></tr>
+            <tr><td>L1StandardBridge</td><td class="code">0x136d377D3F820F8D6e3d5Cb16f51e7E5037BD876</td></tr>
+            <tr><td>Sepolia RPC</td><td class="code">https://ethereum-sepolia-rpc.publicnode.com</td></tr>
+            <tr><td>Doma Testnet RPC</td><td class="code">https://rpc-testnet.doma.xyz</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="limits-title">
+      <h2 id="limits-title">Testnet limitations</h2>
+      <p>Sepolia and Doma Testnet are test networks. Balances, receipts, bridge settlement, and contract behavior are not production guarantees. A successful source receipt does not prove destination settlement. Wallet availability, RPC availability, and browser policy can block reads or transactions.</p>
+    </section>
+  </main>
+  <footer class="site-footer">Burin Arimaa Bookplate Studio. Testnet tools use Sepolia and Doma Testnet only.</footer>
+  <script src="app.js"></script>
+</body>
+</html>

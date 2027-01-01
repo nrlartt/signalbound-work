@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Burin Arimaa Bookplate Studio engraves custom bookplates and links to its Arimaa board, swap, bridge, and notes pages.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Burin Arimaa Bookplate Studio</title>
+  <link rel="stylesheet" href="css/burin.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">BA</span><span>Burin Arimaa Bookplate Studio</span></a>
+      <nav id="site-nav" aria-label="Primary navigation"></nav>
+      <div id="wallet" aria-label="Wallet controls"></div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <h1 class="page-title">Engraved bookplates for careful readers</h1>
+    <p class="page-lede">A small studio for copper-plate bookplates, Arimaa play, and testnet transaction tools. All pages share one local visual system and no external assets.</p>
+    <section class="panel bookplate" aria-labelledby="bookplate-title">
+      <h2 id="bookplate-title">Studio bookplate</h2>
+      <svg viewBox="0 0 360 220" role="img" aria-label="Engraved bookplate with copper border, ink monogram, and verdigris flourishes">
+        <rect x="8" y="8" width="344" height="204" fill="#FFFDF7" stroke="#9A4D2E" stroke-width="6" />
+        <rect x="24" y="24" width="312" height="172" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" />
+        <circle cx="180" cy="104" r="58" fill="none" stroke="#0F766E" stroke-width="3" />
+        <path d="M122 104 C145 72, 215 72, 238 104 C215 136, 145 136, 122 104 Z" fill="none" stroke="#1F2937" stroke-width="2.5" />
+        <text x="180" y="112" text-anchor="middle" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#9A4D2E">BA</text>
+        <text x="180" y="162" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Burin Arimaa Bookplate Studio</text>
+        <path d="M52 52 L84 52 M52 52 L52 84 M308 52 L276 52 M308 52 L308 84 M52 168 L84 168 M52 168 L52 136 M308 168 L276 168 M308 168 L308 136" stroke="#9A4D2E" stroke-width="2" />
+      </svg>
+    </section>
+    <section class="panel" aria-labelledby="saved-lag-title">
+      <h2 id="saved-lag-title">Saved finality lag limit</h2>
+      <p id="saved-lag" role="status" aria-live="polite">96 blocks</p>
+      <p class="page-lede">The swap page stores this value as burin.lag. Valid values are 32 through 200 blocks.</p>
+    </section>
+    <section class="panel" aria-labelledby="links-title">
+      <h2 id="links-title">Pages</h2>
+      <div class="grid grid-3">
+        <a class="panel" href="board.html">Arimaa board</a>
+        <a class="panel" href="swap.html">Finality-lag swap</a>
+        <a class="panel" href="bridge.html">Sepolia to Doma bridge</a>
+        <a class="panel" href="notes.html">Push and pull notes</a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">Burin Arimaa Bookplate Studio. Testnet tools use Sepolia and Doma Testnet only.</footer>
+  <script src="app.js"></script>
+</body>
+</html>

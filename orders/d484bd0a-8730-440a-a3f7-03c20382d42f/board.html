@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Burin Arimaa Bookplate Studio board page provides an accessible eight by eight Arimaa game with setup, legal moves, undo, restart, and saved results.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Arimaa Board — Burin Arimaa Bookplate Studio</title>
+  <link rel="stylesheet" href="css/burin.css">
+</head>
+<body data-page="board">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">BA</span><span>Burin Arimaa Bookplate Studio</span></a>
+      <nav id="site-nav" aria-label="Primary navigation"></nav>
+      <div id="wallet" aria-label="Wallet controls"></div>
+    </div>
+  </header>
+  <main id="main">
+    <h1 class="page-title">Arimaa board</h1>
+    <p class="page-lede">Gold places first on ranks 1 and 2, Silver places on ranks 7 and 8, and Gold moves first. Use keyboard arrows or click squares to make legal steps, pushes, and pulls.</p>
+    <section class="panel" aria-labelledby="board-title">
+      <h2 id="board-title">Game controls</h2>
+      <div class="field-row">
+        <label for="game-mode">Mode
+          <select id="game-mode" name="game-mode">
+            <option value="two-player">Two local players</option>
+            <option value="computer">Play against computer</option>
+          </select>
+        </label>
+        <div class="setup-controls" aria-label="Setup and turn controls">
+          <button id="suggested-setup" type="button">Suggested setup</button>
+          <button id="undo-step" type="button" class="secondary">Undo step</button>
+          <button id="end-turn" type="button">End turn</button>
+          <button id="restart" type="button" class="danger">Restart</button>
+        </div>
+      </div>
+      <p id="game-status" role="status" aria-live="polite">Set up Gold pieces on ranks 1 and 2.</p>
+      <p id="steps-left" role="status" aria-live="polite">Steps remaining: 4</p>
+    </section>
+    <section class="panel" aria-labelledby="board-svg-title">
+      <h2 id="board-svg-title">Board</h2>
+      <div class="board-wrap">
+        <svg id="arimaa-board" class="board" viewBox="0 0 640 640" role="application" aria-label="Arimaa board with files a through h and ranks 1 through 8" tabindex="0"></svg>
+        <div id="piece-tray" class="tray" aria-label="Pieces available for setup"></div>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="move-list-title">
+      <h2 id="move-list-title">Move list</h2>
+      <ol id="move-list" class="move-list" aria-live="polite"></ol>
+    </section>
+    <section class="panel" aria-labelledby="saved-results-title">
+      <h2 id="saved-results-title">Saved results</h2>
+      <div id="saved-results" role="status" aria-live="polite">No saved results yet.</div>
+    </section>
+  </main>
+  <footer class="site-footer">Burin Arimaa Bookplate Studio. Arimaa rules are enforced locally in the browser.</footer>
+  <script src="app.js"></script>
+  <script src="js/arimaa.js"></script>
+</body>
+</html>

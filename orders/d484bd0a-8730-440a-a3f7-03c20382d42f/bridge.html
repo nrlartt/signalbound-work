@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Burin Arimaa Bookplate Studio bridge page sends Sepolia ETH to Doma Testnet with independent balances, transaction review, and receipt tracking.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>Bridge — Burin Arimaa Bookplate Studio</title>
+  <link rel="stylesheet" href="css/burin.css">
+</head>
+<body data-page="bridge">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">BA</span><span>Burin Arimaa Bookplate Studio</span></a>
+      <nav id="site-nav" aria-label="Primary navigation"></nav>
+      <div id="wallet" aria-label="Wallet controls"></div>
+    </div>
+  </header>
+  <main id="main">
+    <h1 class="page-title">Sepolia to Doma Testnet bridge</h1>
+    <p class="page-lede">Send Sepolia ETH through the supplied L1StandardBridge contract, review the transaction, and track the source receipt. Destination settlement is not verified by this page.</p>
+    <section class="panel" aria-labelledby="bridge-inputs-title">
+      <h2 id="bridge-inputs-title">Bridge amount</h2>
+      <label for="bridge-amount">ETH amount
+        <input id="bridge-amount" name="bridge-amount" type="text" inputmode="decimal" placeholder="0.01" autocomplete="off">
+      </label>
+      <div class="setup-controls">
+        <button id="bridge-action" type="button">Bridge</button>
+        <button id="add-doma" type="button" class="secondary">Add Doma Testnet to wallet</button>
+      </div>
+      <p id="bridge-status" role="status" aria-live="polite">Enter an amount and connect a wallet.</p>
+    </section>
+    <section class="panel" aria-labelledby="balances-title">
+      <h2 id="balances-title">Balances</h2>
+      <div class="review-grid">
+        <div><span>Sepolia ETH</span><span id="sepolia-balance">—</span></div>
+        <div><span>Doma Testnet ETH</span><span id="doma-balance">—</span></div>
+      </div>
+      <p class="page-lede">If the Doma Testnet RPC fails, the Sepolia balance remains available and the Doma balance shows an error with retry.</p>
+    </section>
+    <section class="panel" aria-labelledby="bridge-review-title">
+      <h2 id="bridge-review-title">Transaction review</h2>
+      <div id="bridge-review" role="region" aria-label="Bridge transaction review"></div>
+    </section>
+    <section class="panel" aria-labelledby="bridge-receipt-title">
+      <h2 id="bridge-receipt-title">Receipt</h2>
+      <div id="bridge-receipt" role="status" aria-live="polite">No transaction submitted.</div>
+    </section>
+    <section class="panel" aria-labelledby="bridge-activity-title">
+      <h2 id="bridge-activity-title">Recent activity</h2>
+      <div id="bridge-activity" role="region" aria-label="Bridge activity"></div>
+    </section>
+  </main>
+  <footer class="site-footer">Burin Arimaa Bookplate Studio. Sepolia source transaction; Doma Testnet destination is not verified here.</footer>
+  <script src="app.js"></script>
+  <script src="js/bridge.js"></script>
+</body>
+</html>
