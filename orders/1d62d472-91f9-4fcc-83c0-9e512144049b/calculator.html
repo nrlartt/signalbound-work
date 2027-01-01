@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meridian Yield — Yield Calculator</title>
+<meta name="description" content="Project staking yield with compounding frequency and horizon, save scenarios locally.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+<nav class="nav" aria-label="Primary">
+<a class="brand" href="index.html">Meridian Yield</a>
+<ul>
+<li><a href="index.html">Explorer</a></li>
+<li><a href="calculator.html" aria-current="page">Calculator</a></li>
+<li><a href="risks.html">Risk Matrix</a></li>
+</ul>
+</nav>
+</header>
+<main>
+<h1>Yield Calculator</h1>
+<form id="calc-form">
+<label>Principal <input id="principal" type="number" value="1000" min="0" step="0.01"></label>
+<label>APY (%) <input id="apy" type="number" value="5" min="0" step="0.01"></label>
+<label>Compounding <select id="freq"><option value="1">Annually</option><option value="4">Quarterly</option><option value="12">Monthly</option><option value="365">Daily</option></select></label>
+<label>Horizon (years) <input id="years" type="number" value="1" min="0" step="0.1"></label>
+<button type="button" id="save-scenario">Save scenario</button>
+</form>
+<div id="result" role="status" aria-live="polite"></div>
+<svg id="chart" width="400" height="200" viewBox="0 0 400 200" aria-label="Growth curve"></svg>
+<h2>Saved scenarios</h2>
+<ul id="scenarios"></ul>
+</main>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meridian Yield — Risk Matrix</title>
+<meta name="description" content="Score protocol risk across smart-contract maturity, oracle model, and slashing exposure.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+<nav class="nav" aria-label="Primary">
+<a class="brand" href="index.html">Meridian Yield</a>
+<ul>
+<li><a href="index.html">Explorer</a></li>
+<li><a href="calculator.html">Calculator</a></li>
+<li><a href="risks.html" aria-current="page">Risk Matrix</a></li>
+</ul>
+</nav>
+</header>
+<main>
+<h1>Risk Matrix</h1>
+<div class="sliders">
+<label>Smart-contract maturity <input id="w1" type="range" min="0" max="100" value="40"></label>
+<label>Oracle model <input id="w2" type="range" min="0" max="100" value="30"></label>
+<label>Slashing/peg exposure <input id="w3" type="range" min="0" max="100" value="30"></label>
+</div>
+<div id="score" role="status" aria-live="polite"></div>
+</main>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
