@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Kalabaka Lantern</title>
+  <desc id="desc">A hanging lantern glows warm yellow in front of two dark rock pillars beneath a deep blue evening sky dotted with stars.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#091735"/>
+      <stop offset="0.58" stop-color="#193B70"/>
+      <stop offset="1" stop-color="#655783"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#FFD45B" stop-opacity="0.68"/>
+      <stop offset="0.45" stop-color="#FFB536" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#FFAD32" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#FFE47B"/>
+      <stop offset="0.48" stop-color="#FFF5B3"/>
+      <stop offset="1" stop-color="#FFB52F"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#B96824"/>
+      <stop offset="0.48" stop-color="#FFE391"/>
+      <stop offset="1" stop-color="#D8892C"/>
+    </linearGradient>
+    <clipPath id="disc"><circle cx="256" cy="256" r="250"/></clipPath>
+  </defs>
+  <g clip-path="url(#disc)">
+    <path fill="url(#sky)" d="M0 0H512V512H0Z"/>
+    <g fill="#FFF1C5">
+      <circle cx="126" cy="105" r="3"/>
+      <circle cx="184" cy="64" r="2"/>
+      <circle cx="337" cy="78" r="2.5"/>
+      <circle cx="411" cy="136" r="3"/>
+      <circle cx="79" cy="172" r="2"/>
+      <circle cx="312" cy="133" r="2"/>
+      <path d="M165 120l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/>
+      <path d="M374 97l2.5 7.5 7.5 2.5-7.5 2.5-2.5 7.5-2.5-7.5-7.5-2.5 7.5-2.5Z"/>
+    </g>
+    <path fill="#101D38" d="M-10 512V286Q16 272 31 243L48 213Q60 191 80 190L96 176Q110 164 135 171L153 180Q167 190 169 211L174 259 184 297 177 337 196 398 202 512Z"/>
+    <path fill="#223455" d="M80 190L96 176Q110 164 135 171L153 180Q167 190 169 211L174 259 184 297 177 337 196 398 153 358 145 292 134 265 136 213 120 191Z"/>
+    <path fill="#0C1931" d="M314 512L324 419 339 356 335 314 349 269 352 205Q354 174 373 162L395 153Q411 148 427 157L447 170Q461 181 463 211L473 248 489 272 522 286V512Z"/>
+    <path fill="#253654" d="M324 419L339 356 335 314 349 269 352 205Q354 174 373 162L395 153 382 179 375 223 378 273 361 320 365 362Z"/>
+    <path fill="#0A152B" d="M0 393Q69 366 132 406T255 438Q318 439 382 397T512 388V512H0Z"/>
+    <circle cx="256" cy="271" r="192" fill="url(#halo)"/>
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M256 0V105" stroke="#10172A" stroke-width="13"/>
+      <path d="M253 0V103" stroke="#D9A653" stroke-width="3"/>
+      <path d="M233 157V132a23 23 0 0 1 46 0v25" fill="none" stroke="#10172A" stroke-width="14"/>
+      <path d="M233 157V132a23 23 0 0 1 46 0v25" fill="none" stroke="url(#brass)" stroke-width="6"/>
+      <path d="M183 209H329L310 348H202Z" fill="url(#glass)" stroke="#151B29" stroke-width="12"/>
+      <path d="M197 221H315L300 336H212Z" fill="none" stroke="#FFECA1" stroke-width="3"/>
+      <path d="M218 215L227 342M294 215L285 342" stroke="#A85B20" stroke-width="6"/>
+      <path d="M256 325C226 321 235 297 247 282Q258 268 253 248C278 267 290 298 272 317Q265 325 256 325Z" fill="#FFFCE2"/>
+      <path d="M256 325Q239 316 254 299L260 286Q276 312 256 325Z" fill="#FFCA43"/>
+      <path d="M235 148H277L290 168 331 194Q341 201 337 212H175Q171 201 181 194L222 168Z" fill="#182239" stroke="#0B1427" stroke-width="9"/>
+      <path d="M222 168H290M181 201H331" stroke="url(#brass)" stroke-width="7"/>
+      <path d="M236 149H276" stroke="#FFDA78" stroke-width="7"/>
+      <path d="M198 343H314L327 362Q331 373 319 376H193Q181 373 185 362Z" fill="#172139" stroke="#0B1427" stroke-width="9"/>
+      <path d="M199 349H313M195 367H317" stroke="url(#brass)" stroke-width="6"/>
+      <path d="M240 380Q256 404 272 380Z" fill="#E6A748" stroke="#121B30" stroke-width="6"/>
+    </g>
+    <g fill="#FFDB80">
+      <circle cx="117" cy="411" r="3"/>
+      <circle cx="139" cy="419" r="2"/>
+      <circle cx="162" cy="427" r="3"/>
+      <circle cx="344" cy="422" r="2.5"/>
+      <circle cx="366" cy="410" r="3"/>
+      <circle cx="391" cy="402" r="2"/>
+    </g>
+  </g>
+  <circle cx="256" cy="256" r="249" fill="none" stroke="#D9A653" stroke-width="6"/>
+</svg>
