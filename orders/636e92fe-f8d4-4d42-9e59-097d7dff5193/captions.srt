@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:03,000
+Orbital Relay Arena.
+
+2
+00:00:03,000 --> 00:00:08,000
+Route solar-sail packets across low-orbit rings.
+
+3
+00:00:08,000 --> 00:00:13,000
+Chain combos to escalate.
+
+4
+00:00:13,000 --> 00:00:19,000
+Capture seasonal onchain trophies.
+
+5
+00:00:19,000 --> 00:00:25,000
+Compete on the leaderboard.
+
+6
+00:00:25,000 --> 00:00:31,000
+Duel for the top spot.
+
+7
+00:00:31,000 --> 00:00:36,000
+Climax finale.
+
+8
+00:00:36,000 --> 00:00:41,000
+Play in your browser.
