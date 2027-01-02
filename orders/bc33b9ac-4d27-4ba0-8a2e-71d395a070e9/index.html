@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Checksum Mint converts wei, gwei, and ETH exactly, inspects hex and UTF-8 bytes, estimates gas budgets, and reads live Sepolia block and gas data.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>Checksum Mint</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+<header class="topbar">
+<h1>Checksum Mint</h1>
+<p>Ethereum checksum and wei studio for Sepolia reads and exact unit math.</p>
+</header>
+<section aria-labelledby="converter-heading">
+<h2 id="converter-heading">Wei / Gwei / ETH Converter</h2>
+<label for="weiInput">Wei</label>
+<input id="weiInput" type="text" inputmode="numeric" autocomplete="off">
+<label for="gweiInput">Gwei</label>
+<input id="gweiInput" type="text" inputmode="decimal" autocomplete="off">
+<label for="ethInput">ETH</label>
+<input id="ethInput" type="text" inputmode="decimal" autocomplete="off">
+<p id="converterStatus" role="status" aria-live="polite"></p>
+</section>
+<section aria-labelledby="hex-heading">
+<h2 id="hex-heading">Hex / UTF-8 Inspector</h2>
+<label for="hexInput">0x hex</label>
+<textarea id="hexInput" rows="3"></textarea>
+<label for="textInput">UTF-8 text</label>
+<textarea id="textInput" rows="3"></textarea>
+<p id="byteCount">Bytes: 0</p>
+<p id="hexStatus" role="status" aria-live="polite"></p>
+</section>
+<section aria-labelledby="gas-heading">
+<h2 id="gas-heading">Nonce & Gas Budget</h2>
+<label for="gasLimitInput">Gas limit</label>
+<input id="gasLimitInput" type="text" inputmode="numeric" autocomplete="off">
+<label for="maxFeeInput">Max fee (Gwei)</label>
+<input id="maxFeeInput" type="text" inputmode="decimal" autocomplete="off">
+<p id="gasResult">ETH: 0</p>
+<p id="gasStatus" role="status" aria-live="polite"></p>
+</section>
+<section aria-labelledby="live-heading">
+<h2 id="live-heading">Sepolia Live Reader</h2>
+<p>Network: Ethereum Sepolia testnet</p>
+<p>Endpoint: https://ethereum-sepolia-rpc.publicnode.com</p>
+<button id="refreshLive" type="button">Refresh live data</button>
+<p id="blockNumber">Block: loading</p>
+<p id="gasPrice">Gas price: loading</p>
+<p id="liveStatus" role="status" aria-live="polite">Loading Sepolia data...</p>
+</section>
+</main>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
