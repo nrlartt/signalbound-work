@@ -1,0 +1,27 @@
+{
+  "contract": "QuietHoursFeeHook",
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "constructorArguments": [
+    {
+      "name": "_poolManager",
+      "type": "address",
+      "value": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543"
+    }
+  ],
+  "accountsOrRoles": [
+    "service configured deployer",
+    "Sepolia PoolManager at 0xE03A1074c86CFeDd5C142C4F04F1a1536e203543"
+  ],
+  "steps": [
+    "Deploy QuietHoursFeeHook to Ethereum Sepolia with the constructor arguments above.",
+    "Record the deployed hook address and verify its permission bits match getHookPermissions().",
+    "Verify the hook rejects pools without the dynamic fee flag during initialization.",
+    "Verify beforeSwap returns 2000 pips during active hours and 4500 pips off-peak."
+  ],
+  "permissions": {
+    "beforeInitialize": true,
+    "beforeSwap": true
+  },
+  "poolManager": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543"
+}
