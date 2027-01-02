@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Waypoint TVL FAQ & Calculator</title>
+  <meta name="description" content="Search DeFi bridge and TVL terminology and calculate fee and slippage impact on a trade.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Waypoint TVL</a>
+    <nav aria-label="Primary navigation">
+      <a href="index.html">Explorer</a>
+      <a href="compare.html">Compare</a>
+      <a href="faq.html" aria-current="page">FAQ & Calculator</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>FAQ & Calculator</h1>
+      <p>Search DeFi bridge and TVL terminology, then estimate fee and slippage impact.</p>
+    </section>
+    <section class="faq-search" aria-labelledby="faq-search-heading">
+      <h2 id="faq-search-heading">Search FAQ</h2>
+      <label for="faq-search">Search terms</label>
+      <input id="faq-search" type="search" placeholder="Search terminology">
+    </section>
+    <section class="faq-list-section" aria-labelledby="faq-list-heading">
+      <h2 id="faq-list-heading">Terminology</h2>
+      <div id="faq-list" class="faq-list" aria-live="polite"></div>
+      <div id="faq-empty" class="empty-state" hidden>No matching terms.</div>
+    </section>
+    <section class="calculator" aria-labelledby="calc-heading">
+      <h2 id="calc-heading">Fee & Slippage Calculator</h2>
+      <form id="calc-form" novalidate>
+        <label for="amount">Amount</label>
+        <input id="amount" type="number" min="0" step="any" value="1000">
+        <label for="fee-bps">Fee (bps)</label>
+        <input id="fee-bps" type="number" min="0" step="1" value="30">
+        <label for="slippage-bps">Slippage (bps)</label>
+        <input id="slippage-bps" type="number" min="0" step="1" value="50">
+        <button id="calculate" type="submit">Calculate</button>
+      </form>
+      <div id="calc-result" class="status" role="status" aria-live="polite">Enter values to calculate.</div>
+      <div id="calc-error" class="error-banner" role="alert" hidden>Invalid input.</div>
+    </section>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>

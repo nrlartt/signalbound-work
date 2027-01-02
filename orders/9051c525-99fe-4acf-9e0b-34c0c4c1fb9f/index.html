@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Waypoint TVL Explorer</title>
+  <meta name="description" content="Explore live DeFi protocol TVL, filter by category and chain, sort results, and save bookmarked protocols.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Waypoint TVL</a>
+    <nav aria-label="Primary navigation">
+      <a href="index.html" aria-current="page">Explorer</a>
+      <a href="compare.html">Compare</a>
+      <a href="faq.html">FAQ & Calculator</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Protocol TVL Explorer</h1>
+      <p>Live DeFi protocol data from DeFiLlama, with honest loading, error, and retry states.</p>
+    </section>
+    <section class="controls" aria-label="Protocol filters">
+      <label for="search">Search protocols</label>
+      <input id="search" type="search" placeholder="Search by name">
+      <label for="category">Category</label>
+      <select id="category">
+        <option value="all">All categories</option>
+        <option value="Bridge">Bridge</option>
+        <option value="DEX">DEX</option>
+        <option value="Lending">Lending</option>
+        <option value="Liquid Staking">Liquid Staking</option>
+      </select>
+      <label for="chain">Chain</label>
+      <select id="chain">
+        <option value="all">All chains</option>
+        <option value="Ethereum">Ethereum</option>
+        <option value="Arbitrum">Arbitrum</option>
+        <option value="Base">Base</option>
+        <option value="Optimism">Optimism</option>
+      </select>
+      <label for="sort">Sort by</label>
+      <select id="sort">
+        <option value="tvl">TVL</option>
+        <option value="change24h">24h change</option>
+        <option value="name">Name</option>
+      </select>
+    </section>
+    <div id="loading" class="skeleton" role="status" aria-live="polite">Loading protocols...</div>
+    <div id="error-banner" class="error-banner" role="alert" hidden>Unable to load protocol data. <button id="retry" type="button">Retry</button></div>
+    <div id="offline-notice" class="offline-notice" role="status" aria-live="polite" hidden>You are offline. Cached data may be shown.</div>
+    <section aria-labelledby="results-heading">
+      <h2 id="results-heading">Protocols</h2>
+      <div id="protocol-list" class="protocol-list" aria-live="polite"></div>
+      <div id="empty-state" hidden>No protocols match your filters.</div>
+    </section>
+    <section aria-labelledby="bookmarks-heading">
+      <h2 id="bookmarks-heading">Bookmarked protocols</h2>
+      <div id="bookmarks" class="bookmarks" aria-live="polite"></div>
+    </section>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>

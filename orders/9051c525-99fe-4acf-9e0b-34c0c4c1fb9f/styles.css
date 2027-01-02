@@ -1,0 +1,29 @@
+:root { --ink:#172126; --muted:#526066; --bg:#f4f1ea; --card:#fffdf8; --accent:#1f6f78; --danger:#9f2f2f; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:Georgia,serif; background:var(--bg); color:var(--ink); }
+.site-header { display:flex; justify-content:space-between; align-items:center; padding:1rem 1.25rem; background:#ebe5d8; }
+.brand { font-weight:700; text-decoration:none; color:var(--ink); }
+nav a { margin-left:1rem; color:var(--ink); text-decoration:none; }
+main { max-width:1100px; margin:0 auto; padding:1.5rem; }
+.hero h1 { margin:0 0 .5rem; }
+.controls, .compare-controls, .faq-search { display:grid; gap:.75rem; margin:1.5rem 0; }
+label { font-weight:600; }
+input[type="search"],input[type="number"],select { width:100%; max-width:420px; padding:.7rem .75rem; border:1px solid #bfb8aa; border-radius:6px; font:inherit; }
+button { padding:.7rem 1rem; border:0; border-radius:6px; background:var(--accent); color:#fff; cursor:pointer; font:inherit; }
+.protocol-list, .bookmarks { display:grid; gap:1rem; }
+.protocol-card, .faq-item { background:var(--card); border:1px solid #e7e1d6; border-radius:8px; padding:1rem; }
+.skeleton { padding:1rem; background:#e7e1d6; border-radius:8px; }
+.error-banner, .offline-notice, .empty-state { padding:.8rem 1rem; border-radius:8px; }
+.error-banner { background:#f7e3e3; color:var(--danger); }
+.offline-notice { background:#e8f0f1; }
+.empty-state { background:#ece8df; }
+.faq-list { display:grid; gap:.75rem; margin-top:1rem; }
+details.faq-item { background:#faf8f3; border:1px solid #e7e1d6; border-radius:8px; padding:.2rem .9rem; }
+details.faq-item summary { cursor:pointer; padding:.8rem 0; font-family:Arial,Helvetica,sans-serif; font-weight:700; color:var(--ink); list-style:revert; }
+details.faq-item p { margin:0 0 .9rem; color:#3f484c; font-family:Arial,Helvetica,sans-serif; font-size:.94rem; }
+.table-wrap { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; }
+th, td { border:1px solid #d8d1c4; padding:.6rem; text-align:left; }
+.status { padding:.8rem 1rem; background:#e8f0f1; border-radius:8px; }
+:focus-visible { outline:3px solid #b86b2f; outline-offset:2px; }
+@media (max-width:720px) { .site-header { flex-direction:column; align-items:flex-start; gap:.5rem; } nav a { margin:0 .75rem 0 0; } main { padding:1rem; } }
