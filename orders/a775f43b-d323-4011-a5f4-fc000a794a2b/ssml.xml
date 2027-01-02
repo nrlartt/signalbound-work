@@ -1,0 +1,12 @@
+<speak>
+Boreal Relay is now live on Ethereum Sepolia.
+<break time="300ms"/>
+It is an open telemetry network that tracks block freshness and relay health.
+Developers can watch how quickly blocks propagate and how relays perform.
+<break time="300ms"/>
+This debut runs on the Sepolia testnet.
+Sepolia testnet pools carry no real-money value.
+<break time="300ms"/>
+Use it to test, learn, and improve relay reliability before mainnet.
+Boreal Relay is open, transparent, and built for the community.
+</speak>
