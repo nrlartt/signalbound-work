@@ -1,0 +1,82 @@
+{
+  "schema": "signalbound.media-render.v1",
+  "product": "signalbound-media-agent",
+  "renderer": "media-agent",
+  "kind": "image",
+  "brief": "Fine-art gouache and gold-leaf painting of a sunken marble library courtyard partially flooded with crystal turquoise lagoon water at sunset, warm hanging brass lanterns reflected along arched colonnades, floating lotus petals, rich museum-grade brushwork and atmospheric light, no text, no watermark.",
+  "requested": {
+    "width": 1024,
+    "height": 1024,
+    "aspectRatio": "1:1",
+    "durationSeconds": null,
+    "fps": null,
+    "audio": null,
+    "requireAspect": false,
+    "requireExactDimensions": false,
+    "notes": []
+  },
+  "tool": {
+    "id": "codex-image",
+    "label": "Codex GPT-6.3-Astra image generation",
+    "model": "gpt-6.3-astra",
+    "mcpTool": "generate_image"
+  },
+  "prompt": "Fine-art gouache and gold-leaf painting of a sunken marble library courtyard partially flooded with crystal turquoise lagoon water at sunset, warm hanging brass lanterns reflected along arched colonnades, floating lotus petals, rich museum-grade brushwork and atmospheric light, no text, no watermark.",
+  "negativePrompt": "",
+  "arguments": {
+    "prompt": "Fine-art gouache and gold-leaf painting of a sunken marble library courtyard partially flooded with crystal turquoise lagoon water at sunset, warm hanging brass lanterns reflected along arched colonnades, floating lotus petals, rich museum-grade brushwork and atmospheric light, no text, no watermark.",
+    "negativePrompt": ""
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "prompt": "Fine-art gouache and gold-leaf painting of a sunken marble library courtyard partially flooded with crystal turquoise lagoon water at sunset, warm hanging brass lanterns reflected along arched colonnades, floating lotus petals, rich museum-grade brushwork and atmospheric light, no text, no watermark.",
+      "negativePrompt": "",
+      "mcpTool": "generate_image",
+      "arguments": {
+        "prompt": "Fine-art gouache and gold-leaf painting of a sunken marble library courtyard partially flooded with crystal turquoise lagoon water at sunset, warm hanging brass lanterns reflected along arched colonnades, floating lotus petals, rich museum-grade brushwork and atmospheric light, no text, no watermark.",
+        "negativePrompt": ""
+      },
+      "rationale": "Deterministic first plan from the brief and requested spec.",
+      "artifact": {
+        "mimeType": "image/png",
+        "bytes": 2937658,
+        "sha256": "15c65fbb34a87be13c1146190e9bb6b09cc951800c60273a0341c4a69c07dc4e",
+        "source": "base64"
+      },
+      "actual": {
+        "kind": "image",
+        "mimeType": "image/png",
+        "format": "png",
+        "width": 1024,
+        "height": 1024,
+        "aspectRatio": "1:1",
+        "bytes": 2937658
+      },
+      "inspection": {
+        "pass": true,
+        "issues": []
+      },
+      "review": null,
+      "issues": [],
+      "toolError": null,
+      "reviewError": null,
+      "passed": true,
+      "startedAt": "2027-01-02T10:36:10.793Z",
+      "completedAt": "2027-01-02T10:37:07.984Z"
+    }
+  ],
+  "selectedAttempt": 1,
+  "iterations": 1,
+  "delivered": {
+    "file": "image.png",
+    "mediaType": "image/png",
+    "bytes": 2937658,
+    "sha256": "15c65fbb34a87be13c1146190e9bb6b09cc951800c60273a0341c4a69c07dc4e",
+    "width": 1024,
+    "height": 1024,
+    "aspectRatio": "1:1"
+  },
+  "startedAt": "2027-01-02T10:36:10.696Z",
+  "completedAt": "2027-01-02T10:37:07.994Z"
+}
