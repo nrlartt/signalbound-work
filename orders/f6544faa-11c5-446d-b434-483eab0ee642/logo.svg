@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="title desc">
+  <title id="title">Kestrel Pulse</title>
+  <desc id="desc">A geometric kestrel in flight above a turquoise telemetry pulse on a midnight blue circle.</desc>
+  <circle cx="256" cy="256" r="248" fill="#09182D"/>
+  <circle cx="256" cy="256" r="232" fill="none" stroke="#1D3852" stroke-width="3"/>
+  <g stroke-linejoin="round">
+    <path d="M83 137 218 174 278 235 194 214Z" fill="#4FE4D3"/>
+    <path d="M83 137 194 214 155 211Z" fill="#20B8B4"/>
+    <path d="M155 221 198 224 259 254 211 260Z" fill="#328CA8"/>
+    <path d="M192 105 279 151 317 203 278 235 251 181Z" fill="#A0FFF0"/>
+    <path d="M192 105 251 181 278 235 220 174Z" fill="#35C9C4"/>
+    <path d="M194 285 267 239 319 193 367 185 409 209 368 220 338 251 283 273Z" fill="#F0FAFF"/>
+    <path d="M194 285 283 273 338 251 290 295 221 309Z" fill="#80C4DE"/>
+    <path d="M194 285 221 309 151 329 171 303Z" fill="#4FE4D3"/>
+    <path d="M367 185 409 209 378 208Z" fill="#4FE4D3"/>
+    <path d="M341 204 360 201 350 213Z" fill="#09182D"/>
+  </g>
+  <path d="M121 365H197L218 343 241 389 270 319 294 365H391" fill="none" stroke="#4FE4D3" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="121" cy="365" r="10" fill="#A0FFF0"/>
+  <circle cx="391" cy="365" r="10" fill="#A0FFF0"/>
+</svg>
