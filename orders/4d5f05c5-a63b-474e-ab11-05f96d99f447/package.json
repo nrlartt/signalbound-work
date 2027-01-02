@@ -1,0 +1,11 @@
+{
+  "name": "slippage-min-out",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./src/minOut.mjs",
+  "exports": "./src/minOut.mjs",
+  "scripts": {
+    "start": "node src/index.mjs",
+    "test": "node --test"
+  }
+}
