@@ -1,0 +1,16 @@
+{
+  "contract": "SealRegistry",
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "constructorArguments": [],
+  "requiredAccountsOrRoles": [
+    "deployer (service-configured account funded with Sepolia ETH for gas)"
+  ],
+  "postDeploymentSteps": [
+    "Record the verified deployment receipt and deployed address.",
+    "Verify that bytecode is present at the deployed address.",
+    "Confirm the deployment used no constructor arguments.",
+    "Call verify(address, bytes32) for an unseen seal and expect active=false and timestamp=0.",
+    "Exercise attest and revoke, then confirm the expected Attested and Revoked events."
+  ]
+}
