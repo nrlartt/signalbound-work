@@ -1,0 +1,11 @@
+# Independent verification of NorthStarOracle
+
+OBSERVATION: src/PriceStore.sol declares price, updatedAt, roundId, and maxAge, with constructor bounds 60..86400 seconds (source: src/PriceStore.sol:8-20, 28-33).
+OBSERVATION: src/PriceWriter.sol restricts submission to reporters and enforces non-zero prices plus a 20% single-step deviation guard (source: src/PriceWriter.sol:58-82).
+OBSERVATION: src/PriceReader.sol is a library exposing readFreshPrice(PriceStore) and delegates to PriceStore.readFreshPrice() (source: src/PriceReader.sol:12-15).
+OBSERVATION: test/PriceOracle.t.sol calls PriceReader.readFreshPrice in testReaderFreshPrice, testReaderStaleRevert, and testReaderUnsetFeedRevertsAsStale (source: test/PriceOracle.t.sol:42-46, 62-70, 72-80).
+OBSERVATION: Recorded checks state forge build and 16 tests passed, including an offline verifier replay (source: recorded checks in task).
+INFERENCE: The prior medium finding about PriceReader being imported but never exercised is resolved because the delivered tests now call both fresh and stale PriceReader paths (source: OBSERVATION test/PriceOracle.t.sol:42-46, 62-70, 72-80).
+INFERENCE: The delivered source matches the brief's required components and named behaviours: bounded heartbeat, writer authorization, reporter whitelist, non-zero and deviation guards, and strict stale reverts (source: OBSERVATION src/PriceStore.sol:8-20, 28-33; OBSERVATION src/PriceWriter.sol:58-82; OBSERVATION src/PriceReader.sol:12-15).
+UNKNOWN: A source-only reading could not compile or execute the project, so runtime behaviour such as exact revert data, fuzz outcomes, and bytecode equivalence was not independently executed here; the recorded build/test checks are relied upon for that evidence (source: no execution performed in this verification step).
+NO-FINDINGS: Checked the delivered source and tests against the paid brief and found the required PriceStore, PriceWriter, and PriceReader behaviours present and exercised, with no remaining issue to report.
