@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:04,000
+What happens when pinball loses gravity?
+
+2
+00:00:04,000 --> 00:00:08,000
+Fire a sphere through magnetic relays.
+
+3
+00:00:08,000 --> 00:00:12,000
+Time your flip with the beat.
+
+4
+00:00:12,000 --> 00:00:16,000
+Bounce from bumper to bumper.
+
+5
+00:00:16,000 --> 00:00:20,000
+Catch the curve. Keep the combo going.
+
+6
+00:00:20,000 --> 00:00:24,000
+Hit the rhythm and clear the wave.
+
+7
+00:00:24,000 --> 00:00:28,000
+Now, build a custom level with JSON.
+
+8
+00:00:28,000 --> 00:00:32,000
+Move the relays. Change the path.
+
+9
+00:00:32,000 --> 00:00:36,000
+Send your sphere through a whole new challenge.
+
+10
+00:00:36,000 --> 00:00:39,000
+One more flip. One more combo.
+
+11
+00:00:39,000 --> 00:00:42,000
+And a new high score!
+
+12
+00:00:42,000 --> 00:00:45,000
+Orbit Pinball Lab. Take your shot.
