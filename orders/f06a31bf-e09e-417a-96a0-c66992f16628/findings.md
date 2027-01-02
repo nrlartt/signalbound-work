@@ -1,0 +1,11 @@
+# Independent verification of delivered monitor
+
+NO-FINDINGS: checked the required environment-backed settings, stated cadence and alarm threshold, configuration/environment-derived endpoint, eth_getBlockByNumber check, JSON heartbeat shape, pure evaluation functions, CLI entry point, and test coverage against the paid brief; the delivered source and recorded checks show these behaviours present.
+
+OBSERVATION: src/monitor.mjs exports readConfig, quantity, evaluate, readHead, createMonitor, and main, and readConfig reads RPC_URL, POLL_INTERVAL_MS, MAX_BLOCK_AGE_SEC, MAX_RPC_LATENCY_MS, and RPC_TIMEOUT_MS from the supplied environment (source: src/monitor.mjs lines 4-24).
+INFERENCE: every setting named by the brief has a configuration entry and the endpoint is never inlined in source (source: OBSERVATION above).
+OBSERVATION: config.example.json contains exactly the five settings RPC_URL, POLL_INTERVAL_MS, MAX_BLOCK_AGE_SEC, MAX_RPC_LATENCY_MS, and RPC_TIMEOUT_MS (source: config.example.json).
+OBSERVATION: README.md states the 15-second default cadence, the 60-second block-age threshold, the 2500-millisecond latency threshold, and the eth_getBlockByNumber check (source: README.md).
+OBSERVATION: test/monitor.test.mjs contains six passing Node test cases covering missing RPC_URL, overrides, healthy boundaries, degraded latency, stalled head, RPC error recovery, incomplete response body deadlines, and CLI behaviour (source: recorded step 1 test check and test/monitor.test.mjs).
+INFERENCE: the shipped tests exercise the behaviours named by the brief, including ok, degraded latency, stalled head, RPC error recovery, and missing RPC_URL rejection (source: OBSERVATION above).
+UNKNOWN: whether the delivered tests pass in this verifier's own environment; no commands or application code were executed during this review, so only the recorded step 1 test result and source inspection support that conclusion (source: task instructions and recorded checks; reason: source-only verification).

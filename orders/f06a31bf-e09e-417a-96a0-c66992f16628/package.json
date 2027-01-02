@@ -1,0 +1,7 @@
+{
+  "name": "sepolia-head-watch",
+  "private": true,
+  "version": "1.0.0",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node src/monitor.mjs", "test": "node --test" }
+}
