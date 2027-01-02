@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SigHash Workbench converts Ethereum units, encodes and decodes UTF-8 hex, splits calldata, and reads live Sepolia gas prices.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>SigHash Workbench</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>SigHash Workbench</h1>
+      <p>Compact Ethereum developer utilities for unit conversion, hex encoding, calldata inspection, and live Sepolia gas prices.</p>
+    </header>
+
+    <section class="card" aria-labelledby="converter-title">
+      <h2 id="converter-title">Wei / Gwei / ETH Converter</h2>
+      <label for="convert-value">Amount</label>
+      <input id="convert-value" type="text" value="1">
+      <label for="convert-from">From</label>
+      <select id="convert-from">
+        <option value="wei">wei</option>
+        <option value="gwei">gwei</option>
+        <option value="eth">eth</option>
+      </select>
+      <label for="convert-to">To</label>
+      <select id="convert-to">
+        <option value="wei">wei</option>
+        <option value="gwei">gwei</option>
+        <option value="eth">eth</option>
+      </select>
+      <button id="convert-button" type="button">Convert</button>
+      <div id="convert-result" class="result" aria-live="polite">0</div>
+    </section>
+
+    <section class="card" aria-labelledby="encode-title">
+      <h2 id="encode-title">UTF-8 to Hex</h2>
+      <label for="encode-input">Text</label>
+      <textarea id="encode-input"></textarea>
+      <button id="encode-button" type="button">Encode</button>
+      <div id="encode-result" class="result" aria-live="polite"></div>
+      <div id="encode-bytes" class="result" aria-live="polite">0</div>
+    </section>
+
+    <section class="card" aria-labelledby="decode-title">
+      <h2 id="decode-title">Hex to UTF-8</h2>
+      <label for="decode-input">Hex</label>
+      <input id="decode-input" type="text" value="0x">
+      <button id="decode-button" type="button">Decode</button>
+      <div id="decode-result" class="result" aria-live="polite"></div>
+    </section>
+
+    <section class="card" aria-labelledby="split-title">
+      <h2 id="split-title">Calldata Splitter</h2>
+      <label for="split-input">Calldata</label>
+      <textarea id="split-input"></textarea>
+      <button id="split-button" type="button">Split</button>
+      <ul id="split-result" class="result" aria-live="polite"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="gas-title">
+      <h2 id="gas-title">Sepolia Gas Price</h2>
+      <div id="gas-value" class="gas-value" aria-live="polite">Loading...</div>
+      <div id="gas-status" class="status" role="status" aria-live="polite">Loading Sepolia gas price...</div>
+      <button id="gas-retry" type="button">Retry</button>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
