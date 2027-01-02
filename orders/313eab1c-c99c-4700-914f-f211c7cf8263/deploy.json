@@ -1,0 +1,20 @@
+{
+  "contract": "SignalGuestbook",
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "constructorArguments": [],
+  "accounts": [
+    {
+      "role": "deployer",
+      "description": "Service-configured deployer that sends the deployment transaction; no private key stored in this package."
+    }
+  ],
+  "steps": [
+    "Deploy the compiled SignalGuestbook artifact to Ethereum Sepolia with empty constructor arguments.",
+    "Record the verified deployment receipt and deployed address.",
+    "Verify noteCount() returns 0 and lastNote(address) returns 0 immediately after deployment.",
+    "Exercise postNote with a valid message and confirm NotePosted event and incremented noteCount.",
+    "Bind the deployed address into the static web interface and confirm reads over public Sepolia JSON-RPC with loading, empty, error, and retry states.",
+    "Run the final independent review of the whole delivery before payment release."
+  ]
+}

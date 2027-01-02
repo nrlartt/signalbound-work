@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Read the deployed SignalGuestbook contract state and recent notes from Ethereum Sepolia through public JSON-RPC.">
+  <meta name="signalbound-rpc" content="sepolia-publicnode">
+  <title>SignalGuestbook on Sepolia</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>SignalGuestbook</h1>
+      <p>A minimal onchain guestbook on Ethereum Sepolia.</p>
+      <button id="connect-wallet" type="button">Connect Wallet</button>
+      <p id="account" aria-live="polite">Not connected</p>
+    </header>
+
+    <section aria-labelledby="contract-heading">
+      <h2 id="contract-heading">Contract State</h2>
+      <p>Contract address: 0x2473544D4BC0A28e2c0b9a639178f776197dCc9a</p>
+      <dl>
+        <dt>Note count</dt>
+        <dd id="note-count">Loading…</dd>
+        <dt>Last note</dt>
+        <dd id="last-note">Loading…</dd>
+      </dl>
+      <p id="status" role="status" aria-live="polite">Loading contract state…</p>
+      <button id="retry" type="button">Retry</button>
+    </section>
+
+    <section aria-labelledby="notes-heading">
+      <h2 id="notes-heading">Recent Notes</h2>
+      <label for="notes-filter">Filter by author</label>
+      <select id="notes-filter" name="notes-filter">
+        <option value="">All authors</option>
+      </select>
+      <ul id="notes-list"></ul>
+      <p id="notes-empty" hidden>No notes yet.</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
