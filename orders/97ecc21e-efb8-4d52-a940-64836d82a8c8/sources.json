@@ -1,0 +1,40 @@
+{
+  "fetchedAt": "2027-01-02T09:15:53.055Z",
+  "requested": 2,
+  "ok": 2,
+  "relevance": null,
+  "sources": [
+    {
+      "sequence": 1,
+      "url": "https://eips.ethereum.org/EIPS/eip-4337",
+      "finalUrl": "https://eips.ethereum.org/EIPS/eip-4337",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 105889,
+      "sha256": "ba69db925f98b811c8b73915af67c25fa70fc8d5d8c8f2c4166ab376e0fcb115",
+      "title": "ERC-4337: Account Abstraction Using Alt Mempool",
+      "excerptChars": 4500,
+      "error": null,
+      "requestedAt": "2027-01-02T09:15:52.832Z",
+      "retrievedAt": "2027-01-02T09:15:53.049Z",
+      "redirects": []
+    },
+    {
+      "sequence": 2,
+      "url": "https://eips.ethereum.org/EIPS/eip-7702",
+      "finalUrl": "https://eips.ethereum.org/EIPS/eip-7702",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 58093,
+      "sha256": "a63b7d68b0da3dc668dc99459c66b824a5ef4447a5ae4b1687faafe284f64a61",
+      "title": "EIP-7702: Set Code for EOAs",
+      "excerptChars": 4500,
+      "error": null,
+      "requestedAt": "2027-01-02T09:15:52.832Z",
+      "retrievedAt": "2027-01-02T09:15:52.943Z",
+      "redirects": []
+    }
+  ]
+}
