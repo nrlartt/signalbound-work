@@ -1,0 +1,27 @@
+{
+  "contract": "BurstGuardFeeHook",
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "constructorArguments": [
+    {
+      "name": "_poolManager",
+      "type": "address",
+      "value": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543"
+    }
+  ],
+  "accountsOrRoles": [
+    "Configured service deployer",
+    "Verified Sepolia PoolManager: 0xE03A1074c86CFeDd5C142C4F04F1a1536e203543"
+  ],
+  "poolManager": "0xE03A1074c86CFeDd5C142C4F04F1a1536e203543",
+  "permissions": {
+    "beforeInitialize": true,
+    "beforeSwap": true
+  },
+  "steps": [
+    "Deploy BurstGuardFeeHook to Ethereum Sepolia using the configured deployer.",
+    "Pass the verified Sepolia PoolManager address as the constructor argument.",
+    "Verify the deployed hook address carries the beforeInitialize and beforeSwap permission bits.",
+    "Use the deployed hook address in a Uniswap v4 pool with the dynamic fee flag enabled."
+  ]
+}
