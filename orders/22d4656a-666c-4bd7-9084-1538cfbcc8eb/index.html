@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folio Pace</title>
+<meta name="description" content="Folio Pace is a minimal reading timer and daily book-page tally with session presets, keyboard shortcuts, and local progress history.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+<section class="app" aria-labelledby="title">
+<h1 id="title">Folio Pace</h1>
+<p class="lede">A calm reading timer and page tally.</p>
+<div class="controls" aria-label="Reading session presets">
+<button id="preset-15" type="button" data-minutes="15">15 minutes</button>
+<button id="preset-30" type="button" data-minutes="30">30 minutes</button>
+<button id="preset-45" type="button" data-minutes="45">45 minutes</button>
+</div>
+<div class="timer" aria-live="polite" role="status" id="timer-status">25:00</div>
+<div class="actions">
+<button id="toggle" type="button">Start</button>
+<button id="reset" type="button">Reset</button>
+<button id="theme" type="button">Toggle theme</button>
+</div>
+<section class="pages" aria-labelledby="pages-title">
+<h2 id="pages-title">Pages read</h2>
+<div class="page-controls">
+<button id="page-dec" type="button" aria-label="Decrease pages read">-</button>
+<span id="pages-count" aria-live="polite">0</span>
+<button id="page-inc" type="button" aria-label="Increase pages read">+</button>
+</div>
+</section>
+<section class="sessions" aria-labelledby="sessions-title">
+<h2 id="sessions-title">Last 5 sessions</h2>
+<ul id="session-list" aria-live="polite"></ul>
+<p id="empty-sessions" class="empty">No completed sessions yet.</p>
+</section>
+</section>
+</main>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
