@@ -1,0 +1,16 @@
+{
+  "rpcUrl": "https://YOUR_SEPOLIA_RPC_ENDPOINT_HERE",
+  "pollIntervalMs": 15000,
+  "maxBlockAgeSec": 60,
+  "maxGasGwei": 40,
+  "alarmAfterConsecutiveErrors": 2,
+  "alertCooldownPolls": 1,
+  "notes": {
+    "rpcUrl": "Placeholder only. Supply the real endpoint via the RPC_URL environment variable; do not paste credentials into source.",
+    "pollIntervalMs": "How often the monitor checks (milliseconds).",
+    "maxBlockAgeSec": "Maximum allowed age of the latest block before status becomes stalled.",
+    "maxGasGwei": "Maximum allowed gas price in gwei before status becomes degraded.",
+    "alarmAfterConsecutiveErrors": "Number of consecutive RPC read failures before the monitor is considered alarming due to monitor/RPC failure.",
+    "alertCooldownPolls": "Minimum polls between repeated alarm notifications while the condition persists (heartbeat is still emitted every poll)."
+  }
+}
