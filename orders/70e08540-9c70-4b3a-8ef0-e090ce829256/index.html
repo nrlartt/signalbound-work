@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Monolith Focus is a Pomodoro timer with focus and break presets, keyboard shortcuts, and a private five-session history.">
+  <title>Monolith Focus — Pomodoro Timer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="logic.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#timer" aria-label="Monolith Focus timer">
+      <svg viewBox="0 0 36 40" width="32" height="36" aria-hidden="true"><path fill="currentColor" d="M3 10 22 2v35H3z"/><path fill="currentColor" opacity=".56" d="m24 2 9 7v28h-9z"/></svg>
+      <span>Monolith <span class="brand-secondary">Focus</span></span>
+    </a>
+    <div class="header-tools">
+      <a href="#history" class="history-link">Session log</a>
+      <button type="button" id="theme" class="theme-button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch to dark theme">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14.1A9 9 0 0 1 9.9 3.2 9 9 0 1 0 20.8 14.1Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
+    </div>
+  </header>
+  <main>
+    <h1 class="sr-only">Monolith Focus Pomodoro timer</h1>
+    <section id="timer" class="timer-panel" aria-label="Pomodoro timer">
+      <div class="landscape" aria-hidden="true">
+        <svg viewBox="0 0 600 490" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--sky-top)"/><stop offset="1" stop-color="var(--sky-bottom)"/></linearGradient>
+            <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#41433f"/><stop offset="1" stop-color="#191c1b"/></linearGradient>
+            <linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#76766a"/><stop offset="1" stop-color="#3e423d"/></linearGradient>
+            <pattern id="grain" width="17" height="19" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r=".65" fill="#111" opacity=".12"/><circle cx="13" cy="12" r=".6" fill="#fff" opacity=".22"/><circle cx="7" cy="16" r=".45" fill="#111" opacity=".12"/></pattern>
+          </defs>
+          <path fill="url(#sky)" d="M0 0h600v490H0z"/>
+          <circle cx="390" cy="176" r="104" fill="var(--orb)"/>
+          <g fill="none" stroke="var(--cloud)" stroke-width="1.3" opacity=".65"><path d="M257 112h125m-48 7h74m66 74h102m-68 7h48M148 222h112m-68 7h41"/></g>
+          <path fill="var(--ridge-far)" d="m0 317 62-28 52 5 50-28 27 4 45-22 39 3 47-23 46 9 48-15 40 6 53-24 36 5 55-18v299H0z"/>
+          <path fill="var(--ridge-mid)" d="m0 345 68-12 61-22 63 6 49-14 41-23 37-5 31-17 66 24 37-8 34-18 35-1 32-12 46-8v255H0z"/>
+          <path fill="var(--ridge-near)" d="m0 371 55-14 54 2 45-14 28 7 63-23 51-4 43-15 66 12 44-16 38-21 53-3 60-22v230H0z"/>
+          <path fill="var(--ground)" d="m0 404 97-21 82 5 56-16 55-4 54-16 76 5 63-13 52 10 65-9v145H0z"/>
+          <path fill="#151a18" opacity=".36" d="m325 372 106-4 120 39-115-8-132-20z"/>
+          <path fill="url(#face)" d="m282 151 49-29v248l-49 8z"/>
+          <path fill="url(#stone)" d="m331 122 93 20v234l-93-6z"/>
+          <path d="m282 151 49-29 93 20-92-13z" fill="#aaa794" opacity=".68"/>
+          <path d="M331 129v241m-45-214v216" stroke="#e3d6b8" opacity=".23" fill="none"/>
+          <path d="m282 151 49-29 93 20v234l-93-6-49 8z" fill="url(#grain)"/>
+          <path fill="var(--foreground)" d="m0 436 65-12 68 4 75-18 46-3 44-19 45-3 29 8 45-7 34 5 58-12 42-3 49-14v128H0z"/>
+          <g fill="none" stroke="var(--contour)" opacity=".45"><path d="m159 446 59-16 55-4 48-19 48 3 45-5 69 4 67-14 50-3"/><path d="m190 467 76-18 66-8 47-12 52 4 50-5 119-19"/><path d="m327 469 75-15 46 3 67-12 85-7"/></g>
+          <path fill="url(#grain)" opacity=".5" d="M0 0h600v490H0z"/>
+        </svg>
+      </div>
+      <div class="timer-content">
+        <div class="presets" role="group" aria-label="Choose timer duration">
+          <button id="focus" type="button" data-mode="focus" aria-pressed="true" aria-label="Focus, 25 minutes">Focus</button>
+          <button id="short" type="button" data-mode="short" aria-pressed="false" aria-label="Short Break, 5 minutes">Short Break</button>
+          <button id="long" type="button" data-mode="long" aria-pressed="false" aria-label="Long Break, 15 minutes">Long Break</button>
+        </div>
+        <div class="timer-body">
+          <p class="state"><span class="state-dot"></span><span id="state" role="status" aria-live="polite">Ready to focus</span></p>
+          <div id="clock" role="timer" aria-label="Time remaining" aria-live="off">25:00</div>
+          <div class="progress" role="progressbar" id="progress" aria-label="Session progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-fill"></span></div>
+          <div class="actions">
+            <button type="button" id="start" class="primary" aria-keyshortcuts="Space">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.8a1 1 0 0 1 1.5-.86l10.2 6.2a1 1 0 0 1 0 1.72l-10.2 6.2A1 1 0 0 1 5 16.2Z" fill="currentColor"/></svg>
+              <span id="start-label">Start</span>
+            </button>
+            <button type="button" id="pause" class="primary" aria-keyshortcuts="Space" hidden>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="3" width="4" height="14" rx="1" fill="currentColor"/><rect x="12" y="3" width="4" height="14" rx="1" fill="currentColor"/></svg>
+              Pause
+            </button>
+            <button type="button" id="reset" class="reset" aria-keyshortcuts="R" title="Reset timer (R)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.7 7.4M3 4v7h7"/></svg>
+              Reset
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="shortcuts" aria-label="Keyboard shortcuts">
+      <span><kbd>Space</kbd> Start / Pause</span>
+      <span><kbd>R</kbd> Reset</span>
+      <span class="duration" id="duration">25 min · Focus</span>
+    </div>
+    <section id="history" class="history" aria-labelledby="history-title">
+      <div class="history-heading">
+        <div><h2 id="history-title">Session log</h2><p>Your last five completed sessions</p></div>
+        <div class="count"><strong id="completed">0</strong><span>Sessions<br>completed</span></div>
+      </div>
+      <div id="empty" class="empty">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M16 9v7l5 3"/></svg>
+        <div><h3>No sessions yet</h3><p>Finish a timer to record your first session.</p></div>
+      </div>
+      <ol id="sessions" aria-label="Recent completed sessions" hidden></ol>
+      <div id="storage-warning" class="warning" role="status" aria-live="polite" hidden>
+        <span id="storage-message"></span>
+        <button type="button" id="retry">Retry saving</button>
+      </div>
+    </section>
+  </main>
+  <footer><span>Monolith Focus</span><span id="privacy">Saved on this device</span></footer>
+</body>
+</html>
