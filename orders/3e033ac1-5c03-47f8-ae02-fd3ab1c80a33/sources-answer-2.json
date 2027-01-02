@@ -1,0 +1,56 @@
+{
+  "fetchedAt": "2027-01-02T15:14:25.926Z",
+  "requested": 2,
+  "ok": 2,
+  "relevance": null,
+  "sources": [
+    {
+      "sequence": 1,
+      "url": "https://ethereum.org/en/developers/docs/networks/",
+      "finalUrl": "https://ethereum.org/developers/docs/networks/",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 453861,
+      "sha256": "a4a9ad845c93ab9dced71eebaa34f138cb91d21869ac91a3f32224737d116f26",
+      "title": "Networks | ethereum.org",
+      "excerptChars": 4500,
+      "error": null,
+      "requestedAt": "2027-01-02T15:14:25.717Z",
+      "retrievedAt": "2027-01-02T15:14:25.921Z",
+      "redirects": [
+        {
+          "from": "https://ethereum.org/en/developers/docs/networks/",
+          "to": "https://ethereum.org/developers/docs/networks/",
+          "status": 301,
+          "requestedAt": "2027-01-02T15:14:25.717Z",
+          "respondedAt": "2027-01-02T15:14:25.833Z"
+        }
+      ]
+    },
+    {
+      "sequence": 2,
+      "url": "https://ethereum.org/en/developers/docs/gas/",
+      "finalUrl": "https://ethereum.org/developers/docs/gas/",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 515889,
+      "sha256": "5000c76983eea86fd138b5ecc8855d2afa9ff2759313cdb5f746a5207a5d55f1",
+      "title": "Ethereum gas and fees: technical overview | ethereum.org",
+      "excerptChars": 4500,
+      "error": null,
+      "requestedAt": "2027-01-02T15:14:25.717Z",
+      "retrievedAt": "2027-01-02T15:14:25.854Z",
+      "redirects": [
+        {
+          "from": "https://ethereum.org/en/developers/docs/gas/",
+          "to": "https://ethereum.org/developers/docs/gas/",
+          "status": 301,
+          "requestedAt": "2027-01-02T15:14:25.717Z",
+          "respondedAt": "2027-01-02T15:14:25.765Z"
+        }
+      ]
+    }
+  ]
+}
