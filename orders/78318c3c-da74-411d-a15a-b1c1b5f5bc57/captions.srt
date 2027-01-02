@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:04,000
+Welcome to Prism Bounce Arena.
+
+2
+00:00:04,000 --> 00:00:08,000
+Deflect kinetic orbs through light.
+
+3
+00:00:08,000 --> 00:00:12,000
+Master the paddle.
+
+4
+00:00:12,000 --> 00:00:16,000
+Chain hits for multipliers.
+
+5
+00:00:16,000 --> 00:00:20,000
+Bend shots with magnetic shields.
+
+6
+00:00:20,000 --> 00:00:24,000
+Clear timed waves.
+
+7
+00:00:24,000 --> 00:00:28,000
+Build levels with JSON.
+
+8
+00:00:28,000 --> 00:00:32,000
+Place targets and shields.
+
+9
+00:00:32,000 --> 00:00:36,000
+Share your arena.
+
+10
+00:00:36,000 --> 00:00:39,000
+One last wave.
+
+11
+00:00:39,000 --> 00:00:42,000
+Bounce to victory.
+
+12
+00:00:42,000 --> 00:00:45,000
+Play Prism Bounce Arena.
