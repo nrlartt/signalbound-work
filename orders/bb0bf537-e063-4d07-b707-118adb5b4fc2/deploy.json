@@ -1,0 +1,20 @@
+{
+  "contract": "CheckInBeacon",
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "constructorArguments": [],
+  "accounts": [
+    {
+      "name": "deployer",
+      "role": "Deploys the compiled CheckInBeacon artifact"
+    }
+  ],
+  "steps": [
+    "Deploy the compiled CheckInBeacon artifact with no constructor arguments.",
+    "Record the verified deployment address and transaction hash.",
+    "Verify the deployed bytecode matches the compiled artifact.",
+    "Call getStatus(address) for a known address and confirm all zero initial values.",
+    "Call checkIn(bytes32) from a test account and confirm the CheckedIn event and streak value of 1.",
+    "Call getStatus(address) again and confirm lastCheckInDay, currentStreak, bestStreak, and totalCheckIns are updated."
+  ]
+}
