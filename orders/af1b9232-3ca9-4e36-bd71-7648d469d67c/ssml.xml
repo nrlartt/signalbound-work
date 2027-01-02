@@ -1,0 +1,10 @@
+<speak>
+  <prosody rate="medium">
+    Kestrel Pulse is now live on Ethereum Sepolia.<break time="0.8s"/>
+    This open telemetry network measures peer latency and block propagation across the testnet.<break time="0.8s"/>
+    Developers can monitor network performance in real time.<break time="0.8s"/>
+    Please remember, <emphasis>Sepolia testnet pools carry no real-money value</emphasis>.<break time="0.8s"/>
+    This is a test network for builders, not a financial market.<break time="0.8s"/>
+    Kestrel Pulse brings open telemetry to Ethereum, debuting on Sepolia today.
+  </prosody>
+</speak>
