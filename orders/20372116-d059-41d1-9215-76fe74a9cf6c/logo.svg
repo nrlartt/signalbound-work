@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Boreal Relay logo">
+  <rect width="256" height="256" fill="#0f172a" />
+  <circle cx="128" cy="128" r="72" fill="none" stroke="#38bdf8" stroke-width="12" />
+  <circle cx="128" cy="128" r="18" fill="#e2e8f0" />
+  <path d="M128 56v36M128 164v36M56 128h36M164 128h36" stroke="#94a3b8" stroke-width="10" stroke-linecap="round" />
+  <path d="M84 84l24 24M148 148l24 24M172 84l-24 24M108 148l-24 24" stroke="#22d3ee" stroke-width="8" stroke-linecap="round" />
+</svg>
