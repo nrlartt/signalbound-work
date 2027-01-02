@@ -1,0 +1,40 @@
+{
+  "fetchedAt": "2027-01-02T10:55:08.885Z",
+  "requested": 2,
+  "ok": 2,
+  "relevance": null,
+  "sources": [
+    {
+      "sequence": 1,
+      "url": "https://eips.ethereum.org/EIPS/eip-2981",
+      "finalUrl": "https://eips.ethereum.org/EIPS/eip-2981",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 36818,
+      "sha256": "683728beef00d1d8122451b082ba5d89efb1fcf39ef93d4992668e2e299b1b63",
+      "title": "ERC-2981: NFT Royalty Standard",
+      "excerptChars": 4500,
+      "error": null,
+      "requestedAt": "2027-01-02T10:55:08.733Z",
+      "retrievedAt": "2027-01-02T10:55:08.880Z",
+      "redirects": []
+    },
+    {
+      "sequence": 2,
+      "url": "https://eips.ethereum.org/EIPS/eip-4626",
+      "finalUrl": "https://eips.ethereum.org/EIPS/eip-4626",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 65361,
+      "sha256": "0f3b3abdb9e37ef4094f0ad5c6c469a56e888fcc52415d4bf8e657e2b34792ab",
+      "title": "ERC-4626: Tokenized Vaults",
+      "excerptChars": 4500,
+      "error": null,
+      "requestedAt": "2027-01-02T10:55:08.733Z",
+      "retrievedAt": "2027-01-02T10:55:08.835Z",
+      "redirects": []
+    }
+  ]
+}
