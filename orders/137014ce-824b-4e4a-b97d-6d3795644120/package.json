@@ -1,0 +1,10 @@
+{
+  "name": "fee-tier",
+  "version": "1.0.0",
+  "type": "module",
+  "exports": "./src/computeFeeTier.mjs",
+  "scripts": {
+    "start": "node src/index.mjs",
+    "test": "node --test"
+  }
+}
