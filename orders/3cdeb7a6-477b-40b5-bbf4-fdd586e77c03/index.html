@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="EpochPulse converts Unix epoch seconds, computes Ethereum Beacon slots and epochs, and reads the latest Sepolia block.">
+<meta name="signalbound-rpc" content="sepolia-publicnode">
+<title>EpochPulse</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+<h1>EpochPulse</h1>
+<section id="epoch">
+<h2>Epoch Converter</h2>
+<label for="epochInput">Unix epoch seconds</label>
+<input id="epochInput" type="text" inputmode="numeric">
+<button id="epochToUtc" type="button">To UTC/ISO</button>
+<button id="utcToEpoch" type="button">UTC to Epoch</button>
+<label for="utcInput">UTC ISO-8601</label>
+<input id="utcInput" type="text">
+<p id="epochResult" role="status" aria-live="polite"></p>
+<p id="epochError" role="alert"></p>
+</section>
+<section id="beacon">
+<h2>Beacon Slot & Epoch</h2>
+<label for="beaconTs">Timestamp (seconds)</label>
+<input id="beaconTs" type="text" inputmode="numeric">
+<button id="calcBeacon" type="button">Calculate</button>
+<p id="beaconResult" role="status" aria-live="polite"></p>
+</section>
+<section id="live">
+<h2>Sepolia Latest Block</h2>
+<p id="liveStatus" role="status" aria-live="polite">Loading…</p>
+<p id="liveBlock"></p>
+<p id="liveTs"></p>
+<button id="retryLive" type="button">Retry</button>
+</section>
+</main>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

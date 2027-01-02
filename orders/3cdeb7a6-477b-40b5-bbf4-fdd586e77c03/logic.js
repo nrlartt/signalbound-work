@@ -1,0 +1,4 @@
+function epochToUtc(sec){let n=Number(sec);if(!Number.isFinite(n)||!Number.isInteger(n))return{ok:false,error:'Invalid integer seconds'};const d=new Date(n*1000);if(isNaN(d.getTime()))return{ok:false,error:'Out of range'};return{ok:true,iso:d.toISOString(),local:d.toString()};}
+function utcToEpoch(s){const t=Date.parse(s);if(isNaN(t))return{ok:false,error:'Invalid date'};return{ok:true,epoch:Math.floor(t/1000)};}
+function beacon(ts){const n=Number(ts);if(!Number.isFinite(n)||!Number.isInteger(n))return{ok:false,error:'Invalid integer'};const GENESIS=1606824023;const diff=n-GENESIS;if(diff<0)return{ok:false,error:'Before genesis'};const slot=Math.floor(diff/12);const epoch=Math.floor(slot/32);const slotInEpoch=slot%32;return{ok:true,slot,epoch,slotInEpoch};}
+if(typeof module!=='undefined')module.exports={epochToUtc,utcToEpoch,beacon};
