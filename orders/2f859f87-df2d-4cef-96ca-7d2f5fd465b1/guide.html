@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CinderDEX methodology explains impermanent loss formulas, fee math, and DeFiLlama data sources.">
+<title>CinderDEX Analytics - Guide</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="guide">
+<header class="site-header">
+<nav aria-label="Primary navigation">
+<a href="index.html" class="brand">CinderDEX Analytics</a>
+<a href="index.html">Explorer</a>
+<a href="simulator.html">Simulator</a>
+<a href="guide.html">Guide</a>
+</nav>
+</header>
+<main>
+<h1>Methodology Guide</h1>
+<section>
+<h2>Impermanent loss</h2>
+<p>For price ratio r = exit price / entry price, IL = 2*sqrt(r)/(1+r) - 1.</p>
+</section>
+<section>
+<h2>Fee earnings</h2>
+<p>Fees = deposit * fee APR * days / 365.</p>
+</section>
+<section>
+<h2>Data source</h2>
+<p>Protocol TVL comes from the public DeFiLlama protocols endpoint. Values are displayed as reported and may be delayed or unavailable.</p>
+</section>
+</main>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
