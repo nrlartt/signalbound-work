@@ -1,0 +1,14 @@
+{
+  "name": "sepolia-peer-sync-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Read-only Ethereum Sepolia peer-sync and head-freshness monitoring worker",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/monitor.mjs",
+    "test": "node --test"
+  }
+}
