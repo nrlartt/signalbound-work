@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Drift Signal logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1020"/>
+      <stop offset="100%" stop-color="#1A2A4A"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="url(#bg)"/>
+  <circle cx="128" cy="128" r="78" fill="none" stroke="#3A557A" stroke-width="2"/>
+  <circle cx="128" cy="128" r="54" fill="none" stroke="#4F7FB0" stroke-width="2"/>
+  <circle cx="128" cy="128" r="30" fill="none" stroke="#7BC7E8" stroke-width="2.5"/>
+  <circle cx="128" cy="128" r="8" fill="#7BC7E8"/>
+  <line x1="128" y1="50" x2="128" y2="20" stroke="#7BC7E8" stroke-width="3" stroke-linecap="round"/>
+  <line x1="128" y1="206" x2="128" y2="236" stroke="#7BC7E8" stroke-width="3" stroke-linecap="round"/>
+  <line x1="50" y1="128" x2="20" y2="128" stroke="#7BC7E8" stroke-width="3" stroke-linecap="round"/>
+  <line x1="206" y1="128" x2="236" y2="128" stroke="#7BC7E8" stroke-width="3" stroke-linecap="round"/>
+  <polyline points="56,160 84,140 112,152 140,112 168,124 200,88" fill="none" stroke="#A6E3A1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="84" cy="140" r="4" fill="#A6E3A1"/>
+  <circle cx="112" cy="152" r="4" fill="#A6E3A1"/>
+  <circle cx="140" cy="112" r="4" fill="#A6E3A1"/>
+  <circle cx="168" cy="124" r="4" fill="#A6E3A1"/>
+</svg>
