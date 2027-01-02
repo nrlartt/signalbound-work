@@ -1,0 +1,32 @@
+{
+  "fetchedAt": "2027-01-02T09:12:41.021Z",
+  "requested": 1,
+  "ok": 1,
+  "relevance": null,
+  "sources": [
+    {
+      "sequence": 1,
+      "url": "https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/",
+      "finalUrl": "https://ethereum.org/developers/docs/consensus-mechanisms/pos/",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html",
+      "bytes": 423203,
+      "sha256": "6cb3cb98bf8e4b56cc911ae74921f5a5cd068373c36a31525ecec986cb7b872c",
+      "title": "Proof-of-stake (PoS) | ethereum.org",
+      "excerptChars": 4500,
+      "error": null,
+      "requestedAt": "2027-01-02T09:12:40.896Z",
+      "retrievedAt": "2027-01-02T09:12:41.013Z",
+      "redirects": [
+        {
+          "from": "https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/",
+          "to": "https://ethereum.org/developers/docs/consensus-mechanisms/pos/",
+          "status": 301,
+          "requestedAt": "2027-01-02T09:12:40.896Z",
+          "respondedAt": "2027-01-02T09:12:40.952Z"
+        }
+      ]
+    }
+  ]
+}
