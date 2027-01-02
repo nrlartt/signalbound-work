@@ -1,0 +1,10 @@
+# Independent Verification
+
+NO-FINDINGS: Checked the delivered source and tests against the brief and found the required event decoding, environment-based RPC configuration, active/revoked snapshot computation, offline mocked tests, pagination, txHash+logIndex deduplication, restart handling, partial-failure handling, and missing-env validation present and consistent with the recorded checks.
+
+OBSERVATION: The paid brief requires BadgeIssued(address,bytes32,string,uint64) and BadgeRevoked(address,bytes32,uint64) handling, and src/indexer.mjs defines both event ABIs and decodes logs with decodeEventLog (source: src/indexer.mjs:7-9, src/indexer.mjs:33-36).
+OBSERVATION: RPC_URL, CONTRACT_ADDRESS, FROM_BLOCK, and TO_BLOCK are read from the supplied environment object and validated, with no endpoint literal in source (source: src/indexer.mjs:11-31; README.md environment section).
+OBSERVATION: The shipped tests include decode, empty range, duplicate deduplication, restart, partial failure, missing-env validation, and a multi-chunk pagination case asserting two getLogs calls and merged state (source: tests/indexer.test.mjs).
+OBSERVATION: Recorded checks report syntax, package, README, environment, and offline test execution passed (source: supplied recorded checks).
+INFERENCE: The prior pagination finding is corrected because tests/indexer.test.mjs now contains a chunkSize smaller than the block range and asserts the expected number of getLogs invocations and merged state (source: tests/indexer.test.mjs pagination test; prior finding text).
+UNKNOWN: A source-only reading could not execute the Node test runner or inspect runtime behaviour in this environment; reliance is placed on the recorded offline test checks, which do not establish behaviour beyond their asserted cases (source: supplied recorded checks and source files).
