@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HarborLend Atlas - Compare Protocols</title>
+<meta name="description" content="Compare up to three DeFi protocols side by side using TVL, 24-hour change, category, and chain metrics.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">HarborLend Atlas</a>
+  <nav aria-label="Primary navigation">
+    <a href="index.html">Explorer</a>
+    <a href="compare.html" aria-current="page">Compare</a>
+    <a href="glossary.html">Glossary</a>
+  </nav>
+</header>
+<main>
+  <h1>Compare Protocols</h1>
+  <p>Select up to three protocols to compare their TVL and key metrics.</p>
+  <div id="compareStatus" role="status" aria-live="polite">Loading protocols...</div>
+  <div id="compareError" class="error-banner" hidden>
+    <p>Comparison data could not be loaded.</p>
+    <button id="compareRetry" type="button">Retry</button>
+  </div>
+  <fieldset>
+    <legend>Protocols</legend>
+    <div id="compareChoices" class="choice-grid"></div>
+  </fieldset>
+  <section aria-labelledby="chart-heading">
+    <h2 id="chart-heading">TVL comparison</h2>
+    <svg id="tvlChart" viewBox="0 0 640 240" role="img" aria-label="Horizontal TVL bar chart"></svg>
+  </section>
+  <section aria-labelledby="metrics-heading">
+    <h2 id="metrics-heading">Key metrics</h2>
+    <table id="metricsTable"><thead><tr><th>Metric</th></tr></thead><tbody></tbody></table>
+  </section>
+</main>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

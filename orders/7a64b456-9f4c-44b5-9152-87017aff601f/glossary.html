@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HarborLend Atlas - DeFi Glossary</title>
+<meta name="description" content="Search DeFi risk and collateral terminology and calculate a lending health factor from collateral, debt, and liquidation threshold.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">HarborLend Atlas</a>
+  <nav aria-label="Primary navigation">
+    <a href="index.html">Explorer</a>
+    <a href="compare.html">Compare</a>
+    <a href="glossary.html" aria-current="page">Glossary</a>
+  </nav>
+</header>
+<main>
+  <h1>DeFi Risk and Collateral Glossary</h1>
+  <label for="glossarySearch">Search terms<input id="glossarySearch" type="search" placeholder="Search terminology"></label>
+  <dl id="glossaryList" class="glossary-list"></dl>
+  <p id="glossaryEmpty" hidden>No matching terms.</p>
+  <section aria-labelledby="health-heading">
+    <h2 id="health-heading">Health factor calculator</h2>
+    <form id="healthForm">
+      <label for="collateral">Collateral value<input id="collateral" type="number" min="0" step="any" required></label>
+      <label for="debt">Debt value<input id="debt" type="number" min="0" step="any" required></label>
+      <label for="threshold">Liquidation threshold<input id="threshold" type="number" min="0" max="1" step="any" required></label>
+      <button type="submit">Calculate</button>
+    </form>
+    <output id="healthResult" for="collateral debt threshold"></output>
+    <p id="healthError" role="status" aria-live="polite" hidden></p>
+  </section>
+</main>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
