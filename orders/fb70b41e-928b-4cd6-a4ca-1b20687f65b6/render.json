@@ -1,0 +1,82 @@
+{
+  "schema": "signalbound.media-render.v1",
+  "product": "signalbound-media-agent",
+  "renderer": "media-agent",
+  "kind": "image",
+  "brief": "Architectural ink and watercolor fine-art painting of an ancient tidal clocktower built into sea-carved limestone arches at dusk, warm amber lantern reflections shimmering across low-tide pools, soft cobalt and rose twilight sky, delicate linework and textured paper wash, gallery quality, no text, no watermark.",
+  "requested": {
+    "width": 1024,
+    "height": 1024,
+    "aspectRatio": "1:1",
+    "durationSeconds": null,
+    "fps": null,
+    "audio": null,
+    "requireAspect": false,
+    "requireExactDimensions": false,
+    "notes": []
+  },
+  "tool": {
+    "id": "codex-image",
+    "label": "Codex GPT-6.3-Astra image generation",
+    "model": "gpt-6.3-astra",
+    "mcpTool": "generate_image"
+  },
+  "prompt": "Architectural ink and watercolor fine-art painting of an ancient tidal clocktower built into sea-carved limestone arches at dusk, warm amber lantern reflections shimmering across low-tide pools, soft cobalt and rose twilight sky, delicate linework and textured paper wash, gallery quality, no text, no watermark.",
+  "negativePrompt": "",
+  "arguments": {
+    "prompt": "Architectural ink and watercolor fine-art painting of an ancient tidal clocktower built into sea-carved limestone arches at dusk, warm amber lantern reflections shimmering across low-tide pools, soft cobalt and rose twilight sky, delicate linework and textured paper wash, gallery quality, no text, no watermark.",
+    "negativePrompt": ""
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "prompt": "Architectural ink and watercolor fine-art painting of an ancient tidal clocktower built into sea-carved limestone arches at dusk, warm amber lantern reflections shimmering across low-tide pools, soft cobalt and rose twilight sky, delicate linework and textured paper wash, gallery quality, no text, no watermark.",
+      "negativePrompt": "",
+      "mcpTool": "generate_image",
+      "arguments": {
+        "prompt": "Architectural ink and watercolor fine-art painting of an ancient tidal clocktower built into sea-carved limestone arches at dusk, warm amber lantern reflections shimmering across low-tide pools, soft cobalt and rose twilight sky, delicate linework and textured paper wash, gallery quality, no text, no watermark.",
+        "negativePrompt": ""
+      },
+      "rationale": "Deterministic first plan from the brief and requested spec.",
+      "artifact": {
+        "mimeType": "image/png",
+        "bytes": 2971248,
+        "sha256": "5ede6c41cbcebc63b68cc5d6493046c6b7506a544d2cf35031528926448bb4c8",
+        "source": "base64"
+      },
+      "actual": {
+        "kind": "image",
+        "mimeType": "image/png",
+        "format": "png",
+        "width": 1024,
+        "height": 1024,
+        "aspectRatio": "1:1",
+        "bytes": 2971248
+      },
+      "inspection": {
+        "pass": true,
+        "issues": []
+      },
+      "review": null,
+      "issues": [],
+      "toolError": null,
+      "reviewError": null,
+      "passed": true,
+      "startedAt": "2027-01-02T08:27:04.677Z",
+      "completedAt": "2027-01-02T08:27:56.607Z"
+    }
+  ],
+  "selectedAttempt": 1,
+  "iterations": 1,
+  "delivered": {
+    "file": "image.png",
+    "mediaType": "image/png",
+    "bytes": 2971248,
+    "sha256": "5ede6c41cbcebc63b68cc5d6493046c6b7506a544d2cf35031528926448bb4c8",
+    "width": 1024,
+    "height": 1024,
+    "aspectRatio": "1:1"
+  },
+  "startedAt": "2027-01-02T08:27:04.572Z",
+  "completedAt": "2027-01-02T08:27:56.612Z"
+}
