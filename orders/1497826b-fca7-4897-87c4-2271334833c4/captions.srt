@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:02,000
+Welcome to Pulse Hopper Lab.
+
+2
+00:00:08,000 --> 00:00:10,000
+Spring pads build your momentum.
+
+3
+00:00:14,000 --> 00:00:17,000
+Chain bounces and collect energy beacons for combos.
+
+4
+00:00:20,000 --> 00:00:22,000
+Ride wind currents to reach new platforms.
+
+5
+00:00:24,000 --> 00:00:27,000
+Build your own levels with custom JSON.
+
+6
+00:00:30,000 --> 00:00:33,000
+Then play them in the same arcade style.
+
+7
+00:00:36,000 --> 00:00:39,000
+Reach the summit exit gate.
+
+8
+00:00:41,000 --> 00:00:44,000
+Pulse Hopper Lab. Play now.
